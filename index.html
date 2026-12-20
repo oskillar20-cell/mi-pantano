@@ -259,7 +259,7 @@ details p{margin:6px 0 0;max-width:65ch}
     <p id="oMios">Toca un sitio del mapa y pulsa «Guardar punto» para apuntar una captura, una piedra o lo que veas.</p>
     <p id="oPatron" hidden></p>
     <p><label class="btn" style="display:inline-block">Importar puntos de la sonda (GPX)<input id="fGpx" type="file" accept=".gpx,application/gpx+xml,text/xml" hidden></label> <span id="oGpx" role="status"></span></p>
-    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 20‑12 i</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
+    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 20‑12 j</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
     <p class="offl" id="offl" hidden><span id="offTxt"></span><button class="btn" id="offBtn">Descargar el mapa</button></p>
     <ul class="lista" id="lMios"></ul>
   </details>
@@ -464,7 +464,10 @@ details details summary::before{display:none}details details summary{padding-lef
 <script src="v/OrbitControls.js"></script>
 <script>
 window.EMBS=[{id:"torre-abraham",nombre:"Torre de Abraham",base:"",lat:39.386,lon:-4.25,lugar:"Retuerta del Bullaque (Ciudad Real, España)",alt:660,donde:"Ciudad Real"},
-  {id:"cijara",nombre:"Cíjara",base:"e/cijara/",lat:39.33,lon:-4.87,lugar:"Helechosa de los Montes (Badajoz, España)",alt:430,donde:"Badajoz y Cáceres"}];
+  {id:"cijara",nombre:"Cíjara",base:"e/cijara/",lat:39.33,lon:-4.87,lugar:"Helechosa de los Montes (Badajoz, España)",alt:430,donde:"Badajoz y Cáceres"},
+  {id:"jandula",nombre:"Jándula",base:"e/jandula/",lat:38.2907,lon:-3.9491,lugar:"Andújar (Jaén, España)",alt:354,donde:"Jaén"},
+  {id:"benageber",nombre:"Benagéber",base:"e/benageber/",lat:39.7753,lon:-1.1259,lugar:"Benagéber (Valencia, España)",alt:527,donde:"Valencia"},
+  {id:"azutan",nombre:"Azután",base:"e/azutan/",lat:39.8227,lon:-5.0039,lugar:"Azután (Toledo, España)",alt:354,donde:"Toledo y Cáceres"}];
 (()=>{ let id=null; try{ id=new URLSearchParams(location.search).get("e")||localStorage.getItem("mp_emb"); }catch(e){} const E=EMBS.find(e=>e.id===id)||EMBS[0];
   try{ if(!localStorage.getItem("mp_def2")){ ["ta_estado","ta_estado_cijara"].forEach(k=>{ const v=localStorage.getItem(k); if(v){ const j=JSON.parse(v); j.marcas=false; j.acc=false; j.zepa=false; localStorage.setItem(k,JSON.stringify(j)); } }); localStorage.setItem("mp_def2","1"); } }catch(e){} window.EMBA=E; window.BASE=E.base; window.KE=k=>E.base?k+"_"+E.id:k; document.documentElement.dataset.emb=E.id; document.title="Fondo de "+E.nombre; })();
 </script>
@@ -626,7 +629,7 @@ function dibujar(){
     for(const v of D.vias){ if(v.t!=="ctra") continue; traza(v.pts); ctx.lineWidth=5*f; ctx.strokeStyle="#10212b"; ctx.stroke(); ctx.lineWidth=3*f; ctx.strokeStyle="#ffd23f"; ctx.stroke(); }
     ctx.lineCap="butt";
     for(const q of D.parque||[]){ traza(q.pts); ctx.lineWidth=4.5*f; ctx.strokeStyle="rgba(255,255,255,.8)"; ctx.stroke(); ctx.setLineDash([10*f,5*f]); ctx.lineWidth=2.4*f; ctx.strokeStyle="#1b5e20"; ctx.stroke(); ctx.setLineDash([]); }
-    { const x=tx+D.presa[0]*k, y=ty+D.presa[1]*k, r=200/D.cell*k; ctx.beginPath(); ctx.arc(x,y,r,0,6.3); ctx.setLineDash([6*f,5*f]); ctx.lineWidth=2*f; ctx.strokeStyle="#b3261e"; ctx.stroke(); ctx.setLineDash([]);
+    { const x=tx+D.presa[0]*k, y=ty+D.presa[1]*k, r=(D.presaR==null?200:D.presaR)/D.cell*k; ctx.beginPath(); if(r>0) ctx.arc(x,y,r,0,6.3); ctx.setLineDash([6*f,5*f]); ctx.lineWidth=2*f; ctx.strokeStyle="#b3261e"; ctx.stroke(); ctx.setLineDash([]);
       if(k/f>0.3){ ctx.fillStyle="#b3261e"; const t1="200 m: no navegar", t2=EMBA.id==="torre-abraham"?"Río abajo: vedado de pesca":""; ctx.lineWidth=3.5*f; ctx.strokeStyle="rgba(255,255,255,.92)"; ctx.strokeText(t1,x+7*f,y-r-9*f); ctx.fillText(t1,x+7*f,y-r-9*f); ctx.strokeText(t2,x+7*f,y+17*f); ctx.fillText(t2,x+7*f,y+17*f); } }
     { const sel=pin&&pin.acc>=0?[pin.acc]:pin&&pin.ent>=0?D.rutas.map((r,i)=>r.e===pin.ent?i:-1).filter(i=>i>=0):[]; ctx.lineCap="round"; ctx.lineJoin="round";
       for(const i of sel){ const r=D.rutas[i]; if(!r||!r.pts.length) continue; traza(r.pts); ctx.lineWidth=8*f; ctx.strokeStyle="rgba(255,255,255,.95)"; ctx.stroke(); ctx.lineWidth=4.5*f; ctx.strokeStyle="#00a152"; ctx.stroke(); } ctx.lineCap="butt"; }
