@@ -100,7 +100,7 @@ body.amp .top,body.amp .mandos{display:none}
   </div>
   <label class="exag" id="exag" hidden>Relieve <span id="oEx">×3 · para pescar</span><input id="rEx" type="range" min="1" max="15" step="1" value="3" aria-label="Realce del relieve: 1 es el real, 3 el recomendado para pescar" title="1 es el relieve real. 3 es el recomendado para pescar. Más alto exagera las caídas y lomas; no cambia los metros de profundidad"></label>
   <button class="btn agua3" id="bAgua3" hidden aria-pressed="true">Agua azul</button>
-  <label class="mini" id="mini" hidden><b id="oMini">72,1 %</b><input id="rMini" type="range" min="7" max="100" step="0.1" value="72.1" aria-label="Porcentaje de llenado del embalse"></label>
+  <label class="mini" id="mini" hidden><b id="oMini">72,1 %</b><input id="rMini" type="range" min="7" max="100" step="0.1" value="72.1" aria-label="Porcentaje de llenado del embalse"><button type="button" id="bHoyMini" class="hoyMini" title="Pone el nivel actual del embalse">Hoy</button></label>
   <div class="gpsBar" id="gpsBar" hidden><span id="gpsTxt" role="status"></span> <button class="lnk" id="gpsCentra">Centrar</button><button class="lnk" id="gpsMarca">Guardar punto aquí</button><button class="lnk" id="gpsQuita" hidden>Quitar destino</button></div>
   <button class="pil" id="pil"></button>
   <div class="hud" id="hud" hidden></div>
@@ -259,7 +259,7 @@ details p{margin:6px 0 0;max-width:65ch}
     <p id="oMios">Toca un sitio del mapa y pulsa «Guardar punto» para apuntar una captura, una piedra o lo que veas.</p>
     <p id="oPatron" hidden></p>
     <p><label class="btn" style="display:inline-block">Importar puntos de la sonda (GPX)<input id="fGpx" type="file" accept=".gpx,application/gpx+xml,text/xml" hidden></label> <span id="oGpx" role="status"></span></p>
-    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
+    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 20‑12 i</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
     <p class="offl" id="offl" hidden><span id="offTxt"></span><button class="btn" id="offBtn">Descargar el mapa</button></p>
     <ul class="lista" id="lMios"></ul>
   </details>
@@ -456,6 +456,7 @@ details details summary::before{display:none}details details summary{padding-lef
 @media (max-width:560px){.agua3{right:auto;left:10px;top:58px;bottom:auto}}
 .tiempo{font-size:13px;line-height:1.45;margin:8px 0}.tiempo[hidden]{display:none}.tiempo table{border-collapse:collapse;width:100%;margin:6px 0}.tiempo td,.tiempo th{padding:4px 6px;border-bottom:1px solid rgba(0,0,0,.08);text-align:left;font-variant-numeric:tabular-nums}.tiempo th{font-weight:600;color:var(--muted);font-size:12px}
 #bases[hidden],#bases .btn[hidden]{display:none}
+.hoyMini{flex:none;border:0;border-radius:10px;padding:7px 10px;font:600 14px/1 var(--display,system-ui);background:rgba(10,102,163,.12);color:#0a66a3}.hoyMini[aria-pressed="true"]{background:#0a66a3;color:#fff}
 .tiempo{flex-basis:100%;width:100%;overflow-x:auto}
 .fotoCap{display:block;width:auto;max-width:100%;max-height:170px;border-radius:10px;margin:8px 0;cursor:zoom-in}.fotoCap.grande{max-height:60vh;cursor:zoom-out}
 </style>
@@ -939,7 +940,7 @@ $("nav3d").addEventListener("click",e=>{ const b=e.target.closest("button"); if(
 
 function ponPct(p,origen){ p=Math.min(100,Math.max(7,+p||0)); estado.pct=Math.round(p*10)/10; if(origen!=="r") $("rPct").value=estado.pct; if(origen!=="n") $("nPct").value=estado.pct; if(origen!=="m") $("rMini").value=estado.pct; $("oMini").textContent=fmt(estado.pct,1)+" %"; if(D){ const bj=Math.max(0,D.zFull-cotaDePct(estado.pct)); $("oBajo").textContent=(bj<0.05?"Lleno":fmt(bj,1)+" m bajo lleno")+" · "+fmt(estado.pct*D.cap/100,0)+" hm³"; $("oMini").textContent=fmt(estado.pct,1)+" % · "+(bj<0.05?"lleno":"−"+fmt(bj,1)+" m"); } { const q=((estado.pct-7)/93*100).toFixed(1)+"%"; $("rPct").style.setProperty("--p",q); $("rMini").style.setProperty("--p",q); } if(D){ pintarCapa(); pintarEpoca(); reFicha(); pintarLista(); reRank(); pedir(); } guardar(); }
 $("rPct").addEventListener("input",e=>ponPct(e.target.value,"r")); $("nPct").addEventListener("change",e=>{ if(+e.target.value===estado.pct) return; ponPct(e.target.value,"x"); });
-$("bLleno").onclick=()=>ponPct(100); $("bHoy").onclick=()=>ponPct(D?D.hoy.pct:72.1);
+$("bLleno").onclick=()=>ponPct(100); $("bHoy").onclick=()=>ponPct(D?D.hoy.pct:72.1); $("bHoyMini").onclick=e=>{ e.preventDefault(); ponPct(D?D.hoy.pct:72.1); };
 $("rAlfa").addEventListener("input",e=>{estado.alfa=+e.target.value;pedir();guardar();});
 
 function conAviso(txt,pr){ const av=$("cargando"); let t=setTimeout(()=>{ t=0; av.textContent=txt; av.hidden=false; },350); const fin=()=>{ if(t) clearTimeout(t); else av.hidden=true; }; return pr.then(v=>{ fin(); return v; },e=>{ if(t) clearTimeout(t); throw e; }); }
@@ -1225,7 +1226,7 @@ function arrancar(previo){
     const t=document.createElement("canvas"); t.width=W; t.height=H; const tc=t.getContext("2d",{willReadFrequently:true}); tc.drawImage(fondo,0,0); const px=tc.getImageData(0,0,W,H).data;
     zq=new Uint16Array(W*H); fuente=new Uint8Array(W*H); for(let i=0,j=0;i<zq.length;i++,j+=4){ zq[i]=px[j]<<8|px[j+1]; fuente[i]=px[j+2]; }
     capa=document.createElement("canvas"); capa.width=W; capa.height=H; capaCtx=capa.getContext("2d"); capaImg=capaCtx.createImageData(W,H); capa32=new Uint32Array(capaImg.data.buffer);
-    $("bHoy").textContent="Hoy "+fmt(d.hoy.pct,1)+" %";
+    $("bHoy").textContent="Hoy "+fmt(d.hoy.pct,1)+" %"; $("bHoyMini").title="Pone el nivel actual: "+fmt(d.hoy.pct,1)+" %"+(d.hoy.fecha?" (dato del "+d.hoy.fecha+")":"");
     if(previo&&previo.pct){ estado.alfa=previo.alfa??70; $("rAlfa").value=estado.alfa; if(previo.marcas===true){ estado.marcas=true; $("bMarcas").setAttribute("aria-pressed","true"); } if(previo.tip&&localStorage.getItem("mp_def3")) estado.tip=previo.tip; } try{ localStorage.setItem("mp_def3","1"); }catch(e){} ponTipos();
     $("clave").innerHTML=Object.values(TIPOS).map(t=>`<span><i style="background:${t[0]}"></i>${t[1]}</span>`).join("")+Object.values(LINEAS).map(t=>`<span><i class="ln" style="border-color:${t[0]}"></i>${t[2]}</span>`).join("")+FORMAS.map((t,i)=>`<span><i style="background:${t[0]}"></i>${D.um&&i<2?(i?"Caída ("+D.um[0]+" a "+D.um[1]+" %)":"Caída fuerte (más del "+D.um[1]+" %)"):t[1]}</span>`).join("");
     ajustar(); verTodo(); ponPct(previo&&previo.pct?previo.pct:d.hoy.pct); $("cargando").hidden=true;
