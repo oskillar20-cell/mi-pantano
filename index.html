@@ -106,6 +106,7 @@ body.amp .top,body.amp .mandos{display:none}
   <div class="hud" id="hud" hidden></div>
   <div class="medBar" id="medBar" hidden><span id="medTxt"></span><br><button class="lnk" data-m="atras">Quitar el último</button><button class="lnk" data-m="fin">Terminar</button></div>
   <div class="cargando" id="cargando">Cargando el fondo…</div>
+  <button type="button" id="tChip" class="tchip" hidden></button>
   <div class="leyenda" id="leyenda" aria-label="Leyenda: metros de agua con el nivel elegido"></div>
   <div class="ficha" id="ficha" hidden></div>
 </main>
@@ -230,6 +231,7 @@ details p{margin:6px 0 0;max-width:65ch}
     <button class="btn" id="bCurvas" aria-pressed="false">Curvas de nivel</button>
     <button class="btn" id="bAcc" aria-pressed="false">Caminos y entradas</button>
     <button class="btn" id="bZepa" aria-pressed="false">ZEPA</button>
+    <button class="btn" id="bTemp" aria-pressed="false" title="Temperatura de la superficie del agua medida por satélite, zona a zona">Temperatura del agua</button>
     <button class="btn" id="bCauces" aria-pressed="false">Cauces</button>
     <button class="btn" id="bAzul" aria-pressed="true" title="Agua en azules, más oscura cuanto más hondo. Apágalo para ver la profundidad por colores">Agua azul</button>
     
@@ -259,7 +261,7 @@ details p{margin:6px 0 0;max-width:65ch}
     <p id="oMios">Toca un sitio del mapa y pulsa «Guardar punto» para apuntar una captura, una piedra o lo que veas.</p>
     <p id="oPatron" hidden></p>
     <p><label class="btn" style="display:inline-block">Importar puntos de la sonda (GPX)<input id="fGpx" type="file" accept=".gpx,application/gpx+xml,text/xml" hidden></label> <span id="oGpx" role="status"></span></p>
-    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 20‑12 l</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
+    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 20‑12 m</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
     <p class="offl" id="offl" hidden><span id="offTxt"></span><button class="btn" id="offBtn">Descargar el mapa</button></p>
     <ul class="lista" id="lMios"></ul>
   </details>
@@ -458,6 +460,7 @@ details details summary::before{display:none}details details summary{padding-lef
 #bases[hidden],#bases .btn[hidden]{display:none}
 .hoyMini{flex:none;border:0;border-radius:10px;padding:7px 10px;font:600 14px/1 var(--display,system-ui);background:rgba(10,102,163,.12);color:#0a66a3}.hoyMini[aria-pressed="true"]{background:#0a66a3;color:#fff}
 .tiempo{flex-basis:100%;width:100%;overflow-x:auto}
+.tchip{position:absolute;left:10px;top:74px;z-index:5;border:0;border-radius:999px;padding:8px 13px;font:600 13px/1.1 var(--body);background:#0b2a45;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}.tchip small{display:block;font-weight:500;opacity:.8;font-size:11px;margin-top:2px}.leyT{display:flex;align-items:center;gap:7px;font-weight:600;color:#0b2a45}.leyT i{display:block;width:150px;height:9px;border-radius:5px;background:linear-gradient(90deg,#2b4fc9,#2aa9d8,#3fc9a0,#9fd65a,#f2d94a,#f29b3a,#d83a2b)}
 .fotoCap{display:block;width:auto;max-width:100%;max-height:170px;border-radius:10px;margin:8px 0;cursor:zoom-in}.fotoCap.grande{max-height:60vh;cursor:zoom-out}
 </style>
 <script src="v/three.min.js"></script>
@@ -596,8 +599,14 @@ function dibujar(){
     const R=D.tiles&&D.tiles.relieve; if(R&&D.cell/k<2.2){ const tc=R.T/D.cell, c0=Math.max(0,Math.floor(-tx/k/tc)), c1=Math.floor((w-tx)/k/tc), r0=Math.max(0,Math.floor(-ty/k/tc)), r1=Math.floor((h-ty)/k/tc); for(let r=r0;r<=r1;r++) for(let c=c0;c<=c1;c++){ const key=c+"_"+r; if(!R.set.has(key)) continue; const t=tesela("relieve",key); if(t.ok) uniX.drawImage(t.img,tx+c*tc*k,ty+r*tc*k,tc*k+1,tc*k+1); } }
     uniX.globalCompositeOperation="destination-in"; uniX.drawImage(capa,tx,ty,W*k,H*k); ctx.drawImage(uniC,0,0); }
   // muy cerca y sobre foto, el color se aclara a la mitad para que se vea el detalle
-  { const AZ=estado.agua3!==false&&aguaC; ctx.globalAlpha=Math.min(1,estado.alfa/100*(AZ?1.25:1))*((T&&D.cell/k<1.2)?0.5:1)*((B==="mapa"||B==="f1956")&&!UNI?0.5:1); ctx.drawImage(AZ?aguaC:capa,tx,ty,W*k,H*k); ctx.globalAlpha=1; }
-  if(estado.formas&&formas) ctx.drawImage(formas,tx,ty,W*k,H*k);
+  const TT=estado.temp2&&tmp&&tmp.c;
+  if(TT){ ctx.globalCompositeOperation="saturation"; ctx.fillStyle="#808080"; ctx.fillRect(0,0,w,h); ctx.globalCompositeOperation="source-over"; ctx.fillStyle="rgba(8,16,28,.5)"; ctx.fillRect(0,0,w,h);
+    if(!uniC){ uniC=document.createElement("canvas"); uniX=uniC.getContext("2d"); } if(uniC.width!==w||uniC.height!==h){ uniC.width=w; uniC.height=h; }
+    uniX.globalCompositeOperation="source-over"; uniX.clearRect(0,0,w,h); uniX.imageSmoothingEnabled=true; uniX.imageSmoothingQuality="high"; const ek=tmp.px/D.cell*k; uniX.drawImage(tmp.c,tx,ty,tmp.w*ek,tmp.h*ek);
+    uniX.globalCompositeOperation="destination-in"; uniX.drawImage(capa,tx,ty,W*k,H*k); ctx.globalAlpha=.94; ctx.drawImage(uniC,0,0); ctx.globalAlpha=1; }
+  if(!TT){ const AZ=estado.agua3!==false&&aguaC; ctx.globalAlpha=Math.min(1,estado.alfa/100*(AZ?1.25:1))*((T&&D.cell/k<1.2)?0.5:1)*((B==="mapa"||B==="f1956")&&!UNI?0.5:1); ctx.drawImage(AZ?aguaC:capa,tx,ty,W*k,H*k); ctx.globalAlpha=1; }
+  if(estado.formas&&formas&&!TT) ctx.drawImage(formas,tx,ty,W*k,H*k);
+  if(TT) pintaTempMarcas(ctx,tx,ty,k,w,h);
   if(estado.curvas&&curvasImg){ const C=D.curvas, cerca=C&&D.cell/k<2.6; if(!cerca) ctx.drawImage(curvasImg,tx,ty,W*k,H*k);
     else { const tc=C.T/D.cell, c0=Math.max(0,Math.floor(-tx/k/tc)), c1=Math.floor((w-tx)/k/tc), r0=Math.max(0,Math.floor(-ty/k/tc)), r1=Math.floor((h-ty)/k/tc); let falta=false;
       for(let r=r0;r<=r1;r++) for(let c=c0;c<=c1;c++){ const key=c+"_"+r; if(!C.set.has(key)) continue; const t=tesela("curvas",key,".png"); if(t.ok) ctx.drawImage(t.img,tx+c*tc*k,ty+r*tc*k,tc*k,tc*k); else falta=true; }
@@ -712,6 +721,7 @@ function ficha(x,y,fx,fy){
   else { const z=D.zBase+vv/D.zEsc, d=cota-z, p=pctDeCota(z), sat=fuente[Math.min(H-1,Math.max(0,Math.floor(fy)))*W+Math.min(W-1,Math.max(0,Math.floor(fx)))]===1;
     h=(d>0?`<strong>${fmt(d,1)} m de agua</strong>`:`<strong>En seco, ${fmt(-d,1)} m sobre el agua</strong>`)+`<p>Con el embalse al ${fmt(estado.pct,1)} %. Fondo en la cota oficial ${fmt(z+D.off,1)} m${p<100?", asoma por debajo del "+fmt(p,0)+" %":""}. ${sat?"Medido por satélite, margen de 1 a 2 m.":"Medido con láser en 2020, margen de menos de medio metro."}</p>`+forma(fx,fy); }
   h+=`<p>${lat.toFixed(5)}, ${lon.toFixed(5)} · <a href="https://www.google.com/maps?q=${lat.toFixed(5)},${lon.toFixed(5)}" target="_blank" rel="noopener">Abrir en Google Maps</a></p>`;
+  if(estado.temp2&&tmp&&tmp.A&&v===1||estado.temp2&&tmp&&tmp.A&&v===0){ const q=tempEn(fx,fy); if(q) h+=`<p><b>Agua en superficie: ${fmt(q.t,1)} °C</b> ${tmp.modo==="u"?"el "+fechaEs(tmp.J.ult.fecha):"de media en "+MESES[tmp.mes]}${q.med?"":" (estimada: aquí el satélite no llega limpio, por estrecho o por orilla)"}. ${Math.abs(q.t-tmp.med)<0.25?"Como la media del embalse.":fmt(Math.abs(q.t-tmp.med),1)+" °C "+(q.t>tmp.med?"más templada":"más fría")+" que la media del embalse."}</p>`; }
   { const zz=enZepa(fx,fy), ZF=D.zonas&&D.zonas.ficha; if(ZF){ if(zz&&ZF[zz]) h+=ZF[zz]; } else if(zz===1) h+='<p><b>ZEPA Montes de Toledo, zona A.</b> Su plan de gestión no permite usar embarcaciones aquí sin autorización expresa. Pescar sí es compatible.</p>'; else if(zz) h+='<p><b>ZEPA Montes de Toledo, zona '+(zz===3?"C":"B")+'.</b> Pesca y navegación compatibles según su plan de gestión. Puede haber limitaciones señalizadas por zonas o épocas.</p>'; }
   if(db) h+='<div class="acc"><button class="pri" id="fGuardar">Guardar punto</button></div>';
   abrirFicha(h); const g=$("fGuardar"); if(g) g.onclick=()=>formMio(fx,fy,lat,lon);
@@ -1183,6 +1193,29 @@ async function subeFotos(files){ const o=$("oFotos"), di=t=>{ if(o) o.textConten
   const P=[]; P.push(nuevas?(nuevas===1?"1 captura nueva colocada en el mapa":nuevas+" capturas nuevas colocadas en el mapa"):"Ninguna captura nueva"); const junt=ok.length-grupos.length; if(junt) P.push(junt===1?"1 foto repetida del mismo pez juntada con otra":junt+" fotos repetidas del mismo pez juntadas"); if(rep) P.push(rep+" ya estaban"); if(fuera.length){ const nn=[...new Set(fuera.filter(Boolean))]; P.push(fuera.length+" fuera de "+EMB.nombre+(nn.length?" (parecen de "+nn.join(", ")+": abre ese embalse y súbelas allí)":"")); } if(sinGps.length) P.push(sinGps.length+" sin posición guardada en la foto"); if(mal) P.push(mal+" no se han podido guardar");
   const t=P.join(". ")+"."; di(t); aviso(t,9000); if(estado.mios===false&&nuevas) aviso(t+" Tienes ocultas «Mis capturas» en Capas.",9000); pedir(); }
 $("fFotos").onchange=e=>{ const fs=[...e.target.files]; e.target.value=""; subeFotos(fs); }; $("bFotos").onclick=()=>$("fFotos").click();
+
+// Temperatura del agua por zonas (satélite Landsat, banda térmica)
+let tmp=null;
+const TCOL=[[43,79,201],[42,169,216],[63,201,160],[159,214,90],[242,217,74],[242,155,58],[216,58,43]];
+function tcol(u){ u=Math.min(1,Math.max(0,u))*(TCOL.length-1); const i=Math.min(TCOL.length-2,Math.floor(u)), f=u-i, a=TCOL[i], b=TCOL[i+1]; return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]; }
+function tempEn(fx,fy){ if(!tmp||!tmp.A) return null; const x=Math.floor(fx*D.cell/tmp.px), y=Math.floor(fy*D.cell/tmp.px); if(x<0||y<0||x>=tmp.w||y>=tmp.h) return null; const i=y*tmp.w+x; return tmp.M[i]?{t:tmp.A[i],med:tmp.M[i]===2}:null; }
+async function cargaTemp(modo){ const emb=EMB.id; try{ let J=tmp&&tmp.emb===emb?tmp.J:null; if(!J){ const r=await fetch(BASE+"temp/temp.json"); if(!r.ok) throw 0; J=await r.json(); }
+    let mes=new Date().getMonth(); if(modo==="m"&&!J.meses[mes]) modo="u"; const info=modo==="u"?J.ult:J.meses[mes], im=await cargaImg("temp/"+(modo==="u"?"u":"m"+(mes+1))+".png"); if(EMB.id!==emb) return;
+    const c=document.createElement("canvas"); c.width=im.width; c.height=im.height; const x=c.getContext("2d",{willReadFrequently:true}); x.drawImage(im,0,0); const d=x.getImageData(0,0,c.width,c.height), px=d.data, n=c.width*c.height, A=new Float32Array(n), M=new Uint8Array(n), lo=info.min, hi=Math.max(info.max,info.min+0.6);
+    for(let i=0;i<n;i++){ const j=i*4; if(!px[j+3]) continue; const t=((px[j]<<8)|px[j+1])/100-10; A[i]=t; M[i]=px[j+2]?2:1; const q=tcol((t-lo)/(hi-lo)); px[j]=q[0]; px[j+1]=q[1]; px[j+2]=q[2]; px[j+3]=255; }
+    x.putImageData(d,0,0); tmp={emb,J,modo,mes,c,A,M,w:c.width,h:c.height,px:J.px,lo,hi,med:info.t,mk:null}; ponTempUI(); pedir();
+  }catch(e){ tmp={emb,err:true}; estado.temp2=false; ponTempUI(); aviso("Este embalse todavía no tiene mapa de temperatura."); } }
+function ponTempUI(){ const on=!!estado.temp2, b=$("bTemp"), ch=$("tChip"); b.setAttribute("aria-pressed",on); if(!on||!tmp||!tmp.c){ ch.hidden=true; ponLeyenda(); return; }
+  const u=tmp.modo==="u"; ch.hidden=false; ch.innerHTML=(u?"Agua el "+(+tmp.J.ult.fecha.slice(8,10))+" "+MESES[+tmp.J.ult.fecha.slice(5,7)-1].slice(0,3)+(tmp.J.ult.fecha.slice(0,4)!==String(new Date().getFullYear())?" "+tmp.J.ult.fecha.slice(0,4):""):"Agua típica de "+MESES[tmp.mes])+`<small>Toca para ver ${u?"la media de "+MESES[new Date().getMonth()]:"la última imagen"}</small>`;
+  $("leyenda").innerHTML=`<span class="leyT" style="display:flex;flex-direction:row;align-items:center;gap:7px;white-space:nowrap">${fmt(tmp.lo,1)} °C<i></i>${fmt(tmp.hi,1)} °C</span>`; }
+function tempMarcas(){ if(!tmp||!tmp.A) return null; const key=estado.pct; if(tmp.mk&&tmp.mk.key===key) return tmp.mk; const cota=cotaDePct(estado.pct), r=tmp.px/D.cell; let hi=null, lo=null;
+  for(let y=1;y<tmp.h-1;y++) for(let x=1;x<tmp.w-1;x++){ const i=y*tmp.w+x; if(tmp.M[i]!==2||tmp.M[i-1]!==2||tmp.M[i+1]!==2||tmp.M[i-tmp.w]!==2||tmp.M[i+tmp.w]!==2) continue; const fx=(x+.5)*r, fy=(y+.5)*r; if(fx>=W||fy>=H) continue; const vv=valorEn(fx,fy); if(vv===4095) continue; if(vv!==0&&cota-(D.zBase+vv/D.zEsc)<0.5) continue; const t=tmp.A[i]; if(!hi||t>hi.t) hi={x:fx,y:fy,t}; if(!lo||t<lo.t) lo={x:fx,y:fy,t}; }
+  return tmp.mk={key,hi,lo}; }
+function pintaTempMarcas(ctx,tx,ty,k,w,h){ const m=tempMarcas(); if(!m||!m.hi||!m.lo||m.hi.t-m.lo.t<0.3) return; const dpr=cv.width/(cv.clientWidth||cv.width);
+  for(const [q,col,txt] of [[m.hi,"#d83a2b","Más templada"],[m.lo,"#2b62d9","Más fría"]]){ const x=tx+q.x*k, y=ty+q.y*k; if(x<-40||y<-40||x>w+40||y>h+40) continue; ctx.beginPath(); ctx.arc(x,y,8*dpr,0,6.3); ctx.fillStyle=col; ctx.fill(); ctx.lineWidth=3*dpr; ctx.strokeStyle="#fff"; ctx.stroke();
+    ctx.font=`700 ${13*dpr}px system-ui,-apple-system,sans-serif`; ctx.textAlign="center"; ctx.lineJoin="round"; ctx.lineWidth=4*dpr; ctx.strokeStyle="rgba(255,255,255,.95)"; ctx.fillStyle=col; const l1=txt, l2=fmt(q.t,1)+" °C"; ctx.strokeText(l1,x,y+25*dpr); ctx.fillText(l1,x,y+25*dpr); ctx.strokeText(l2,x,y+41*dpr); ctx.fillText(l2,x,y+41*dpr); ctx.textAlign="start"; } }
+$("bTemp").onclick=()=>{ estado.temp2=!estado.temp2; if(estado.temp2){ if(tmp&&tmp.emb===EMB.id&&tmp.c){ ponTempUI(); pedir(); } else cargaTemp("u"); } else { ponTempUI(); pedir(); } };
+$("tChip").onclick=()=>{ if(tmp&&tmp.c) cargaTemp(tmp.modo==="u"?"m":"u"); };
 function largoRastro(){ let s=0; for(let i=1;i<rastro.length;i++) s+=Math.hypot(rastro[i][0]-rastro[i-1][0],rastro[i][1]-rastro[i-1][1]); return s*D.cell; }
 function hojaRastro(){ abreHoja2(`<h2>Rastro de hoy</h2><p class="h2s">${rastro.length>1?"Llevas "+fmt(largoRastro()/1000,2)+" km. Se pinta en el mapa en línea fina.":"Todavía no hay rastro. Se graba solo mientras el GPS está encendido y la app abierta."}</p><label class="tog"><span>Grabar el rastro</span><input type="checkbox" id="h2ras" ${AJ.rastro?"checked":""}></label><div class="btn2"><button class="bot" data-a="gpx" ${rastro.length>1?"":"disabled"}>Guardar en GPX</button><button class="bot sec peli" data-a="borraRastro" ${rastro.length?"":"disabled"}>Borrar el rastro</button></div>`); $("h2ras").onchange=e=>{ AJ.rastro=e.target.checked; guardaAj(); }; }
 async function gpxRastro(){ const pts=rastro.map(p=>{ const ll=lonlat(p[0],p[1]); return `<trkpt lat="${ll[0].toFixed(6)}" lon="${ll[1].toFixed(6)}"><time>${new Date(p[2]).toISOString()}</time></trkpt>`; }).join(""), nom="Rastro "+EMB.nombre+" "+hoyIso()+".gpx", f=new File([`<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Mi pantano" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${esc(EMB.nombre)} ${hoyIso()}</name><trkseg>${pts}</trkseg></trk></gpx>`],nom,{type:"application/gpx+xml"});
