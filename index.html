@@ -232,6 +232,7 @@ details p{margin:6px 0 0;max-width:65ch}
     <button class="btn" id="bAcc" aria-pressed="false">Caminos y entradas</button>
     <button class="btn" id="bZepa" aria-pressed="false">ZEPA</button>
     <button class="btn" id="bTemp" aria-pressed="false" title="Temperatura de la superficie del agua medida por satélite, zona a zona">Temperatura del agua</button>
+    <button class="btn" id="bSol" aria-pressed="false" title="Horas de sol directo sobre el agua, a qué hora llega por la mañana y a qué hora se va por la tarde, según el relieve">Sol y sombra</button>
     <button class="btn" id="bCauces" aria-pressed="false">Cauces</button>
     <button class="btn" id="bAzul" aria-pressed="true" title="Agua en azules, más oscura cuanto más hondo. Apágalo para ver la profundidad por colores">Agua azul</button>
     
@@ -261,7 +262,7 @@ details p{margin:6px 0 0;max-width:65ch}
     <p id="oMios">Toca un sitio del mapa y pulsa «Guardar punto» para apuntar una captura, una piedra o lo que veas.</p>
     <p id="oPatron" hidden></p>
     <p><label class="btn" style="display:inline-block">Importar puntos de la sonda (GPX)<input id="fGpx" type="file" accept=".gpx,application/gpx+xml,text/xml" hidden></label> <span id="oGpx" role="status"></span></p>
-    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 20‑12 m</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
+    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 20‑12 n</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
     <p class="offl" id="offl" hidden><span id="offTxt"></span><button class="btn" id="offBtn">Descargar el mapa</button></p>
     <ul class="lista" id="lMios"></ul>
   </details>
@@ -599,14 +600,14 @@ function dibujar(){
     const R=D.tiles&&D.tiles.relieve; if(R&&D.cell/k<2.2){ const tc=R.T/D.cell, c0=Math.max(0,Math.floor(-tx/k/tc)), c1=Math.floor((w-tx)/k/tc), r0=Math.max(0,Math.floor(-ty/k/tc)), r1=Math.floor((h-ty)/k/tc); for(let r=r0;r<=r1;r++) for(let c=c0;c<=c1;c++){ const key=c+"_"+r; if(!R.set.has(key)) continue; const t=tesela("relieve",key); if(t.ok) uniX.drawImage(t.img,tx+c*tc*k,ty+r*tc*k,tc*k+1,tc*k+1); } }
     uniX.globalCompositeOperation="destination-in"; uniX.drawImage(capa,tx,ty,W*k,H*k); ctx.drawImage(uniC,0,0); }
   // muy cerca y sobre foto, el color se aclara a la mitad para que se vea el detalle
-  const TT=estado.temp2&&tmp&&tmp.c;
+  const SS=estado.sol&&sol&&sol.c, TT=SS||(estado.temp2&&tmp&&tmp.c), OV=SS?sol:tmp;
   if(TT){ ctx.globalCompositeOperation="saturation"; ctx.fillStyle="#808080"; ctx.fillRect(0,0,w,h); ctx.globalCompositeOperation="source-over"; ctx.fillStyle="rgba(8,16,28,.5)"; ctx.fillRect(0,0,w,h);
     if(!uniC){ uniC=document.createElement("canvas"); uniX=uniC.getContext("2d"); } if(uniC.width!==w||uniC.height!==h){ uniC.width=w; uniC.height=h; }
-    uniX.globalCompositeOperation="source-over"; uniX.clearRect(0,0,w,h); uniX.imageSmoothingEnabled=true; uniX.imageSmoothingQuality="high"; const ek=tmp.px/D.cell*k; uniX.drawImage(tmp.c,tx,ty,tmp.w*ek,tmp.h*ek);
+    uniX.globalCompositeOperation="source-over"; uniX.clearRect(0,0,w,h); uniX.imageSmoothingEnabled=true; uniX.imageSmoothingQuality="high"; const ek=OV.px/D.cell*k; uniX.drawImage(OV.c,tx,ty,OV.w*ek,OV.h*ek);
     uniX.globalCompositeOperation="destination-in"; uniX.drawImage(capa,tx,ty,W*k,H*k); ctx.globalAlpha=.94; ctx.drawImage(uniC,0,0); ctx.globalAlpha=1; }
   if(!TT){ const AZ=estado.agua3!==false&&aguaC; ctx.globalAlpha=Math.min(1,estado.alfa/100*(AZ?1.25:1))*((T&&D.cell/k<1.2)?0.5:1)*((B==="mapa"||B==="f1956")&&!UNI?0.5:1); ctx.drawImage(AZ?aguaC:capa,tx,ty,W*k,H*k); ctx.globalAlpha=1; }
   if(estado.formas&&formas&&!TT) ctx.drawImage(formas,tx,ty,W*k,H*k);
-  if(TT) pintaTempMarcas(ctx,tx,ty,k,w,h);
+  if(SS) pintaSolMarcas(ctx,tx,ty,k,w,h); else if(TT) pintaTempMarcas(ctx,tx,ty,k,w,h);
   if(estado.curvas&&curvasImg){ const C=D.curvas, cerca=C&&D.cell/k<2.6; if(!cerca) ctx.drawImage(curvasImg,tx,ty,W*k,H*k);
     else { const tc=C.T/D.cell, c0=Math.max(0,Math.floor(-tx/k/tc)), c1=Math.floor((w-tx)/k/tc), r0=Math.max(0,Math.floor(-ty/k/tc)), r1=Math.floor((h-ty)/k/tc); let falta=false;
       for(let r=r0;r<=r1;r++) for(let c=c0;c<=c1;c++){ const key=c+"_"+r; if(!C.set.has(key)) continue; const t=tesela("curvas",key,".png"); if(t.ok) ctx.drawImage(t.img,tx+c*tc*k,ty+r*tc*k,tc*k,tc*k); else falta=true; }
@@ -721,6 +722,7 @@ function ficha(x,y,fx,fy){
   else { const z=D.zBase+vv/D.zEsc, d=cota-z, p=pctDeCota(z), sat=fuente[Math.min(H-1,Math.max(0,Math.floor(fy)))*W+Math.min(W-1,Math.max(0,Math.floor(fx)))]===1;
     h=(d>0?`<strong>${fmt(d,1)} m de agua</strong>`:`<strong>En seco, ${fmt(-d,1)} m sobre el agua</strong>`)+`<p>Con el embalse al ${fmt(estado.pct,1)} %. Fondo en la cota oficial ${fmt(z+D.off,1)} m${p<100?", asoma por debajo del "+fmt(p,0)+" %":""}. ${sat?"Medido por satélite, margen de 1 a 2 m.":"Medido con láser en 2020, margen de menos de medio metro."}</p>`+forma(fx,fy); }
   h+=`<p>${lat.toFixed(5)}, ${lon.toFixed(5)} · <a href="https://www.google.com/maps?q=${lat.toFixed(5)},${lon.toFixed(5)}" target="_blank" rel="noopener">Abrir en Google Maps</a></p>`;
+  if(estado.sol&&sol&&sol.Hh){ const q=solEn(fx,fy), mm=sol.J.meses[sol.mes]; if(q) h+=q.t1?`<p><b>Sol aquí en ${MESES[sol.mes]}: ${fmt(q.h,1)} h</b>, de ${hm(q.t1)} a ${hm(q.t2)}${q.h<(q.t2-q.t1)/60-0.4?" con ratos de sombra entre medias":""}. ${Math.abs(q.h-mm.h[1])<0.3?"Como la media del embalse.":fmt(Math.abs(q.h-mm.h[1]),1)+" h "+(q.h>mm.h[1]?"más":"menos")+" que la media del embalse."} El día dura ${fmt(mm.dia,1)} h (sale a las ${hm(mm.sale)} y se pone a las ${hm(mm.pone)}).</p>`:`<p><b>Aquí no da el sol directo en ${MESES[sol.mes]}</b>: el relieve lo tapa todo el día.</p>`; }
   if(estado.temp2&&tmp&&tmp.A&&v===1||estado.temp2&&tmp&&tmp.A&&v===0){ const q=tempEn(fx,fy); if(q) h+=`<p><b>Agua en superficie: ${fmt(q.t,1)} °C</b> ${tmp.modo==="u"?"el "+fechaEs(tmp.J.ult.fecha):"de media en "+MESES[tmp.mes]}${q.med?"":" (estimada: aquí el satélite no llega limpio, por estrecho o por orilla)"}. ${Math.abs(q.t-tmp.med)<0.25?"Como la media del embalse.":fmt(Math.abs(q.t-tmp.med),1)+" °C "+(q.t>tmp.med?"más templada":"más fría")+" que la media del embalse."}</p>`; }
   { const zz=enZepa(fx,fy), ZF=D.zonas&&D.zonas.ficha; if(ZF){ if(zz&&ZF[zz]) h+=ZF[zz]; } else if(zz===1) h+='<p><b>ZEPA Montes de Toledo, zona A.</b> Su plan de gestión no permite usar embarcaciones aquí sin autorización expresa. Pescar sí es compatible.</p>'; else if(zz) h+='<p><b>ZEPA Montes de Toledo, zona '+(zz===3?"C":"B")+'.</b> Pesca y navegación compatibles según su plan de gestión. Puede haber limitaciones señalizadas por zonas o épocas.</p>'; }
   if(db) h+='<div class="acc"><button class="pri" id="fGuardar">Guardar punto</button></div>';
@@ -1205,7 +1207,7 @@ async function cargaTemp(modo){ const emb=EMB.id; try{ let J=tmp&&tmp.emb===emb?
     for(let i=0;i<n;i++){ const j=i*4; if(!px[j+3]) continue; const t=((px[j]<<8)|px[j+1])/100-10; A[i]=t; M[i]=px[j+2]?2:1; const q=tcol((t-lo)/(hi-lo)); px[j]=q[0]; px[j+1]=q[1]; px[j+2]=q[2]; px[j+3]=255; }
     x.putImageData(d,0,0); tmp={emb,J,modo,mes,c,A,M,w:c.width,h:c.height,px:J.px,lo,hi,med:info.t,mk:null}; ponTempUI(); pedir();
   }catch(e){ tmp={emb,err:true}; estado.temp2=false; ponTempUI(); aviso("Este embalse todavía no tiene mapa de temperatura."); } }
-function ponTempUI(){ const on=!!estado.temp2, b=$("bTemp"), ch=$("tChip"); b.setAttribute("aria-pressed",on); if(!on||!tmp||!tmp.c){ ch.hidden=true; ponLeyenda(); return; }
+function ponTempUI(){ const on=!!estado.temp2, b=$("bTemp"), ch=$("tChip"); b.setAttribute("aria-pressed",on); if(estado.sol){ ponSolUI(); return; } if(!on||!tmp||!tmp.c){ ch.hidden=true; ponLeyenda(); return; }
   const u=tmp.modo==="u"; ch.hidden=false; ch.innerHTML=(u?"Agua el "+(+tmp.J.ult.fecha.slice(8,10))+" "+MESES[+tmp.J.ult.fecha.slice(5,7)-1].slice(0,3)+(tmp.J.ult.fecha.slice(0,4)!==String(new Date().getFullYear())?" "+tmp.J.ult.fecha.slice(0,4):""):"Agua típica de "+MESES[tmp.mes])+`<small>Toca para ver ${u?"la media de "+MESES[new Date().getMonth()]:"la última imagen"}</small>`;
   $("leyenda").innerHTML=`<span class="leyT" style="display:flex;flex-direction:row;align-items:center;gap:7px;white-space:nowrap">${fmt(tmp.lo,1)} °C<i></i>${fmt(tmp.hi,1)} °C</span>`; }
 function tempMarcas(){ if(!tmp||!tmp.A) return null; const key=estado.pct; if(tmp.mk&&tmp.mk.key===key) return tmp.mk; const cota=cotaDePct(estado.pct), r=tmp.px/D.cell; let hi=null, lo=null;
@@ -1214,8 +1216,36 @@ function tempMarcas(){ if(!tmp||!tmp.A) return null; const key=estado.pct; if(tm
 function pintaTempMarcas(ctx,tx,ty,k,w,h){ const m=tempMarcas(); if(!m||!m.hi||!m.lo||m.hi.t-m.lo.t<0.3) return; const dpr=cv.width/(cv.clientWidth||cv.width);
   for(const [q,col,txt] of [[m.hi,"#d83a2b","Más templada"],[m.lo,"#2b62d9","Más fría"]]){ const x=tx+q.x*k, y=ty+q.y*k; if(x<-40||y<-40||x>w+40||y>h+40) continue; ctx.beginPath(); ctx.arc(x,y,8*dpr,0,6.3); ctx.fillStyle=col; ctx.fill(); ctx.lineWidth=3*dpr; ctx.strokeStyle="#fff"; ctx.stroke();
     ctx.font=`700 ${13*dpr}px system-ui,-apple-system,sans-serif`; ctx.textAlign="center"; ctx.lineJoin="round"; ctx.lineWidth=4*dpr; ctx.strokeStyle="rgba(255,255,255,.95)"; ctx.fillStyle=col; const l1=txt, l2=fmt(q.t,1)+" °C"; ctx.strokeText(l1,x,y+25*dpr); ctx.fillText(l1,x,y+25*dpr); ctx.strokeText(l2,x,y+41*dpr); ctx.fillText(l2,x,y+41*dpr); ctx.textAlign="start"; } }
-$("bTemp").onclick=()=>{ estado.temp2=!estado.temp2; if(estado.temp2){ if(tmp&&tmp.emb===EMB.id&&tmp.c){ ponTempUI(); pedir(); } else cargaTemp("u"); } else { ponTempUI(); pedir(); } };
-$("tChip").onclick=()=>{ if(tmp&&tmp.c) cargaTemp(tmp.modo==="u"?"m":"u"); };
+$("bTemp").onclick=()=>{ estado.temp2=!estado.temp2; if(estado.temp2&&estado.sol){ estado.sol=false; $("bSol").setAttribute("aria-pressed",false); } if(estado.temp2){ if(tmp&&tmp.emb===EMB.id&&tmp.c){ ponTempUI(); pedir(); } else cargaTemp("u"); } else { ponTempUI(); pedir(); } };
+$("tChip").onclick=()=>{ if(estado.sol){ if(sol&&sol.c){ sol.vista=(sol.vista+1)%3; pintaSol(); ponSolUI(); pedir(); } return; } if(tmp&&tmp.c) cargaTemp(tmp.modo==="u"?"m":"u"); };
+let sol=null;
+const SCOL=[[22,26,72],[72,40,122],[150,52,112],[222,92,60],[246,162,52],[255,228,104]], SGRAD="#161a48,#48287a,#963470,#de5c3c,#f6a234,#ffe468";
+const hm=t=>Math.floor(t/60)+":"+String(Math.round(t)%60).padStart(2,"0");
+function scol(u){ u=Math.min(1,Math.max(0,u))*(SCOL.length-1); const i=Math.min(SCOL.length-2,Math.floor(u)), f=u-i, a=SCOL[i], b=SCOL[i+1]; return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]; }
+function solEn(fx,fy){ if(!sol||!sol.Hh) return null; const x=Math.floor(fx*D.cell/sol.px), y=Math.floor(fy*D.cell/sol.px); if(x<0||y<0||x>=sol.w||y>=sol.h) return null; const i=y*sol.w+x; return sol.M[i]?{h:sol.Hh[i],t1:sol.T1[i],t2:sol.T2[i]}:null; }
+function solRango(){ const m=sol.J.meses[sol.mes]; return sol.vista===0?[m.h[0],Math.max(m.h[2],m.h[0]+0.5)]:sol.vista===1?[m.t1[0],Math.max(m.t1[1],m.t1[0]+15)]:[m.t2[0],Math.max(m.t2[1],m.t2[0]+15)]; }
+function pintaSol(){ const n=sol.w*sol.h, d=sol.x.createImageData(sol.w,sol.h), px=d.data, [lo,hi]=solRango(), v=sol.vista;
+  for(let i=0;i<n;i++){ if(!sol.M[i]) continue; const j=i*4; let u; if(v===0) u=(sol.Hh[i]-lo)/(hi-lo); else if(v===1) u=sol.T1[i]?1-(sol.T1[i]-lo)/(hi-lo):0; else u=sol.T2[i]?(sol.T2[i]-lo)/(hi-lo):0; const q=scol(u); px[j]=q[0]; px[j+1]=q[1]; px[j+2]=q[2]; px[j+3]=255; }
+  sol.x.putImageData(d,0,0); sol.mk=null; }
+async function cargaSol(){ const emb=EMB.id; try{ let J=sol&&sol.emb===emb?sol.J:null; if(!J){ const r=await fetch(BASE+"sol/sol.json"); if(!r.ok) throw 0; J=await r.json(); }
+    const mes=new Date().getMonth(), im=await cargaImg("sol/m"+(mes+1)+".png"); if(EMB.id!==emb) return;
+    const c=document.createElement("canvas"); c.width=im.width; c.height=im.height; const x=c.getContext("2d",{willReadFrequently:true}); x.drawImage(im,0,0); const px=x.getImageData(0,0,c.width,c.height).data, n=c.width*c.height, Hh=new Float32Array(n), T1=new Uint16Array(n), T2=new Uint16Array(n), M=new Uint8Array(n);
+    for(let i=0;i<n;i++){ const j=i*4; if(!px[j+3]) continue; M[i]=1; Hh[i]=px[j]/10; T1[i]=px[j+1]?px[j+1]*4+300:0; T2[i]=px[j+2]?px[j+2]*4+300:0; }
+    sol={emb,J,mes,vista:(sol&&sol.vista)||0,c,x,Hh,T1,T2,M,w:c.width,h:c.height,px:J.px,mk:null}; pintaSol(); ponSolUI(); pedir();
+  }catch(e){ sol={emb,err:true}; estado.sol=false; ponSolUI(); aviso("Este embalse todavía no tiene mapa de sol."); } }
+function ponSolUI(){ const on=!!estado.sol, b=$("bSol"), ch=$("tChip"); b.setAttribute("aria-pressed",on); if(!on||!sol||!sol.c){ if(!estado.temp2){ ch.hidden=true; ponLeyenda(); } return; }
+  const v=sol.vista, mes=MESES[sol.mes], [lo,hi]=solRango(), T=["Horas de sol en "+mes,"Dónde llega antes el sol","Dónde aguanta más el sol"], S=["la llegada del sol por la mañana","hasta qué hora da por la tarde","las horas de sol"];
+  ch.hidden=false; ch.innerHTML=T[v]+`<small>Toca para ver ${S[v]}</small>`;
+  const a=v===0?fmt(lo,1)+" h":hm(v===1?hi:lo), z=v===0?fmt(hi,1)+" h":hm(v===1?lo:hi);
+  $("leyenda").innerHTML=`<span class="leyT" style="display:flex;flex-direction:row;align-items:center;gap:7px;white-space:nowrap">${a}<i style="background:linear-gradient(90deg,${SGRAD})"></i>${z}</span>`; }
+function solMarcas(){ if(!sol||!sol.Hh) return null; const key=estado.pct+"_"+sol.vista; if(sol.mk&&sol.mk.key===key) return sol.mk; const cota=cotaDePct(estado.pct), r=sol.px/D.cell, v=sol.vista, A=v===0?sol.Hh:v===1?sol.T1:sol.T2; let hi=null, lo=null;
+  for(let y=1;y<sol.h-1;y++) for(let x=1;x<sol.w-1;x++){ const i=y*sol.w+x; if(!sol.M[i]||!sol.M[i-1]||!sol.M[i+1]||!sol.M[i-sol.w]||!sol.M[i+sol.w]) continue; if(v>0&&(!A[i]||!A[i-1]||!A[i+1]||!A[i-sol.w]||!A[i+sol.w])) continue; const fx=(x+.5)*r, fy=(y+.5)*r; if(fx>=W||fy>=H) continue; const vv=valorEn(fx,fy); if(vv===4095) continue; if(vv!==0&&cota-(D.zBase+vv/D.zEsc)<0.5) continue; const t=(A[i]+A[i-1]+A[i+1]+A[i-sol.w]+A[i+sol.w])/5; if(!hi||t>hi.t) hi={x:fx,y:fy,t}; if(!lo||t<lo.t) lo={x:fx,y:fy,t}; }
+  return sol.mk={key,hi,lo}; }
+function pintaSolMarcas(ctx,tx,ty,k,w,h){ const m=solMarcas(); if(!m||!m.hi||!m.lo) return; const v=sol.vista; if(m.hi.t-m.lo.t<(v===0?0.3:10)) return; const dpr=cv.width/(cv.clientWidth||cv.width), f=q=>v===0?fmt(q.t,1)+" h":hm(q.t);
+  const L=v===0?[[m.hi,"#c9661a","Más sol"],[m.lo,"#3a2f8a","Menos sol"]]:v===1?[[m.lo,"#c9661a","Primer sol"],[m.hi,"#3a2f8a","Llega más tarde"]]:[[m.hi,"#c9661a","Último sol"],[m.lo,"#3a2f8a","Sombra antes"]];
+  for(const [q,col,txt] of L){ const x=tx+q.x*k, y=ty+q.y*k; if(x<-40||y<-40||x>w+40||y>h+40) continue; ctx.beginPath(); ctx.arc(x,y,8*dpr,0,6.3); ctx.fillStyle=col; ctx.fill(); ctx.lineWidth=3*dpr; ctx.strokeStyle="#fff"; ctx.stroke();
+    ctx.font=`700 ${13*dpr}px system-ui,-apple-system,sans-serif`; ctx.textAlign="center"; ctx.lineJoin="round"; ctx.lineWidth=4*dpr; ctx.strokeStyle="rgba(255,255,255,.95)"; ctx.fillStyle=col; const l2=f(q); ctx.strokeText(txt,x,y+25*dpr); ctx.fillText(txt,x,y+25*dpr); ctx.strokeText(l2,x,y+41*dpr); ctx.fillText(l2,x,y+41*dpr); ctx.textAlign="start"; } }
+$("bSol").onclick=()=>{ estado.sol=!estado.sol; if(estado.sol){ if(estado.temp2){ estado.temp2=false; $("bTemp").setAttribute("aria-pressed",false); } if(sol&&sol.emb===EMB.id&&sol.c&&sol.mes===new Date().getMonth()){ ponSolUI(); pedir(); } else cargaSol(); } else { ponSolUI(); if(!estado.temp2) ponLeyenda(); pedir(); } };
 function largoRastro(){ let s=0; for(let i=1;i<rastro.length;i++) s+=Math.hypot(rastro[i][0]-rastro[i-1][0],rastro[i][1]-rastro[i-1][1]); return s*D.cell; }
 function hojaRastro(){ abreHoja2(`<h2>Rastro de hoy</h2><p class="h2s">${rastro.length>1?"Llevas "+fmt(largoRastro()/1000,2)+" km. Se pinta en el mapa en línea fina.":"Todavía no hay rastro. Se graba solo mientras el GPS está encendido y la app abierta."}</p><label class="tog"><span>Grabar el rastro</span><input type="checkbox" id="h2ras" ${AJ.rastro?"checked":""}></label><div class="btn2"><button class="bot" data-a="gpx" ${rastro.length>1?"":"disabled"}>Guardar en GPX</button><button class="bot sec peli" data-a="borraRastro" ${rastro.length?"":"disabled"}>Borrar el rastro</button></div>`); $("h2ras").onchange=e=>{ AJ.rastro=e.target.checked; guardaAj(); }; }
 async function gpxRastro(){ const pts=rastro.map(p=>{ const ll=lonlat(p[0],p[1]); return `<trkpt lat="${ll[0].toFixed(6)}" lon="${ll[1].toFixed(6)}"><time>${new Date(p[2]).toISOString()}</time></trkpt>`; }).join(""), nom="Rastro "+EMB.nombre+" "+hoyIso()+".gpx", f=new File([`<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Mi pantano" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>${esc(EMB.nombre)} ${hoyIso()}</name><trkseg>${pts}</trkseg></trk></gpx>`],nom,{type:"application/gpx+xml"});
