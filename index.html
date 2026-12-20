@@ -498,7 +498,7 @@ let db=null, mios=[], rank=[], fichaFija=false;
 const ESPECIES=["Black bass","Lucio","Carpa","Barbo","Boga","Otra"];
 const TMIO={captura:["#e91e63","Captura"],piedra:["#ffb300","Piedra o estructura"],acceso:["#ff7a00","Acceso o rampa"],otro:["#00acc1","Otro"]};
 const fechaEs=f=>{ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(f||""); return m?m[3]+"-"+m[2]+"-"+m[1]:""; };
-const TIPOS={edif:["#d81b60","Construcción"],puente:["#7b1fa2","Puente o paso"],isla:["#ffffff","Isla"],cerca:["#a1887f","Cercados"],arbol:["#2e7d32","Arbolado"],conf:["#1565c0","Confluencia"],alto:["#fff4a8","Alto sumergido"]};
+const TIPOS={edif:["#d81b60","Construcción"],puente:["#7b1fa2","Puente o paso"],isla:["#ffffff","Isla"],cerca:["#a1887f","Cercados"],arbol:["#2e7d32","Arbolado"],conf:["#1565c0","Confluencia"],alto:["#fff4a8","Alto sumergido"],roca:["#8d8d8d","Roca"],canto:["#cfd8dc","Lecho de piedra, cantos y grava"]};
 const LINEAS={rio:["#0d47a1",[9,6],"Cauce antiguo"],via:["#6d3b00",[3,5],"Carretera antigua"]};
 // Fases del black bass según la temperatura del agua y si sube o baja (patrón general de la especie, no medido en este pantano)
 const TEMP_MES=[6.9,7.6,9.3,11.8,15.4,21.0,26.0,27.9,24.6,19.5,13.3,8.8], MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -1205,9 +1205,9 @@ function pintaCal(caps){ const hoy=new Date(); if(!calMes) calMes=[hoy.getFullYe
 
 const hot=window.claude&&window.claude.hot; function guardar(){ try{ hot&&hot.snapshot&&hot.snapshot(()=>({v2:1,pct:estado.pct,base:estado.base,alfa:estado.alfa,marcas:estado.marcas,tip:estado.tip,epoca:!!estado.epoca,temp:estado.temp,sube:!!estado.sube,est:estado.est,capEst:!!estado.capEst,mios:estado.mios!==false,acc:!!estado.acc,rank:!!estado.rank,zepa:estado.zepa!==false,curvas:!!estado.curvas,cauces:!!estado.cauces,veg:!!estado.veg,calor:!!estado.calor,agua3:estado.agua3!==false,comp:document.body.classList.contains("comp")})); }catch(e){} }
 
-const TIPM=[["isla","Islas"],["alto","Altos sumergidos"],["res","Escalones"],["obra","Puentes y construcciones"],["conf","Límites y confluencias"],["rio","Ríos y arroyos"],["nom","Nombres de parajes"]]; let D0=null;
+const TIPM=[["pied","Piedras"],["isla","Islas"],["alto","Altos sumergidos"],["res","Escalones"],["obra","Puentes y construcciones"],["conf","Límites y confluencias"],["rio","Ríos y arroyos"],["nom","Nombres de parajes"]]; let D0=null;
 function ponTipos(){ if(!D) return; if(!D0) D0={pois:D.pois||[],humps:D.humps||[],resaltes:D.resaltes||[],lines:D.lines||[],nombres:D.nombres||[]};
-  const T=estado.tip||(estado.tip={}), ve=k=>T[k]===true, on=(estado.marcas=TIPM.some(t=>T[t[0]]===true)), cl=t=>t==="conf"?"conf":t==="isla"?"isla":"obra";
+  const T=estado.tip||(estado.tip={}), ve=k=>T[k]===true, on=(estado.marcas=TIPM.some(t=>T[t[0]]===true)), cl=t=>t==="conf"?"conf":t==="isla"?"isla":(t==="roca"||t==="canto")?"pied":"obra";
   D.pois=D0.pois.filter(q=>ve(cl(q.t))); D.humps=D0.humps.filter(h=>ve(h.z>D.zFull?"isla":"alto")); D.resaltes=ve("res")?D0.resaltes:[]; D.lines=ve("rio")?D0.lines:[]; D.nombres=ve("nom")?D0.nombres:[];
   const e=$("tipos"); if(e){ e.hidden=false; e.innerHTML=TIPM.map(([k,n])=>'<button class="btn chip" data-tip="'+k+'" aria-pressed="'+(T[k]===true)+'">'+n+'</button>').join("");
     e.onclick=ev=>{ const b=ev.target.closest("[data-tip]"); if(!b) return; const k=b.dataset.tip; T[k]=!(T[k]===true); $("ficha").hidden=true; pin=null; ponTipos(); guardar(); pedir(); }; }
