@@ -453,7 +453,7 @@ details details summary::before{display:none}details details summary{padding-lef
 .agua3{position:absolute;right:14px;bottom:58px;z-index:3}.agua3[hidden]{display:none}
 @media (max-width:560px){.agua3{right:auto;left:10px;top:58px;bottom:auto}}
 .tiempo{font-size:13px;line-height:1.45;margin:8px 0}.tiempo[hidden]{display:none}.tiempo table{border-collapse:collapse;width:100%;margin:6px 0}.tiempo td,.tiempo th{padding:4px 6px;border-bottom:1px solid rgba(0,0,0,.08);text-align:left;font-variant-numeric:tabular-nums}.tiempo th{font-weight:600;color:var(--muted);font-size:12px}
-#bases[hidden]{display:none}
+#bases[hidden],#bases .btn[hidden]{display:none}
 .tiempo{flex-basis:100%;width:100%;overflow-x:auto}
 .fotoCap{display:block;width:auto;max-width:100%;max-height:170px;border-radius:10px;margin:8px 0;cursor:zoom-in}.fotoCap.grande{max-height:60vh;cursor:zoom-out}
 </style>
@@ -580,9 +580,9 @@ function dibujar(){
   if(img) ctx.drawImage(img,tx,ty,W*k,H*k);
   // Al acercarse, se cargan solo las teselas de detalle que caen en pantalla (0,5 m en 2021; 1 m en 1997 y 1956)
   const T=D.tiles&&D.tiles[B];
-  if(T&&D.cell/k<2.2){ const tc=T.T/D.cell, c0=Math.max(0,Math.floor(-tx/k/tc)), c1=Math.floor((w-tx)/k/tc), r0=Math.max(0,Math.floor(-ty/k/tc)), r1=Math.floor((h-ty)/k/tc);
+  if(T&&D.cell/k<(T.u||2.2)){ const tc=T.T/D.cell, c0=Math.max(0,Math.floor(-tx/k/tc)), c1=Math.floor((w-tx)/k/tc), r0=Math.max(0,Math.floor(-ty/k/tc)), r1=Math.floor((h-ty)/k/tc);
     for(let r=r0;r<=r1;r++) for(let c=c0;c<=c1;c++){ const key=c+"_"+r; if(!T.set.has(key)) continue; const t=tesela(B,key); if(t.ok) ctx.drawImage(t.img,tx+c*tc*k,ty+r*tc*k,tc*k+1,tc*k+1); }
-    const X=D.tiles[B+"x"]; if(X&&D.cell/k<0.62){ const xc=X.T/D.cell, a0=Math.max(0,Math.floor(-tx/k/xc)), a1=Math.floor((w-tx)/k/xc), b0=Math.max(0,Math.floor(-ty/k/xc)), b1=Math.floor((h-ty)/k/xc);
+    const X=D.tiles[B+"x"]; if(X&&D.cell/k<(D.xk||0.62)){ const xc=X.T/D.cell, a0=Math.max(0,Math.floor(-tx/k/xc)), a1=Math.floor((w-tx)/k/xc), b0=Math.max(0,Math.floor(-ty/k/xc)), b1=Math.floor((h-ty)/k/xc);
       for(let r=b0;r<=b1;r++) for(let c=a0;c<=a1;c++){ const key=c+"_"+r; if(!X.set.has(key)) continue; const t=tesela(B+"x",key); if(t.ok) ctx.drawImage(t.img,tx+c*xc*k,ty+r*xc*k,xc*k+1,xc*k+1); } } }
   // Fondo completo: bajo el agua se ve el relieve del fondo en vez de la foto del agua
   if(UNI&&bases.relieve&&bases.relieve.ok&&bases.f2021&&bases.f2021.ok){ if(!uniC){ uniC=document.createElement("canvas"); uniX=uniC.getContext("2d"); } if(uniC.width!==w||uniC.height!==h){ uniC.width=w; uniC.height=h; }
@@ -590,7 +590,7 @@ function dibujar(){
     const R=D.tiles&&D.tiles.relieve; if(R&&D.cell/k<2.2){ const tc=R.T/D.cell, c0=Math.max(0,Math.floor(-tx/k/tc)), c1=Math.floor((w-tx)/k/tc), r0=Math.max(0,Math.floor(-ty/k/tc)), r1=Math.floor((h-ty)/k/tc); for(let r=r0;r<=r1;r++) for(let c=c0;c<=c1;c++){ const key=c+"_"+r; if(!R.set.has(key)) continue; const t=tesela("relieve",key); if(t.ok) uniX.drawImage(t.img,tx+c*tc*k,ty+r*tc*k,tc*k+1,tc*k+1); } }
     uniX.globalCompositeOperation="destination-in"; uniX.drawImage(capa,tx,ty,W*k,H*k); ctx.drawImage(uniC,0,0); }
   // muy cerca y sobre foto, el color se aclara a la mitad para que se vea el detalle
-  { const AZ=estado.agua3!==false&&aguaC; ctx.globalAlpha=Math.min(1,estado.alfa/100*(AZ?1.25:1))*((T&&D.cell/k<1.2)?0.5:1); ctx.drawImage(AZ?aguaC:capa,tx,ty,W*k,H*k); ctx.globalAlpha=1; }
+  { const AZ=estado.agua3!==false&&aguaC; ctx.globalAlpha=Math.min(1,estado.alfa/100*(AZ?1.25:1))*((T&&D.cell/k<1.2)?0.5:1)*((B==="mapa"||B==="f1956")&&!UNI?0.5:1); ctx.drawImage(AZ?aguaC:capa,tx,ty,W*k,H*k); ctx.globalAlpha=1; }
   if(estado.formas&&formas) ctx.drawImage(formas,tx,ty,W*k,H*k);
   if(estado.curvas&&curvasImg){ const C=D.curvas, cerca=C&&D.cell/k<2.6; if(!cerca) ctx.drawImage(curvasImg,tx,ty,W*k,H*k);
     else { const tc=C.T/D.cell, c0=Math.max(0,Math.floor(-tx/k/tc)), c1=Math.floor((w-tx)/k/tc), r0=Math.max(0,Math.floor(-ty/k/tc)), r1=Math.floor((h-ty)/k/tc); let falta=false;
@@ -608,7 +608,11 @@ function dibujar(){
   if(estado.agua3!==false&&etiq.length&&estado.alfa>15){ const f=window.devicePixelRatio||1, bp=64*k/f, t5=bp>=95, t1=bp>=230; if(t5){ ctx.font=`600 ${11*f}px -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif`; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.lineJoin="round";
       const puestas=[]; for(const e of etiq){ if(e.b%5!==0&&!t1) continue; if(e.q>700) continue; const x=tx+e.x*k, y=ty+e.y*k; if(x<-20||y<-10||x>w+20||y>h+10) continue; { let choca=false; for(const q of puestas){ if(Math.abs(q[0]-x)<34*f&&Math.abs(q[1]-y)<15*f){ choca=true; break; } } if(choca) continue; puestas.push([x,y]); } const t=e.b*(D.banda||1)+" m"; ctx.lineWidth=3*f; ctx.strokeStyle="rgba(8,42,104,.85)"; ctx.strokeText(t,x,y); ctx.fillStyle=e.b%5===0?"#ffffff":"#d6f0fb"; ctx.fillText(t,x,y); } ctx.textAlign="start"; ctx.textBaseline="alphabetic"; } }
   if(estado.calor){ const caps=mios.filter(m=>m.tipo==="captura"&&!(m.err>200)&&veMio(m)); if(caps.length){ const f=window.devicePixelRatio||1, R=Math.max(26*f,150/D.cell*k); ctx.save(); ctx.globalCompositeOperation="source-over"; for(const m of caps){ const x=tx+m.x*k, y=ty+m.y*k; if(x<-R||y<-R||x>w+R||y>h+R) continue; const g=ctx.createRadialGradient(x,y,0,x,y,R); g.addColorStop(0,"rgba(255,40,0,.50)"); g.addColorStop(.45,"rgba(255,120,0,.26)"); g.addColorStop(1,"rgba(255,200,0,0)"); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,R,0,6.2832); ctx.fill(); } ctx.restore(); } }
-  if(estado.cauces&&caucesImg){ ctx.globalAlpha=0.62; ctx.drawImage(caucesImg,tx,ty,W*k,H*k); ctx.globalAlpha=1; }
+  if(estado.cauces&&D.cauces){ const f=dpr, G=[1.1,1.6,2.4,3.4], C=["#5aa6ff","#3d8bff","#1f66f0","#0b45d8"]; ctx.lineJoin="round"; ctx.lineCap="round";
+    for(let c=0;c<4;c++){ if(c===0&&D.cell/k>9) continue; ctx.beginPath(); for(const l of D.cauces){ if(l.c!==c) continue; l.pts.forEach((q,i)=>{ const x=tx+q[0]*k,y=ty+q[1]*k; i?ctx.lineTo(x,y):ctx.moveTo(x,y); }); }
+      ctx.lineWidth=(G[c]+1.6)*f; ctx.strokeStyle="rgba(255,255,255,.7)"; ctx.stroke(); ctx.lineWidth=G[c]*f; ctx.strokeStyle=C[c]; ctx.stroke(); }
+    if(D.cell/k<14){ ctx.font="600 "+(11*f)+"px system-ui,sans-serif"; ctx.textAlign="center"; for(const l of D.cauces){ if(!l.n||l.c<1) continue; const q=l.pts[Math.floor(l.pts.length*0.45)], x=tx+q[0]*k, y=ty+q[1]*k-7*f; if(x<0||y<0||x>w||y>h) continue; ctx.lineWidth=3*f; ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.strokeText(l.n,x,y); ctx.fillStyle="#0b3aa8"; ctx.fillText(l.n,x,y); } ctx.textAlign="left"; } }
+  else if(estado.cauces&&caucesImg){ ctx.globalAlpha=0.62; ctx.drawImage(caucesImg,tx,ty,W*k,H*k); ctx.globalAlpha=1; }
   if(estado.veg&&vegImg){ ctx.imageSmoothingEnabled=false; ctx.globalAlpha=D.cell/k<1.2?0.32:D.cell/k<2.6?0.6:0.9; ctx.drawImage(vegImg,tx,ty,W*k,H*k); ctx.globalAlpha=1; ctx.imageSmoothingEnabled=true; }
   if(D.nombres){ const g=window.devicePixelRatio||1; if(D.cell/(k/g)<26){ ctx.save(); ctx.font=`italic 600 ${11*g}px -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif`; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.lineJoin="round"; const ya=[];
       for(const n of D.nombres){ const x=tx+n.x*k, y=ty+n.y*k; if(x<0||y<0||x>w||y>h) continue; if(ya.some(q=>Math.abs(q[0]-x)<70*g&&Math.abs(q[1]-y)<14*g)) continue; ya.push([x,y]); ctx.lineWidth=3*g; ctx.strokeStyle="rgba(16,33,43,.78)"; ctx.strokeText(n.n,x,y); ctx.fillStyle="#fff3c4"; ctx.fillText(n.n,x,y); } ctx.restore(); } }
@@ -1210,6 +1214,7 @@ function ponEmb(d){ const q=(sel,t)=>{ const e=document.querySelector(sel); if(e
   if(d.zonas){ const b=$("bZepa"); if(b) b.textContent=d.zonas.boton; document.querySelectorAll("span").forEach(sp=>{ if(/^ZEPA zona/.test(sp.textContent.trim())) sp.remove(); });
     const cl=document.querySelector("#lEnt"); if(cl&&cl.previousElementSibling) d.zonas.leyenda.forEach(([c,t])=>{ const sp=document.createElement("span"); sp.innerHTML='<i style="background:'+c+';opacity:.7"></i>'+t; cl.previousElementSibling.appendChild(sp); }); }
   if(d.fuentes){ const g=$("gTit"); if(g&&g.nextElementSibling){ g.nextElementSibling.textContent="Es el fondo del embalse de "+EMBA.nombre+". Eliges cuánta agua hay y te enseña qué profundidad queda en cada sitio. "+d.fuentes.fondo+" "+d.fuentes.hondo; } }
+  { const g=$("bases"); if(g){ g.hidden=!d.bases; if(d.bases) g.querySelectorAll(".btn").forEach(b=>{ const t=d.bases[b.dataset.base]; b.hidden=!t; if(t){ b.textContent=t; b.title=(d.basesTit||{})[b.dataset.base]||""; } }); if(!d.bases||!d.bases[estado.base]) estado.base="uni"; } }
   document.querySelectorAll(".s-ta").forEach(e=>{ e.hidden=EMBA.id!=="torre-abraham"; }); try{ ponLeyenda(); }catch(e){} }
 function arrancar(previo){
   Promise.all([fetch(BASE+"datos.json").then(r=>r.json()), cargaImg("fondo.png"), cargaImg("relieve.jpg")]).then(([d,fondo,rel])=>{
