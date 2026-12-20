@@ -111,3 +111,7 @@ body.app #gpsMarca{display:none}
 .hojaEmb .he>button b{font-size:16px}
 .hojaEmb .he>button span{font-size:13px;color:#5b6b78}
 .hojaEmb p{font-size:13px;color:#5b6b78;margin:6px 2px 10px}
+
+.tipos{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;padding:8px;border-radius:12px;background:rgba(10,102,163,.07)}
+.tipos[hidden]{display:none}
+.tipos .chip{font-size:13px;padding:6px 10px}
