@@ -511,7 +511,7 @@ const FASES={
   frio:{n:"Otoño tardío",txt:"Se van retirando: de 3 a 7 m, pegados a las caídas."}
 };
 const EST={invierno:"Invierno",primavera:"Primavera",verano:"Verano",otono:"Otoño"}, EST_MES={invierno:[11,0,1],primavera:[2,3,4],verano:[5,6,7],otono:[8,9,10]};
-const estCap=m=>{ const mm=+String(m.fecha||"").slice(5,7); return mm?estDeMes(mm-1):(EST[m.est]?m.est:null); }, veMio=m=>!(estado.capEst&&m.tipo==="captura"&&estCap(m)!==estado.est);
+const estCap=m=>{ const mm=+String(m.fecha||"").slice(5,7); return mm?estDeMes(mm-1):(EST[m.est]?m.est:null); }, veMio=m=>!m.sinSitio&&!(estado.capEst&&m.tipo==="captura"&&estCap(m)!==estado.est);
 function ponCapEst(){ const b=$("bCapEst"); if(!b||!EST[estado.est]) return; b.setAttribute("aria-pressed",!!estado.capEst); const c=mios.filter(m=>m.tipo==="captura"), n=c.filter(m=>estCap(m)===estado.est).length; b.textContent=estado.capEst?"Capturas de "+EST[estado.est].toLowerCase()+": "+n+" de "+c.length:"Capturas de esta época"; }
 function estDeMes(m){ return m===11||m<2?"invierno":m<5?"primavera":m<8?"verano":"otono"; }
 function faseEst(e,t){ // la época marca en qué parte del ciclo está el pez; la temperatura dice si va adelantado o retrasado
