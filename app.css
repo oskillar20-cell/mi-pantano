@@ -101,3 +101,13 @@ body.app .gpsBar{top:calc(66px + env(safe-area-inset-top))}
 body.sol #lienzo{filter:contrast(1.28) saturate(1.25)}
 
 body.app #gpsMarca{display:none}
+
+.hojaEmb{position:fixed;inset:0;z-index:90;background:rgba(10,20,30,.45);display:flex;align-items:flex-end;justify-content:center}
+.hojaEmb[hidden]{display:none}
+.hojaEmb .he{background:#fff;width:min(520px,100%);border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.hojaEmb h3{margin:0 0 10px;font-size:17px}
+.hojaEmb .he>button[data-e]:not(.lnk){display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:13px 14px;margin:0 0 8px;border:1.5px solid #d6dde3;border-radius:14px;background:#f7f9fb;font:inherit;text-align:left;color:#10212e}
+.hojaEmb .he>button[aria-current]{border-color:#0a66a3;background:#eaf4fb}
+.hojaEmb .he>button b{font-size:16px}
+.hojaEmb .he>button span{font-size:13px;color:#5b6b78}
+.hojaEmb p{font-size:13px;color:#5b6b78;margin:6px 2px 10px}

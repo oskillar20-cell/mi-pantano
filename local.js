@@ -1,6 +1,6 @@
 // Guarda el estado y los puntos en el propio dispositivo (sin servidor).
 (()=>{
-const K="ta_estado"; let data={}; try{ data=JSON.parse(localStorage.getItem(K)||"{}")||{}; }catch(e){}
+const K=(window.KE||(k=>k))("ta_estado"); let data={}; try{ data=JSON.parse(localStorage.getItem(K)||"{}")||{}; }catch(e){}
 const hot={ data, snapshot(f){ try{ localStorage.setItem(K,JSON.stringify(f())); }catch(e){} } };
 let idb=null; const docs=new Map(), subs=[];
 const abrir=new Promise((ok,no)=>{ let r; try{ r=indexedDB.open("pantanos",1); }catch(e){ no(e); return; }
