@@ -13,11 +13,39 @@ const emit=()=>subs.forEach(f=>{ try{ f(snap()); }catch(e){} });
 const op=fn=>new Promise((ok,no)=>{ const tx=idb.transaction("puntos","readwrite"); fn(tx.objectStore("puntos")); tx.oncomplete=()=>ok(); tx.onerror=()=>no(tx.error); tx.onabort=()=>no(tx.error); });
 const limpio=m=>{ const d=Object.assign({},m); delete d.id; return d; };
 const col={ onSnapshot(f,err){ subs.push(f); abrir.then(()=>f(snap()),e=>err&&err(e)); return ()=>{}; },
-  add(d){ const id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6); return abrir.then(()=>op(s=>s.put(d,id))).then(()=>{ docs.set(id,d); emit(); return {id}; }); },
-  doc(id){ return { delete(){ return abrir.then(()=>op(s=>s.delete(id))).then(()=>{ docs.delete(id); emit(); }); } }; } };
+  add(d){ const id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6); return abrir.then(()=>op(s=>s.put(d,id))).then(()=>{ docs.set(id,d); emit(); sucio(id); return {id}; }); },
+  doc(id){ return { delete(){ return abrir.then(()=>op(s=>s.delete(id))).then(()=>{ docs.delete(id); emit(); sucio(id); }); } }; } };
 const db={ collection:()=>col, doc:()=>({ get:()=>Promise.resolve({exists:false,data:()=>null}) }) };
 window.claude={ hot, use:k=>Promise.resolve(k==="db"?db:null) };
 window.__local={ todos:()=>[...docs].map(([id,d])=>Object.assign({id},d)),
-  meter(lista){ return abrir.then(()=>op(s=>{ for(const m of lista) s.put(limpio(m),m.id); })).then(()=>{ for(const m of lista) docs.set(m.id,limpio(m)); emit(); }); } };
+  meter(lista){ return abrir.then(()=>op(s=>{ for(const m of lista) s.put(limpio(m),m.id); })).then(()=>{ for(const m of lista){ docs.set(m.id,limpio(m)); sucio(m.id); } emit(); }); } };
+// ---------- compartir con el grupo: los puntos y sus fotos se copian a una base de datos común (Firestore)
+const FS="https://firestore.googleapis.com/v1/projects/mi-pantano/databases/(default)/documents/grupos/";
+const lee=(k,d)=>{ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }, pon=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+let pend=lee("mp_pend",{}), visto=lee("mp_visto",{}), enMarcha=false, ult={t:0,err:null,sub:0,baj:0};
+function sucio(id){ if(mudo) return; pend[id]=Date.now(); pon("mp_pend",pend); setTimeout(sincroniza,1500); }
+let mudo=false;
+const grupo=()=>{ const g=lee("mp_grupo",""); return typeof g==="string"&&g.length>=16?g:""; };
+async function sincroniza(){ const g=grupo(); if(!g||enMarcha||!navigator.onLine) return ult; enMarcha=true; ult={t:Date.now(),err:null,sub:0,baj:0};
+  try{ await abrir; const base=FS+encodeURIComponent(g)+"/puntos";
+    // subir lo cambiado aquí
+    for(const id of Object.keys(pend)){ const d=docs.get(id), t=pend[id], cuerpo={fields:{t:{integerValue:String(t)},b:{booleanValue:!d},j:{stringValue:d?JSON.stringify(d):""}}};
+      const r=await fetch(base+"/"+encodeURIComponent(id),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(cuerpo)}); if(!r.ok) throw new Error("subida "+r.status);
+      if(pend[id]===t){ delete pend[id]; pon("mp_pend",pend); } visto[id]=t; ult.sub++; }
+    // bajar lo que han cambiado los demás: primero solo las fechas, luego los que falten
+    let tok="", rem=[]; do{ const r=await fetch(base+"?pageSize=300&mask.fieldPaths=t&mask.fieldPaths=b"+(tok?"&pageToken="+encodeURIComponent(tok):"")); if(!r.ok) throw new Error("lista "+r.status); const j=await r.json(); for(const x of j.documents||[]) rem.push({id:decodeURIComponent(x.name.split("/").pop()),t:+((x.fields.t||{}).integerValue||0),b:!!(x.fields.b||{}).booleanValue}); tok=j.nextPageToken||""; }while(tok);
+    const nuevos=[], borrar=[]; for(const x of rem){ if((visto[x.id]||0)>=x.t||pend[x.id]) continue; if(x.b){ if(docs.has(x.id)) borrar.push(x.id); visto[x.id]=x.t; continue; }
+      const r=await fetch(base+"/"+encodeURIComponent(x.id)); if(!r.ok) continue; const j=await r.json(); try{ const d=JSON.parse(j.fields.j.stringValue); nuevos.push(Object.assign({id:x.id},d)); visto[x.id]=x.t; }catch(e){} }
+    // lo que había aquí antes de unirse al grupo se sube la primera vez
+    const enRem=new Set(rem.map(x=>x.id)); let prim=0; for(const id of docs.keys()) if(!enRem.has(id)&&!visto[id]&&!pend[id]){ pend[id]=Date.now(); prim++; } if(prim) pon("mp_pend",pend);
+    mudo=true; try{ if(nuevos.length){ await op(s=>{ for(const m of nuevos) s.put(limpio(m),m.id); }); for(const m of nuevos) docs.set(m.id,limpio(m)); } if(borrar.length){ await op(s=>{ for(const id of borrar) s.delete(id); }); for(const id of borrar) docs.delete(id); } }finally{ mudo=false; }
+    ult.baj=nuevos.length+borrar.length; pon("mp_visto",visto); if(ult.baj) emit(); if(prim) setTimeout(sincroniza,500);
+  }catch(e){ ult.err=String(e&&e.message||e); } enMarcha=false; try{ window.dispatchEvent(new CustomEvent("mp-sinc",{detail:ult})); }catch(e){} return ult; }
+window.__grupo={ clave:grupo, estado:()=>ult, pendientes:()=>Object.keys(pend).length, sincroniza,
+  crear(){ const a=new Uint8Array(15); crypto.getRandomValues(a); const g=[...a].map(b=>"abcdefghjkmnpqrstuvwxyz23456789"[b%31]).join("").replace(/(.{5})(?=.)/g,"$1-"); pon("mp_grupo",g); visto={}; pon("mp_visto",visto); sincroniza(); return g; },
+  unir(g){ g=String(g||"").trim(); if(g.length<16) return false; pon("mp_grupo",g); visto={}; pon("mp_visto",visto); sincroniza(); return true; },
+  salir(){ pon("mp_grupo",""); pend={}; pon("mp_pend",pend); } };
+try{ const q=new URLSearchParams(location.search).get("g"); if(q&&q.length>=16&&!grupo()) pon("mp_grupo",q); }catch(e){}
+setTimeout(sincroniza,4000); setInterval(sincroniza,120000); window.addEventListener("online",()=>setTimeout(sincroniza,2000)); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) sincroniza(); });
 if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
 })();

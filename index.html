@@ -271,7 +271,7 @@ details p{margin:6px 0 0;max-width:65ch}
     <p id="oMios">Toca un sitio del mapa y pulsa «Guardar punto» para apuntar una captura, una piedra o lo que veas.</p>
     <p id="oPatron" hidden></p>
     <p><label class="btn" style="display:inline-block">Importar puntos de la sonda (GPX)<input id="fGpx" type="file" accept=".gpx,application/gpx+xml,text/xml" hidden></label> <span id="oGpx" role="status"></span></p>
-    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 22‑12 d</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
+    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 22‑12 e</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
     <p class="offl" id="offl" hidden><span id="offTxt"></span><button class="btn" id="offBtn">Descargar el mapa</button></p>
     <ul class="lista" id="lMios"></ul>
   </details>
@@ -1121,6 +1121,17 @@ async function bajarMapa(){ const el=$("offTxt"), b=$("offBtn"); b.disabled=true
     const uno=async()=>{ while(cola.length){ const u=cola.shift(); let ok=false; for(let k=0;k<4&&!ok;k++){ try{ if(todo||!(await c.match(u))){ const r=await fetch(u,/^https:/.test(u)?{mode:"cors"}:{cache:"no-store"}); if(!r.ok) throw 0; await c.put(u,r); } ok=true; }catch(e){ await new Promise(r=>setTimeout(r,900*(k+1))); } } if(!ok) fall++; n++; if(n%4===0||!cola.length) el.textContent="Descargando el mapa: "+n+" de "+L.length+"…"; } };
     await Promise.all([uno(),uno(),uno(),uno()]); if(fall){ el.textContent="Han fallado "+fall+" archivos. Pulsa otra vez con buena conexión."; b.disabled=false; } else { try{ localStorage.setItem(KE("ta_off"),j.v); }catch(e){} offV=j.v; ponOff(); } }catch(e){ el.textContent="No se ha podido descargar. Hace falta conexión."; b.disabled=false; } }
 $("offBtn").onclick=bajarMapa;
+// ---------- grupo de amigos: puntos y fotos compartidos
+function pintaGrupo(){ const G=window.__grupo, el=$("grupoC"); if(!G||!el) return; const g=G.clave(), e=G.estado(), enl=location.origin+location.pathname+"?g="+encodeURIComponent(g);
+  el.innerHTML=g?`<p><b>Estás en un grupo.</b> Tus puntos, capturas y fotos se comparten con quien tenga esta clave:</p><p style="font:600 15px/1.4 ui-monospace,monospace;word-break:break-all">${esc(g)}</p><p><button class="btn" id="gComp">Enviar la clave a un amigo</button> <button class="btn" id="gSinc">Sincronizar ahora</button> <button class="lnk" id="gSalir">Salir del grupo</button></p><p class="nota" id="gEst">${e.err?"No he podido sincronizar ("+esc(e.err)+"). Se reintenta solo.":e.t?"Última sincronización: "+new Date(e.t).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})+(G.pendientes()?" · quedan "+G.pendientes()+" por subir":" · todo al día"):"Todavía sin sincronizar."}</p><p class="fino">Las fotos se suben reducidas (900 píxeles de lado). Quien tenga la clave puede ver, cambiar y borrar los puntos del grupo, así que pásala solo a quien quieras.</p>`
+  :`<p>Crea un grupo para que tus puntos, capturas y fotos los vean tus amigos en su móvil, o únete al de un amigo con su clave.</p><p><button class="btn" id="gCrear">Crear grupo</button></p><p><input id="gClave" placeholder="Clave que te han pasado" autocapitalize="off" autocomplete="off" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;font:inherit"></p><p><button class="btn" id="gUnir">Unirme</button></p><p class="fino">Al crear o unirte, los puntos que ya tienes en este móvil se suben al grupo.</p>`;
+  const on=(i,f)=>{ const b=$(i); if(b) b.onclick=f; };
+  on("gCrear",()=>{ G.crear(); pintaGrupo(); }); on("gUnir",()=>{ if(!G.unir($("gClave").value)) aviso("La clave tiene al menos 16 caracteres."); pintaGrupo(); });
+  on("gSinc",async()=>{ $("gEst").textContent="Sincronizando…"; await G.sincroniza(); pintaGrupo(); });
+  on("gSalir",e=>{ const b=e.currentTarget; if(b.dataset.ok!=="1"){ b.dataset.ok="1"; b.textContent="Toca otra vez para salir (tus puntos se quedan en este móvil)"; return; } G.salir(); pintaGrupo(); });
+  on("gComp",async()=>{ const t="Clave del grupo de Mi pantano: "+g+"\nÁbrelo ya unido: "+enl; try{ if(navigator.share) await navigator.share({text:t}); else { await navigator.clipboard.writeText(t); aviso("Clave copiada."); } }catch(e){} }); }
+{ const a=document.createElement("article"); a.className="tj"; a.style.marginTop="14px"; a.innerHTML='<h3>Compartir con amigos</h3><div id="grupoC"></div>'; $("capU").closest("article").after(a); pintaGrupo(); window.addEventListener("mp-sinc",()=>{ if(tab==="cap") pintaGrupo(); }); }
+
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(()=>{}); fetch("archivos.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{ offV=j.v; ponOff(); }).catch(()=>ponOff()); }
 
 // ---- Aspecto de app: pestañas, páginas, hojas y modo navegación ----
