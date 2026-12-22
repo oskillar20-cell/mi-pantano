@@ -225,7 +225,10 @@ details p{margin:6px 0 0;max-width:65ch}
       <button class="btn" data-base="uni" aria-pressed="true" title="Todo en uno: foto aérea fuera del agua y relieve del fondo bajo el agua">Completo</button>
       <button class="btn" data-base="relieve" aria-pressed="false">Relieve</button>
       <button class="btn" data-base="f2021" aria-pressed="false">2021</button>
+      <button class="btn" data-base="f2023" aria-pressed="false">LiDAR 2023</button>
       <button class="btn" data-base="f1997" aria-pressed="false">1997</button>
+      <button class="btn" data-base="f1981" aria-pressed="false">1981‑86</button>
+      <button class="btn" data-base="f1975" aria-pressed="false">1973‑86</button>
       <button class="btn" data-base="f1956" aria-pressed="false">1956</button>
       <button class="btn" data-base="ign" aria-pressed="false">Mapa IGN</button>
       <button class="btn" data-base="mapa" aria-pressed="false">Mapa viejo</button>
@@ -271,7 +274,7 @@ details p{margin:6px 0 0;max-width:65ch}
     <p id="oMios">Toca un sitio del mapa y pulsa «Guardar punto» para apuntar una captura, una piedra o lo que veas.</p>
     <p id="oPatron" hidden></p>
     <p><label class="btn" style="display:inline-block">Importar puntos de la sonda (GPX)<input id="fGpx" type="file" accept=".gpx,application/gpx+xml,text/xml" hidden></label> <span id="oGpx" role="status"></span></p>
-    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 22‑12 h</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
+    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 22‑12 i</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
     <p class="offl" id="offl" hidden><span id="offTxt"></span><button class="btn" id="offBtn">Descargar el mapa</button></p>
     <ul class="lista" id="lMios"></ul>
   </details>
@@ -519,7 +522,7 @@ let db=null, mios=[], rank=[], fichaFija=false;
 const ESPECIES=["Black bass","Lucio","Carpa","Barbo","Boga","Otra"];
 const TMIO={captura:["#e91e63","Captura"],piedra:["#ffb300","Piedra o estructura"],acceso:["#ff7a00","Acceso o rampa"],otro:["#00acc1","Otro"]};
 const fechaEs=f=>{ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(f||""); return m?m[3]+"-"+m[2]+"-"+m[1]:""; };
-const TIPOS={edif:["#d81b60","Construcción"],puente:["#7b1fa2","Puente o paso"],isla:["#ffffff","Isla"],cerca:["#a1887f","Cercados"],arbol:["#2e7d32","Arbolado"],conf:["#1565c0","Confluencia"],alto:["#fff4a8","Alto sumergido"],roca:["#8d8d8d","Roca"],canto:["#cfd8dc","Lecho de piedra, cantos y grava"]};
+const TIPOS={edif:["#d81b60","Construcción"],puente:["#7b1fa2","Puente o paso"],isla:["#ffffff","Isla"],cerca:["#a1887f","Cercados"],arbol:["#2e7d32","Arbolado"],conf:["#1565c0","Confluencia"],alto:["#fff4a8","Alto sumergido"],roca:["#8d8d8d","Roca"],canto:["#cfd8dc","Lecho de piedra, cantos y grava"],zpesca:["#00897b","Zona de pesca"]};
 const LINEAS={rio:["#0d47a1",[9,6],"Cauce antiguo"],via:["#6d3b00",[3,5],"Carretera antigua"]};
 // Fases del black bass según la temperatura del agua y si sube o baja (patrón general de la especie, no medido en este pantano)
 const TEMP_MES=[6.9,7.6,9.3,11.8,15.4,21.0,26.0,27.9,24.6,19.5,13.3,8.8], MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -692,7 +695,7 @@ function dibujar(){
   ctx.lineWidth=2*f;ctx.strokeStyle="#10212b";ctx.beginPath();ctx.moveTo(bx,by-4*f);ctx.lineTo(bx,by);ctx.lineTo(bx+L,by);ctx.lineTo(bx+L,by-4*f);ctx.stroke();
   const tt=(m>=1000?fmt(m/1000,0)+" km":m+" m")+" · N ↑"; ctx.textAlign="right"; ctx.lineWidth=3.5*f;ctx.strokeStyle="rgba(255,255,255,.92)";ctx.strokeText(tt,bx+L,by-12*f);ctx.fillStyle="#10212b";ctx.fillText(tt,bx+L,by-12*f); ctx.textAlign="left";
 }
-const VER="2212h"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
+const VER="2212i"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
 // embalses "planos": los archivos pequeños (sol, temperatura, curvas) van empaquetados en paq*.bin
 let paq=null; const paqListo=(async()=>{ if(!(window.EMBA&&EMBA.plano)) return; try{ const ix=await (await fetch(BASE+"paq.json?v="+VER)).json(), bufs=await Promise.all(ix.partes.map(async n=>new Uint8Array(await (await fetch(BASE+n+"?v="+VER)).arrayBuffer()))), m={}; for(const k in ix.a){ const q=ix.a[k]; m[k]=URL.createObjectURL(new Blob([bufs[q[0]].subarray(q[1],q[1]+q[2])],{type:/\.json$/.test(k)?"application/json":/\.png$/.test(k)?"image/png":"image/jpeg"})); } paq=m; }catch(e){ paq={}; } try{ pedir(); }catch(e){} })();
 const RU=p=>(paq&&paq[p])||BASE+p+"?v="+VER;
@@ -719,6 +722,7 @@ function valorEn(fx,fy){ // cota interpolada entre las 4 celdas vecinas cuando t
 function lonlat(fx,fy){ const u=fx/W, t=fy/H, c=D.corners; return [(c[0][1]*(1-u)+c[1][1]*u)*(1-t)+(c[2][1]*(1-u)+c[3][1]*u)*t, (c[0][0]*(1-u)+c[1][0]*u)*(1-t)+(c[2][0]*(1-u)+c[3][0]*u)*t]; }
 function enlace(fx,fy){ const [lat,lon]=lonlat(fx,fy); return `<p>${lat.toFixed(5)}, ${lon.toFixed(5)} · <a href="https://www.google.com/maps?q=${lat.toFixed(5)},${lon.toFixed(5)}" target="_blank" rel="noopener">Abrir en Google Maps</a></p>`; }
 function aguaPoi(p,cota){ // texto corto de profundidad para una marca
+  if(p.t==="zpesca") return p.u||"zona de pesca";
   if(p.st==="hondo") return cota>D.zPozo?"más de "+fmt(cota-D.zPozo,1)+" m":"zona honda";
   if(p.st==="fuera"||(p.z!=null&&p.z>D.zFull)) return "no se inunda";
   const d=cota-p.z; return d>0?fmt(d,1)+" m de agua":"en seco"; }
@@ -730,7 +734,7 @@ function abrirFicha(h){ const el=$("ficha"); el.innerHTML='<button id="fCerrar" 
     if(b&&bm<4){ const cota=cotaDePct(estado.pct), pie=cota-b[4], q=document.createElement("p"); q.textContent=(b[2]<2?"Matas":b[2]<5?"Arbustos o árboles bajos":"Árboles")+" de unos "+fmt(b[2],1)+" m aquí ("+(b[3]>=10000?fmt(b[3]/10000,1)+" ha":fmt(Math.round(b[3]/10)*10,0)+" m²")+"), según el LiDAR antiguo del IGN. "+(pie<=0?"Con este nivel quedan en seco.":pie>=b[2]?"Con este nivel quedarían cubiertos, con "+fmt(pie-b[2],1)+" m de agua por encima de la copa.":"Con este nivel tienen "+fmt(pie,1)+" m de agua al pie y asoman "+fmt(b[2]-pie,1)+" m.")+" Puede que ya no estén."; el.appendChild(q); } }
   if(pin&&!el.querySelector("#mOk")&&!el.querySelector("#fSimil")){ const d=document.createElement("div"); d.className="acc"; d.innerHTML='<button id="fSimil">Zonas parecidas</button><button data-lleva="'+pin.x+','+pin.y+'">Llévame aquí</button><button data-corte="'+pin.x+','+pin.y+'">Corte desde aquí</button>'; el.appendChild(d); const px=pin.x, py=pin.y; d.firstChild.onclick=()=>{ simil={x:px,y:py}; estado.rank=true; $("dRank").open=true; ponRank(); guardar(); }; }
   if(db&&pin&&!pin.mio&&!fichaFija&&!el.querySelector("#fGuardar")&&!el.querySelector("#mOk")){ const d=document.createElement("div"); d.className="acc"; d.innerHTML='<button class="pri" id="fGuardar">Guardar punto</button>'; el.appendChild(d); const px=pin.x, py=pin.y; d.firstChild.onclick=()=>{ const [la,lo]=lonlat(px,py); formMio(px,py,la,lo); }; } }
-function fichaPoi(i){ const p=D.pois[i], cota=cotaDePct(estado.pct); let h=`<strong>${p.n}</strong><p><b>${TIPOS[p.t][1]} · ${aguaPoi(p,cota)}</b></p>`;
+function fichaPoi(i){ const p=D.pois[i], cota=cotaDePct(estado.pct); if(p.t==="zpesca"){ abrirFicha(`<strong>${p.n}</strong><p><b>Zona de pesca · ${p.u}</b></p><p>${p.d}</p><p class="nota">${p.src}</p>`+enlace(p.x,p.y)); return; } let h=`<strong>${p.n}</strong><p><b>${TIPOS[p.t][1]} · ${aguaPoi(p,cota)}</b></p>`;
   if(p.st==="ok"&&p.z<=D.zFull) h+=`<p>Suelo en la cota oficial ${fmt(p.z+D.off,1)} m. ${pctDeCota(p.z)>=100?"Solo lo cubre el agua con el embalse lleno.":"Asoma cuando el embalse baja del "+fmt(pctDeCota(p.z),0)+" %."} ${p.f===1?"Fondo medido por satélite, margen de 1 a 2 m.":"Fondo medido con láser en 2020, margen de menos de medio metro."}</p>`;
   else if(p.st==="hondo") h+="<p>Está en la poza que no se ha visto seca desde 2018: sin dato de fondo.</p>";
   else h+=`<p>Queda en la cota oficial ${fmt(p.z+D.off,1)} m, por encima del embalse lleno.</p>`;
@@ -931,7 +935,7 @@ $("bAyuda").onclick=()=>ponGuia(true); $("gCerrar").onclick=$("gOk").onclick=()=
 $("bAmp").onclick=()=>{ const a=!document.body.classList.contains("amp"); document.body.classList.toggle("amp",a); $("bAmp").setAttribute("aria-pressed",a); $("bAmp").textContent=a?"⤡":"⤢"; $("bAmp").setAttribute("aria-label",a?"Volver a mostrar las opciones":"Ampliar el mapa a toda la pantalla y ocultar las opciones"); $("mini").hidden=!a; };
 $("rMini").addEventListener("input",e=>ponPct(e.target.value,"m"));
 $("bAcc").onclick=()=>{ estado.acc=!estado.acc; $("bAcc").setAttribute("aria-pressed",!!estado.acc); pedir(); guardar(); };
-window.__ta={irA,get fuente(){return fuente;},get mios(){return mios;},fichaMio:i=>fichaMio(i),get D(){return D;},get vista(){return vista;},get teselas(){return teselas;},get cv(){return cv;},irA:(a,b,c)=>irA(a,b,c),ponPct:a=>ponPct(a),ponBase:a=>ponBase(a),pedir:()=>pedir()};
+window.__ta={irA,get fuente(){return fuente;},fichaPoi:i=>fichaPoi(i),get mios(){return mios;},fichaMio:i=>fichaMio(i),get D(){return D;},get vista(){return vista;},get teselas(){return teselas;},get cv(){return cv;},irA:(a,b,c)=>irA(a,b,c),ponPct:a=>ponPct(a),ponBase:a=>ponBase(a),pedir:()=>pedir()};
 function irA(fx,fy,poi){ const dpr=window.devicePixelRatio||1; vista.k=Math.max(vista.k,1.6*dpr); vista.tx=cv.width/2-fx*vista.k; vista.ty=cv.height/2-fy*vista.k; pin={x:fx,y:fy,cx:Math.floor(fx),cy:Math.floor(fy),fx,fy,poi}; if(poi>=0) fichaPoi(poi); else ficha(pin.cx,pin.cy,fx,fy); pedir(); }
 function pintarLista(){ if(!D) return; const cota=cotaDePct(estado.pct), ul=$("lista"); let h="";
   D.pois.forEach((p,i)=>{ h+=`<li><button data-poi="${i}" style="--c:${TIPOS[p.t][0]}"><b>${p.n}</b><span>${aguaPoi(p,cota)}</span></button></li>`; });
@@ -1467,9 +1471,9 @@ function pintaCal(caps){ const hoy=new Date(); if(!calMes) calMes=[hoy.getFullYe
 
 const hot=window.claude&&window.claude.hot; function guardar(){ try{ hot&&hot.snapshot&&hot.snapshot(()=>({v2:1,pct:estado.pct,base:estado.base,alfa:estado.alfa,marcas:estado.marcas,tip:estado.tip,epoca:!!estado.epoca,temp:estado.temp,sube:!!estado.sube,est:estado.est,capEst:!!estado.capEst,mios:estado.mios!==false,acc:!!estado.acc,rank:!!estado.rank,zepa:estado.zepa!==false,curvas:!!estado.curvas,cauces:!!estado.cauces,veg:!!estado.veg,calor:!!estado.calor,agua3:estado.agua3!==false,comp:document.body.classList.contains("comp")})); }catch(e){} }
 
-const TIPM=[["pied","Piedras"],["isla","Islas"],["alto","Altos sumergidos"],["res","Escalones"],["obra","Puentes y construcciones"],["conf","Límites y confluencias"],["rio","Ríos y arroyos"],["nom","Nombres de parajes"]]; let D0=null;
+const TIPM=[["pied","Piedras"],["isla","Islas"],["alto","Altos sumergidos"],["res","Escalones"],["obra","Puentes y construcciones"],["pesca","Zonas de pesca y rampas"],["conf","Límites y confluencias"],["rio","Ríos y arroyos"],["nom","Nombres de parajes"]]; let D0=null;
 function ponTipos(){ if(!D) return; if(!D0) D0={pois:D.pois||[],humps:D.humps||[],resaltes:D.resaltes||[],lines:D.lines||[],nombres:D.nombres||[]};
-  const T=estado.tip||(estado.tip={}), ve=k=>T[k]===true, on=(estado.marcas=TIPM.some(t=>T[t[0]]===true)), cl=t=>t==="conf"?"conf":t==="isla"?"isla":(t==="roca"||t==="canto")?"pied":"obra";
+  const T=estado.tip||(estado.tip={}), ve=k=>T[k]===true, on=(estado.marcas=TIPM.some(t=>T[t[0]]===true)), cl=t=>t==="zpesca"?"pesca":t==="conf"?"conf":t==="isla"?"isla":(t==="roca"||t==="canto")?"pied":"obra";
   D.pois=D0.pois.filter(q=>ve(cl(q.t))); D.humps=D0.humps.filter(h=>ve(h.z>D.zFull?"isla":"alto")); D.resaltes=ve("res")?D0.resaltes:[]; D.lines=ve("rio")?D0.lines:[]; D.nombres=ve("nom")?D0.nombres:[];
   const e=$("tipos"); if(e){ e.hidden=false; e.innerHTML=TIPM.map(([k,n])=>'<button class="btn chip" data-tip="'+k+'" aria-pressed="'+(T[k]===true)+'">'+n+'</button>').join("");
     e.onclick=ev=>{ const b=ev.target.closest("[data-tip]"); if(!b) return; const k=b.dataset.tip; T[k]=!(T[k]===true); $("ficha").hidden=true; pin=null; ponTipos(); guardar(); pedir(); }; }
