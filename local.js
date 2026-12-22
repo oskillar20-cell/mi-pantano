@@ -14,11 +14,26 @@ const op=fn=>new Promise((ok,no)=>{ const tx=idb.transaction("puntos","readwrite
 const limpio=m=>{ const d=Object.assign({},m); delete d.id; return d; };
 const col={ onSnapshot(f,err){ subs.push(f); abrir.then(()=>f(snap()),e=>err&&err(e)); return ()=>{}; },
   add(d){ const id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6); return abrir.then(()=>op(s=>s.put(d,id))).then(()=>{ docs.set(id,d); emit(); sucio(id); return {id}; }); },
-  doc(id){ return { delete(){ return abrir.then(()=>op(s=>s.delete(id))).then(()=>{ docs.delete(id); emit(); sucio(id); }); } }; } };
+  doc(id){ return { delete(sin){ return abrir.then(()=>sin?null:aPapelera(id,docs.get(id),"aqui")).then(()=>op(s=>s.delete(id))).then(()=>{ docs.delete(id); emit(); sucio(id); }); } }; } };
 const db={ collection:()=>col, doc:()=>({ get:()=>Promise.resolve({exists:false,data:()=>null}) }) };
 window.claude={ hot, use:k=>Promise.resolve(k==="db"?db:null) };
 window.__local={ todos:()=>[...docs].map(([id,d])=>Object.assign({id},d)),
   meter(lista){ return abrir.then(()=>op(s=>{ for(const m of lista) s.put(limpio(m),m.id); })).then(()=>{ for(const m of lista){ docs.set(m.id,limpio(m)); sucio(m.id); } emit(); }); } };
+// ---------- papelera: lo que se borra (aquí o desde el grupo) se guarda 30 días en otro almacén del móvil, por si fue sin querer
+const PAP_DIAS=30; let pdb=null;
+const pAbrir=new Promise(ok=>{ let r; try{ r=indexedDB.open("pantanos_papelera",1); }catch(e){ ok(false); return; }
+  r.onupgradeneeded=()=>r.result.createObjectStore("p"); r.onsuccess=()=>{ pdb=r.result; ok(true); }; r.onerror=()=>ok(false); r.onblocked=()=>ok(false); });
+const pOp=(modo,fn)=>pAbrir.then(si=>new Promise((ok,no)=>{ if(!si||!pdb){ ok(null); return; } let res=null, tx; try{ tx=pdb.transaction("p",modo); res=fn(tx.objectStore("p")); }catch(e){ no(e); return; } tx.oncomplete=()=>ok(res); tx.onerror=tx.onabort=()=>no(tx.error); }));
+const pAviso=()=>{ try{ window.dispatchEvent(new CustomEvent("mp-papelera")); }catch(e){} };
+function aPapelera(id,d,por){ if(!d) return Promise.resolve(); return pOp("readwrite",s=>{ s.put({d,t:Date.now(),por:por||"aqui"},id); }).then(pAviso).catch(()=>{}); }
+window.__papelera={ dias:PAP_DIAS,
+  lista(){ return pOp("readonly",s=>{ const L=[]; s.openCursor().onsuccess=e=>{ const c=e.target.result; if(c){ L.push(Object.assign({id:c.key},c.value)); c.continue(); } }; return L; }).then(L=>(L||[]).sort((a,b)=>b.t-a.t)).catch(()=>[]); },
+  cuenta(){ return pOp("readonly",s=>{ const o={n:0}; s.count().onsuccess=e=>{ o.n=e.target.result; }; return o; }).then(o=>o?o.n:0).catch(()=>0); },
+  recuperar(id){ return pOp("readonly",s=>{ const o={}; s.get(id).onsuccess=e=>{ o.v=e.target.result; }; return o; }).then(o=>{ if(!o||!o.v||!o.v.d) return false;
+      return window.__local.meter([Object.assign({},o.v.d,{id})]).then(()=>pOp("readwrite",s=>{ s.delete(id); })).then(()=>{ pAviso(); return true; }); }); },
+  quitar(id){ return pOp("readwrite",s=>{ s.delete(id); }).then(pAviso); },
+  vaciar(){ return pOp("readwrite",s=>{ s.clear(); }).then(pAviso); } };
+pOp("readwrite",s=>{ const lim=Date.now()-PAP_DIAS*864e5; s.openCursor().onsuccess=e=>{ const c=e.target.result; if(c){ if(!c.value||!(c.value.t>=lim)) c.delete(); c.continue(); } }; }).catch(()=>{});
 // ---------- compartir con el grupo: los puntos y sus fotos se copian a una base de datos común (Firestore)
 const FS="https://firestore.googleapis.com/v1/projects/mi-pantano-44591/databases/(default)/documents/grupos/";
 const lee=(k,d)=>{ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }, pon=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
@@ -52,7 +67,7 @@ async function sincroniza(){ const g=grupo(); if(!g||enMarcha||!navigator.onLine
       const r=await fetch(base+"/"+encodeURIComponent(x.id)); if(!r.ok) continue; const j=await r.json(); try{ const d=JSON.parse(j.fields.j.stringValue); nuevos.push(Object.assign({id:x.id},d)); visto[x.id]=x.t; }catch(e){} }
     // 5) lo que había aquí antes de unirse al grupo se sube la primera vez
     let prim=0; for(const id of docs.keys()) if(!enRem.has(id)&&!visto[id]&&!pend[id]){ pend[id]=Date.now(); prim++; } if(prim) pon("mp_pend",pend);
-    mudo=true; try{ if(nuevos.length){ await op(s=>{ for(const m of nuevos) s.put(limpio(m),m.id); }); for(const m of nuevos) docs.set(m.id,limpio(m)); } if(borrar.length){ await op(s=>{ for(const id of borrar) s.delete(id); }); for(const id of borrar) docs.delete(id); } }finally{ mudo=false; }
+    mudo=true; try{ if(nuevos.length){ await op(s=>{ for(const m of nuevos) s.put(limpio(m),m.id); }); for(const m of nuevos) docs.set(m.id,limpio(m)); } if(borrar.length){ for(const id of borrar) await aPapelera(id,docs.get(id),"grupo"); await op(s=>{ for(const id of borrar) s.delete(id); }); for(const id of borrar) docs.delete(id); } }finally{ mudo=false; }
     ult.baj+=nuevos.length+borrar.length; pon("mp_visto",visto); if(nuevos.length||borrar.length) emit(); if(prim) setTimeout(sincroniza,500);
   }catch(e){ ult.err=String(e&&e.message||e); } enMarcha=false; try{ window.dispatchEvent(new CustomEvent("mp-sinc",{detail:ult})); }catch(e){} return ult; }
 window.__grupo={ clave:grupo, estado:()=>ult, pendientes:()=>Object.keys(pend).length, sincroniza,

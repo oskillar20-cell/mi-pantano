@@ -49,8 +49,9 @@ async function bajar(emb){ const id=emb.id; if(marcha.has(id)||!hay) return; con
         if(ok){ fn++; if(propio){ est[u[0]]=u[1]; if(++cx%25===0) await guarda(); } } else ff++; if((fn+ff)%12===0) marca(); di({fn}); } };
     await Promise.all([dos(),dos(),dos(),dos(),dos()]); await guarda(); marca();
     di(J.lleno?{fase:"error",txt:"No queda sitio en el móvil para el detalle fino. El mapa ya está guardado y se puede abrir.",fn,ff,ft}:{fase:J.parar?"parado":(ff?"faltan":"fin"),fn,ff,ft});
-  }catch(e){ di({fase:"error",txt:"No se ha podido descargar. Comprueba la conexión y vuelve a pulsar."}); }
-  finally{ marcha.delete(id); conLuz(); J.fin=Date.now(); ult.set(id,J); pinta(id); } }
+  }catch(e){ J.exc=String(e&&e.message||e).slice(0,90); di({fase:"error",txt:"No se ha podido descargar. Comprueba la conexión y vuelve a pulsar."}); }
+  finally{ marcha.delete(id); conLuz(); J.fin=Date.now(); ult.set(id,J); pinta(id);
+    try{ if(window.MAS&&(J.fase==="error"||J.fase==="faltan")) MAS.nota("Descarga de "+emb.nombre,J.fase==="faltan"?"han faltado "+J.ff+" de "+J.ft+" archivos del detalle fino":(J.txt||"")+(J.exc?" ["+J.exc+"]":"")+(J.lleno?" [sin sitio]":"")+(navigator.onLine?"":" [sin red]")); }catch(e){} } }
 const ult=new Map();   // cómo acabó la última descarga de cada embalse en esta sesión
 async function borrar(id){ try{ await caches.delete(nomC(id)); }catch(e){} quita("mp_dl_"+id); ult.delete(id); pinta(); }
 // lo que el móvil dice tener y ya no está (el sistema puede vaciar el almacén) se desmarca
@@ -69,7 +70,7 @@ const raiz=document.createElement("main"); raiz.id="inicio"; raiz.className="ini
 raiz.innerHTML='<header class="ini-cab"><img src="icono-192.png" alt="" width="52" height="52"><div><h1>Mi pantano</h1><p>El fondo de tus embalses, en el móvil</p></div></header>'
   +'<p class="ini-txt">'+(hay?"Elige un embalse. La primera vez hay que descargarlo; después se abre al momento y funciona sin cobertura.":"Elige un embalse. Este navegador no deja guardar mapas, así que se abrirán tirando de internet.")+'</p>'
   +'<label class="ini-bus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="iniQ" type="search" placeholder="Buscar embalse o provincia" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar embalse o provincia"></label>'
-  +'<div id="iniAv" class="ini-av" hidden></div><div id="iniL"></div>'
+  +'<div id="iniAv" class="ini-av" hidden></div><button id="iniLic" class="ini-lic" hidden></button><div id="iniL"></div><div id="iniMas"></div>'
   +'<footer class="ini-pie"><p>Tus capturas y tus marcas se guardan aparte: no se pierden al quitar o actualizar un embalse.</p><p id="iniNiv"></p><p id="iniEsp"></p><p>Versión '+esc(APPV.replace(/^(\d\d)(\d\d)(\w?)$/,"$1‑$2 $3").trim())+'</p></footer>';
 document.body.appendChild(raiz);
 const L=raiz.querySelector("#iniL"), av=raiz.querySelector("#iniAv");
@@ -106,10 +107,19 @@ L.addEventListener("click",ev=>{ const b=ev.target.closest("[data-a]"); if(!b) r
   else if(a==="quitar"){ confirma=id; pinta(); setTimeout(()=>{ if(confirma===id){ confirma=null; pinta(); } },5000); }
   else if(a==="borrar"){ confirma=null; borrar(id); } });
 const aviso=(t,cl)=>{ av.textContent=t; av.className="ini-av"+(cl?" "+cl:""); av.hidden=!t; };
+// el cuaderno: licencias y permisos, papelera, niveles y el informe de fallos (lo pinta mas.js)
+const FLE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>', filaC=(k,t,d,cl)=>'<button class="cu-f'+(cl?" "+cl:"")+'" data-s="'+k+'"><span><b>'+esc(t)+'</b><small>'+esc(d)+'</small></span>'+FLE+'</button>';
+async function cuaderno(){ const M=window.MAS, el=raiz.querySelector("#iniMas"), bl=raiz.querySelector("#iniLic"); if(!M||!el) return;
+  const A=M.licAvisos(); bl.hidden=!A.length; if(A.length){ bl.className="ini-lic"+(A.some(a=>a.c==="mal")?" mal":""); bl.innerHTML=A.map(a=>esc(a.b)).join("<br>"); }
+  let r; try{ r=await M.resumen(); }catch(e){ return; }
+  el.innerHTML='<h2>Cuaderno</h2><div class="ini-g">'+filaC("lic","Licencias y permisos",r.lic.t,r.lic.c)+filaC("pap","Papelera",r.pap.t)+filaC("niv","Niveles",r.niv.t)+filaC("inf","Avisar de un fallo","Copia un informe de la app y del móvil para mandarlo")+'</div>'; }
+raiz.querySelector("#iniMas").addEventListener("click",e=>{ const b=e.target.closest("[data-s]"); if(b&&window.MAS) MAS.abrir(b.dataset.s,true); });
+raiz.querySelector("#iniLic").addEventListener("click",()=>{ if(window.MAS) MAS.abrir("lic",true); });
+["mp-lic","mp-papelera","mp-cuaderno"].forEach(n=>window.addEventListener(n,()=>cuaderno()));
 async function espacio(){ try{ if(!(navigator.storage&&navigator.storage.estimate)) return; const s=await navigator.storage.estimate(), u=(s.usage||0)/1e6; raiz.querySelector("#iniEsp").textContent=u>1?"Mapas guardados en este móvil: "+tam(u)+".":""; }catch(e){} }
 // ¿hay versión nueva de la app o de algún embalse?
 async function novedades(){ let j=null; try{ const ct=new AbortController(), t=setTimeout(()=>ct.abort(),9000), r=await fetch("embalses.json?_="+Date.now(),{cache:"no-store",signal:ct.signal}); clearTimeout(t); if(r.ok) j=await r.json(); }catch(e){}
-  if(!j||!j.e) return; cat=j; pon("mp_cat",j); pinta();
+  if(!j||!j.e) return; cat=j; pon("mp_cat",j); pinta(); cuaderno();
   for(const e of EMBS) if(nueva(e.id)&&hay) peso(e).then(p=>{ if(p!=null){ pesos[e.id]=p; pinta(); } });
   // la app: se guarda la versión nueva y se recarga sola, una vez
   if(j.app&&j.app.v&&APPV&&j.app.v!==APPV){ let ya=null; try{ ya=sessionStorage.getItem("mp_rl"); }catch(e){} if(ya===j.app.v) return;
@@ -117,7 +127,7 @@ async function novedades(){ let j=null; try{ const ct=new AbortController(), t=s
       try{ sessionStorage.setItem("mp_rl",j.app.v); }catch(e){}
       const recarga=()=>{ if(marcha.size){ setTimeout(recarga,1500); return; } location.reload(); }; aviso("Hay una versión nueva de la app. Se actualiza sola en un momento…"); setTimeout(recarga,900);
     }catch(e){} } }
-(async()=>{ lista(); await repasa(); lista(); espacio();
+(async()=>{ lista(); cuaderno(); await repasa(); lista(); espacio();
   if(window.PIDE){ const e=EMBS.find(x=>x.id===window.PIDE); if(e){ aviso("Para abrir "+e.nombre+" hay que descargarlo primero en este móvil."); const t=L.querySelector('[data-id="'+e.id+'"]'); if(t&&t.scrollIntoView) t.scrollIntoView({block:"center"}); } }
   novedades(); })();
 window.addEventListener("pageshow",e=>{ if(e.persisted){ repasa().then(()=>pinta()); } });
