@@ -1,10 +1,25 @@
-// Sirve la app desde lo descargado cuando no hay cobertura.
-const C="ta-archivos";
-self.addEventListener("install",()=>self.skipWaiting());
-self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
-const conPrisa=(r,ms)=>new Promise((ok,no)=>{ const t=setTimeout(()=>no(new Error("lento")),ms); fetch(r).then(x=>{ clearTimeout(t); ok(x); },x=>{ clearTimeout(t); no(x); }); });
-self.addEventListener("fetch",e=>{ const r=e.request; if(r.method!=="GET") return; const u=new URL(r.url); if(u.hostname==="www.ign.es"){ e.respondWith((async()=>{ const c=await caches.open(C), h=await c.match(r.url); if(h) return h; const n=await fetch(r); if(n.ok&&n.type!=="opaque"){ try{ const k=await c.keys(); if(k.length<6000) c.put(r.url,n.clone()); }catch(x){} } return n; })()); return; } if(u.origin!==location.origin) return;
-  const p=u.pathname, vivo=!u.searchParams.has("v")&&(r.mode==="navigate"||p.endsWith("/")||/\.(html|js|css|json|webmanifest)$/.test(p));
-  e.respondWith((async()=>{ const c=await caches.open(C);
-    if(vivo){ const h=await c.match(r,{ignoreSearch:true}); try{ const n=await conPrisa(r,h?3500:20000); if(n.ok) c.put(r,n.clone()); return n; }catch(x){ return h||(r.mode==="navigate"&&(await c.match("index.html")))||Response.error(); } }
-    const h=await c.match(r); if(h) return h; try{ const n=await fetch(r); if(n.ok) c.put(r,n.clone()); return n; }catch(x){ const v=await c.match(r,{ignoreSearch:true}); if(v) return v; throw x; } })()); });
+// Mi pantano. La app y los embalses descargados salen del móvil; lo que no está guardado se pide a la red.
+const V="2212m", APP="mp-app", IGN="mp-ign", SC=self.registration.scope;
+const SHELL=["","index.html","app.css","local.js","inicio.js","manifest.webmanifest","icono-180.png","icono-192.png","icono-512.png","v/three.min.js","v/OrbitControls.js"].concat(["torre-abraham","cijara","jandula","benageber","azutan","torcon","garcia-sola","orellana","valdecanas"].map(k=>"mini/"+k+".jpg"));
+// Al instalarse una versión nueva se bajan de golpe los archivos de la app; si falla alguno, se queda la versión anterior.
+self.addEventListener("install",e=>{ self.skipWaiting(); e.waitUntil((async()=>{
+  const rs=await Promise.all(SHELL.map(p=>fetch(SC+p+"?_="+V,{cache:"no-store"}))); if(rs.some(r=>!r.ok)) throw new Error("red");
+  const c=await caches.open(APP); await Promise.all(rs.map((r,i)=>c.put(SC+SHELL[i],r))); })()); });
+self.addEventListener("activate",e=>e.waitUntil((async()=>{ try{ await caches.delete("ta-archivos"); }catch(x){} await self.clients.claim(); })()));
+let nIgn=0;
+async function ign(r){ try{ const h=await caches.match(r.url,{ignoreVary:true}); if(h) return h; }catch(x){}
+  const n=await fetch(r);
+  if(n.ok&&n.type!=="opaque"&&/image/.test(n.headers.get("content-type")||"")){ try{ const c=await caches.open(IGN); c.put(r.url,n.clone());
+      if(++nIgn%60===0){ const ks=await c.keys(); if(ks.length>1800) for(let i=0;i<300;i++) await c.delete(ks[i]); } }catch(x){} }
+  return n; }
+async function local(r,u){ const k=u.origin+u.pathname, rel=k.slice(SC.length), m=rel.match(/^e\/([a-z0-9-]+)\//), emb=m?"mp-e-"+m[1]:(SHELL.indexOf(rel)>=0?null:"mp-e-torre-abraham");
+  try{ if(!emb){ const h=await (await caches.open(APP)).match(k); if(h) return h; }
+       else if(await caches.has(emb)){ const h=await (await caches.open(emb)).match(k); if(h) return h; } }catch(x){}
+  try{ const n=await fetch(r);
+    if(n.status===200&&n.type==="basic"){ try{ if(!emb) (await caches.open(APP)).put(k,n.clone()); else if(await caches.has(emb)) (await caches.open(emb)).put(k,n.clone()); }catch(x){} }
+    return n;
+  }catch(x){ if(r.mode==="navigate"){ const h=await (await caches.open(APP)).match(SC); if(h) return h; } throw x; } }
+self.addEventListener("fetch",e=>{ const r=e.request; if(r.method!=="GET") return; let u; try{ u=new URL(r.url); }catch(x){ return; }
+  if(u.hostname==="www.ign.es"){ if(r.cache==="no-store") return; e.respondWith(ign(r)); return; }   // las que baja la descarga se guardan con su embalse
+  if(u.origin!==location.origin||u.href.indexOf(SC)!==0||u.searchParams.has("_")) return;   // lo de fuera y las descargas van directas a la red
+  e.respondWith(local(r,u)); });
