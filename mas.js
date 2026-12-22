@@ -1,4 +1,4 @@
-// Mi pantano: cuaderno (licencias y permisos, papelera, niveles, informe de fallos) y recorrido guiado.
+// Hondo: cuaderno (licencias y permisos, papelera, niveles, informe de fallos) y recorrido guiado.
 // Vale igual en la pantalla de inicio que dentro de un embalse.
 (()=>{
 "use strict";
@@ -33,7 +33,7 @@ function licDe(e){ const L=lics(), out=[], mejor=(t,k)=>L.filter(l=>l.t===t&&(l.
 function nota(tipo,txt){ try{ const L=lee("mp_err",[]); L.push({t:Date.now(),m:(tipo+": "+txt).slice(0,220),f:"",v:window.APPV||""}); while(L.length>14) L.shift(); pon("mp_err",L); }catch(e){} }
 async function informe(){ const L=[], add=(k,v)=>L.push(k+": "+v), nav=navigator;
   const ver=String(window.APPV||"?").replace(/^(\d\d)(\d\d)(\w?)$/,"$1‑$2 $3").trim();
-  add("Mi pantano","versión "+ver); add("Fecha",new Date().toLocaleString("es-ES"));
+  add("Hondo","versión "+ver); add("Fecha",new Date().toLocaleString("es-ES"));
   add("Navegador",nav.userAgent);
   let inst=false; try{ inst=!!(nav.standalone||matchMedia("(display-mode: standalone)").matches); }catch(e){}
   add("Abierta como app instalada",inst?"sí":"no");
@@ -123,7 +123,7 @@ function pagNiv(){ const cat=lee("mp_cat",null), m=new Date().getMonth(), MES=["
     let sp=""; if(S.length>3){ const W=300,H=34, a=Math.min.apply(null,S.map(p=>p[1])), z=Math.max.apply(null,S.map(p=>p[1])), r=Math.max(4,z-a), mid=(a+z)/2, t0=new Date(S[0][0]).getTime(), t1=new Date(S[S.length-1][0]).getTime()||t0+1, fe=f=>new Date(f+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"});
       sp='<svg class="cu-sp" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Evolución desde el '+fe(S[0][0])+': de '+num(S[0][1],1)+' % a '+num(S[S.length-1][1],1)+' %"><polyline points="'+S.map(p=>(((new Date(p[0]).getTime()-t0)/(t1-t0||1))*W).toFixed(1)+","+(H/2-((p[1]-mid)/r)*(H-6)).toFixed(1)).join(" ")+'"/></svg><p class="cu-ex"><span>'+fe(S[0][0])+" · "+pc(S[0][1])+'</span><span>'+fe(S[S.length-1][0])+" · "+pc(S[S.length-1][1])+'</span></p>'; }
     const dp=s7?hy.pct-s7.p[1]:null, ten=dp==null?"":(Math.abs(dp)<0.05?"Sin cambios":(dp>0?"Sube ":"Baja ")+num(Math.abs(dp),1)+(Math.abs(dp)>=0.95&&Math.abs(dp)<1.05?" punto":" puntos"))+" desde el "+fCorta(s7.p[0]+"T12:00:00");
-    return '<div class="cu-t niv"><div class="cu-nc"><h3>'+esc(x.e.nombre)+'</h3><b>'+pc(hy.pct)+'</b></div>'
+    return '<div class="cu-t niv"><div class="cu-nc"><h3>'+esc(x.e.nombre)+'</h3><b>'+pc(hy.pct)+'</b></div>'+(window.cuencaHtml&&cuencaHtml(x.e,true)?'<p class="cu-cu">'+cuencaHtml(x.e,true)+'</p>':"")
       +'<div class="cu-ba" aria-hidden="true"><i style="width:'+Math.max(0,Math.min(100,hy.pct))+'%"></i>'+(hayB?'<u style="left:'+c.p10[m]+'%;width:'+Math.max(0,c.p90[m]-c.p10[m])+'%"></u><s style="left:calc('+c.med[m]+'% - 1px)"></s>':"")+'</div>'
       +'<p>'+(c.cap&&hy.hm3!=null?num(hy.hm3)+" de "+num(c.cap)+"\u00a0hm³ · ":"")+(hy.bajo<0.05?"lleno":num(hy.bajo,1)+" m bajo lleno")+(hayB?" · lo normal en "+MES+" es el "+pc(c.med[m],0):"")+'</p>'
       +(ten||s365?'<p>'+[ten,s365?"hace un año, "+pc(s365.p[1]):""].filter(Boolean).join(" · ")+'</p>':"")+sp
@@ -149,7 +149,7 @@ async function pulsa(ev){ if(ev.target===raiz){ cerrar(); return; } const b=ev.t
   else if(m==="fuera"){ if(borra!==id){ borra=id; pinta(); return; } borra=null; try{ await window.__papelera.quitar(id); }catch(e){} pinta(); }
   else if(m==="vacia"){ if(borra!=="*"){ borra="*"; pinta(); return; } borra=null; try{ await window.__papelera.vaciar(); }catch(e){} pinta(); }
   else if(m==="copiar"||m==="compartir"){ const t=(raiz.querySelector("#cuInf")||{}).textContent||"", e=raiz.querySelector("#cuInfE");
-    if(m==="compartir"){ try{ await navigator.share({title:"Informe de Mi pantano",text:t}); }catch(x){} return; }
+    if(m==="compartir"){ try{ await navigator.share({title:"Informe de Hondo",text:t}); }catch(x){} return; }
     e.textContent=(await copia(t))?"Copiado. Pégalo en WhatsApp o donde quieras.":"No he podido copiarlo: mantén pulsado el texto y elige Copiar."; } }
 
 // ---------- recorrido guiado: resalta un mando y lo explica; sirve para cualquier lista de pasos

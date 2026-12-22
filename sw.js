@@ -1,6 +1,6 @@
-// Mi pantano. La app y los embalses descargados salen del móvil; lo que no está guardado se pide a la red.
-const V="2212n", APP="mp-app", IGN="mp-ign", SC=self.registration.scope;
-const SHELL=["","index.html","app.css","local.js","mas.js","inicio.js","manifest.webmanifest","icono-180.png","icono-192.png","icono-512.png","v/three.min.js","v/OrbitControls.js"].concat(["torre-abraham","cijara","jandula","benageber","azutan","torcon","garcia-sola","orellana","valdecanas"].map(k=>"mini/"+k+".jpg"));
+// Hondo. La app y los embalses descargados salen del móvil; lo que no está guardado se pide a la red.
+const V="2312a", APP="mp-app", IGN="mp-ign", SC=self.registration.scope;
+const SHELL=["","index.html","app.css","local.js","mas.js","inicio.js","manifest.webmanifest","icono-180.png","icono-192.png","icono-512.png","v/three.min.js","v/OrbitControls.js","v/archivo.woff2","icono.svg"].concat(["torre-abraham","cijara","jandula","benageber","azutan","torcon","garcia-sola","orellana","valdecanas"].map(k=>"mini/"+k+".jpg"));
 // Al instalarse una versión nueva se bajan de golpe los archivos de la app; si falla alguno, se queda la versión anterior.
 self.addEventListener("install",e=>{ self.skipWaiting(); e.waitUntil((async()=>{
   const rs=await Promise.all(SHELL.map(p=>fetch(SC+p+"?_="+V,{cache:"no-store"}))); if(rs.some(r=>!r.ok)) throw new Error("red");

@@ -1,4 +1,4 @@
-// Mi pantano: pantalla de inicio, descarga de los embalses al móvil y actualizaciones.
+// Hondo: pantalla de inicio, descarga de los embalses al móvil y actualizaciones.
 (()=>{
 "use strict";
 const EMBS=window.EMBS||[], APPV=window.APPV||"", hay=("caches" in window);
@@ -64,12 +64,13 @@ if("serviceWorker" in navigator){ try{ navigator.serviceWorker.register("sw.js")
 if(!window.INICIO) return;
 
 // ---------- pantalla de inicio
-let cat=lee("mp_cat",null), filtro="", pesos={}, confirma=null;
+let cat=lee("mp_cat",null), filtro="", pesos={}, confirma=null, cuenca=lee("mp_cuenca","")||"";
+const CU=window.CUENCAS||{}; if(cuenca&&!EMBS.some(e=>e.ch===cuenca)) cuenca="";
 const norm=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const raiz=document.createElement("main"); raiz.id="inicio"; raiz.className="ini";
-raiz.innerHTML='<header class="ini-cab"><img src="icono-192.png" alt="" width="52" height="52"><div><h1>Mi pantano</h1><p>El fondo de tus embalses, en el móvil</p></div></header>'
+raiz.innerHTML='<header class="ini-cab"><img src="icono-192.png" alt="" width="52" height="52"><div><h1>Hondo</h1><p>El fondo de tus embalses, al nivel de hoy</p></div></header>'
   +'<p class="ini-txt">'+(hay?"Elige un embalse. La primera vez hay que descargarlo; después se abre al momento y funciona sin cobertura.":"Elige un embalse. Este navegador no deja guardar mapas, así que se abrirán tirando de internet.")+'</p>'
-  +'<label class="ini-bus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="iniQ" type="search" placeholder="Buscar embalse o provincia" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar embalse o provincia"></label>'
+  +'<label class="ini-bus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="iniQ" type="search" placeholder="Embalse, provincia o cuenca" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar por embalse, provincia o cuenca"></label><div id="iniCu" class="ini-cu" role="group" aria-label="Filtrar por cuenca hidrográfica"></div>'
   +'<div id="iniAv" class="ini-av" hidden></div><button id="iniLic" class="ini-lic" hidden></button><div id="iniL"></div><div id="iniMas"></div>'
   +'<footer class="ini-pie"><p>Tus capturas y tus marcas se guardan aparte: no se pierden al quitar o actualizar un embalse.</p><p id="iniNiv"></p><p id="iniEsp"></p><p>Versión '+esc(APPV.replace(/^(\d\d)(\d\d)(\w?)$/,"$1‑$2 $3").trim())+'</p></footer>';
 document.body.appendChild(raiz);
@@ -89,15 +90,18 @@ function tarjeta(e){ const id=e.id, i=info(id), J=marcha.get(id), U=ult.get(id),
     else if(i.ft&&i.fn<i.ft) pie='<p class="ini-est">Falta parte del detalle fino ('+(i.ft-i.fn)+' de '+i.ft+'): se baja al verlo o ahora. <button class="ini-b min" data-a="bajar">Bajarlo</button></p>';
     pie+='<p class="ini-est fin">'+(confirma===id?'<button class="ini-l rojo" data-a="borrar">Toca otra vez para quitarlo de este móvil</button>':'<button class="ini-l" data-a="quitar">Quitar de este móvil</button>')+'</p>'; }
   else { boton='<button class="ini-b" data-a="bajar">Descargar</button>'; if(U&&U.fase==="error") pie='<p class="ini-est mal">'+esc(U.txt)+'</p>'; else if(U&&U.fase==="parado") pie='<p class="ini-est">Descarga parada. Al pulsar otra vez sigue por donde iba.</p>'; }
-  return '<article class="ini-t'+(i?" si":"")+(window.PIDE===id?" pide":"")+'" data-id="'+id+'"><div class="ini-f"><img class="ini-m" src="mini/'+id+'.jpg" alt="" width="64" height="64" loading="lazy"><div class="ini-n"><h3>'+esc(e.nombre)+'</h3><p>'+sub+'</p>'+nivel+'</div>'+boton+'</div>'+pie+'</article>'; }
-function lista(){ const q=norm(filtro.trim()), ve=EMBS.filter(e=>!q||norm(e.nombre+" "+e.donde+" "+(e.lugar||"")).indexOf(q)>=0), a=ve.filter(e=>info(e.id)||marcha.has(e.id)).sort((x,y)=>((info(y.id)||{}).t||9e15)-((info(x.id)||{}).t||9e15)), b=ve.filter(e=>a.indexOf(e)<0).sort((x,y)=>x.nombre.localeCompare(y.nombre,"es"));
+  return '<article class="ini-t'+(i?" si":"")+(window.PIDE===id?" pide":"")+'" data-id="'+id+'"><div class="ini-f"><img class="ini-m" src="mini/'+id+'.jpg" alt="" width="64" height="64" loading="lazy"><div class="ini-n"><h3>'+esc(e.nombre)+'</h3><p>'+sub+'</p>'+(window.cuencaHtml?'<p class="ini-c">'+cuencaHtml(e)+'</p>':"")+nivel+'</div>'+boton+'</div>'+pie+'</article>'; }
+function lista(){ const q=norm(filtro.trim()), ve=EMBS.filter(e=>(!cuenca||e.ch===cuenca)&&(!q||norm(e.nombre+" "+e.donde+" "+(e.lugar||"")+(CU[e.ch]?" cuenca del "+CU[e.ch].n+" confederacion hidrografica":"")+" "+(e.nv||"")).indexOf(q)>=0)), a=ve.filter(e=>info(e.id)||marcha.has(e.id)).sort((x,y)=>((info(y.id)||{}).t||9e15)-((info(x.id)||{}).t||9e15)), b=ve.filter(e=>a.indexOf(e)<0).sort((x,y)=>x.nombre.localeCompare(y.nombre,"es"));
   const nn=EMBS.filter(e=>nueva(e.id)&&!marcha.has(e.id));
   let h=""; if(nn.length>1) h+='<p class="ini-todo">Hay novedades en '+nn.length+' embalses. <button class="ini-b min" data-a="todos">Actualizar todos</button></p>';
   if(a.length) h+='<h2>En este móvil</h2>'+a.map(tarjeta).join(""); if(b.length) h+='<h2>'+(hay?(a.length?"Para descargar":"Embalses"):"Embalses")+'</h2>'+b.map(tarjeta).join("");
-  if(!ve.length) h='<p class="ini-nada">No hay ningún embalse con ese nombre.</p>'; L.innerHTML=h;
-  { const fs=EMBS.map(e=>cat&&cat.e&&cat.e[e.id]&&cat.e[e.id].hoy&&cat.e[e.id].hoy.f).filter(Boolean).map(f=>f.slice(6,10)+f.slice(3,5)+f.slice(0,2)).sort(), d=f=>f.slice(6,8)+"/"+f.slice(4,6), el=raiz.querySelector("#iniNiv"); if(el) el.textContent=fs.length?"En azul, lo lleno que está cada embalse y los metros que le faltan para llenarse. Es el último dato oficial que tengo: "+(fs[0]===fs[fs.length-1]?"del "+d(fs[0]):"del "+d(fs[0])+" al "+d(fs[fs.length-1]))+".":""; } }
+  if(!ve.length) h='<p class="ini-nada">'+(q?"No hay ningún embalse con ese nombre"+(cuenca?" en la cuenca del "+CU[cuenca].n:"")+".":"Aún no hay embalses de esa cuenca.")+'</p>'; L.innerHTML=h;
+  { const el=raiz.querySelector("#iniCu"), n={}; EMBS.forEach(e=>{ if(CU[e.ch]) n[e.ch]=(n[e.ch]||0)+1; }); const ks=Object.keys(n).sort((a,b)=>n[b]-n[a]||CU[a].n.localeCompare(CU[b].n,"es"));
+    if(el) el.innerHTML=ks.length>1?'<button data-cu="" aria-pressed="'+(!cuenca)+'">Todas</button>'+ks.map(k=>'<button data-cu="'+k+'" aria-pressed="'+(cuenca===k)+'"><i style="background:'+CU[k].c+'"></i>'+CU[k].n+' <span>'+n[k]+'</span></button>').join(""):""; }
+  { const fs=EMBS.map(e=>cat&&cat.e&&cat.e[e.id]&&cat.e[e.id].hoy&&cat.e[e.id].hoy.f).filter(Boolean).map(f=>f.slice(6,10)+f.slice(3,5)+f.slice(0,2)).sort(), d=f=>f.slice(6,8)+"/"+f.slice(4,6), el=raiz.querySelector("#iniNiv"); if(el) el.textContent=fs.length?"En turquesa, lo lleno que está cada embalse y los metros que le faltan para llenarse. Es el último dato oficial que tengo: "+(fs[0]===fs[fs.length-1]?"del "+d(fs[0]):"del "+d(fs[0])+" al "+d(fs[fs.length-1]))+".":""; } }
 let tP=0; pinta=id=>{ if(id&&marcha.has(id)&&Date.now()-tP<140){ clearTimeout(pinta.t); pinta.t=setTimeout(()=>pinta(),160); return; } tP=Date.now(); const a=document.activeElement, enQ=a&&a.id==="iniQ"; lista(); if(!enQ&&a&&a.dataset&&a.dataset.a){ const t=a.closest&&a.closest("[data-id]"), n=t&&L.querySelector('[data-id="'+t.dataset.id+'"] [data-a="'+a.dataset.a+'"]'); if(n) try{ n.focus({preventScroll:true}); }catch(e){} } };
 raiz.querySelector("#iniQ").addEventListener("input",e=>{ filtro=e.target.value; lista(); });
+raiz.querySelector("#iniCu").addEventListener("click",ev=>{ const b=ev.target.closest("[data-cu]"); if(!b) return; cuenca=b.dataset.cu; try{ localStorage.setItem("mp_cuenca",JSON.stringify(cuenca)); }catch(e){} lista(); });
 L.addEventListener("click",ev=>{ const b=ev.target.closest("[data-a]"); if(!b) return; const t=b.closest("[data-id]"), id=t&&t.dataset.id, e=EMBS.find(x=>x.id===id), a=b.dataset.a;
   if(a==="todos"){ EMBS.filter(x=>nueva(x.id)).forEach(x=>bajar(x)); return; }
   if(!e) return;
