@@ -28,20 +28,32 @@ if(lee("mp_fs","")!=="mi-pantano-44591"){ visto={}; pon("mp_visto",visto); pon("
 function sucio(id){ if(mudo) return; pend[id]=Date.now(); pon("mp_pend",pend); setTimeout(sincroniza,1500); }
 let mudo=false;
 const grupo=()=>{ const g=lee("mp_grupo",""); return typeof g==="string"&&g.length>=16?g:""; };
+// firma de un punto: mismo embalse, tipo, fecha, hora y sitio = el mismo punto, aunque tenga otro identificador (por ejemplo, si se importó de un fichero y además está en el grupo)
+const firma=d=>d?[(d.emb||"torre-abraham"),d.tipo||"",d.fecha||"",d.hora||"",Math.round(+d.x||0),Math.round(+d.y||0)].join("|"):"";
 async function sincroniza(){ const g=grupo(); if(!g||enMarcha||!navigator.onLine) return ult; enMarcha=true; ult={t:Date.now(),err:null,sub:0,baj:0};
   try{ await abrir; const base=FS+encodeURIComponent(g)+"/puntos";
-    // subir lo cambiado aquí
-    for(const id of Object.keys(pend)){ const d=docs.get(id), t=pend[id], cuerpo={fields:{t:{integerValue:String(t)},b:{booleanValue:!d},j:{stringValue:d?JSON.stringify(d):""}}};
+    // 1) qué hay en el grupo: solo fechas, borrados y firmas
+    let tok="", rem=[]; do{ const r=await fetch(base+"?pageSize=300&mask.fieldPaths=t&mask.fieldPaths=b&mask.fieldPaths=s"+(tok?"&pageToken="+encodeURIComponent(tok):"")); if(!r.ok) throw new Error("lista "+r.status); const j=await r.json(); for(const x of j.documents||[]){ const f=x.fields||{}; rem.push({id:decodeURIComponent(x.name.split("/").pop()),t:+((f.t||{}).integerValue||0),b:!!(f.b||{}).booleanValue,s:(f.s||{}).stringValue||""}); } tok=j.nextPageToken||""; }while(tok);
+    const enRem=new Map(rem.map(x=>[x.id,x]));
+    // 2) repetidos: un punto de aquí que ya está en el grupo con otro identificador no se sube otra vez. Se queda el del grupo, con la especie, el peso, la nota y la temperatura que aquí se hubieran puesto a mano
+    { const porFirma=new Map(); for(const x of rem) if(!x.b&&x.s) porFirma.set(x.s,x); const rep=[];
+      for(const [id,d] of docs){ if(enRem.has(id)) continue; const x=porFirma.get(firma(d)); if(x&&x.id!==id&&!docs.has(x.id)&&!rep.some(q=>q[1]===x)) rep.push([id,x,d]); }
+      for(const [id,x,d] of rep){ const r=await fetch(base+"/"+encodeURIComponent(x.id)); if(!r.ok) continue; let m; try{ m=JSON.parse((await r.json()).fields.j.stringValue); }catch(e){ continue; }
+        let cambia=false; for(const k of ["especie","peso","nota","temp"]) if(d[k]!=null&&d[k]!==""&&d[k]!==m[k]){ m[k]=d[k]; cambia=true; }
+        mudo=true; try{ await op(s=>{ s.delete(id); s.put(m,x.id); }); docs.delete(id); docs.set(x.id,m); }finally{ mudo=false; }
+        delete pend[id]; visto[x.id]=x.t; if(cambia) pend[x.id]=Date.now(); ult.baj++; }
+      if(rep.length){ pon("mp_pend",pend); pon("mp_visto",visto); emit(); } }
+    // 3) subir lo cambiado aquí
+    for(const id of Object.keys(pend)){ const d=docs.get(id), t=pend[id], cuerpo={fields:{t:{integerValue:String(t)},b:{booleanValue:!d},j:{stringValue:d?JSON.stringify(d):""},s:{stringValue:firma(d)}}};
       const r=await fetch(base+"/"+encodeURIComponent(id),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(cuerpo)}); if(!r.ok) throw new Error("subida "+r.status);
       if(pend[id]===t){ delete pend[id]; pon("mp_pend",pend); } visto[id]=t; ult.sub++; }
-    // bajar lo que han cambiado los demás: primero solo las fechas, luego los que falten
-    let tok="", rem=[]; do{ const r=await fetch(base+"?pageSize=300&mask.fieldPaths=t&mask.fieldPaths=b"+(tok?"&pageToken="+encodeURIComponent(tok):"")); if(!r.ok) throw new Error("lista "+r.status); const j=await r.json(); for(const x of j.documents||[]) rem.push({id:decodeURIComponent(x.name.split("/").pop()),t:+((x.fields.t||{}).integerValue||0),b:!!(x.fields.b||{}).booleanValue}); tok=j.nextPageToken||""; }while(tok);
+    // 4) bajar lo que han cambiado los demás
     const nuevos=[], borrar=[]; for(const x of rem){ if((visto[x.id]||0)>=x.t||pend[x.id]) continue; if(x.b){ if(docs.has(x.id)) borrar.push(x.id); visto[x.id]=x.t; continue; }
       const r=await fetch(base+"/"+encodeURIComponent(x.id)); if(!r.ok) continue; const j=await r.json(); try{ const d=JSON.parse(j.fields.j.stringValue); nuevos.push(Object.assign({id:x.id},d)); visto[x.id]=x.t; }catch(e){} }
-    // lo que había aquí antes de unirse al grupo se sube la primera vez
-    const enRem=new Set(rem.map(x=>x.id)); let prim=0; for(const id of docs.keys()) if(!enRem.has(id)&&!visto[id]&&!pend[id]){ pend[id]=Date.now(); prim++; } if(prim) pon("mp_pend",pend);
+    // 5) lo que había aquí antes de unirse al grupo se sube la primera vez
+    let prim=0; for(const id of docs.keys()) if(!enRem.has(id)&&!visto[id]&&!pend[id]){ pend[id]=Date.now(); prim++; } if(prim) pon("mp_pend",pend);
     mudo=true; try{ if(nuevos.length){ await op(s=>{ for(const m of nuevos) s.put(limpio(m),m.id); }); for(const m of nuevos) docs.set(m.id,limpio(m)); } if(borrar.length){ await op(s=>{ for(const id of borrar) s.delete(id); }); for(const id of borrar) docs.delete(id); } }finally{ mudo=false; }
-    ult.baj=nuevos.length+borrar.length; pon("mp_visto",visto); if(ult.baj) emit(); if(prim) setTimeout(sincroniza,500);
+    ult.baj+=nuevos.length+borrar.length; pon("mp_visto",visto); if(nuevos.length||borrar.length) emit(); if(prim) setTimeout(sincroniza,500);
   }catch(e){ ult.err=String(e&&e.message||e); } enMarcha=false; try{ window.dispatchEvent(new CustomEvent("mp-sinc",{detail:ult})); }catch(e){} return ult; }
 window.__grupo={ clave:grupo, estado:()=>ult, pendientes:()=>Object.keys(pend).length, sincroniza,
   crear(){ const a=new Uint8Array(15); crypto.getRandomValues(a); const g=[...a].map(b=>"abcdefghjkmnpqrstuvwxyz23456789"[b%31]).join("").replace(/(.{5})(?=.)/g,"$1-"); pon("mp_grupo",g); visto={}; pon("mp_visto",visto); sincroniza(); return g; },
