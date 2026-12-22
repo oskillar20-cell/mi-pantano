@@ -20,9 +20,11 @@ window.claude={ hot, use:k=>Promise.resolve(k==="db"?db:null) };
 window.__local={ todos:()=>[...docs].map(([id,d])=>Object.assign({id},d)),
   meter(lista){ return abrir.then(()=>op(s=>{ for(const m of lista) s.put(limpio(m),m.id); })).then(()=>{ for(const m of lista){ docs.set(m.id,limpio(m)); sucio(m.id); } emit(); }); } };
 // ---------- compartir con el grupo: los puntos y sus fotos se copian a una base de datos común (Firestore)
-const FS="https://firestore.googleapis.com/v1/projects/mi-pantano/databases/(default)/documents/grupos/";
+const FS="https://firestore.googleapis.com/v1/projects/mi-pantano-44591/databases/(default)/documents/grupos/";
 const lee=(k,d)=>{ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }, pon=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
 let pend=lee("mp_pend",{}), visto=lee("mp_visto",{}), enMarcha=false, ult={t:0,err:null,sub:0,baj:0};
+// el almacén compartido cambió de sitio: lo que este móvil ya había subido se vuelve a subir al nuevo
+if(lee("mp_fs","")!=="mi-pantano-44591"){ visto={}; pon("mp_visto",visto); pon("mp_fs","mi-pantano-44591"); }
 function sucio(id){ if(mudo) return; pend[id]=Date.now(); pon("mp_pend",pend); setTimeout(sincroniza,1500); }
 let mudo=false;
 const grupo=()=>{ const g=lee("mp_grupo",""); return typeof g==="string"&&g.length>=16?g:""; };
