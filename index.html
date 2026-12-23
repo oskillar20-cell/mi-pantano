@@ -225,6 +225,7 @@ details p{margin:6px 0 0;max-width:65ch}
   <div class="fila">
     <span class="eti">Capas</span>
     <div class="grupo" id="bases" hidden>
+      <button class="btn" data-base="vista" aria-pressed="false" hidden title="El fondo a la vista: la foto aérea del día que el embalse estuvo más vacío y, donde esa foto tiene agua, el relieve del fondo">Fondo a la vista</button>
       <button class="btn" data-base="uni" aria-pressed="true" title="Todo en uno: foto aérea fuera del agua y relieve del fondo bajo el agua">Completo</button>
       <button class="btn" data-base="relieve" aria-pressed="false">Relieve</button>
       <button class="btn" data-base="f2021" aria-pressed="false">2021</button>
@@ -237,6 +238,7 @@ details p{margin:6px 0 0;max-width:65ch}
       <button class="btn" data-base="mapa" aria-pressed="false">Mapa viejo</button>
       <select class="selv" id="selVuelo" hidden title="Fotos aéreas de otros años. Se piden al IGN en el momento, así que hace falta cobertura"><option value="">Más años…</option></select>
     </div>
+    <span class="nota" id="visNota" hidden></span>
     <button class="btn" id="bMarcas" aria-pressed="false" style="display:none">Marcas</button>
     <div class="capasG" id="capasG">
       <span class="eti">Qué ver en el mapa</span>
@@ -273,7 +275,7 @@ details p{margin:6px 0 0;max-width:65ch}
     <p id="oMios">Toca un sitio del mapa y pulsa «Guardar punto» para apuntar una captura, una piedra o lo que veas.</p>
     <p id="oPatron" hidden></p>
     <p><label class="btn" style="display:inline-block">Importar puntos de la sonda (GPX)<input id="fGpx" type="file" accept=".gpx,application/gpx+xml,text/xml" hidden></label> <span id="oGpx" role="status"></span></p>
-    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 23‑12 g</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
+    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 23‑12 h</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
     <p class="offl" id="offl" hidden><span id="offTxt"></span><button class="btn" id="offBtn">Descargar el mapa</button></p>
     <ul class="lista" id="lMios"></ul>
   </details>
@@ -481,6 +483,7 @@ details details summary::before{display:none}details details summary{padding-lef
 .pprof{position:absolute;left:10px;top:74px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:calc(100% - 84px);padding:7px 9px;border-radius:16px;background:#27181c;color:#fff;font:600 13px/1.1 var(--body);box-shadow:0 4px 14px rgba(0,0,0,.25)}.pprof[hidden]{display:none}.pprof.baja{top:128px}.pprof button{min-width:36px;height:36px;border-radius:10px;border:0;background:rgba(255,255,255,.16);color:#fff;font:700 15px/1 var(--body);padding:0 9px}.pprof button[aria-pressed="true"]{background:#ffb300;color:#1b1300}.pprof output{min-width:3.4em;text-align:center;font-size:16px}.pprof small{flex-basis:100%;font-weight:500;opacity:.85;font-size:11px}@media (max-width:560px){.nav3d{bottom:124px!important}.nav3d .giro{gap:10px}.nav3d .giro button{width:48px;height:48px;font-size:21px}.nav3d .giro button:last-child{width:auto;padding:0 14px}}.ficha .chs,.fm .chs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.ficha .chs button{border:1px solid rgba(0,0,0,.14);background:#fff;border-radius:999px;padding:7px 11px;font:500 13px/1 var(--body);color:var(--ink)}.ficha .chs button[aria-pressed="true"]{background:#27181c;border-color:#27181c;color:#fff}.fm .fnd{grid-column:1/-1}.fm .fnd>span{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}.corteBar canvas[hidden]{display:none}.corteBar canvas{position:static!important;inset:auto!important;display:block;width:100%;height:150px;margin:6px 0;border-radius:10px;background:#f3f1ea}.corteBar #corteInf{font-size:13px;line-height:1.35;margin-bottom:4px}.corteBar #corteInf b{font:700 13px/1.35 var(--body)}@media (orientation:landscape),(min-width:700px){.pprof,.tchip{left:auto!important;right:78px;top:8px!important;max-width:min(380px,calc(100% - 250px))}.pprof.baja{top:64px!important}.pprof{padding:5px 7px;gap:4px;border-radius:12px}.pprof button{min-width:30px;height:30px;font-size:13px;padding:0 7px}.pprof output{font-size:14px;min-width:3em}.pprof small{font-size:10.5px}.tchip{padding:6px 11px;font-size:12px}.medBar{right:auto!important;left:10px;width:min(360px,46%)!important;max-height:calc(100% - 20px);overflow:auto}.corteBar canvas{height:105px!important}}.phora{top:128px}@media (orientation:landscape),(min-width:700px){.phora{top:64px!important}}#mapa>*,.top,.mandos,#tabs,#fabCap{transition:opacity .22s}body.limpio[data-tab="mapa"] #mapa>:not(#lienzo):not(#tres):not(#hud):not(#medBar):not(#corteBar):not(#toast):not(#guia):not(#cargando):not(#hoja2):not(#ficha):not(#volBar),body.limpio[data-tab="mapa"] .top,body.limpio[data-tab="mapa"] .mandos,body.limpio[data-tab="mapa"] #tabs,body.limpio[data-tab="mapa"] #fabCap{opacity:0!important;pointer-events:none!important}.rchip{position:absolute;right:10px;top:10px;z-index:6;border:0;border-radius:999px;padding:8px 13px;background:#c4320a;color:#fff;font:700 13px/1 var(--body);box-shadow:0 4px 14px rgba(0,0,0,.25)}.rchip[hidden]{display:none}@media (orientation:landscape),(min-width:700px){.rchip{right:auto;left:150px}}.tchip{position:absolute;left:10px;top:74px;z-index:5;border:0;border-radius:999px;padding:8px 13px;font:600 13px/1.1 var(--body);background:#27181c;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}.tchip small{display:block;font-weight:500;opacity:.8;font-size:11px;margin-top:2px}.leyT{display:flex;align-items:center;gap:7px;font-weight:600;color:#27181c}.leyT i{display:block;width:150px;height:9px;border-radius:5px;background:linear-gradient(90deg,#2b4fc9,#2aa9d8,#3fc9a0,#9fd65a,#f2d94a,#f29b3a,#d83a2b)}
 .fotoCap{display:block;width:auto;max-width:100%;max-height:170px;border-radius:10px;margin:8px 0;cursor:zoom-in}.fotoCap.grande{max-height:60vh;cursor:zoom-out}
 </style>
+<script src="diag.js"></script>
 <script src="v/three.min.js"></script>
 <script src="v/OrbitControls.js"></script>
 <script>
@@ -549,11 +552,19 @@ window.EMBS=[{id:"torre-abraham",nombre:"Torre de Abraham",base:"",lat:39.386,lo
   {id:"horno-tejero",plano:true,nombre:"Horno Tejero",base:"e/horno-tejero/",lat:39.1677,lon:-6.4318,lugar:"Cordobilla de Lácara (Badajoz, España)",alt:324,donde:"Badajoz y Cáceres",ca:["ext"],ch:"guadiana",nv:"solo remo y vela; el pato, sin declaración"},
   {id:"valuengo",plano:true,nombre:"Valuengo",base:"e/valuengo/",lat:38.3099,lon:-6.6482,lugar:"Jerez de los Caballeros (Badajoz, España)",alt:292,donde:"Badajoz",ca:["ext"],ch:"guadiana",nv:"solo remo y vela; el pato, sin declaración"},
   {id:"brovales",plano:true,nombre:"Brovales",base:"e/brovales/",lat:38.3579,lon:-6.6964,lugar:"Jerez de los Caballeros (Badajoz, España)",alt:299,donde:"Badajoz",ca:["ext"],ch:"guadiana",nv:"remo, vela y motor eléctrico; el pato, sin declaración"},
-  {id:"los-canchales",plano:true,nombre:"Los Canchales",base:"e/los-canchales/",lat:38.9804,lon:-6.5208,lugar:"Mérida (Badajoz, España)",alt:222,donde:"Badajoz",ca:["ext"],ch:"guadiana",nv:"sin embarcaciones; el pato, confírmalo antes",nav:false}];
+  {id:"los-canchales",plano:true,nombre:"Los Canchales",base:"e/los-canchales/",lat:38.9804,lon:-6.5208,lugar:"Mérida (Badajoz, España)",alt:222,donde:"Badajoz",ca:["ext"],ch:"guadiana",nv:"sin embarcaciones; el pato, confírmalo antes",nav:false},
+  {id:"valmayor",plano:true,nombre:"Valmayor",base:"e/valmayor/",lat:40.5559,lon:-4.0630,lugar:"Valdemorillo (Madrid, España)",alt:831,donde:"Madrid",ca:["mad"],ch:"tajo",nv:"sin embarcaciones: el acceso autorizado está cerrado; coto de pesca con captura y suelta, lunes no festivos vedado",nav:false},
+  {id:"el-atazar",plano:true,nombre:"El Atazar",base:"e/el-atazar/",lat:40.9200,lon:-3.5166,lugar:"El Atazar (Madrid, España)",alt:870,donde:"Madrid",ca:["mad"],ch:"tajo",nv:"solo sin motor y entrando por La Marina de Cervera; pesca libre todo el año, los lunes captura y suelta"},
+  {id:"guijo-granadilla",plano:true,nombre:"Guijo de Granadilla",base:"e/guijo-granadilla/",lat:40.2029,lon:-6.1370,lugar:"Guijo de Granadilla (Cáceres, España)",alt:329,donde:"Cáceres",ca:["ext"],ch:"tajo",nv:"remo, vela y motor, en todo el embalse"},
+  {id:"valdeobispo",plano:true,nombre:"Valdeobispo",base:"e/valdeobispo/",lat:40.1382,lon:-6.1985,lugar:"Valdeobispo (Cáceres, España)",alt:308,donde:"Cáceres",ca:["ext"],ch:"tajo",nv:"remo, vela y motor; dos zonas cerradas del 1 de marzo al 31 de julio por la cigüeña negra"},
+  {id:"borbollon",plano:true,nombre:"Borbollón",base:"e/borbollon/",lat:40.1412,lon:-6.5566,lugar:"Santibáñez el Alto (Cáceres, España)",alt:315,donde:"Cáceres",ca:["ext"],ch:"tajo",nv:"remo, vela y motor; las cinco reculas de los arroyos, cerradas todo el año"},
+  {id:"guadiloba",plano:true,nombre:"Guadiloba",base:"e/guadiloba/",lat:39.4827,lon:-6.2845,lugar:"Cáceres",alt:359,donde:"Cáceres",ca:["ext"],ch:"tajo",nv:"sin embarcaciones: no está en la lista de embalses navegables; pesca desde la orilla",nav:false},
+  {id:"salor",plano:true,nombre:"Salor",base:"e/salor/",lat:39.3568,lon:-6.2786,lugar:"Cáceres",alt:393,donde:"Cáceres",ca:["ext"],ch:"tajo",nv:"sin embarcaciones: no está en la lista de embalses navegables; pesca desde la orilla",nav:false},
+  {id:"gabriel-y-galan",plano:true,nombre:"Gabriel y Galán",base:"e/gabriel-y-galan/",lat:40.3109,lon:-6.1420,lugar:"Guijo de Granadilla (Cáceres, España)",alt:386,donde:"Cáceres",ca:["ext"],ch:"tajo",nv:"remo, vela y motor, en todo el embalse"}];
 // Cuencas hidrográficas: la navegación la ordena cada confederación, así que va siempre a la vista junto al embalse
 window.CUENCAS={tajo:{n:"Tajo",c:"#b26a00"},guadiana:{n:"Guadiana",c:"#2e7d32"},guadalquivir:{n:"Guadalquivir",c:"#6a3fa0"},jucar:{n:"Júcar",c:"#1565c0"},ebro:{n:"Ebro",c:"#00796b"},duero:{n:"Duero",c:"#5d4037"},segura:{n:"Segura",c:"#ef6c00"}};
 window.cuencaHtml=(e,corto)=>{ const c=CUENCAS[e.ch]; if(!c) return ""; return '<span class="cuenca'+(e.nav===false?" no":"")+'"><i style="background:'+c.c+'"></i><b>Cuenca del '+c.n+'</b>'+(e.nv&&!corto?' · <span>'+e.nv+'</span>':"")+'</span>'; };
-window.APPV="2312g";
+window.APPV="2312h";
 (()=>{ let id=null, sd=false, dl=null; try{ const q=new URLSearchParams(location.search); id=q.get("e"); sd=q.has("sd"); }catch(e){} let E0=EMBS.find(e=>e.id===id)||null;
   // para abrir un embalse tiene que estar descargado en el móvil (si el navegador deja guardar)
   if(E0&&!sd&&("caches" in window)){ try{ dl=JSON.parse(localStorage.getItem("mp_dl_"+E0.id)||"null"); }catch(e){} if(!dl||!dl.v){ window.PIDE=E0.id; E0=null; } }
@@ -577,21 +588,33 @@ const cv=$("lienzo"), ctx=cv.getContext("2d"), mapa=$("mapa");
 const TRAMOS=[[0.5,"#fff4a8","0 a 0,5 m"],[1,"#fdd22f","0,5 a 1 m"],[2,"#f79a2e","1 a 2 m"],[3,"#8fd16a","2 a 3 m"],[5,"#2fbf9f","3 a 5 m"],[8,"#1f93cf","5 a 8 m"],[99,"#2c56b0","más de 8 m"]];
 const SIN_A="#16204f", SIN_B="#2b3a86";
 let D=null, fuente=null, vista3d=null, formas=null, pend=null, zq=null, W=0, H=0, capa=null, capaCtx=null, capaImg=null, capa32=null;
-const bases={}; let uniC=null, uniX=null; let estado={pct:72.1, base:"uni", alfa:70, marcas:false, acc:false, zepa:true, rank:false, tip:{}};
+const bases={}; let uniC=null, uniX=null, visC=null;
+function hazVis(){ const V=D.vista, f=(W*H>4.5e6)?2:1, w=Math.ceil(W/f), h=Math.ceil(H/f); visC=document.createElement("canvas"); visC.width=w; visC.height=h; const x=visC.getContext("2d"), im=x.createImageData(w,h), p=new Uint32Array(im.data.buffer), R=Math.max(1,Math.round(0.5*D.zEsc)), zv=Math.round((V.z+0.3-D.zBase)*D.zEsc)+R;
+  for(let y=0,i=0;y<h;y++){ const o=Math.min(H-1,y*f)*W; for(let xx=0;xx<w;xx++,i++){ const v=zq[o+Math.min(W-1,xx*f)]; let a=0; if(v===0) a=255; else if(v<4095){ const t=(zv-v)/R; a=t>=1?255:t<=0?0:(t*255)|0; } p[i]=(a<<24)>>>0; } }
+  x.putImageData(im,0,0); return visC; } let estado={pct:72.1, base:"uni", alfa:70, marcas:false, acc:false, zepa:true, rank:false, tip:{}};
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let etiq=[]; const mapaEt=new Map(); let curvasImg=null, caucesImg=null, vegImg=null, simil=null, aguaC=null, aguaX=null, aguaI=null, agua32=null;
-function pintarAgua3(){ if(!aguaC){ aguaC=document.createElement("canvas"); aguaC.width=W; aguaC.height=H; aguaX=aguaC.getContext("2d"); aguaI=aguaX.createImageData(W,H); agua32=new Uint32Array(aguaI.data.buffer); }
+// --- El agua se pinta a demanda: pintarCapa() solo apunta que el nivel ha cambiado y es dibujar() quien pide el lienzo que necesite (capaUso, aguaUso).
+// Mientras se arrastra el cursor del nivel se pinta a menos resolución (un punto de cada rapS) y al soltar, en fino: así el cursor va suelto también en los embalses grandes.
+let rapS=0, tFino=0, capaV=true, aguaV=true, capaR=null, aguaR=null, tPint=0;
+function lienzoR(o,s){ const w=Math.ceil(W/s), h=Math.ceil(H/s); if(!o||o.w!==w||o.h!==h){ const c=document.createElement("canvas"); c.width=w; c.height=h; const x=c.getContext("2d"), im=x.createImageData(w,h); o={c,x,im,p:new Uint32Array(im.data.buffer),w,h,v:true}; } return o; }
+function pintaAguaEn(p,s,w,h,conEtq){
   const cota=cotaDePct(estado.pct), lim=Math.round((cota-D.zBase)*D.zEsc), lut=new Uint32Array(4096), PF=D.pf||1, BN=D.banda||1, P=[[0,150,226,236],[1.5*PF,86,190,226],[4*PF,38,140,208],[8*PF,20,92,170],[16*PF,10,48,112]];
   for(let zi=1;zi<4095;zi++){ if(zi>=lim) continue; const d=(lim-zi)/D.zEsc; let a=P[0],b=P[P.length-1]; for(let q=1;q<P.length;q++){ if(d<P[q][0]){ a=P[q-1]; b=P[q]; break; } a=P[q]; } const t=b===a?0:Math.min(1,(d-a[0])/(b[0]-a[0])), band=(Math.floor(d/BN)%2?0.94:1), r=(a[1]+(b[1]-a[1])*t)*band, g=(a[2]+(b[2]-a[2])*t)*band, bl=(a[3]+(b[3]-a[3])*t)*band; lut[zi]=((d<0.4?150:232)<<24|bl<<16|g<<8|r)>>>0; }
-  const hondo=(240<<24|104<<16|42<<8|8)>>>0, hondo2=(240<<24|150<<16|84<<8|44)>>>0, hay=cota>D.zPozo; for(let y=0,i=0;y<H;y++) for(let x=0;x<W;x++,i++){ const v=zq[i]; agua32[i]= v===0?(hay?(((x+y)&7)<2?hondo2:hondo):0):(fuente[i]===2&&((x+y)&7)===0&&lut[v]?((lut[v]&0xff000000)|0x00d8c8b0)>>>0:lut[v]); }
-  const L1=(215<<24|236<<16|214<<8|178)>>>0, L5=(245<<24|255<<16|250<<8|236)>>>0; for(let y=0;y<H-1;y++){ for(let x=0,i=y*W;x<W-1;x++,i++){ const v=zq[i]; if(v===0||v===4095||v>=lim) continue; const a=((lim-v)/D.zEsc/BN)|0; let b=-1;
+  const hondo=(240<<24|104<<16|42<<8|8)>>>0, hondo2=(240<<24|150<<16|84<<8|44)>>>0, hay=cota>D.zPozo, sW=s*W;
+  for(let y=0,i=0;y<h;y++){ for(let x=0,j=y*sW;x<w;x++,i++,j+=s){ const v=zq[j]; p[i]= v===0?(hay?(((x+y)&7)<2?hondo2:hondo):0):(fuente[j]===2&&((x+y)&7)===0&&lut[v]?((lut[v]&0xff000000)|0x00d8c8b0)>>>0:lut[v]); } }
+  const L1=(215<<24|236<<16|214<<8|178)>>>0, L5=(245<<24|255<<16|250<<8|236)>>>0; for(let y=0;y<h-1;y++){ for(let x=0,i=y*w,j=y*sW;x<w-1;x++,i++,j+=s){ const v=zq[j]; if(v===0||v===4095||v>=lim) continue; const a=((lim-v)/D.zEsc/BN)|0; let b=-1;
       // en las caídas fuertes solo se dibujan las curvas maestras (una de cada cinco): si no, las curvas se pisan unas a otras y no se lee nada
-      for(let n=0;n<2&&b<0;n++){ const s=n?W:1, r=zq[i+s]; if(r===0||r===4095||r>=lim) continue; const q=((lim-r)/D.zEsc/BN)|0; if(q===a) continue; const lo=Math.min(a,q), hi=Math.max(a,q); let fuerte=hi-lo>1;
-        if(!fuerte){ for(let t=2;t<=3&&!fuerte;t++){ if(n?y+t>=H:x+t>=W) break; const r2=zq[i+t*s]; if(r2===0||r2===4095||r2>=lim) break; if(Math.abs((((lim-r2)/D.zEsc/BN)|0)-a)>1) fuerte=true; } }
+      for(let n=0;n<2&&b<0;n++){ const st=n?sW:s, r=zq[j+st]; if(r===0||r===4095||r>=lim) continue; const q=((lim-r)/D.zEsc/BN)|0; if(q===a) continue; const lo=Math.min(a,q), hi=Math.max(a,q); let fuerte=hi-lo>1;
+        if(!fuerte){ for(let t=2;t<=3&&!fuerte;t++){ if(n?(y+t)*s>=H:(x+t)*s>=W) break; const r2=zq[j+t*st]; if(r2===0||r2===4095||r2>=lim) break; if(Math.abs((((lim-r2)/D.zEsc/BN)|0)-a)>1) fuerte=true; } }
         if(!fuerte) b=hi; else { const m=Math.floor(hi/5)*5; if(m>lo) b=m; } }
-      if(b>0){ agua32[i]=(b%5===0)?L5:L1; if(b<60){ const kk=((y>>6)*64+(x>>6))*64+b, dx=(x&63)-32, dy=(y&63)-32, q=dx*dx+dy*dy, o=mapaEt.get(kk); if(!o||q<o.q) mapaEt.set(kk,{x:x+.5,y:y+.5,b,q}); } } } }
-  etiq=[...mapaEt.values()]; mapaEt.clear();
-  aguaX.putImageData(aguaI,0,0); }
+      if(b>0){ const L=(b%5===0)?L5:L1; if(s===1) p[i]=L; else { const c=p[i], f=1/s, g=1-f; p[i]=(((c>>>24)*g+(L>>>24)*f)<<24|((c>>16&255)*g+(L>>16&255)*f)<<16|((c>>8&255)*g+(L>>8&255)*f)<<8|((c&255)*g+(L&255)*f))>>>0; }   /* a menos resolución la curva saldría s veces más gorda: se mezcla para que el conjunto se vea igual */ if(conEtq&&b<60){ const kk=((y>>6)*64+(x>>6))*64+b, dx=(x&63)-32, dy=(y&63)-32, q=dx*dx+dy*dy, o=mapaEt.get(kk); if(!o||q<o.q) mapaEt.set(kk,{x:x+.5,y:y+.5,b,q}); } } } }
+  if(conEtq){ etiq=[...mapaEt.values()]; mapaEt.clear(); } }
+function pintarAgua3(){ if(!aguaC){ aguaC=document.createElement("canvas"); aguaC.width=W; aguaC.height=H; aguaX=aguaC.getContext("2d"); aguaI=aguaX.createImageData(W,H); agua32=new Uint32Array(aguaI.data.buffer); }
+  const t0=performance.now(); aguaV=false; pintaAguaEn(agua32,1,W,H,true); aguaX.putImageData(aguaI,0,0); tPint+=performance.now()-t0; }
+// lienzo del agua azul para el nivel actual (el rápido mientras se arrastra el cursor)
+function aguaUso(){ if(rapS&&aguaR){ if(aguaR.v){ const t0=performance.now(); aguaR.v=false; pintaAguaEn(aguaR.p,rapS,aguaR.w,aguaR.h,false); aguaR.x.putImageData(aguaR.im,0,0); etiq=[]; tPint+=performance.now()-t0; } return aguaR.c; }
+  if(aguaV||!aguaC) pintarAgua3(); return aguaC; }
 function capaExtra(nombre,ok){ return conAviso("Cargando la capa…",cargaImg(nombre)).then(ok).catch(()=>{ const av=$("cargando"); av.textContent="No se ha podido cargar esa capa."; av.hidden=false; }); }
 let zepaImg=null, zepaA=null, zepaW=0, zepaH=0;
 function cargaZepa(){ if(zepaImg) return Promise.resolve(); return cargaImg("zepa.png").then(im=>{ const c=document.createElement("canvas"); c.width=im.width; c.height=im.height; const x=c.getContext("2d",{willReadFrequently:true}); x.drawImage(im,0,0); const px=x.getImageData(0,0,im.width,im.height).data; zepaW=im.width; zepaH=im.height; c.width=c.height=0; zepaA=new Uint8Array(zepaW*zepaH); for(let i=0;i<zepaA.length;i++){ const j=i*4; zepaA[i]=!px[j+3]?0:(px[j]>180&&px[j+1]<80?1:px[j]>200?3:2); } zepaImg=im; }); }
@@ -653,7 +676,7 @@ function ponAgua(c){ // c: cambios en {epoca, temp, sube}
   Object.assign(estado,c); estado.temp=Math.min(30,Math.max(4,+estado.temp||9)); $("rTemp").value=estado.temp; if(c.temp===undefined||c.desde!=="n") $("nTemp").value=estado.temp;
   $("bEpoca").setAttribute("aria-pressed",!!estado.epoca); if(c.est===undefined&&typeof c.sube==="boolean"&&!c.epocaIni) estado.est=c.sube?"primavera":"otono"; if(!EST[estado.est]) estado.est=estDeMes(new Date().getMonth()); estado.sube=estado.est==="primavera"||estado.est==="verano"; document.querySelectorAll("#ests .btn").forEach(x=>x.setAttribute("aria-pressed",x.dataset.est===estado.est)); ponCapEst();
   const f=FASES[faseAct()]; { const k=faseAct(), alt={invierno:"Invernada",verano:"Patrón de verano",otono:"Patrón de otoño"}[k]||f.n; var tit=(k===estado.est)?EST[estado.est]:EST[estado.est]+" · "+alt; } $("oEpoca").innerHTML="<b>"+tit+".</b> "+f.txt+" "+matizEst()+(estado.epoca?" Lo que encaja queda claro y el resto oscurecido.":"");
-  guardar(); reRank(); if(pin&&pin.mio&&!fichaFija&&D) fichaMio(pin.mio); if(!estado.epoca){ pedir(); return; } cargaPend().then(()=>{ pintarEpoca(); pedir(); }).catch(()=>{ $("cargando").textContent="No se ha podido cargar esa capa."; $("cargando").hidden=false; }); }
+  guardar(); reRank(); if(pin&&pin.mio&&!fichaFija&&D) fichaMio(pin.mio); if(!estado.epoca){ if(velo){ velo.width=velo.height=0; velo=null; veloCtx=veloImg=velo32=null; } pedir(); return; } cargaPend().then(()=>{ pintarEpoca(); pedir(); }).catch(()=>{ $("cargando").textContent="No se ha podido cargar esa capa."; $("cargando").hidden=false; }); }
 const FORMAS=[["#d61e5a","Caída fuerte (más del 6 %)"],["#f58230","Caída (3 a 6 %)"],["#ffffff","Loma o punta"],["#12348c","Vaguada o cauce"]];
 let vista={k:1,tx:0,ty:0}, pin=null, pendiente=false; const cajas=[];
 
@@ -665,15 +688,23 @@ const pctDeCota=z=>interp(z,D.curve.z,D.curve.V)/D.cap*100;
 
 // Mete en un solo trazo todas las líneas de un tipo que caen en pantalla; devuelve cuántas
 function trazaCajas(ctx,L,tipo,tx,ty,k,w,h){ const vx0=-tx/k, vy0=-ty/k, vx1=(w-tx)/k, vy1=(h-ty)/k; let n=0; ctx.beginPath(); for(const q of L){ if((tipo&&q.t!==tipo)||q.x1<vx0||q.y1<vy0||q.x0>vx1||q.y0>vy1) continue; const Q=q.p; ctx.moveTo(tx+Q[0]*k,ty+Q[1]*k); for(let i=2;i<Q.length;i+=2) ctx.lineTo(tx+Q[i]*k,ty+Q[i+1]*k); n++; } return n; }
-function pintarCapa(){
+function pintaCapaEn(p,s,w,h){
   const cota=cotaDePct(estado.pct), lut=new Uint32Array(4096), lim=Math.round((cota-D.zBase)*D.zEsc);
   for(let zi=1;zi<4095;zi++){ if(zi>=lim){lut[zi]=0;continue;} const d=(lim-zi)/D.zEsc; let c=TRAMOS[TRAMOS.length-1][1]; for(const t of TRAMOS){if(d<t[0]){c=t[1];break;}} lut[zi]=hex32(c,255); }
-  const a=hex32(SIN_A,255), b=hex32(SIN_B,255), hayAgua=cota>D.zPozo;
-  for(let y=0,i=0;y<H;y++){ for(let x=0;x<W;x++,i++){ const v=zq[i]; capa32[i]= v===0 ? (hayAgua?(((x+y)&7)<2?b:a):0) : lut[v]; } }
-  capaCtx.putImageData(capaImg,0,0);
-  if(estado.agua3!==false) pintarAgua3();
+  const a=hex32(SIN_A,255), b=hex32(SIN_B,255), hayAgua=cota>D.zPozo, sW=s*W;
+  for(let y=0,i=0;y<h;y++){ for(let x=0,j=y*sW;x<w;x++,i++,j+=s){ const v=zq[j]; p[i]= v===0 ? (hayAgua?(((x+y)&7)<2?b:a):0) : lut[v]; } } }
+// lienzo de los colores de profundidad para el nivel actual (hace también de máscara de «lo que queda bajo el agua»)
+function capaUso(){ const t0=performance.now();
+  if(rapS&&capaR){ if(capaR.v){ capaR.v=false; pintaCapaEn(capaR.p,rapS,capaR.w,capaR.h); capaR.x.putImageData(capaR.im,0,0); tPint+=performance.now()-t0; } return capaR.c; }
+  if(!capa){ capa=document.createElement("canvas"); capa.width=W; capa.height=H; capaCtx=capa.getContext("2d"); capaImg=capaCtx.createImageData(W,H); capa32=new Uint32Array(capaImg.data.buffer); capaV=true; }
+  if(capaV){ capaV=false; pintaCapaEn(capa32,1,W,H); capaCtx.putImageData(capaImg,0,0); tPint+=performance.now()-t0; } return capa; }
+// rap: el cursor se está arrastrando; se pinta a menos resolución y, en cuanto para, en fino
+function pintarCapa(rap){
+  const cota=cotaDePct(estado.pct), S=Math.max(1,Math.ceil(Math.sqrt(W*H/1.1e6))); clearTimeout(tFino); capaV=aguaV=true;
+  if(rap&&S>1){ rapS=S; capaR=lienzoR(capaR,S); aguaR=lienzoR(aguaR,S); capaR.v=aguaR.v=true; tFino=setTimeout(afina,450);   /* al soltar el cursor se afina al momento (evento change); esto es por si el dedo se queda quieto sin soltar */ } else rapS=0;
   $("oHm").textContent=fmt(estado.pct*D.cap/100,1); $("oCota").textContent=fmt(cota+D.off,1);
 }
+function afina(){ clearTimeout(tFino); if(!rapS||!D) return; rapS=0; pintarEpoca(); pedir(); }
 
 function dibujar(){
   pendiente=false; if(!D) return;
@@ -681,7 +712,7 @@ function dibujar(){
   const T0=performance.now(); clearTimeout(tRe); if(cv.style.transform) cv.style.transform=""; pintada={k:vista.k,tx:vista.tx,ty:vista.ty}; tUlt=T0;
   const dpr=DPR, w=cv.width, h=cv.height, {k,tx,ty}=vista;
   ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle="#dfe6e2"; ctx.fillRect(0,0,w,h);
-  const UNI=estado.base==="uni", B=UNI?"f2021":estado.base;
+  const VIS=estado.base==="vista"&&!!D.vista, UNI=estado.base==="uni"||VIS, B=VIS?D.vista.b:(UNI?"f2021":estado.base); tPint=0; const AGUA=estado.agua3!==false?aguaUso():null;
   const img=bases[B]&&bases[B].ok?bases[B].img:(bases.relieve&&bases.relieve.ok?bases.relieve.img:null);
   ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
   if(img) ctx.drawImage(img,tx,ty,W*k,H*k);
@@ -692,17 +723,17 @@ function dibujar(){
     const X=D.tiles[B+"x"]; if(X&&D.cell/k<(D.xk||0.62)){ const xc=X.T/D.cell, a0=Math.max(0,Math.floor(-tx/k/xc)), a1=Math.floor((w-tx)/k/xc), b0=Math.max(0,Math.floor(-ty/k/xc)), b1=Math.floor((h-ty)/k/xc);
       for(let r=b0;r<=b1;r++) for(let c=a0;c<=a1;c++){ const key=c+"_"+r; if(!X.set.has(key)) continue; const t=tesela(B+"x",key); if(t.ok) ctx.drawImage(t.img,tx+c*xc*k,ty+r*xc*k,xc*k+1,xc*k+1); } } }
   // Fondo completo: bajo el agua se ve el relieve del fondo en vez de la foto del agua
-  if(UNI&&bases.relieve&&bases.relieve.ok&&bases.f2021&&bases.f2021.ok){ if(!uniC){ uniC=document.createElement("canvas"); uniX=uniC.getContext("2d"); } if(uniC.width!==w||uniC.height!==h){ uniC.width=w; uniC.height=h; }
+  if(UNI&&bases.relieve&&bases.relieve.ok&&bases[B]&&bases[B].ok){ if(!uniC){ uniC=document.createElement("canvas"); uniX=uniC.getContext("2d"); } if(uniC.width!==w||uniC.height!==h){ uniC.width=w; uniC.height=h; }
     uniX.globalCompositeOperation="source-over"; uniX.clearRect(0,0,w,h); uniX.imageSmoothingEnabled=true; uniX.drawImage(bases.relieve.img,tx,ty,W*k,H*k);
     for(const nb of ["relieve","relievex"]){ const R=D.tiles&&D.tiles[nb]; if(!R||!(D.cell/k<(nb==="relieve"?(R.u||2.2):(D.xk||0.62)))) continue; const tc=R.T/D.cell, c0=Math.max(0,Math.floor(-tx/k/tc)), c1=Math.floor((w-tx)/k/tc), r0=Math.max(0,Math.floor(-ty/k/tc)), r1=Math.floor((h-ty)/k/tc); for(let r=r0;r<=r1;r++) for(let c=c0;c<=c1;c++){ const key=c+"_"+r; if(!R.set.has(key)) continue; const t=tesela(nb,key); if(t.ok) uniX.drawImage(t.img,tx+c*tc*k,ty+r*tc*k,tc*k+1,tc*k+1); } }
-    uniX.globalCompositeOperation="destination-in"; uniX.drawImage(capa,tx,ty,W*k,H*k); ctx.drawImage(uniC,0,0); }
+    uniX.globalCompositeOperation="destination-in"; uniX.drawImage(VIS?(visC||hazVis()):capaUso(),tx,ty,W*k,H*k); ctx.drawImage(uniC,0,0); }
   // muy cerca y sobre foto, el color se aclara a la mitad para que se vea el detalle
   const SS=estado.sol&&sol&&sol.c, TT=SS||(estado.temp2&&tmp&&tmp.c), OV=SS?sol:tmp;
   if(TT){ ctx.globalCompositeOperation="saturation"; ctx.fillStyle="#808080"; ctx.fillRect(0,0,w,h); ctx.globalCompositeOperation="source-over"; ctx.fillStyle="rgba(8,16,28,.5)"; ctx.fillRect(0,0,w,h);
     if(!uniC){ uniC=document.createElement("canvas"); uniX=uniC.getContext("2d"); } if(uniC.width!==w||uniC.height!==h){ uniC.width=w; uniC.height=h; }
     uniX.globalCompositeOperation="source-over"; uniX.clearRect(0,0,w,h); uniX.imageSmoothingEnabled=true; uniX.imageSmoothingQuality="high"; const ek=OV.px/D.cell*k; uniX.drawImage(OV.c,tx,ty,OV.w*ek,OV.h*ek);
-    uniX.globalCompositeOperation="destination-in"; uniX.drawImage(capa,tx,ty,W*k,H*k); ctx.globalAlpha=.94; ctx.drawImage(uniC,0,0); ctx.globalAlpha=1; }
-  if(!TT){ const AZ=estado.agua3!==false&&aguaC; ctx.globalAlpha=Math.min(1,estado.alfa/100*(AZ?1.25:1))*((T&&D.cell/k<1.2)?0.5:1)*((B==="mapa"||B==="f1956")&&!UNI?0.5:1); ctx.drawImage(AZ?aguaC:capa,tx,ty,W*k,H*k); ctx.globalAlpha=1; }
+    uniX.globalCompositeOperation="destination-in"; uniX.drawImage(capaUso(),tx,ty,W*k,H*k); ctx.globalAlpha=.94; ctx.drawImage(uniC,0,0); ctx.globalAlpha=1; }
+  if(!TT){ const AZ=AGUA; ctx.globalAlpha=Math.min(1,estado.alfa/100*(AZ?1.25:1))*(VIS?((T&&D.cell/k<1.2)?0.5:0.55):((T&&D.cell/k<1.2)?0.5:1))*((B==="mapa"||B==="f1956")&&!UNI?0.5:1); ctx.drawImage(AZ?AGUA:capaUso(),tx,ty,W*k,H*k); ctx.globalAlpha=1; }
   if(estado.formas&&formas&&!TT) ctx.drawImage(formas,tx,ty,W*k,H*k);
   if(profR&&!TT){ pintaProf(); ctx.imageSmoothingEnabled=k<1; ctx.drawImage(profC,tx,ty,W*k,H*k); if(k<2.2*dpr){ const o=Math.max(1,1.6*dpr-k*0.5); ctx.globalAlpha=.55; for(const [ox,oy] of [[o,0],[-o,0],[0,o],[0,-o]]) ctx.drawImage(profC,tx+ox,ty+oy,W*k,H*k); ctx.globalAlpha=1; } ctx.imageSmoothingEnabled=true; }
   if(estado.viento&&!TT){ pintaViento(); if(vnt&&vnt.c){ const g=vnt.g; ctx.globalAlpha=.85; ctx.imageSmoothingEnabled=false; ctx.drawImage(vnt.c,tx,ty,vnt.w*g*k,vnt.h*g*k); ctx.imageSmoothingEnabled=true; ctx.globalAlpha=1; } }
@@ -713,7 +744,7 @@ function dibujar(){
     else { const tc=C.T/D.cell, c0=Math.max(0,Math.floor(-tx/k/tc)), c1=Math.floor((w-tx)/k/tc), r0=Math.max(0,Math.floor(-ty/k/tc)), r1=Math.floor((h-ty)/k/tc); let falta=false;
       for(let r=r0;r<=r1;r++) for(let c=c0;c<=c1;c++){ const key=c+"_"+r; if(!C.set.has(key)) continue; const t=tesela("curvas",key,".png"); if(t.ok) ctx.drawImage(t.img,tx+c*tc*k,ty+r*tc*k,tc*k,tc*k); else falta=true; }
       if(falta){ ctx.globalAlpha=.6; ctx.drawImage(curvasImg,tx,ty,W*k,H*k); ctx.globalAlpha=1; } } }
-  if(estado.epoca&&velo) ctx.drawImage(velo,tx,ty,W*k,H*k);
+  if(estado.epoca&&velo&&!rapS) ctx.drawImage(velo,tx,ty,W*k,H*k);
   const cota=cotaDePct(estado.pct), f=dpr;
   ctx.font=`600 ${12*f}px -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif`; ctx.textBaseline="middle"; ctx.lineJoin="round";
   cajas.length=0;
@@ -779,9 +810,9 @@ function dibujar(){
   ctx.lineWidth=5*f;ctx.strokeStyle="rgba(255,255,255,.9)";ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx+L,by);ctx.stroke();
   ctx.lineWidth=2*f;ctx.strokeStyle="#10212b";ctx.beginPath();ctx.moveTo(bx,by-4*f);ctx.lineTo(bx,by);ctx.lineTo(bx+L,by);ctx.lineTo(bx+L,by-4*f);ctx.stroke();
   const tt=(m>=1000?fmt(m/1000,0)+" km":m+" m")+" · N ↑"; ctx.textAlign="right"; ctx.lineWidth=3.5*f;ctx.strokeStyle="rgba(255,255,255,.92)";ctx.strokeText(tt,bx+L,by-12*f);ctx.fillStyle="#10212b";ctx.fillText(tt,bx+L,by-12*f); ctx.textAlign="left";
-  { const T1=performance.now(); requestAnimationFrame(()=>{ coste=coste*0.6+0.4*((T1-T0)+Math.max(0,performance.now()-T1-20)); }); }
+  { const T1=performance.now(); requestAnimationFrame(()=>{ coste=coste*0.6+0.4*(Math.max(0,T1-T0-tPint)+Math.max(0,performance.now()-T1-20)); }); }
 }
-const VER="2312g"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
+const VER="2312h"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
 // embalses "planos": los archivos pequeños (sol, temperatura, curvas) van empaquetados en paq*.bin
 let paq=null; const paqListo=(async()=>{ if(!(window.EMBA&&EMBA.plano)) return; try{ const ix=await (await fetch(BASE+"paq.json?v="+VER)).json(), bufs=await Promise.all(ix.partes.map(async n=>new Uint8Array(await (await fetch(BASE+n+"?v="+VER)).arrayBuffer()))), m={}; for(const k in ix.a){ const q=ix.a[k]; m[k]=URL.createObjectURL(new Blob([bufs[q[0]].subarray(q[1],q[1]+q[2])],{type:/\.json$/.test(k)?"application/json":/\.png$/.test(k)?"image/png":"image/jpeg"})); } paq=m; }catch(e){ paq={}; } try{ pedir(); }catch(e){} })();
 const RU=p=>(paq&&paq[p])||BASE+p+"?v="+VER;
@@ -1118,9 +1149,10 @@ let tPanel=0; cv.addEventListener("wheel",e=>{ e.preventDefault(); const dpr=DPR
 $("zMas").onclick=()=>{ if(vista3d) vista3d.orb(0,0,1/1.5); else zoomEn(cv.width/2,cv.height/2,1.5); }; $("zMenos").onclick=()=>{ if(vista3d) vista3d.orb(0,0,1.5); else zoomEn(cv.width/2,cv.height/2,1/1.5); }; $("zTodo").onclick=()=>{ if(vista3d) vista3d.todo3(); else { verTodo();pedir(); } };
 $("nav3d").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b||!vista3d) return; const a=b.dataset.a; if(a==="gi") vista3d.orb(0.35,0); else if(a==="gd") vista3d.orb(-0.35,0); else if(a==="su") vista3d.orb(0,-0.15); else if(a==="ba") vista3d.orb(0,0.15); else if(a==="ce") vista3d.cenital(); else if(a==="n") vista3d.mover(0,-1); else if(a==="s") vista3d.mover(0,1); else if(a==="o") vista3d.mover(-1,0); else if(a==="e") vista3d.mover(1,0); });
 
-function ponPct(p,origen){ p=Math.min(100,Math.max(7,+p||0)); estado.pct=Math.round(p*10)/10; if(origen!=="r") $("rPct").value=estado.pct; if(origen!=="n") $("nPct").value=estado.pct; if(origen!=="m") $("rMini").value=estado.pct; $("oMini").textContent=fmt(estado.pct,1)+" %"; if(D){ const bj=Math.max(0,D.zFull-cotaDePct(estado.pct)); $("oBajo").textContent=(bj<0.05?"Lleno":fmt(bj,1)+" m bajo lleno")+" · "+fmt(estado.pct*D.cap/100,0)+" hm³"; $("oMini").textContent=fmt(estado.pct,1)+" % · "+(bj<0.05?"lleno":"−"+fmt(bj,1)+" m"); } { const q=((estado.pct-7)/93*100).toFixed(1)+"%"; $("rPct").style.setProperty("--p",q); $("rMini").style.setProperty("--p",q); } if(D){ const haz=()=>{ pintarCapa(); pintarEpoca(); reFicha(); pintarLista(); reRank(); pedir(); }; if(origen==="r"||origen==="m"){ if(!pctT){ pctT=true; requestAnimationFrame(()=>{ pctT=false; haz(); }); } } else haz(); } guardar(); }
+function ponPil(){ try{ const t=$("pilT"); if(t&&D) t.textContent=fmt(estado.pct,1)+" %"+(gps?(enMapa(gps)?" · GPS ±"+fmt(gps.acc,0)+" m":" · fuera del mapa"):""); }catch(e){} }
+function ponPct(p,origen){ p=Math.min(100,Math.max(7,+p||0)); estado.pct=Math.round(p*10)/10; if(origen!=="r") $("rPct").value=estado.pct; if(origen!=="n") $("nPct").value=estado.pct; if(origen!=="m") $("rMini").value=estado.pct; $("oMini").textContent=fmt(estado.pct,1)+" %"; ponPil(); if(D){ const bj=Math.max(0,D.zFull-cotaDePct(estado.pct)); $("oBajo").textContent=(bj<0.05?"Lleno":fmt(bj,1)+" m bajo lleno")+" · "+fmt(estado.pct*D.cap/100,0)+" hm³"; $("oMini").textContent=fmt(estado.pct,1)+" % · "+(bj<0.05?"lleno":"−"+fmt(bj,1)+" m"); } { const q=((estado.pct-7)/93*100).toFixed(1)+"%"; $("rPct").style.setProperty("--p",q); $("rMini").style.setProperty("--p",q); } if(D){ const rap=origen==="r"||origen==="m", haz=()=>{ pintarCapa(rap); if(!rapS) pintarEpoca(); reFicha(); pintarLista(); reRank(); pedir(); }; if(origen==="r"||origen==="m"){ if(!pctT){ pctT=true; requestAnimationFrame(()=>{ pctT=false; haz(); }); } } else haz(); } guardar(); }
 let pctT=false;
-$("rPct").addEventListener("input",e=>ponPct(e.target.value,"r")); $("nPct").addEventListener("change",e=>{ if(+e.target.value===estado.pct) return; ponPct(e.target.value,"x"); });
+$("rPct").addEventListener("input",e=>ponPct(e.target.value,"r")); $("rPct").addEventListener("change",()=>afina()); $("rMini").addEventListener("change",()=>afina()); $("nPct").addEventListener("change",e=>{ if(+e.target.value===estado.pct) return; ponPct(e.target.value,"x"); });
 $("bLleno").onclick=()=>ponPct(100); $("bHoy").onclick=()=>ponPct(D?D.hoy.pct:72.1); $("bHoyMini").onclick=e=>{ e.preventDefault(); ponPct(D?D.hoy.pct:72.1); };
 $("rAlfa").addEventListener("input",e=>{estado.alfa=+e.target.value;pedir();guardar();});
 
@@ -1135,7 +1167,7 @@ function baseVuelo(b){ if(D.tiles&&D.tiles[b]) return; D.tiles=D.tiles||{}; cons
   const kx=[]; for(const k of ks){ const q=k.split("_"), c=q[0]*2, r=q[1]*2; kx.push(c+"_"+r,(c+1)+"_"+r,c+"_"+(r+1),(c+1)+"_"+(r+1)); }
   D.tiles[b]={T,tiles:ks,set:new Set(ks),wms:["wms/pnoa-historico",capa,500]}; D.tiles[b+"x"]={T:T/2,tiles:kx,set:new Set(kx),wms:["wms/pnoa-historico",capa,1000]}; }
 function urlVuelo(b){ const w=Math.min(1650,Math.round(W/2)), h=Math.round(w*H/W), x0=D.e0, y1=D.n1; return "https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS="+b.slice(2)+"&STYLES=&CRS=EPSG:25830&FORMAT=image/jpeg&BBOX="+x0+","+(y1-H*D.cell)+","+(x0+W*D.cell)+","+y1+"&WIDTH="+w+"&HEIGHT="+h; }
-function ponBase(b0){ estado.base=b0; document.querySelectorAll("#bases .btn").forEach(x=>x.setAttribute("aria-pressed",x.dataset.base===b0)); { const sv=$("selVuelo"), v=/^v:/.test(b0||""); if(sv){ sv.value=v?b0:""; sv.dataset.on=v?"1":""; } } guardar(); const b=b0==="uni"?"f2021":b0, esV=/^v:/.test(b); if(esV) baseVuelo(b);
+function ponBase(b0){ estado.base=b0; document.querySelectorAll("#bases .btn").forEach(x=>x.setAttribute("aria-pressed",x.dataset.base===b0)); { const sv=$("selVuelo"), v=!!sv&&!!b0&&[...sv.options].some(o=>o.value===b0); if(sv){ sv.value=v?b0:""; sv.dataset.on=v?"1":""; } } guardar(); const b=b0==="uni"?"f2021":(b0==="vista"&&D&&D.vista?D.vista.b:b0), esV=/^v:/.test(b); { const n=$("visNota"); if(n){ n.hidden=!(b0==="vista"&&D&&D.vista&&D.vista.nota); if(!n.hidden) n.textContent=D.vista.nota; } } if(esV) baseVuelo(b);
   if(MOVIL) for(const k of Object.keys(bases)) if(k!==b&&k!=="relieve") delete bases[k];
   if(bases[b]){ pedir(); return; } bases[b]={ok:false};
   conAviso("Cargando el fondo…",cargaImg(esV?urlVuelo(b):b+".jpg")).then(im=>{ if(bases[b]) bases[b]={ok:true,img:im}; pedir(); }).catch(()=>{ delete bases[b]; const av=$("cargando"); av.textContent="No se ha podido cargar ese fondo. Prueba otra vez."; av.hidden=false; }); }
@@ -1165,7 +1197,7 @@ function abrir3D(){
     ctl.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.ROTATE}; ctl.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_ROTATE}; ctl.update();
     esc.add(new THREE.AmbientLight(0xffffff,0.78)); const sol=new THREE.DirectionalLight(0xffffff,0.55); sol.position.set(-3000,5000,-3000); esc.add(sol);
     const geo=new THREE.PlaneGeometry(AN,AL,S.w-1,S.h-1); geo.rotateX(-Math.PI/2); const pos=geo.attributes.position; for(let i=0;i<S.z.length;i++) pos.setY(i,S.z[i]-ZR); geo.computeVertexNormals();
-    const lz=document.createElement("canvas"); { const f3=Math.min(MOVIL?1:2,4096/Math.max(W,H)); lz.width=Math.round(W*f3); lz.height=Math.round(H*f3); } const lc=lz.getContext("2d");
+    const lz=document.createElement("canvas"); { const f3=Math.min(MOVIL?1:2,(MOVIL?2048:4096)/Math.max(W,H)); /*pmem*/ lz.width=Math.round(W*f3); lz.height=Math.round(H*f3); } const lc=lz.getContext("2d");
     let t3=null; const tex=new THREE.CanvasTexture(lz); tex.minFilter=THREE.LinearFilter; tex.generateMipmaps=false; tex.anisotropy=Math.min(4,r.capabilities.getMaxAnisotropy());
     const suelo=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({map:tex})); esc.add(suelo);
     const ag=new THREE.PlaneGeometry(AN,AL); ag.rotateX(-Math.PI/2); const agua=new THREE.Mesh(ag,new THREE.MeshBasicMaterial({color:0x2f78b8,transparent:true,opacity:0.38,depthWrite:false})); esc.add(agua);
@@ -1183,7 +1215,7 @@ function abrir3D(){
     function pinta(){ for(const o of rot){ const d=cam.position.distanceTo(o.sp.position), t=Math.min(1,Math.max(0,(d-400)/3600)), e=0.058-(0.058-0.026)*Math.sqrt(t); o.sp.scale.set(e*o.r,e,1); } r.render(esc,cam); }
     function refrescar(){ const az=estado.agua3!==false; let img=(bases[estado.base]&&bases[estado.base].ok)?bases[estado.base].img:bases.relieve.img;
       if(az){ if(bases.f2021&&bases.f2021.ok) img=bases.f2021.img; else if(!bases.f2021){ bases.f2021={ok:false}; cargaImg("f2021.jpg").then(im=>{ bases.f2021={ok:true,img:im}; if(vista3d) vista3d.refrescar(); }).catch(()=>{ delete bases.f2021; }); } }
-      lc.globalAlpha=1; lc.drawImage(img,0,0,lz.width,lz.height); if(az){ pintarAgua3(); if(!t3){ t3=document.createElement("canvas"); t3.width=lz.width; t3.height=lz.height; } const tc=t3.getContext("2d"); tc.globalCompositeOperation="source-over"; tc.clearRect(0,0,t3.width,t3.height); tc.drawImage(bases.relieve.img,0,0,t3.width,t3.height); tc.globalCompositeOperation="destination-in"; tc.drawImage(capa,0,0,t3.width,t3.height); lc.drawImage(t3,0,0); lc.globalAlpha=0.7; lc.drawImage(aguaC,0,0,lz.width,lz.height); lc.globalAlpha=1; } else { lc.globalAlpha=estado.alfa/100; lc.drawImage(capa,0,0,lz.width,lz.height); } lc.globalAlpha=1; agua.material.opacity=az?0.16:0.38; agua.material.color.setHex(az?0x7fd0ee:0x2f78b8);
+      lc.globalAlpha=1; lc.drawImage(img,0,0,lz.width,lz.height); if(az){ const AG=aguaUso(); if(!t3){ t3=document.createElement("canvas"); t3.width=lz.width; t3.height=lz.height; } const tc=t3.getContext("2d"); tc.globalCompositeOperation="source-over"; tc.clearRect(0,0,t3.width,t3.height); tc.drawImage(bases.relieve.img,0,0,t3.width,t3.height); tc.globalCompositeOperation="destination-in"; tc.drawImage(estado.base==="vista"&&D.vista?(visC||hazVis()):capaUso(),0,0,t3.width,t3.height); lc.drawImage(t3,0,0); lc.globalAlpha=0.7; lc.drawImage(AG,0,0,lz.width,lz.height); lc.globalAlpha=1; } else { lc.globalAlpha=estado.alfa/100; lc.drawImage(capaUso(),0,0,lz.width,lz.height); } lc.globalAlpha=1; agua.material.opacity=az?0.16:0.38; agua.material.color.setHex(az?0x7fd0ee:0x2f78b8);
       if(estado.cauces&&caucesImg){ lc.globalAlpha=0.55; lc.drawImage(caucesImg,0,0,lz.width,lz.height); lc.globalAlpha=1; } if(estado.veg&&vegImg) lc.drawImage(vegImg,0,0,lz.width,lz.height); if(estado.formas&&formas) lc.drawImage(formas,0,0,lz.width,lz.height); if(estado.epoca&&velo) lc.drawImage(velo,0,0,lz.width,lz.height); tex.needsUpdate=true; coloca(); pinta(); }
     ctl.addEventListener("change",pinta);
     // toque: profundidad del punto
@@ -1205,7 +1237,7 @@ function abrir3D(){
     window.addEventListener("keydown",tecla);
     const ro=new ResizeObserver(()=>{ const w=cont.clientWidth,h=cont.clientHeight; if(w<10||h<10) return; r.setSize(w,h); cam.aspect=w/h; cam.updateProjectionMatrix(); pinta(); }); ro.observe(cont);
     const alEx=e=>{ ex=+e.target.value; $("oEx").textContent="×"+ex+(ex===3?" · para pescar":ex===1?" · real":""); coloca(); pinta(); }; $("rEx").addEventListener("input",alEx);
-    vista3d={refrescar, orb, mover, todo3, cenital, centro(){ return [(ctl.target.x+AN/2)/D.cell,(ctl.target.z+AL/2)/D.cell,cam.position.distanceTo(ctl.target)]; }, cerrar(){ ro.disconnect(); $("rEx").removeEventListener("input",alEx); ctl.dispose(); r.dispose(); geo.dispose(); tex.dispose(); cont.removeChild(r.domElement); cont.hidden=true; $("exag").hidden=true; $("bAgua3").hidden=true; $("nav3d").hidden=true; window.removeEventListener("keydown",tecla); cv.style.visibility=""; vista3d=null; }};
+    vista3d={refrescar, orb, mover, todo3, cenital, centro(){ return [(ctl.target.x+AN/2)/D.cell,(ctl.target.z+AL/2)/D.cell,cam.position.distanceTo(ctl.target)]; }, cerrar(){ ro.disconnect(); $("rEx").removeEventListener("input",alEx); ctl.dispose(); r.dispose(); geo.dispose(); tex.dispose(); cont.removeChild(r.domElement); try{ r.forceContextLoss&&r.forceContextLoss(); }catch(e){} lz.width=lz.height=0; if(t3){ t3.width=t3.height=0; t3=null; } cont.hidden=true; $("exag").hidden=true; $("bAgua3").hidden=true; $("nav3d").hidden=true; window.removeEventListener("keydown",tecla); cv.style.visibility=""; vista3d=null; }};
     $("bAgua3").hidden=false; refrescar(); av.hidden=true; $("b3d").setAttribute("aria-pressed","true"); $("b3d").textContent="2D"; ponProfUI();
   }).catch(()=>{ av.textContent="No se ha podido preparar la vista 3D."; });
 }
@@ -1444,9 +1476,9 @@ function pintaProf(){ const R=profR?rocasProf():[], key=[EMB.id,estado.pct,profR
   for(let i=0;i<prof32.length;i++){ const v=zq[i]; if(v===4095){ prof32[i]=0; continue; } if(v===0){ prof32[i]=cota>D.zPozo?VELO:0; continue; } if(v>=lim){ prof32[i]=0; continue; } if(v>=v0&&v<=v1&&(!cerca||cerca[i])){ prof32[i]=cerca?ROC:SI; n++; } else prof32[i]=VELO; }
   profX.putImageData(profI,0,0); profTxt=""; const ha=n*D.cell*D.cell/10000; $("oProfS").textContent=n?`Entre ${fmt(a,1)} y ${fmt(b,1)} m con el agua al ${fmt(estado.pct,1)} %: ${ha<10?fmt(ha,1):fmt(ha,0)} ha${profR.piedra?" junto a piedra":""}`:(profR.piedra&&!R.length?"No hay piedras localizadas ni apuntadas en este embalse":"Nada a esa profundidad con este nivel"); profTxt=$("oProfS").textContent; guiaVeril(); }
 setInterval(()=>{ if(profR){ const p=$("pProf"), q=!$("tChip").hidden||!$("vChip").hidden; if(p.classList.contains("baja")!==q) p.classList.toggle("baja",q); } },700);
-function ponProfUI(){ const on=!!profR; $("bProf").setAttribute("aria-pressed",on); const p=$("pProf"); p.hidden=!on||!!vista3d; if(!on) return; p.classList.toggle("baja",!$("tChip").hidden); $("oProf").textContent=fmt(profR.m,profR.m%1?1:0)+" m"; $("bProfT").textContent="±"+fmt(profR.tol,profR.tol%1?1:0)+" m"; $("bProfR").setAttribute("aria-pressed",!!profR.piedra); $("bProfS").setAttribute("aria-pressed",!!profR.seg); }
+function ponProfUI(){ const on=!!profR; if(!on&&profC){ profC.width=profC.height=0; profC=null; profX=profI=prof32=null; profK=""; } $("bProf").setAttribute("aria-pressed",on); const p=$("pProf"); p.hidden=!on||!!vista3d; if(!on) return; p.classList.toggle("baja",!$("tChip").hidden); $("oProf").textContent=fmt(profR.m,profR.m%1?1:0)+" m"; $("bProfT").textContent="±"+fmt(profR.tol,profR.tol%1?1:0)+" m"; $("bProfR").setAttribute("aria-pressed",!!profR.piedra); $("bProfS").setAttribute("aria-pressed",!!profR.seg); }
 $("bProf").onclick=()=>{ profR=profR?null:{m:4,tol:1,piedra:false}; profK=""; if(profR&&vista3d) aviso("El resalte de profundidad se ve en el mapa 2D."); ponProfUI(); pedir(); };
-$("pProf").onclick=e=>{ const b=e.target.closest("button"); if(!b||!profR) return; const a=b.dataset.p; if(a==="x") profR=null; else if(a==="+") profR.m=Math.min(60,profR.m+(profR.m<10?0.5:1)); else if(a==="-") profR.m=Math.max(0.5,profR.m-(profR.m<=10?0.5:1)); else if(a==="t") profR.tol=profR.tol===1?2:profR.tol===2?0.5:1; else if(a==="r") profR.piedra=!profR.piedra; else if(a==="s"){ profR.seg=!profR.seg; if(profR.seg&&!gps) aviso("Enciende el GPS para que te guíe."); } ponProfUI(); pedir(); };
+$("pProf").onclick=e=>{ const b=e.target.closest("button"); if(!b||!profR) return; const a=b.dataset.p; if(a==="x"){ profR=null; if(profC){ profC.width=profC.height=0; profC=null; profX=profI=prof32=null; profK=""; } } else if(a==="+") profR.m=Math.min(60,profR.m+(profR.m<10?0.5:1)); else if(a==="-") profR.m=Math.max(0.5,profR.m-(profR.m<=10?0.5:1)); else if(a==="t") profR.tol=profR.tol===1?2:profR.tol===2?0.5:1; else if(a==="r") profR.piedra=!profR.piedra; else if(a==="s"){ profR.seg=!profR.seg; if(profR.seg&&!gps) aviso("Enciende el GPS para que te guíe."); } ponProfUI(); pedir(); };
 // ---------- zonas prohibidas: aviso al entrar con el GPS
 let zonaPrev=0;
 function avisaZona(){ if(!gps||!enMapa(gps)){ zonaPrev=0; return; } const zz=enZepa(gps.x,gps.y), ZF=D.zonas&&D.zonas.ficha, r=D.presaR==null?200:D.presaR; let z=0, t="";
@@ -1462,7 +1494,7 @@ function nivTend(){ const s=nivRef(7), a=nivRef(365); if(!s&&!a) return ""; let 
 let inu=null;
 function pintaInu(){ const s=nivRef(7); if(!s) return null; const key=EMB.id+"_"+s.f; if(inu&&inu.key===key) return inu; const c0=cotaDePct(s.p), c1=cotaDePct(s.u[1]), lo=Math.round((Math.min(c0,c1)-D.zBase)*D.zEsc), hi=Math.round((Math.max(c0,c1)-D.zBase)*D.zEsc), sube=c1>c0, c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d"), im=x.createImageData(W,H), px=new Uint32Array(im.data.buffer), COL=sube?(235<<24|90<<16|230<<8|60)>>>0:(235<<24|60<<16|170<<8|255)>>>0; let n=0;
   for(let i=0;i<px.length;i++){ const v=zq[i]; if(v!==4095&&v!==0&&v>=lo&&v<hi){ px[i]=COL; n++; } } x.putImageData(im,0,0); return inu={key,c,n,sube,dm:Math.abs(c1-c0),f:s.f}; }
-function apagaInu(){ if(!estado.inu) return; estado.inu=false; $("bInu").setAttribute("aria-pressed",false); }
+function apagaInu(){ if(!estado.inu) return; estado.inu=false; $("bInu").setAttribute("aria-pressed",false); if(inu){ if(inu.c) inu.c.width=inu.c.height=0; inu=null; } }
 $("rChip").onclick=()=>{ estado.rank=false; simil=null; ponRank(); pedir(); };
 // ---------- avisos del parte: niebla, tormenta y rachas en las próximas 24 h
 function tjAvisos(){ if(!tiempo) return ""; const H=tiempo.j.hourly, k=new Date().toLocaleString("sv-SE",{timeZone:"Europe/Madrid"}).slice(0,13).replace(" ","T")+":00", i0=H.time.indexOf(k); if(i0<0) return ""; const fin=Math.min(H.time.length,i0+24), hh=i=>+H.time[i].slice(11,13)+" h"+(H.time[i].slice(0,10)!==H.time[i0].slice(0,10)?" de mañana":""), tramo=f=>{ const L=[]; let a=-1; for(let i=i0;i<=fin;i++){ const ok=i<fin&&f(i); if(ok&&a<0) a=i; if(!ok&&a>=0){ L.push(a===i-1?"a las "+hh(a):"de "+hh(a)+" a "+hh(i-1)); a=-1; } } return L; };
@@ -1551,7 +1583,7 @@ function pintaViento(){ const a=ahoraT(); if(!a||a.dir==null) return; const key=
     let f=0; for(let s2=1;s2<=N;s2++){ const xx=Math.round(x+ux*s2), yy=Math.round(y+uy*s2); if(xx<0||yy<0||xx>=w||yy>=h||!A[yy*w+xx]) break; f=s2; } const m=f*g*D.cell;
     if(m>=500){ px[i]=(255<<24|20<<16|120<<8|245)>>>0; nb++; } else if(m>=200){ px[i]=(235<<24|60<<16|190<<8|250)>>>0; nb++; } else { px[i]=(235<<24|150<<16|160<<8|30)>>>0; na++; } }
   x2.putImageData(im,0,0); vnt={key,c,w,h,g,nb,na,a}; const ch=$("vChip"); ch.hidden=false; ch.classList.toggle("baja",false); ch.innerHTML=`Viento del ${RUMBO(a.dir)} · ${fmt(a.v,0)} km/h${a.r?", rachas "+fmt(a.r,0):""}<small>Naranja: orilla batida · Verde: al abrigo${a.v<6?" · con tan poco viento apenas se nota":""}</small>`; }
-$("bInu").onclick=()=>{ estado.inu=!estado.inu; $("bInu").setAttribute("aria-pressed",!!estado.inu); if(estado.inu){ const q=pintaInu(), F=f=>new Date(f+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"long"}); if(!q){ aviso("No tengo el nivel de hace una semana en este embalse."); apagaInu(); } else if(q.dm<0.03||!q.n){ aviso("El nivel apenas se ha movido desde el "+F(q.f)+": no hay franja nueva."); apagaInu(); } else aviso((q.sube?"En verde, lo que el agua ha cubierto":"En naranja, lo que ha quedado al aire")+" desde el "+F(q.f)+": "+(q.dm<1?fmt(q.dm*100,0)+" cm":fmt(q.dm,1)+" m")+" de nivel, "+fmt(q.n*D.cell*D.cell/10000,1)+" ha.",9000); } pedir(); };
+$("bInu").onclick=()=>{ estado.inu=!estado.inu; $("bInu").setAttribute("aria-pressed",!!estado.inu); if(!estado.inu&&inu){ if(inu.c) inu.c.width=inu.c.height=0; inu=null; } if(estado.inu){ const q=pintaInu(), F=f=>new Date(f+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"long"}); if(!q){ aviso("No tengo el nivel de hace una semana en este embalse."); apagaInu(); } else if(q.dm<0.03||!q.n){ aviso("El nivel apenas se ha movido desde el "+F(q.f)+": no hay franja nueva."); apagaInu(); } else aviso((q.sube?"En verde, lo que el agua ha cubierto":"En naranja, lo que ha quedado al aire")+" desde el "+F(q.f)+": "+(q.dm<1?fmt(q.dm*100,0)+" cm":fmt(q.dm,1)+" m")+" de nivel, "+fmt(q.n*D.cell*D.cell/10000,1)+" ha.",9000); } pedir(); };
 $("bViento").onclick=()=>{ estado.viento=!estado.viento; $("bViento").setAttribute("aria-pressed",!!estado.viento); if(!estado.viento){ $("vChip").hidden=true; pedir(); return; } if(estado.temp2){ estado.temp2=false; ponTempUI(); } if(estado.sol){ estado.sol=false; ponSolUI(); } vnt=null;
   const ok=()=>{ if(!ahoraT()){ aviso("No tengo el parte de ahora: abre Tiempo con cobertura y vuelve a probar."); apagaViento(); return; } try{ pintaViento(); }catch(e){ console.error("VIENTO "+e+" "+(e.stack||"").slice(0,300)); } pedir(); }; if(tiempo&&Date.now()-tiempo.t<60*60000) ok(); else cargaTiempo().then(ok).catch(()=>{ if(tiempo) ok(); else { aviso("Sin cobertura no puedo saber el viento de ahora."); apagaViento(); } }); };
 let sol=null;
@@ -1684,7 +1716,7 @@ function pintaCal(caps){ const hoy=new Date(); if(!calMes) calMes=[hoy.getFullYe
   $("pHoy").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; if(b.dataset.agua){ AJ.agua=b.dataset.agua; guardaAj(); pintaHoy(); } else if(b.dataset.dia2){ cDia=+b.dataset.dia2; const y=$("pHoy").scrollTop; pintaHoy(); $("pHoy").scrollTop=y; } else if(b.dataset.ico){ AJ.ico=b.dataset.ico; guardaAj(); const y=$("pHoy").scrollTop; pintaHoy(); $("pHoy").scrollTop=y; pedir(); } else if(b.dataset.icol){ AJ.icol=b.dataset.icol; guardaAj(); const y=$("pHoy").scrollTop; pintaHoy(); $("pHoy").scrollTop=y; pedir(); } else if(b.dataset.mio){ const m=mios.find(q=>q.id===b.dataset.mio); if(m) irMio(m); } });
   $("pHoy").addEventListener("change",e=>{ const k=e.target.dataset&&e.target.dataset.aj; if(!k) return; AJ[k]=e.target.checked; guardaAj(); document.body.classList.toggle("sol",!!AJ.sol); ponPant(); });
   $("pCap").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; if(b.dataset.nv){ fNiv=b.dataset.nv==="1"; pintaCap(); } else if(b.dataset.vista){ fVista=b.dataset.vista; fDia=null; pintaCap(); } else if(b.dataset.cal){ calMes[1]+= +b.dataset.cal; if(calMes[1]<0){ calMes=[calMes[0]-1,11]; } else if(calMes[1]>11){ calMes=[calMes[0]+1,0]; } fDia=null; pintaCap(); } else if(b.dataset.dia){ fDia=fDia===b.dataset.dia?null:b.dataset.dia; pintaCap(); } });
-  document.body.classList.toggle("sol",!!AJ.sol); ponPant(); setInterval(()=>{ const t=$("pilT"); if(t&&D) t.textContent=fmt(estado.pct,1)+" %"+(gps?(enMapa(gps)?" · GPS ±"+fmt(gps.acc,0)+" m":" · fuera del mapa"):""); },1500); }
+  document.body.classList.toggle("sol",!!AJ.sol); ponPant(); setInterval(ponPil,1500); ponPil(); }
 
 const hot=window.claude&&window.claude.hot; function guardar(){ try{ hot&&hot.snapshot&&hot.snapshot(()=>({v2:1,pct:estado.pct,base:estado.base,alfa:estado.alfa,marcas:estado.marcas,tip:estado.tip,epoca:!!estado.epoca,temp:estado.temp,sube:!!estado.sube,est:estado.est,capEst:!!estado.capEst,mios:estado.mios!==false,acc:!!estado.acc,rank:!!estado.rank,zepa:estado.zepa!==false,curvas:!!estado.curvas,cauces:!!estado.cauces,veg:!!estado.veg,calor:!!estado.calor,agua3:estado.agua3!==false,comp:document.body.classList.contains("comp")})); }catch(e){} }
 
@@ -1707,7 +1739,10 @@ function ponEmb(d){ const q=(sel,t)=>{ const e=document.querySelector(sel); if(e
   if(d.fuentes){ const g=$("gTit"); if(g&&g.nextElementSibling){ g.nextElementSibling.textContent="Es el fondo del embalse de "+EMBA.nombre+". Eliges cuánta agua hay y te enseña qué profundidad queda en cada sitio. "+d.fuentes.fondo+" "+d.fuentes.hondo; } }
   if(!d.bases&&!d.id) d.bases={uni:"Completo",f2021:"2021",f1997:"1997",f1956:"1956",ign:"Mapa IGN",mapa:"Mapa viejo"};   // Torre de Abraham: solo los fondos que tiene
   { const g=$("bases"); if(g){ g.hidden=false; if(d.bases&&!d.bases.relieve) d.bases=Object.assign({uni:d.bases.uni,relieve:"Relieve"},d.bases); if(d.bases) g.querySelectorAll(".btn").forEach(b=>{ const t=d.bases[b.dataset.base]; b.hidden=!t; if(t){ b.textContent=t; b.title=(d.basesTit||{})[b.dataset.base]||""; } }); if(!(d.bases&&d.bases[estado.base])&&!(/^v:/.test(estado.base||"")&&(d.vuelos||VUELOS[d.id||"torre-abraham"]||[]).some(v=>"v:"+v[0]===estado.base))) estado.base="uni";
-      const sv=$("selVuelo"); if(sv){ const V=d.vuelos=d.vuelos||VUELOS[d.id||"torre-abraham"]||[]; sv.hidden=!V.length; sv.innerHTML='<option value="">Más años…</option>'+V.map(v=>'<option value="v:'+v[0]+'">'+v[1]+(v[2]!=null?" · ese año "+v[2]+" a "+v[3]+" %":"")+'</option>').join(""); sv.onchange=()=>{ if(!sv.value) return; ponBase(sv.value); const q=V.find(v=>"v:"+v[0]===sv.value); if(q) aviso("Foto aérea de "+q[1]+", pedida al IGN ahora"+(q[2]!=null?". Ese año el embalse estuvo entre el "+q[2]+" y el "+q[3]+" %.":"."),6500); }; } } }
+      const sv=$("selVuelo"); if(sv){ const V=d.vuelos=d.vuelos||VUELOS[d.id||"torre-abraham"]||[]; sv.hidden=!V.length; sv.innerHTML='<option value="">Más años…</option>'+V.map(v=>'<option value="v:'+v[0]+'">'+v[1]+(v[2]!=null?" · ese año "+v[2]+" a "+v[3]+" %":"")+'</option>').join(""); sv.onchange=()=>{ if(!sv.value) return; ponBase(sv.value); const q=V.find(v=>"v:"+v[0]===sv.value); if(q) aviso("Foto aérea de "+q[1]+", pedida al IGN ahora"+(q[2]!=null?". Ese año el embalse estuvo entre el "+q[2]+" y el "+q[3]+" %.":"."),6500); }; }  if(d.vista){ const VV=d.vista, bv=g.querySelector('[data-base="vista"]'), ex=[]; bv.hidden=false; if(VV.tit) bv.title=VV.tit; g.querySelector('[data-base="uni"]').hidden=true;
+        g.querySelectorAll(".btn").forEach(b=>{ const kb=b.dataset.base; if(b.hidden||kb==="vista"||kb==="relieve"||kb==="ign") return; if(kb===VV.antes){ b.textContent="Antes de la presa"; if(VV.antesTit) b.title=VV.antesTit; return; } const t=b.textContent; ex.push([kb,/^\d{4}$/.test(t)?"Foto "+t:t]); b.hidden=true; });
+        if(sv){ const o0=sv.innerHTML.replace(/^<option value="">[^<]*<\/option>/,""); sv.hidden=false; sv.title="Fotos y mapas de otros años"; sv.innerHTML='<option value="">Histórico…</option>'+ex.map(e=>'<option value="'+e[0]+'">'+e[1]+'</option>').join("")+o0; }
+        if(estado.base==="uni") estado.base="vista"; } } }
   { const ta=EMBA.id==="torre-abraham"; document.querySelectorAll(".s-ta").forEach(e=>{ e.hidden=!ta; }); document.querySelectorAll(".s-gen").forEach(e=>{ e.hidden=ta; });
     const cc=$("cvCtra"); if(cc) cc.textContent=ta?"Carretera CM‑403":"Carretera";
     const rg=$("realGen"), F=d.fuentes; if(rg&&F&&!ta) rg.innerHTML=[["El fondo",F.fondo],["Lo más hondo",F.hondo],["La foto aérea",F.foto],["Cauces",F.cauces],["Piedras",F.piedras]].filter(q=>q[1]).map(q=>"<p><b>"+q[0]+":</b> "+esc(q[1])+"</p>").join(""); } try{ ponLeyenda(); }catch(e){} }
@@ -1716,12 +1751,12 @@ function arrancar(previo){
     D=d; W=d.W; H=d.H; ponEmb(d); if(d.pesc){ PS=d.pesc; PQ=(d.pk||1)/d.pesc; } bases.relieve={ok:true,img:rel}; if(D.tiles) for(const t of Object.values(D.tiles)) t.set=new Set(t.tiles); if(D.curvas) D.curvas.set=new Set(D.curvas.tiles);
     const t=document.createElement("canvas"); t.width=W; t.height=H; const tc=t.getContext("2d",{willReadFrequently:true}); tc.drawImage(fondo,0,0); const px=tc.getImageData(0,0,W,H).data;
     zq=new Uint16Array(W*H); fuente=new Uint8Array(W*H); for(let i=0,j=0;i<zq.length;i++,j+=4){ zq[i]=px[j]<<8|px[j+1]; fuente[i]=px[j+2]; } t.width=t.height=0;
-    capa=document.createElement("canvas"); capa.width=W; capa.height=H; capaCtx=capa.getContext("2d"); capaImg=capaCtx.createImageData(W,H); capa32=new Uint32Array(capaImg.data.buffer);
+    capa=null;   // el lienzo de los colores de profundidad se crea la primera vez que hace falta (capaUso)
     $("bHoy").textContent="Hoy "+fmt(d.hoy.pct,1)+" %"; $("bHoyMini").title="Pone el nivel actual: "+fmt(d.hoy.pct,1)+" %"+(d.hoy.fecha?" (dato del "+d.hoy.fecha+")":"");
     if(previo&&previo.pct){ estado.alfa=previo.alfa??70; $("rAlfa").value=estado.alfa; if(previo.marcas===true){ estado.marcas=true; $("bMarcas").setAttribute("aria-pressed","true"); } if(previo.tip&&localStorage.getItem("mp_def3")) estado.tip=previo.tip; } try{ localStorage.setItem("mp_def3","1"); }catch(e){} ponTipos();
     $("clave").innerHTML=Object.values(TIPOS).map(t=>`<span><i style="background:${t[0]}"></i>${t[1]}</span>`).join("")+Object.values(LINEAS).map(t=>`<span><i class="ln" style="border-color:${t[0]}"></i>${t[2]}</span>`).join("")+FORMAS.map((t,i)=>`<span><i style="background:${t[0]}"></i>${D.um&&i<2?(i?"Caída ("+D.um[0]+" a "+D.um[1]+" %)":"Caída fuerte (más del "+D.um[1]+" %)"):t[1]}</span>`).join("");
     ajustar(); verTodo(); ponPct(previo&&previo.pct?previo.pct:d.hoy.pct); $("cargando").hidden=true;
-    ponBase("uni");
+    ponBase(D.vista?"vista":"uni");
     { const h=tempDeHoy(), pv=previo&&typeof previo.temp==="number"; ponAgua({epoca:!!(previo&&previo.epoca===true), temp:pv?previo.temp:h.t, est:(previo&&EST[previo.est])?previo.est:estDeMes(new Date().getMonth())}); }
     if(previo&&previo.acc===true){ estado.acc=true; $("bAcc").setAttribute("aria-pressed","true"); }
     if(previo&&previo.rank===true){ estado.rank=true; ponRank(); }
