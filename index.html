@@ -275,7 +275,7 @@ details p{margin:6px 0 0;max-width:65ch}
     <p id="oMios">Toca un sitio del mapa y pulsa «Guardar punto» para apuntar una captura, una piedra o lo que veas.</p>
     <p id="oPatron" hidden></p>
     <p><label class="btn" style="display:inline-block">Importar puntos de la sonda (GPX)<input id="fGpx" type="file" accept=".gpx,application/gpx+xml,text/xml" hidden></label> <span id="oGpx" role="status"></span></p>
-    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 23‑12 i</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
+    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 23‑12 j</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
     <p class="offl" id="offl" hidden><span id="offTxt"></span><button class="btn" id="offBtn">Descargar el mapa</button></p>
     <ul class="lista" id="lMios"></ul>
   </details>
@@ -563,11 +563,12 @@ window.EMBS=[{id:"torre-abraham",nombre:"Torre de Abraham",base:"",lat:39.386,lo
   {id:"gabriel-y-galan",plano:true,nombre:"Gabriel y Galán",base:"e/gabriel-y-galan/",lat:40.3109,lon:-6.1420,lugar:"Guijo de Granadilla (Cáceres, España)",alt:386,donde:"Cáceres",ca:["ext"],ch:"tajo",nv:"remo, vela y motor, en todo el embalse"},
   {id:"banos",plano:true,nombre:"Baños",base:"e/banos/",lat:40.2951,lon:-5.8825,lugar:"Baños de Montemayor (Cáceres, España)",alt:606,donde:"Cáceres",ca:["ext"],ch:"tajo",nv:"solo sin motor, en todo el embalse"},
   {id:"rivera-de-gata",plano:true,nombre:"Rivera de Gata",base:"e/rivera-de-gata/",lat:40.1480,lon:-6.6274,lugar:"Gata (Cáceres, España)",alt:340,donde:"Cáceres",ca:["ext"],ch:"tajo",nv:"solo a remo, con cupo de 25 embarcaciones; cerrado aguas arriba del arroyo de Las Vegas"},
-  {id:"santillana",plano:true,nombre:"Santillana",base:"e/santillana/",lat:40.7199,lon:-3.8347,lugar:"Manzanares el Real (Madrid, España)",alt:894,donde:"Madrid",ca:["mad"],ch:"tajo",nv:"sin embarcaciones: no está en la lista de embalses navegables; coto de pesca con permiso diario, lunes captura y suelta",nav:false}];
+  {id:"santillana",plano:true,nombre:"Santillana",base:"e/santillana/",lat:40.7199,lon:-3.8347,lugar:"Manzanares el Real (Madrid, España)",alt:894,donde:"Madrid",ca:["mad"],ch:"tajo",nv:"sin embarcaciones: no está en la lista de embalses navegables; coto de pesca con permiso diario, lunes captura y suelta",nav:false},
+  {id:"entrepenas",plano:true,nombre:"Entrepeñas",base:"e/entrepenas/",lat:40.5739,lon:-2.7046,lugar:"Sacedón (Guadalajara, España)",alt:718,donde:"Guadalajara",ca:["clm"],ch:"tajo",nv:"remo, vela y motor, pero confinado por mejillón cebra: los barcos de dentro no salen y los de fuera no entran"}];
 // Cuencas hidrográficas: la navegación la ordena cada confederación, así que va siempre a la vista junto al embalse
 window.CUENCAS={tajo:{n:"Tajo",c:"#b26a00"},guadiana:{n:"Guadiana",c:"#2e7d32"},guadalquivir:{n:"Guadalquivir",c:"#6a3fa0"},jucar:{n:"Júcar",c:"#1565c0"},ebro:{n:"Ebro",c:"#00796b"},duero:{n:"Duero",c:"#5d4037"},segura:{n:"Segura",c:"#ef6c00"}};
 window.cuencaHtml=(e,corto)=>{ const c=CUENCAS[e.ch]; if(!c) return ""; return '<span class="cuenca'+(e.nav===false?" no":"")+'"><i style="background:'+c.c+'"></i><b>Cuenca del '+c.n+'</b>'+(e.nv&&!corto?' · <span>'+e.nv+'</span>':"")+'</span>'; };
-window.APPV="2312i";
+window.APPV="2312j";
 (()=>{ let id=null, sd=false, dl=null; try{ const q=new URLSearchParams(location.search); id=q.get("e"); sd=q.has("sd"); }catch(e){} let E0=EMBS.find(e=>e.id===id)||null;
   // para abrir un embalse tiene que estar descargado en el móvil (si el navegador deja guardar)
   if(E0&&!sd&&("caches" in window)){ try{ dl=JSON.parse(localStorage.getItem("mp_dl_"+E0.id)||"null"); }catch(e){} if(!dl||!dl.v){ window.PIDE=E0.id; E0=null; } }
@@ -817,7 +818,7 @@ function dibujar(){
   const tt=(m>=1000?fmt(m/1000,0)+" km":m+" m")+" · N ↑"; ctx.textAlign="right"; ctx.lineWidth=3.5*f;ctx.strokeStyle="rgba(255,255,255,.92)";ctx.strokeText(tt,bx+L,by-12*f);ctx.fillStyle="#10212b";ctx.fillText(tt,bx+L,by-12*f); ctx.textAlign="left";
   { const T1=performance.now(); requestAnimationFrame(()=>{ coste=coste*0.6+0.4*(Math.max(0,T1-T0-tPint)+Math.max(0,performance.now()-T1-20)); }); }
 }
-const VER="2312i"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
+const VER="2312j"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
 // embalses "planos": los archivos pequeños (sol, temperatura, curvas) van empaquetados en paq*.bin
 let paq=null; const paqListo=(async()=>{ if(!(window.EMBA&&EMBA.plano)) return; try{ const ix=await (await fetch(BASE+"paq.json?v="+VER)).json(), bufs=await Promise.all(ix.partes.map(async n=>new Uint8Array(await (await fetch(BASE+n+"?v="+VER)).arrayBuffer()))), m={}; for(const k in ix.a){ const q=ix.a[k]; m[k]=URL.createObjectURL(new Blob([bufs[q[0]].subarray(q[1],q[1]+q[2])],{type:/\.json$/.test(k)?"application/json":/\.png$/.test(k)?"image/png":"image/jpeg"})); } paq=m; }catch(e){ paq={}; } try{ pedir(); }catch(e){} })();
 const RU=p=>(paq&&paq[p])||BASE+p+"?v="+VER;
