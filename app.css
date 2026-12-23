@@ -329,3 +329,6 @@ body,html{background:#f3f1f0}#inicio{background:#f3f1f0}
 /* ---- remates de marca: lo peligroso o prohibido no se parece a un botón de la marca ---- */
 .bot.peli,.cu-b2.rojo{background:#fff;color:#c4320a;box-shadow:inset 0 0 0 1.5px #c4320a}
 .cuenca.no span::before{content:"";display:inline-block;width:11px;height:11px;margin:0 5px -1px 0;border-radius:50%;box-shadow:inset 0 0 0 1.7px currentColor;background:linear-gradient(45deg,transparent 42%,currentColor 42%,currentColor 58%,transparent 58%)}
+
+/* barra de nivel: el texto no se parte en dos líneas cuando la bajada pasa de 10 m */
+.mini b{white-space:nowrap}.mini input{min-width:52px}
