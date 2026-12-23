@@ -273,7 +273,7 @@ details p{margin:6px 0 0;max-width:65ch}
     <p id="oMios">Toca un sitio del mapa y pulsa «Guardar punto» para apuntar una captura, una piedra o lo que veas.</p>
     <p id="oPatron" hidden></p>
     <p><label class="btn" style="display:inline-block">Importar puntos de la sonda (GPX)<input id="fGpx" type="file" accept=".gpx,application/gpx+xml,text/xml" hidden></label> <span id="oGpx" role="status"></span></p>
-    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 23‑12 c</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
+    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 23‑12 d</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
     <p class="offl" id="offl" hidden><span id="offTxt"></span><button class="btn" id="offBtn">Descargar el mapa</button></p>
     <ul class="lista" id="lMios"></ul>
   </details>
@@ -504,11 +504,14 @@ window.EMBS=[{id:"torre-abraham",nombre:"Torre de Abraham",base:"",lat:39.386,lo
   {id:"el-castro",plano:true,nombre:"El Castro",base:"e/el-castro/",lat:39.7970,lon:-3.7592,lugar:"Villamuelas (Toledo, España)",alt:552,donde:"Toledo",ca:["clm"],ch:"tajo",nv:"solo sin motor, cupo de 25 barcas; cerrado de marzo a junio"},
   {id:"encinarejo",plano:true,nombre:"Encinarejo",base:"e/encinarejo/",lat:38.1913,lon:-3.9878,lugar:"Andújar (Jaén, España)",alt:279,donde:"Jaén",ca:["and"],ch:"guadalquivir",nv:"remo, vela y motor"},
   {id:"la-fernandina",plano:true,nombre:"La Fernandina",base:"e/la-fernandina/",lat:38.2257,lon:-3.5484,lugar:"La Carolina (Jaén, España)",alt:452,donde:"Jaén",ca:["and"],ch:"guadalquivir",nv:"navegación confinada por mejillón cebra; pesca solo en zonas señaladas"},
-  {id:"navallana",plano:true,nombre:"San Rafael de Navallana",base:"e/navallana/",lat:37.9947,lon:-4.6457,lugar:"Córdoba (España)",alt:158,donde:"Córdoba",ca:["and"],ch:"guadalquivir",nv:"remo, vela y motor; refugio de pesca junto a la presa"}];
+  {id:"navallana",plano:true,nombre:"San Rafael de Navallana",base:"e/navallana/",lat:37.9947,lon:-4.6457,lugar:"Córdoba (España)",alt:158,donde:"Córdoba",ca:["and"],ch:"guadalquivir",nv:"remo, vela y motor; refugio de pesca junto a la presa"},
+  {id:"portina",plano:true,nombre:"La Portiña",base:"e/portina/",lat:40.0011,lon:-4.8392,lugar:"Talavera de la Reina (Toledo, España)",alt:411,donde:"Toledo",ca:["clm"],ch:"tajo",nv:"no navegable: solo orilla",nav:false},
+  {id:"finisterre",plano:true,nombre:"Finisterre",base:"e/finisterre/",lat:39.6308,lon:-3.6817,lugar:"Tembleque (Toledo, España)",alt:685,donde:"Toledo",ca:["clm"],ch:"tajo",nv:"no navegable: solo orilla; 1,6 km de orilla vedados en La Isla",nav:false},
+  {id:"rosarito",plano:true,nombre:"Rosarito",base:"e/rosarito/",lat:40.0971,lon:-5.2700,lugar:"Oropesa (Toledo, España)",alt:308,donde:"Toledo y Ávila",ca:["clm", "cyl"],caN:{cyl:"solo para la orilla de Candeleda"},ch:"tajo",nv:"solo sin motor, cupo de 15 barcas, del 1 de agosto al 1 de octubre y solo en la zona del camping"}];
 // Cuencas hidrográficas: la navegación la ordena cada confederación, así que va siempre a la vista junto al embalse
 window.CUENCAS={tajo:{n:"Tajo",c:"#b26a00"},guadiana:{n:"Guadiana",c:"#2e7d32"},guadalquivir:{n:"Guadalquivir",c:"#6a3fa0"},jucar:{n:"Júcar",c:"#1565c0"},ebro:{n:"Ebro",c:"#00796b"},duero:{n:"Duero",c:"#5d4037"},segura:{n:"Segura",c:"#ef6c00"}};
 window.cuencaHtml=(e,corto)=>{ const c=CUENCAS[e.ch]; if(!c) return ""; return '<span class="cuenca'+(e.nav===false?" no":"")+'"><i style="background:'+c.c+'"></i><b>Cuenca del '+c.n+'</b>'+(e.nv&&!corto?' · <span>'+e.nv+'</span>':"")+'</span>'; };
-window.APPV="2312c";
+window.APPV="2312d";
 (()=>{ let id=null, sd=false, dl=null; try{ const q=new URLSearchParams(location.search); id=q.get("e"); sd=q.has("sd"); }catch(e){} let E0=EMBS.find(e=>e.id===id)||null;
   // para abrir un embalse tiene que estar descargado en el móvil (si el navegador deja guardar)
   if(E0&&!sd&&("caches" in window)){ try{ dl=JSON.parse(localStorage.getItem("mp_dl_"+E0.id)||"null"); }catch(e){} if(!dl||!dl.v){ window.PIDE=E0.id; E0=null; } }
@@ -736,7 +739,7 @@ function dibujar(){
   const tt=(m>=1000?fmt(m/1000,0)+" km":m+" m")+" · N ↑"; ctx.textAlign="right"; ctx.lineWidth=3.5*f;ctx.strokeStyle="rgba(255,255,255,.92)";ctx.strokeText(tt,bx+L,by-12*f);ctx.fillStyle="#10212b";ctx.fillText(tt,bx+L,by-12*f); ctx.textAlign="left";
   { const T1=performance.now(); requestAnimationFrame(()=>{ coste=coste*0.6+0.4*((T1-T0)+Math.max(0,performance.now()-T1-20)); }); }
 }
-const VER="2312c"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
+const VER="2312d"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
 // embalses "planos": los archivos pequeños (sol, temperatura, curvas) van empaquetados en paq*.bin
 let paq=null; const paqListo=(async()=>{ if(!(window.EMBA&&EMBA.plano)) return; try{ const ix=await (await fetch(BASE+"paq.json?v="+VER)).json(), bufs=await Promise.all(ix.partes.map(async n=>new Uint8Array(await (await fetch(BASE+n+"?v="+VER)).arrayBuffer()))), m={}; for(const k in ix.a){ const q=ix.a[k]; m[k]=URL.createObjectURL(new Blob([bufs[q[0]].subarray(q[1],q[1]+q[2])],{type:/\.json$/.test(k)?"application/json":/\.png$/.test(k)?"image/png":"image/jpeg"})); } paq=m; }catch(e){ paq={}; } try{ pedir(); }catch(e){} })();
 const RU=p=>(paq&&paq[p])||BASE+p+"?v="+VER;
