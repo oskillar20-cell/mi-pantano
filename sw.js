@@ -1,5 +1,5 @@
 // Hondo. La app y los embalses descargados salen del móvil; lo que no está guardado se pide a la red.
-const V="2312m", APP="mp-app", IGN="mp-ign", SC=self.registration.scope;
+const V="2312n", APP="mp-app", IGN="mp-ign", SC=self.registration.scope;
 const SHELL=["","index.html","app.css","local.js","mas.js","inicio.js","rios.json","diag.js","manifest.webmanifest","icono-180.png","icono-192.png","icono-512.png","v/three.min.js","v/OrbitControls.js","v/archivo.woff2","icono.svg"].concat(["torre-abraham","cijara","jandula","benageber","azutan","torcon","garcia-sola","orellana","valdecanas","buendia","contreras","guadalmena","el-castro","encinarejo","la-fernandina","navallana","portina","finisterre","rosarito","penarroya","cancho-fresno","gasset","vicario","sierra-brava","gargaligas","alcollarin","ruecas","guajaraz","cazalegas","picadas","castrejon","san-juan","burguillo","navalcan","cubilar","vega-jabalon","zujar","la-colada","vallehermoso","la-cabezuela","burdalo","cornalvo","boqueron","proserpina","los-molinos","alange","tentudia","el-atance","la-tajera","el-vado","almoguera","bolarque","alcorlo","belena","palmaces","villalba","villar-del-rey","horno-tejero","valuengo","brovales","los-canchales","valmayor","el-atazar","guijo-granadilla","valdeobispo","borbollon","guadiloba","salor","gabriel-y-galan","banos","rivera-de-gata","santillana","entrepenas"].map(k=>"mini/"+k+".jpg"));
 // Al instalarse una versión nueva se bajan de golpe los archivos de la app; si falla alguno, se queda la versión anterior.
 self.addEventListener("install",e=>{ self.skipWaiting(); e.waitUntil((async()=>{
@@ -12,7 +12,7 @@ async function ign(r){ try{ const h=await caches.match(r.url,{ignoreVary:true});
   if(n.ok&&n.type!=="opaque"&&/image/.test(n.headers.get("content-type")||"")){ try{ const c=await caches.open(IGN); c.put(r.url,n.clone());
       if(++nIgn%60===0){ const ks=await c.keys(); if(ks.length>1800) for(let i=0;i<300;i++) await c.delete(ks[i]); } }catch(x){} }
   return n; }
-async function local(r,u){ const k=u.origin+u.pathname, rel=k.slice(SC.length), m=rel.match(/^e\/([a-z0-9-]+)\//), emb=m?"mp-e-"+m[1]:(SHELL.indexOf(rel)>=0?null:"mp-e-torre-abraham");
+async function local(r,u){ const k=u.origin+u.pathname, rel=k.slice(SC.length), m=rel.match(/^e\/([a-z0-9-]+)\//)||rel.match(/^alt\/([a-z0-9-]+)\.png$/), emb=m?"mp-e-"+m[1]:(SHELL.indexOf(rel)>=0?null:"mp-e-torre-abraham");
   try{ if(!emb){ const h=await (await caches.open(APP)).match(k); if(h) return h; }
        else if(await caches.has(emb)){ const h=await (await caches.open(emb)).match(k); if(h) return h; } }catch(x){}
   try{ const n=await fetch(r);

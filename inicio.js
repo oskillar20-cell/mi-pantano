@@ -14,12 +14,14 @@ function fotosDe(d){ const L=[], T=d.tiles||{}, bs=Object.keys(T).filter(b=>T[b]
 // ---------- descarga de un embalse: primero el mapa (archivos propios), luego las fotos de detalle del IGN
 const marcha=new Map(); let pinta=()=>{}, luz=null;
 const conLuz=async()=>{ try{ if(marcha.size&&!luz&&navigator.wakeLock) luz=await navigator.wakeLock.request("screen"); else if(!marcha.size&&luz){ luz.release(); luz=null; } }catch(e){ luz=null; } };
+let ALT3=null; async function listaAlt(){ if(ALT3) return ALT3; try{ const r=await fetch("alt/lista.json?_="+Date.now(),{cache:"no-store"}); ALT3=r.ok?await r.json():{}; }catch(e){ ALT3={}; } return ALT3; }
 async function manifiesto(emb){ const r=await fetch(emb.base+"archivos.json?_="+Date.now(),{cache:"no-store"}); if(!r.ok) throw new Error("lista"); return r.json(); }
 async function estadoDe(C,emb){ try{ const r=await C.match(abs(emb.base+"_estado.json")); if(r) return await r.json(); }catch(e){} return {}; }
 async function bajar(emb){ const id=emb.id; if(marcha.has(id)||!hay) return; const J={fase:"lista",parar:false}; marcha.set(id,J); conLuz(); const di=o=>{ Object.assign(J,o); pinta(id); };
   try{ di({});
     try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
     const man=await manifiesto(emb), C=await caches.open(nomC(id)), K0=abs(emb.base+"_estado.json"), est=await estadoDe(C,emb);
+    try{ const A=(await listaAlt())[id]; if(A){ man.archivos.push((emb.base?"../../":"")+"alt/"+id+".png"); (man.h=man.h||[])[man.archivos.length-1]=A[0]; (man.t=man.t||[])[man.archivos.length-1]=A[1]; } }catch(e){}   // relieve fino para el 3D
     const Hs=man.h||[], Ts=man.t||[], pend=[]; let hecho=0, total=0, fall=0, cont=0;
     man.archivos.forEach((p,i)=>{ const h=Hs[i]||man.v, t=Ts[i]||50000; total+=t; if(est[p]===h) hecho+=t; else pend.push([p,h,t]); });
     const guarda=()=>C.put(K0,new Response(JSON.stringify(est),{headers:{"content-type":"application/json"}})).catch(()=>{});
