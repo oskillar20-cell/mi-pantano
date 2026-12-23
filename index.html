@@ -275,7 +275,7 @@ details p{margin:6px 0 0;max-width:65ch}
     <p id="oMios">Toca un sitio del mapa y pulsa «Guardar punto» para apuntar una captura, una piedra o lo que veas.</p>
     <p id="oPatron" hidden></p>
     <p><label class="btn" style="display:inline-block">Importar puntos de la sonda (GPX)<input id="fGpx" type="file" accept=".gpx,application/gpx+xml,text/xml" hidden></label> <span id="oGpx" role="status"></span></p>
-    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 23‑12 h</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
+    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 23‑12 i</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
     <p class="offl" id="offl" hidden><span id="offTxt"></span><button class="btn" id="offBtn">Descargar el mapa</button></p>
     <ul class="lista" id="lMios"></ul>
   </details>
@@ -560,11 +560,14 @@ window.EMBS=[{id:"torre-abraham",nombre:"Torre de Abraham",base:"",lat:39.386,lo
   {id:"borbollon",plano:true,nombre:"Borbollón",base:"e/borbollon/",lat:40.1412,lon:-6.5566,lugar:"Santibáñez el Alto (Cáceres, España)",alt:315,donde:"Cáceres",ca:["ext"],ch:"tajo",nv:"remo, vela y motor; las cinco reculas de los arroyos, cerradas todo el año"},
   {id:"guadiloba",plano:true,nombre:"Guadiloba",base:"e/guadiloba/",lat:39.4827,lon:-6.2845,lugar:"Cáceres",alt:359,donde:"Cáceres",ca:["ext"],ch:"tajo",nv:"sin embarcaciones: no está en la lista de embalses navegables; pesca desde la orilla",nav:false},
   {id:"salor",plano:true,nombre:"Salor",base:"e/salor/",lat:39.3568,lon:-6.2786,lugar:"Cáceres",alt:393,donde:"Cáceres",ca:["ext"],ch:"tajo",nv:"sin embarcaciones: no está en la lista de embalses navegables; pesca desde la orilla",nav:false},
-  {id:"gabriel-y-galan",plano:true,nombre:"Gabriel y Galán",base:"e/gabriel-y-galan/",lat:40.3109,lon:-6.1420,lugar:"Guijo de Granadilla (Cáceres, España)",alt:386,donde:"Cáceres",ca:["ext"],ch:"tajo",nv:"remo, vela y motor, en todo el embalse"}];
+  {id:"gabriel-y-galan",plano:true,nombre:"Gabriel y Galán",base:"e/gabriel-y-galan/",lat:40.3109,lon:-6.1420,lugar:"Guijo de Granadilla (Cáceres, España)",alt:386,donde:"Cáceres",ca:["ext"],ch:"tajo",nv:"remo, vela y motor, en todo el embalse"},
+  {id:"banos",plano:true,nombre:"Baños",base:"e/banos/",lat:40.2951,lon:-5.8825,lugar:"Baños de Montemayor (Cáceres, España)",alt:606,donde:"Cáceres",ca:["ext"],ch:"tajo",nv:"solo sin motor, en todo el embalse"},
+  {id:"rivera-de-gata",plano:true,nombre:"Rivera de Gata",base:"e/rivera-de-gata/",lat:40.1480,lon:-6.6274,lugar:"Gata (Cáceres, España)",alt:340,donde:"Cáceres",ca:["ext"],ch:"tajo",nv:"solo a remo, con cupo de 25 embarcaciones; cerrado aguas arriba del arroyo de Las Vegas"},
+  {id:"santillana",plano:true,nombre:"Santillana",base:"e/santillana/",lat:40.7199,lon:-3.8347,lugar:"Manzanares el Real (Madrid, España)",alt:894,donde:"Madrid",ca:["mad"],ch:"tajo",nv:"sin embarcaciones: no está en la lista de embalses navegables; coto de pesca con permiso diario, lunes captura y suelta",nav:false}];
 // Cuencas hidrográficas: la navegación la ordena cada confederación, así que va siempre a la vista junto al embalse
 window.CUENCAS={tajo:{n:"Tajo",c:"#b26a00"},guadiana:{n:"Guadiana",c:"#2e7d32"},guadalquivir:{n:"Guadalquivir",c:"#6a3fa0"},jucar:{n:"Júcar",c:"#1565c0"},ebro:{n:"Ebro",c:"#00796b"},duero:{n:"Duero",c:"#5d4037"},segura:{n:"Segura",c:"#ef6c00"}};
 window.cuencaHtml=(e,corto)=>{ const c=CUENCAS[e.ch]; if(!c) return ""; return '<span class="cuenca'+(e.nav===false?" no":"")+'"><i style="background:'+c.c+'"></i><b>Cuenca del '+c.n+'</b>'+(e.nv&&!corto?' · <span>'+e.nv+'</span>':"")+'</span>'; };
-window.APPV="2312h";
+window.APPV="2312i";
 (()=>{ let id=null, sd=false, dl=null; try{ const q=new URLSearchParams(location.search); id=q.get("e"); sd=q.has("sd"); }catch(e){} let E0=EMBS.find(e=>e.id===id)||null;
   // para abrir un embalse tiene que estar descargado en el móvil (si el navegador deja guardar)
   if(E0&&!sd&&("caches" in window)){ try{ dl=JSON.parse(localStorage.getItem("mp_dl_"+E0.id)||"null"); }catch(e){} if(!dl||!dl.v){ window.PIDE=E0.id; E0=null; } }
@@ -613,7 +616,9 @@ function pintaAguaEn(p,s,w,h,conEtq){
 function pintarAgua3(){ if(!aguaC){ aguaC=document.createElement("canvas"); aguaC.width=W; aguaC.height=H; aguaX=aguaC.getContext("2d"); aguaI=aguaX.createImageData(W,H); agua32=new Uint32Array(aguaI.data.buffer); }
   const t0=performance.now(); aguaV=false; pintaAguaEn(agua32,1,W,H,true); aguaX.putImageData(aguaI,0,0); tPint+=performance.now()-t0; }
 // lienzo del agua azul para el nivel actual (el rápido mientras se arrastra el cursor)
-function aguaUso(){ if(rapS&&aguaR){ if(aguaR.v){ const t0=performance.now(); aguaR.v=false; pintaAguaEn(aguaR.p,rapS,aguaR.w,aguaR.h,false); aguaR.x.putImageData(aguaR.im,0,0); etiq=[]; tPint+=performance.now()-t0; } return aguaR.c; }
+// De lejos (cuando un punto del lienzo reducido ocupa como mucho un punto de pantalla) vale el lienzo reducido: se ve igual de fino, sin el granulado de las curvas, y no hay que repintar en fino al soltar
+function lod(){ if(rapS) return rapS; if(vista3d||!W) return 0; const S=Math.max(1,Math.ceil(Math.sqrt(W*H/1.1e6))); return S>1&&vista.k*S<=1.15?S:0; }
+function aguaUso(){ const s=lod(); if(s){ aguaR=lienzoR(aguaR,s); if(aguaR.v){ const t0=performance.now(); aguaR.v=false; pintaAguaEn(aguaR.p,s,aguaR.w,aguaR.h,false); aguaR.x.putImageData(aguaR.im,0,0); if(rapS) etiq=[]; tPint+=performance.now()-t0; } return aguaR.c; }
   if(aguaV||!aguaC) pintarAgua3(); return aguaC; }
 function capaExtra(nombre,ok){ return conAviso("Cargando la capa…",cargaImg(nombre)).then(ok).catch(()=>{ const av=$("cargando"); av.textContent="No se ha podido cargar esa capa."; av.hidden=false; }); }
 let zepaImg=null, zepaA=null, zepaW=0, zepaH=0;
@@ -695,13 +700,13 @@ function pintaCapaEn(p,s,w,h){
   for(let y=0,i=0;y<h;y++){ for(let x=0,j=y*sW;x<w;x++,i++,j+=s){ const v=zq[j]; p[i]= v===0 ? (hayAgua?(((x+y)&7)<2?b:a):0) : lut[v]; } } }
 // lienzo de los colores de profundidad para el nivel actual (hace también de máscara de «lo que queda bajo el agua»)
 function capaUso(){ const t0=performance.now();
-  if(rapS&&capaR){ if(capaR.v){ capaR.v=false; pintaCapaEn(capaR.p,rapS,capaR.w,capaR.h); capaR.x.putImageData(capaR.im,0,0); tPint+=performance.now()-t0; } return capaR.c; }
+  const s=lod(); if(s){ capaR=lienzoR(capaR,s); if(capaR.v){ capaR.v=false; pintaCapaEn(capaR.p,s,capaR.w,capaR.h); capaR.x.putImageData(capaR.im,0,0); tPint+=performance.now()-t0; } return capaR.c; }
   if(!capa){ capa=document.createElement("canvas"); capa.width=W; capa.height=H; capaCtx=capa.getContext("2d"); capaImg=capaCtx.createImageData(W,H); capa32=new Uint32Array(capaImg.data.buffer); capaV=true; }
   if(capaV){ capaV=false; pintaCapaEn(capa32,1,W,H); capaCtx.putImageData(capaImg,0,0); tPint+=performance.now()-t0; } return capa; }
 // rap: el cursor se está arrastrando; se pinta a menos resolución y, en cuanto para, en fino
 function pintarCapa(rap){
-  const cota=cotaDePct(estado.pct), S=Math.max(1,Math.ceil(Math.sqrt(W*H/1.1e6))); clearTimeout(tFino); capaV=aguaV=true;
-  if(rap&&S>1){ rapS=S; capaR=lienzoR(capaR,S); aguaR=lienzoR(aguaR,S); capaR.v=aguaR.v=true; tFino=setTimeout(afina,450);   /* al soltar el cursor se afina al momento (evento change); esto es por si el dedo se queda quieto sin soltar */ } else rapS=0;
+  const cota=cotaDePct(estado.pct), S=Math.max(1,Math.ceil(Math.sqrt(W*H/1.1e6))); clearTimeout(tFino); capaV=aguaV=true; if(capaR) capaR.v=true; if(aguaR) aguaR.v=true;
+  if(rap&&S>1){ rapS=S; tFino=setTimeout(afina,450);   /* al soltar el cursor se afina al momento (evento change); esto es por si el dedo se queda quieto sin soltar */ } else rapS=0;
   $("oHm").textContent=fmt(estado.pct*D.cap/100,1); $("oCota").textContent=fmt(cota+D.off,1);
 }
 function afina(){ clearTimeout(tFino); if(!rapS||!D) return; rapS=0; pintarEpoca(); pedir(); }
@@ -753,7 +758,7 @@ function dibujar(){
   if(estado.marcas) rotulo(tx+D.presa[0]*k,ty+D.presa[1]*k,"Presa","#10212b");
   const puestos=[];
   if(estado.zepa!==false&&zepaImg){ ctx.imageSmoothingEnabled=false; ctx.drawImage(zepaImg,tx,ty,W*k,H*k); ctx.imageSmoothingEnabled=true; }
-  if(estado.agua3!==false&&etiq.length&&estado.alfa>15){ const f=DPR, bp=64*k/f, t5=bp>=95, t1=bp>=230; if(t5){ ctx.font=`600 ${11*f}px -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif`; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.lineJoin="round";
+  if(estado.agua3!==false&&etiq.length&&!aguaV&&!rapS&&estado.alfa>15){ const f=DPR, bp=64*k/f, t5=bp>=95, t1=bp>=230; if(t5){ ctx.font=`600 ${11*f}px -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif`; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.lineJoin="round";
       const puestas=[]; for(const e of etiq){ if(e.b%5!==0&&!t1) continue; if(e.q>700) continue; const x=tx+e.x*k, y=ty+e.y*k; if(x<-20||y<-10||x>w+20||y>h+10) continue; { let choca=false; for(const q of puestas){ if(Math.abs(q[0]-x)<34*f&&Math.abs(q[1]-y)<15*f){ choca=true; break; } } if(choca) continue; puestas.push([x,y]); } const t=e.b*(D.banda||1)+" m"; ctx.lineWidth=3*f; ctx.strokeStyle="rgba(8,42,104,.85)"; ctx.strokeText(t,x,y); ctx.fillStyle=e.b%5===0?"#ffffff":"#d6f0fb"; ctx.fillText(t,x,y); } ctx.textAlign="start"; ctx.textBaseline="alphabetic"; } }
   if(estado.calor){ const caps=mios.filter(m=>m.tipo==="captura"&&!(m.err>200)&&veMio(m)); if(caps.length){ const f=DPR, R=Math.max(26*f,150/D.cell*k); ctx.save(); ctx.globalCompositeOperation="source-over"; for(const m of caps){ const x=tx+m.x*k, y=ty+m.y*k; if(x<-R||y<-R||x>w+R||y>h+R) continue; const g=ctx.createRadialGradient(x,y,0,x,y,R); g.addColorStop(0,"rgba(255,40,0,.50)"); g.addColorStop(.45,"rgba(255,120,0,.26)"); g.addColorStop(1,"rgba(255,200,0,0)"); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,R,0,6.2832); ctx.fill(); } ctx.restore(); } }
   if(estado.cauces&&D.cauces){ const f=dpr, G=[1.1,1.6,2.4,3.4], C=["#5aa6ff","#3d8bff","#1f66f0","#0b45d8"]; ctx.lineJoin="round"; ctx.lineCap="round";
@@ -812,7 +817,7 @@ function dibujar(){
   const tt=(m>=1000?fmt(m/1000,0)+" km":m+" m")+" · N ↑"; ctx.textAlign="right"; ctx.lineWidth=3.5*f;ctx.strokeStyle="rgba(255,255,255,.92)";ctx.strokeText(tt,bx+L,by-12*f);ctx.fillStyle="#10212b";ctx.fillText(tt,bx+L,by-12*f); ctx.textAlign="left";
   { const T1=performance.now(); requestAnimationFrame(()=>{ coste=coste*0.6+0.4*(Math.max(0,T1-T0-tPint)+Math.max(0,performance.now()-T1-20)); }); }
 }
-const VER="2312h"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
+const VER="2312i"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
 // embalses "planos": los archivos pequeños (sol, temperatura, curvas) van empaquetados en paq*.bin
 let paq=null; const paqListo=(async()=>{ if(!(window.EMBA&&EMBA.plano)) return; try{ const ix=await (await fetch(BASE+"paq.json?v="+VER)).json(), bufs=await Promise.all(ix.partes.map(async n=>new Uint8Array(await (await fetch(BASE+n+"?v="+VER)).arrayBuffer()))), m={}; for(const k in ix.a){ const q=ix.a[k]; m[k]=URL.createObjectURL(new Blob([bufs[q[0]].subarray(q[1],q[1]+q[2])],{type:/\.json$/.test(k)?"application/json":/\.png$/.test(k)?"image/png":"image/jpeg"})); } paq=m; }catch(e){ paq={}; } try{ pedir(); }catch(e){} })();
 const RU=p=>(paq&&paq[p])||BASE+p+"?v="+VER;
@@ -1074,7 +1079,7 @@ $("bCapEst").onclick=()=>{ estado.capEst=!estado.capEst; ponCapEst(); guardar();
 $("bCalor").onclick=()=>{ estado.calor=!estado.calor; $("bCalor").setAttribute("aria-pressed",!!estado.calor); guardar(); pedir(); if(estado.calor){ const n=mios.filter(m=>m.tipo==="captura").length, av=$("cargando"); if(!n){ av.textContent="Aún no hay capturas guardadas."; av.hidden=false; setTimeout(()=>{ av.hidden=true; },2500); } } };
 $("bCauces").onclick=()=>{ estado.cauces=!estado.cauces; $("bCauces").setAttribute("aria-pressed",!!estado.cauces); guardar(); if(D0) ponTipos(); if(estado.cauces&&!caucesImg&&!(D&&D.cauces)) capaExtra("cauces.png",im=>{ caucesImg=im; pedir(); }); else pedir(); };
 $("bVeg").onclick=()=>{ estado.veg=!estado.veg; $("bVeg").setAttribute("aria-pressed",!!estado.veg); guardar(); if(estado.veg&&!vegImg) capaExtra("veg.png",im=>{ vegImg=im; pedir(); }); else pedir(); };
-const ponAzul=v=>{ estado.agua3=v; $("bAgua3").setAttribute("aria-pressed",v); $("bAzul").setAttribute("aria-pressed",v); if(D){ if(v) pintarAgua3(); ponLeyenda(); } guardar(); if(vista3d) vista3d.refrescar(); else pedir(); };
+const ponAzul=v=>{ estado.agua3=v; $("bAgua3").setAttribute("aria-pressed",v); $("bAzul").setAttribute("aria-pressed",v); if(D){ if(v){ aguaV=true; if(aguaR) aguaR.v=true; } ponLeyenda(); }   /* el agua azul se repinta sola, a la resolución que toque, al dibujar */ guardar(); if(vista3d) vista3d.refrescar(); else pedir(); };
 $("bAgua3").onclick=$("bAzul").onclick=()=>ponAzul(estado.agua3===false);
 document.querySelectorAll("#fBajo .lnk").forEach(b=>b.onclick=()=>ponPct(+b.dataset.p));
 $("bZepa").onclick=()=>{ estado.zepa=estado.zepa===false; try{ localStorage.setItem("mp_zepa",estado.zepa?"1":"0"); }catch(e){} $("bZepa").setAttribute("aria-pressed",estado.zepa!==false); pedir(); guardar(); };
