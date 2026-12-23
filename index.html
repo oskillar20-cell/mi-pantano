@@ -275,7 +275,7 @@ details p{margin:6px 0 0;max-width:65ch}
     <p id="oMios">Toca un sitio del mapa y pulsa «Guardar punto» para apuntar una captura, una piedra o lo que veas.</p>
     <p id="oPatron" hidden></p>
     <p><label class="btn" style="display:inline-block">Importar puntos de la sonda (GPX)<input id="fGpx" type="file" accept=".gpx,application/gpx+xml,text/xml" hidden></label> <span id="oGpx" role="status"></span></p>
-    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 23‑12 j</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
+    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 23‑12 k</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
     <p class="offl" id="offl" hidden><span id="offTxt"></span><button class="btn" id="offBtn">Descargar el mapa</button></p>
     <ul class="lista" id="lMios"></ul>
   </details>
@@ -568,7 +568,7 @@ window.EMBS=[{id:"torre-abraham",nombre:"Torre de Abraham",base:"",lat:39.386,lo
 // Cuencas hidrográficas: la navegación la ordena cada confederación, así que va siempre a la vista junto al embalse
 window.CUENCAS={tajo:{n:"Tajo",c:"#b26a00"},guadiana:{n:"Guadiana",c:"#2e7d32"},guadalquivir:{n:"Guadalquivir",c:"#6a3fa0"},jucar:{n:"Júcar",c:"#1565c0"},ebro:{n:"Ebro",c:"#00796b"},duero:{n:"Duero",c:"#5d4037"},segura:{n:"Segura",c:"#ef6c00"}};
 window.cuencaHtml=(e,corto)=>{ const c=CUENCAS[e.ch]; if(!c) return ""; return '<span class="cuenca'+(e.nav===false?" no":"")+'"><i style="background:'+c.c+'"></i><b>Cuenca del '+c.n+'</b>'+(e.nv&&!corto?' · <span>'+e.nv+'</span>':"")+'</span>'; };
-window.APPV="2312j";
+window.APPV="2312k";
 (()=>{ let id=null, sd=false, dl=null; try{ const q=new URLSearchParams(location.search); id=q.get("e"); sd=q.has("sd"); }catch(e){} let E0=EMBS.find(e=>e.id===id)||null;
   // para abrir un embalse tiene que estar descargado en el móvil (si el navegador deja guardar)
   if(E0&&!sd&&("caches" in window)){ try{ dl=JSON.parse(localStorage.getItem("mp_dl_"+E0.id)||"null"); }catch(e){} if(!dl||!dl.v){ window.PIDE=E0.id; E0=null; } }
@@ -602,15 +602,15 @@ let etiq=[]; const mapaEt=new Map(); let curvasImg=null, caucesImg=null, vegImg=
 // Mientras se arrastra el cursor del nivel se pinta a menos resolución (un punto de cada rapS) y al soltar, en fino: así el cursor va suelto también en los embalses grandes.
 let rapS=0, tFino=0, capaV=true, aguaV=true, capaR=null, aguaR=null, tPint=0;
 function lienzoR(o,s){ const w=Math.ceil(W/s), h=Math.ceil(H/s); if(!o||o.w!==w||o.h!==h){ const c=document.createElement("canvas"); c.width=w; c.height=h; const x=c.getContext("2d"), im=x.createImageData(w,h); o={c,x,im,p:new Uint32Array(im.data.buffer),w,h,v:true}; } return o; }
-function pintaAguaEn(p,s,w,h,conEtq){
+function pintaAguaEn(p,s,w,h,conEtq,x0,y0){ x0=x0|0; y0=y0|0;
   const cota=cotaDePct(estado.pct), lim=Math.round((cota-D.zBase)*D.zEsc), lut=new Uint32Array(4096), PF=D.pf||1, BN=D.banda||1, P=[[0,150,226,236],[1.5*PF,86,190,226],[4*PF,38,140,208],[8*PF,20,92,170],[16*PF,10,48,112]];
   for(let zi=1;zi<4095;zi++){ if(zi>=lim) continue; const d=(lim-zi)/D.zEsc; let a=P[0],b=P[P.length-1]; for(let q=1;q<P.length;q++){ if(d<P[q][0]){ a=P[q-1]; b=P[q]; break; } a=P[q]; } const t=b===a?0:Math.min(1,(d-a[0])/(b[0]-a[0])), band=(Math.floor(d/BN)%2?0.94:1), r=(a[1]+(b[1]-a[1])*t)*band, g=(a[2]+(b[2]-a[2])*t)*band, bl=(a[3]+(b[3]-a[3])*t)*band; lut[zi]=((d<0.4?150:232)<<24|bl<<16|g<<8|r)>>>0; }
   const hondo=(240<<24|104<<16|42<<8|8)>>>0, hondo2=(240<<24|150<<16|84<<8|44)>>>0, hay=cota>D.zPozo, sW=s*W;
-  for(let y=0,i=0;y<h;y++){ for(let x=0,j=y*sW;x<w;x++,i++,j+=s){ const v=zq[j]; p[i]= v===0?(hay?(((x+y)&7)<2?hondo2:hondo):0):(fuente[j]===2&&((x+y)&7)===0&&lut[v]?((lut[v]&0xff000000)|0x00d8c8b0)>>>0:lut[v]); } }
-  const L1=(215<<24|236<<16|214<<8|178)>>>0, L5=(245<<24|255<<16|250<<8|236)>>>0; for(let y=0;y<h-1;y++){ for(let x=0,i=y*w,j=y*sW;x<w-1;x++,i++,j+=s){ const v=zq[j]; if(v===0||v===4095||v>=lim) continue; const a=((lim-v)/D.zEsc/BN)|0; let b=-1;
+  for(let y=0,i=0;y<h;y++){ for(let x=0,j=(y0+y*s)*W+x0;x<w;x++,i++,j+=s){ const v=zq[j], q7=(x0+x+y0+y)&7; p[i]= v===0?(hay?(q7<2?hondo2:hondo):0):(fuente[j]===2&&q7===0&&lut[v]?((lut[v]&0xff000000)|0x00d8c8b0)>>>0:lut[v]); } }
+  const L1=(215<<24|236<<16|214<<8|178)>>>0, L5=(245<<24|255<<16|250<<8|236)>>>0; for(let y=0;y<h-1;y++){ for(let x=0,i=y*w,j=(y0+y*s)*W+x0;x<w-1;x++,i++,j+=s){ const v=zq[j]; if(v===0||v===4095||v>=lim) continue; const a=((lim-v)/D.zEsc/BN)|0; let b=-1;
       // en las caídas fuertes solo se dibujan las curvas maestras (una de cada cinco): si no, las curvas se pisan unas a otras y no se lee nada
       for(let n=0;n<2&&b<0;n++){ const st=n?sW:s, r=zq[j+st]; if(r===0||r===4095||r>=lim) continue; const q=((lim-r)/D.zEsc/BN)|0; if(q===a) continue; const lo=Math.min(a,q), hi=Math.max(a,q); let fuerte=hi-lo>1;
-        if(!fuerte){ for(let t=2;t<=3&&!fuerte;t++){ if(n?(y+t)*s>=H:(x+t)*s>=W) break; const r2=zq[j+t*st]; if(r2===0||r2===4095||r2>=lim) break; if(Math.abs((((lim-r2)/D.zEsc/BN)|0)-a)>1) fuerte=true; } }
+        if(!fuerte){ for(let t=2;t<=3&&!fuerte;t++){ if(n?(y0+(y+t)*s)>=H:(x0+(x+t)*s)>=W) break; const r2=zq[j+t*st]; if(r2===0||r2===4095||r2>=lim) break; if(Math.abs((((lim-r2)/D.zEsc/BN)|0)-a)>1) fuerte=true; } }
         if(!fuerte) b=hi; else { const m=Math.floor(hi/5)*5; if(m>lo) b=m; } }
       if(b>0){ const L=(b%5===0)?L5:L1; if(s===1) p[i]=L; else { const c=p[i], f=1/s, g=1-f; p[i]=(((c>>>24)*g+(L>>>24)*f)<<24|((c>>16&255)*g+(L>>16&255)*f)<<16|((c>>8&255)*g+(L>>8&255)*f)<<8|((c&255)*g+(L&255)*f))>>>0; }   /* a menos resolución la curva saldría s veces más gorda: se mezcla para que el conjunto se vea igual */ if(conEtq&&b<60){ const kk=((y>>6)*64+(x>>6))*64+b, dx=(x&63)-32, dy=(y&63)-32, q=dx*dx+dy*dy, o=mapaEt.get(kk); if(!o||q<o.q) mapaEt.set(kk,{x:x+.5,y:y+.5,b,q}); } } } }
   if(conEtq){ etiq=[...mapaEt.values()]; mapaEt.clear(); } }
@@ -619,7 +619,13 @@ function pintarAgua3(){ if(!aguaC){ aguaC=document.createElement("canvas"); agua
 // lienzo del agua azul para el nivel actual (el rápido mientras se arrastra el cursor)
 // De lejos (cuando un punto del lienzo reducido ocupa como mucho un punto de pantalla) vale el lienzo reducido: se ve igual de fino, sin el granulado de las curvas, y no hay que repintar en fino al soltar
 function lod(){ if(rapS) return rapS; if(vista3d||!W) return 0; const S=Math.max(1,Math.ceil(Math.sqrt(W*H/1.1e6))); return S>1&&vista.k*S<=1.15?S:0; }
-function aguaUso(){ const s=lod(); if(s){ aguaR=lienzoR(aguaR,s); if(aguaR.v){ const t0=performance.now(); aguaR.v=false; pintaAguaEn(aguaR.p,s,aguaR.w,aguaR.h,false); aguaR.x.putImageData(aguaR.im,0,0); if(rapS) etiq=[]; tPint+=performance.now()-t0; } return aguaR.c; }
+let aguaP=null, capaP=null, aR={x:0,y:0,w:0,h:0}, cR={x:0,y:0,w:0,h:0};
+// Ventana del embalse que se ve ahora mismo (con un margen), si pintarla en fino cuesta menos que pintar el embalse entero a un punto de cada rapS. Solo mientras se arrastra el cursor.
+function ventana(){ if(!rapS||vista3d||!cv) return null; const k=vista.k, m=6, x0=Math.max(0,Math.floor(-vista.tx/k)-m), y0=Math.max(0,Math.floor(-vista.ty/k)-m), x1=Math.min(W,Math.ceil((cv.width-vista.tx)/k)+m), y1=Math.min(H,Math.ceil((cv.height-vista.ty)/k)+m);
+  if(x1-x0<3||y1-y0<3) return null; return (x1-x0)*(y1-y0)<0.9*W*H/(rapS*rapS)?[x0,y0,x1-x0,y1-y0]:null; }
+function lienzoV(o,v){ if(!o||o.w!==v[2]||o.h!==v[3]){ if(o) o.c.width=o.c.height=0; const c=document.createElement("canvas"); c.width=v[2]; c.height=v[3]; const x=c.getContext("2d"), im=x.createImageData(v[2],v[3]); o={c,x,im,p:new Uint32Array(im.data.buffer),w:v[2],h:v[3],v:true,x0:-1,y0:-1}; } if(o.x0!==v[0]||o.y0!==v[1]){ o.x0=v[0]; o.y0=v[1]; o.v=true; } return o; }
+function aguaUso(){ const vn=ventana(); if(vn){ aguaP=lienzoV(aguaP,vn); if(aguaP.v){ const t0=performance.now(); aguaP.v=false; pintaAguaEn(aguaP.p,1,vn[2],vn[3],false,vn[0],vn[1]); aguaP.x.putImageData(aguaP.im,0,0); etiq=[]; tPint+=performance.now()-t0; } aR={x:vn[0],y:vn[1],w:vn[2],h:vn[3]}; return aguaP.c; }
+  aR={x:0,y:0,w:W,h:H}; const s=lod(); if(s){ aguaR=lienzoR(aguaR,s); if(aguaR.v){ const t0=performance.now(); aguaR.v=false; pintaAguaEn(aguaR.p,s,aguaR.w,aguaR.h,false); aguaR.x.putImageData(aguaR.im,0,0); if(rapS) etiq=[]; tPint+=performance.now()-t0; } return aguaR.c; }
   if(aguaV||!aguaC) pintarAgua3(); return aguaC; }
 function capaExtra(nombre,ok){ return conAviso("Cargando la capa…",cargaImg(nombre)).then(ok).catch(()=>{ const av=$("cargando"); av.textContent="No se ha podido cargar esa capa."; av.hidden=false; }); }
 let zepaImg=null, zepaA=null, zepaW=0, zepaH=0;
@@ -694,23 +700,24 @@ const pctDeCota=z=>interp(z,D.curve.z,D.curve.V)/D.cap*100;
 
 // Mete en un solo trazo todas las líneas de un tipo que caen en pantalla; devuelve cuántas
 function trazaCajas(ctx,L,tipo,tx,ty,k,w,h){ const vx0=-tx/k, vy0=-ty/k, vx1=(w-tx)/k, vy1=(h-ty)/k; let n=0; ctx.beginPath(); for(const q of L){ if((tipo&&q.t!==tipo)||q.x1<vx0||q.y1<vy0||q.x0>vx1||q.y0>vy1) continue; const Q=q.p; ctx.moveTo(tx+Q[0]*k,ty+Q[1]*k); for(let i=2;i<Q.length;i+=2) ctx.lineTo(tx+Q[i]*k,ty+Q[i+1]*k); n++; } return n; }
-function pintaCapaEn(p,s,w,h){
+function pintaCapaEn(p,s,w,h,x0,y0){ x0=x0|0; y0=y0|0;
   const cota=cotaDePct(estado.pct), lut=new Uint32Array(4096), lim=Math.round((cota-D.zBase)*D.zEsc);
   for(let zi=1;zi<4095;zi++){ if(zi>=lim){lut[zi]=0;continue;} const d=(lim-zi)/D.zEsc; let c=TRAMOS[TRAMOS.length-1][1]; for(const t of TRAMOS){if(d<t[0]){c=t[1];break;}} lut[zi]=hex32(c,255); }
   const a=hex32(SIN_A,255), b=hex32(SIN_B,255), hayAgua=cota>D.zPozo, sW=s*W;
-  for(let y=0,i=0;y<h;y++){ for(let x=0,j=y*sW;x<w;x++,i++,j+=s){ const v=zq[j]; p[i]= v===0 ? (hayAgua?(((x+y)&7)<2?b:a):0) : lut[v]; } } }
+  for(let y=0,i=0;y<h;y++){ for(let x=0,j=(y0+y*s)*W+x0;x<w;x++,i++,j+=s){ const v=zq[j]; p[i]= v===0 ? (hayAgua?(((x0+x+y0+y)&7)<2?b:a):0) : lut[v]; } } }
 // lienzo de los colores de profundidad para el nivel actual (hace también de máscara de «lo que queda bajo el agua»)
-function capaUso(){ const t0=performance.now();
-  const s=lod(); if(s){ capaR=lienzoR(capaR,s); if(capaR.v){ capaR.v=false; pintaCapaEn(capaR.p,s,capaR.w,capaR.h); capaR.x.putImageData(capaR.im,0,0); tPint+=performance.now()-t0; } return capaR.c; }
+function capaUso(){ const t0=performance.now(), vn=ventana();
+  if(vn){ capaP=lienzoV(capaP,vn); if(capaP.v){ capaP.v=false; pintaCapaEn(capaP.p,1,vn[2],vn[3],vn[0],vn[1]); capaP.x.putImageData(capaP.im,0,0); tPint+=performance.now()-t0; } cR={x:vn[0],y:vn[1],w:vn[2],h:vn[3]}; return capaP.c; }
+  cR={x:0,y:0,w:W,h:H}; const s=lod(); if(s){ capaR=lienzoR(capaR,s); if(capaR.v){ capaR.v=false; pintaCapaEn(capaR.p,s,capaR.w,capaR.h); capaR.x.putImageData(capaR.im,0,0); tPint+=performance.now()-t0; } return capaR.c; }
   if(!capa){ capa=document.createElement("canvas"); capa.width=W; capa.height=H; capaCtx=capa.getContext("2d"); capaImg=capaCtx.createImageData(W,H); capa32=new Uint32Array(capaImg.data.buffer); capaV=true; }
   if(capaV){ capaV=false; pintaCapaEn(capa32,1,W,H); capaCtx.putImageData(capaImg,0,0); tPint+=performance.now()-t0; } return capa; }
 // rap: el cursor se está arrastrando; se pinta a menos resolución y, en cuanto para, en fino
 function pintarCapa(rap){
-  const cota=cotaDePct(estado.pct), S=Math.max(1,Math.ceil(Math.sqrt(W*H/1.1e6))); clearTimeout(tFino); capaV=aguaV=true; if(capaR) capaR.v=true; if(aguaR) aguaR.v=true;
+  const cota=cotaDePct(estado.pct), S=Math.max(1,Math.ceil(Math.sqrt(W*H/1.1e6))); clearTimeout(tFino); capaV=aguaV=true; if(capaR) capaR.v=true; if(aguaR) aguaR.v=true; if(aguaP) aguaP.v=true; if(capaP) capaP.v=true;
   if(rap&&S>1){ rapS=S; tFino=setTimeout(afina,450);   /* al soltar el cursor se afina al momento (evento change); esto es por si el dedo se queda quieto sin soltar */ } else rapS=0;
   $("oHm").textContent=fmt(estado.pct*D.cap/100,1); $("oCota").textContent=fmt(cota+D.off,1);
 }
-function afina(){ clearTimeout(tFino); if(!rapS||!D) return; rapS=0; pintarEpoca(); pedir(); }
+function afina(){ clearTimeout(tFino); if(!rapS||!D) return; rapS=0; for(const o of [aguaP,capaP]) if(o) o.c.width=o.c.height=0; aguaP=capaP=null; pintarEpoca(); pedir(); }
 
 function dibujar(){
   pendiente=false; if(!D) return;
@@ -718,7 +725,7 @@ function dibujar(){
   const T0=performance.now(); clearTimeout(tRe); if(cv.style.transform) cv.style.transform=""; pintada={k:vista.k,tx:vista.tx,ty:vista.ty}; tUlt=T0;
   const dpr=DPR, w=cv.width, h=cv.height, {k,tx,ty}=vista;
   ctx.setTransform(1,0,0,1,0,0); ctx.fillStyle="#dfe6e2"; ctx.fillRect(0,0,w,h);
-  const VIS=estado.base==="vista"&&!!D.vista, UNI=estado.base==="uni"||VIS, B=VIS?D.vista.b:(UNI?"f2021":estado.base); tPint=0; const AGUA=estado.agua3!==false?aguaUso():null;
+  const VIS=estado.base==="vista"&&!!D.vista, UNI=estado.base==="uni"||VIS, B=VIS?D.vista.b:(UNI?"f2021":estado.base); tPint=0; const AGUA=estado.agua3!==false?aguaUso():null, AR=aR;
   const img=bases[B]&&bases[B].ok?bases[B].img:(bases.relieve&&bases.relieve.ok?bases.relieve.img:null);
   ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality="high";
   if(img) ctx.drawImage(img,tx,ty,W*k,H*k);
@@ -732,14 +739,14 @@ function dibujar(){
   if(UNI&&bases.relieve&&bases.relieve.ok&&bases[B]&&bases[B].ok){ if(!uniC){ uniC=document.createElement("canvas"); uniX=uniC.getContext("2d"); } if(uniC.width!==w||uniC.height!==h){ uniC.width=w; uniC.height=h; }
     uniX.globalCompositeOperation="source-over"; uniX.clearRect(0,0,w,h); uniX.imageSmoothingEnabled=true; uniX.drawImage(bases.relieve.img,tx,ty,W*k,H*k);
     for(const nb of ["relieve","relievex"]){ const R=D.tiles&&D.tiles[nb]; if(!R||!(D.cell/k<(nb==="relieve"?(R.u||2.2):(D.xk||0.62)))) continue; const tc=R.T/D.cell, c0=Math.max(0,Math.floor(-tx/k/tc)), c1=Math.floor((w-tx)/k/tc), r0=Math.max(0,Math.floor(-ty/k/tc)), r1=Math.floor((h-ty)/k/tc); for(let r=r0;r<=r1;r++) for(let c=c0;c<=c1;c++){ const key=c+"_"+r; if(!R.set.has(key)) continue; const t=tesela(nb,key); if(t.ok) uniX.drawImage(t.img,tx+c*tc*k,ty+r*tc*k,tc*k+1,tc*k+1); } }
-    uniX.globalCompositeOperation="destination-in"; uniX.drawImage(VIS?(visC||hazVis()):capaUso(),tx,ty,W*k,H*k); ctx.drawImage(uniC,0,0); }
+    uniX.globalCompositeOperation="destination-in"; if(VIS) uniX.drawImage(visC||hazVis(),tx,ty,W*k,H*k); else { const q=capaUso(); uniX.drawImage(q,tx+cR.x*k,ty+cR.y*k,cR.w*k,cR.h*k); } ctx.drawImage(uniC,0,0); }
   // muy cerca y sobre foto, el color se aclara a la mitad para que se vea el detalle
   const SS=estado.sol&&sol&&sol.c, TT=SS||(estado.temp2&&tmp&&tmp.c), OV=SS?sol:tmp;
   if(TT){ ctx.globalCompositeOperation="saturation"; ctx.fillStyle="#808080"; ctx.fillRect(0,0,w,h); ctx.globalCompositeOperation="source-over"; ctx.fillStyle="rgba(8,16,28,.5)"; ctx.fillRect(0,0,w,h);
     if(!uniC){ uniC=document.createElement("canvas"); uniX=uniC.getContext("2d"); } if(uniC.width!==w||uniC.height!==h){ uniC.width=w; uniC.height=h; }
     uniX.globalCompositeOperation="source-over"; uniX.clearRect(0,0,w,h); uniX.imageSmoothingEnabled=true; uniX.imageSmoothingQuality="high"; const ek=OV.px/D.cell*k; uniX.drawImage(OV.c,tx,ty,OV.w*ek,OV.h*ek);
-    uniX.globalCompositeOperation="destination-in"; uniX.drawImage(capaUso(),tx,ty,W*k,H*k); ctx.globalAlpha=.94; ctx.drawImage(uniC,0,0); ctx.globalAlpha=1; }
-  if(!TT){ const AZ=AGUA; ctx.globalAlpha=Math.min(1,estado.alfa/100*(AZ?1.25:1))*(VIS?((T&&D.cell/k<1.2)?0.5:0.55):((T&&D.cell/k<1.2)?0.5:1))*((B==="mapa"||B==="f1956")&&!UNI?0.5:1); ctx.drawImage(AZ?AGUA:capaUso(),tx,ty,W*k,H*k); ctx.globalAlpha=1; }
+    uniX.globalCompositeOperation="destination-in"; { const q=capaUso(); uniX.drawImage(q,tx+cR.x*k,ty+cR.y*k,cR.w*k,cR.h*k); } ctx.globalAlpha=.94; ctx.drawImage(uniC,0,0); ctx.globalAlpha=1; }
+  if(!TT){ const AZ=AGUA; ctx.globalAlpha=Math.min(1,estado.alfa/100*(AZ?1.25:1))*(VIS?((T&&D.cell/k<1.2)?0.5:0.55):((T&&D.cell/k<1.2)?0.5:1))*((B==="mapa"||B==="f1956")&&!UNI?0.5:1); if(AZ) ctx.drawImage(AGUA,tx+AR.x*k,ty+AR.y*k,AR.w*k,AR.h*k); else { const q=capaUso(); ctx.drawImage(q,tx+cR.x*k,ty+cR.y*k,cR.w*k,cR.h*k); } ctx.globalAlpha=1; }
   if(estado.formas&&formas&&!TT) ctx.drawImage(formas,tx,ty,W*k,H*k);
   if(profR&&!TT){ pintaProf(); ctx.imageSmoothingEnabled=k<1; ctx.drawImage(profC,tx,ty,W*k,H*k); if(k<2.2*dpr){ const o=Math.max(1,1.6*dpr-k*0.5); ctx.globalAlpha=.55; for(const [ox,oy] of [[o,0],[-o,0],[0,o],[0,-o]]) ctx.drawImage(profC,tx+ox,ty+oy,W*k,H*k); ctx.globalAlpha=1; } ctx.imageSmoothingEnabled=true; }
   if(estado.viento&&!TT){ pintaViento(); if(vnt&&vnt.c){ const g=vnt.g; ctx.globalAlpha=.85; ctx.imageSmoothingEnabled=false; ctx.drawImage(vnt.c,tx,ty,vnt.w*g*k,vnt.h*g*k); ctx.imageSmoothingEnabled=true; ctx.globalAlpha=1; } }
@@ -818,7 +825,7 @@ function dibujar(){
   const tt=(m>=1000?fmt(m/1000,0)+" km":m+" m")+" · N ↑"; ctx.textAlign="right"; ctx.lineWidth=3.5*f;ctx.strokeStyle="rgba(255,255,255,.92)";ctx.strokeText(tt,bx+L,by-12*f);ctx.fillStyle="#10212b";ctx.fillText(tt,bx+L,by-12*f); ctx.textAlign="left";
   { const T1=performance.now(); requestAnimationFrame(()=>{ coste=coste*0.6+0.4*(Math.max(0,T1-T0-tPint)+Math.max(0,performance.now()-T1-20)); }); }
 }
-const VER="2312j"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
+const VER="2312k"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
 // embalses "planos": los archivos pequeños (sol, temperatura, curvas) van empaquetados en paq*.bin
 let paq=null; const paqListo=(async()=>{ if(!(window.EMBA&&EMBA.plano)) return; try{ const ix=await (await fetch(BASE+"paq.json?v="+VER)).json(), bufs=await Promise.all(ix.partes.map(async n=>new Uint8Array(await (await fetch(BASE+n+"?v="+VER)).arrayBuffer()))), m={}; for(const k in ix.a){ const q=ix.a[k]; m[k]=URL.createObjectURL(new Blob([bufs[q[0]].subarray(q[1],q[1]+q[2])],{type:/\.json$/.test(k)?"application/json":/\.png$/.test(k)?"image/png":"image/jpeg"})); } paq=m; }catch(e){ paq={}; } try{ pedir(); }catch(e){} })();
 const RU=p=>(paq&&paq[p])||BASE+p+"?v="+VER;
