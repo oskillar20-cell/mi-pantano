@@ -502,6 +502,31 @@ body.que .pani{outline:1.5px dashed rgba(255,255,255,.7);outline-offset:2px}
 .ficha .fm .masPez .fm2{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;padding-bottom:4px}
 .ficha #mMet{min-height:40px}
 /* fin C1 */
+/* C3: diario 2 */
+.tj .jbt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tj .jbt button{border:0;background:#f3f1f2;border-radius:999px;padding:10px 14px;font:600 14.5px/1 var(--display);color:#433d3f;cursor:pointer}
+.cnd{margin:12px 0 0}
+.cnd h4,.cnh{margin:0 0 6px;font:600 14px/1.2 var(--display);color:#27181c}
+.cnd h4 small{font-weight:400;font-size:12.5px;color:#989394;margin-left:7px}
+.cnh{margin-top:16px}
+.cnf{display:grid;grid-template-columns:86px 1fr 24px;gap:8px;align-items:center;font-size:13.5px;line-height:1.2;color:#5d5759;min-height:22px}
+.cnf i{display:block;height:8px;border-radius:4px;background:#f3f1f2;overflow:hidden}
+.cnf u{display:block;height:8px;border-radius:4px;background:#7d2435;text-decoration:none}
+.cnf b{text-align:right;font:600 13.5px/1 var(--body);color:#27181c}
+.cnf.cnm span{font-weight:600;color:#27181c}
+.cnl{margin:0;padding-left:18px;font-size:14px;line-height:1.5;color:#433d3f}
+.tj #dCond .fino{margin-top:12px}
+.hoja2 .jhh{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.hoja2 .jhh label{display:grid;gap:3px;font-size:12.5px;color:#696465;min-width:0}
+.hoja2 .jhh input,.hoja2 #joNota{font:inherit;font-size:16px;border:0;background:#f3f1f2;border-radius:10px;padding:10px;width:100%;box-sizing:border-box;color:#27181c;min-width:0}
+.hoja2 #joNota{resize:vertical;min-height:76px;display:block}
+.hoja2 .jmt{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14.5px;line-height:1.35;color:#433d3f}
+.hoja2 .jmt b{font-weight:600;color:#27181c}
+.hoja2 .jfu{font-size:12.5px;color:#989394;margin:0 0 4px}
+.hoja2 .h2mas{margin:6px 0 10px}
+.hoja2 .h2mas .chs{margin-bottom:10px}
+.jchip{top:calc(52px + env(safe-area-inset-top,0px))!important;background:#00695c!important}
+/* fin C3 */
 /* AYU: ayuda */
 body.app .zoom #bQue,.zoom #bQue{position:relative;overflow:visible;font:700 21px/1 var(--display);color:#7d2435}
 body.app .zoom #bQue[aria-pressed=true],.zoom #bQue[aria-pressed=true],.hojaCab #hQue[aria-pressed=true]{background:#7d2435;color:#fff}
