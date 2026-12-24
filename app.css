@@ -434,6 +434,11 @@ body.app .pprof.psat.f2{top:calc(128px + env(safe-area-inset-top,0px))}body.app 
 body.t3d .pprof.psat{display:none!important}
 .pprof.psat button[data-s="-1"],.pprof.psat button[data-s="1"]{font-size:22px;line-height:1;padding:0 0 3px}
 @media (orientation:landscape),(min-width:700px){.pprof.psat.f2,body.app .pprof.psat.f2{top:64px!important}.pprof.psat.f3,body.app .pprof.psat.f3{top:120px!important}}
-
-/* I1 en espera: el botón se enseña cuando esté la versión a 10 m */
-#bSat{display:none!important}
+/* fin I1 */
+/* I2: claridad del agua */
+.tchip i.cd,.hoja2 i.cd{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 5px 0 0;vertical-align:-1px;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+.tchip small i.cd{margin-left:7px}.tchip small i.cd:first-child{margin-left:0}
+.pel.est button:disabled{opacity:1;color:inherit;cursor:default}
+#bClar[aria-busy="true"]{opacity:.6}
+body.t3d #cChip{display:none!important}
+/* fin I2 */
