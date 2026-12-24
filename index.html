@@ -113,6 +113,7 @@ body.amp .top,body.amp .mandos{display:none}
   <div class="cargando" id="cargando">Cargando el fondo…</div>
   <button type="button" id="tChip" class="tchip" hidden></button>
   <div id="pProf" class="pprof" hidden><b>Fondo a</b><button type="button" data-p="-" aria-label="Menos profundidad">−</button><output id="oProf">4 m</output><button type="button" data-p="+" aria-label="Más profundidad">+</button><button type="button" data-p="t" id="bProfT" title="Margen por arriba y por abajo">±1 m</button><button type="button" data-p="s" id="bProfS" aria-pressed="false" title="Con el GPS encendido te dice hacia dónde está esa profundidad y vibra si te sales">Seguir</button><button type="button" data-p="r" id="bProfR" aria-pressed="false" title="Solo donde hay piedra localizada o apuntada por ti, a menos de 80 m">Piedra</button><button type="button" data-p="x" aria-label="Quitar el resalte">×</button><small id="oProfS"></small></div>
+    <div id="pSat" class="pprof psat" hidden><button type="button" data-s="-1" aria-label="Imagen anterior">‹</button><output id="oSat" data-s="hoja" role="button" tabindex="0" title="Elegir otro día"></output><button type="button" data-s="1" aria-label="Imagen siguiente">›</button><button type="button" data-s="agua" aria-pressed="false" title="Pone encima el agua del mapa, para comparar la orilla">Agua</button><button type="button" data-s="x" aria-label="Quitar el satélite">×</button><small id="oSatS"></small></div>
   <div class="leyenda" id="leyenda" aria-label="Leyenda: metros de agua con el nivel elegido"></div>
   <div class="ficha" id="ficha" hidden></div>
 </main>
@@ -255,7 +256,7 @@ details p{margin:6px 0 0;max-width:65ch}
       <h4>Orilla y accesos</h4>
       <div class="cg"><button class="btn" id="bAcc" aria-pressed="false">Caminos y entradas</button><button class="btn" data-tip="pesca" aria-pressed="false">Zonas de pesca y rampas</button><button class="btn" id="bZepa" aria-pressed="true" title="Zonas con prohibición o límites: se pintan en rojo y la app avisa si entras con el GPS">Zonas prohibidas (ZEPA)</button><button class="btn" data-tip="nom" aria-pressed="false">Nombres de parajes</button><button class="btn" data-tip="conf" aria-pressed="false">Límites y confluencias</button></div>
       <h4>Agua</h4>
-      <div class="cg"><button class="btn" id="bAzul" aria-pressed="true" title="Agua en azules, más oscura cuanto más hondo. Apágalo para ver la profundidad por colores">Agua azul</button><button class="btn" id="bTemp" aria-pressed="false" title="Temperatura de la superficie del agua medida por satélite, zona a zona">Temperatura del agua</button><button class="btn" id="bSol" aria-pressed="false" title="Horas de sol directo sobre el agua, a qué hora llega por la mañana y a qué hora se va por la tarde, según el relieve">Sol y sombra</button><button class="btn" id="bViento" aria-pressed="false" title="Con el viento de ahora, qué orillas quedan batidas y cuáles al abrigo">Viento en las orillas</button><button class="btn" id="bInu" aria-pressed="false" title="La franja que el agua ha cubierto o ha dejado al aire en la última semana">Recién inundado</button><button class="btn" id="bProf" aria-pressed="false" title="Resalta en el mapa el agua que está a la profundidad que elijas, con el nivel que tengas puesto">Resaltar profundidad</button><button class="btn" id="bPel" aria-pressed="false" title="Marca en rojo lo que queda cerca de la superficie con el nivel puesto: altos, piedras, construcciones y poco fondo. Con el GPS, avisa al acercarte">Peligros para la hélice</button><button class="btn" id="bFon" aria-pressed="false" title="Paleta del agua, cada cuántos metros va una curva, poco fondo en rojo y rangos de profundidad con su color">Colores y curvas</button></div>
+      <div class="cg"><button class="btn" id="bAzul" aria-pressed="true" title="Agua en azules, más oscura cuanto más hondo. Apágalo para ver la profundidad por colores">Agua azul</button><button class="btn" id="bTemp" aria-pressed="false" title="Temperatura de la superficie del agua medida por satélite, zona a zona">Temperatura del agua</button><button class="btn" id="bSol" aria-pressed="false" title="Horas de sol directo sobre el agua, a qué hora llega por la mañana y a qué hora se va por la tarde, según el relieve">Sol y sombra</button><button class="btn" id="bViento" aria-pressed="false" title="Con el viento de ahora, qué orillas quedan batidas y cuáles al abrigo">Viento en las orillas</button><button class="btn" id="bInu" aria-pressed="false" title="La franja que el agua ha cubierto o ha dejado al aire en la última semana">Recién inundado</button><button class="btn" id="bDia" title="Pone el mapa con el agua que había otro día, con la serie de niveles de cada semana">Agua de otro día</button><button class="btn" id="bSat" aria-pressed="false" title="Imagen de satélite de estos días (un punto cada 30 m): por dónde va la orilla y de qué color está el agua. Hace falta conexión">Satélite reciente</button><button class="btn" id="bProf" aria-pressed="false" title="Resalta en el mapa el agua que está a la profundidad que elijas, con el nivel que tengas puesto">Resaltar profundidad</button><button class="btn" id="bPel" aria-pressed="false" title="Marca en rojo lo que queda cerca de la superficie con el nivel puesto: altos, piedras, construcciones y poco fondo. Con el GPS, avisa al acercarte">Peligros para la hélice</button><button class="btn" id="bFon" aria-pressed="false" title="Paleta del agua, cada cuántos metros va una curva, poco fondo en rojo y rangos de profundidad con su color">Colores y curvas</button></div>
       <h4>Tus capturas</h4>
       <div class="cg"><button class="btn" id="bMios" aria-pressed="true" title="Enseña u oculta las estrellas de tus capturas y puntos guardados">Mis capturas</button><button class="btn" id="bCalor" aria-pressed="false" title="Resalta dónde has sacado peces: cuanto más rojo, más capturas juntas">Zonas calientes</button><button class="btn" id="bCapEst" aria-pressed="false" title="Enseña solo los peces que sacaste en la época del año elegida abajo (invierno, primavera, verano u otoño)">Capturas de esta época</button></div>
     </div>
@@ -283,7 +284,7 @@ details p{margin:6px 0 0;max-width:65ch}
     <p id="oMios">Toca un sitio del mapa y pulsa «Guardar punto» para apuntar una captura, una piedra o lo que veas.</p>
     <p id="oPatron" hidden></p>
     <p><label class="btn" style="display:inline-block">Importar puntos de la sonda (GPX)<input id="fGpx" type="file" accept=".gpx,application/gpx+xml,text/xml" hidden></label> <span id="oGpx" role="status"></span></p>
-    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 24‑12 d</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
+    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 24‑12 e</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
     <p class="offl" id="offl" hidden><span id="offTxt"></span><button class="btn" id="offBtn">Descargar el mapa</button></p>
     <ul class="lista" id="lMios"></ul>
   </details>
@@ -591,7 +592,7 @@ window.EMBS=[{id:"torre-abraham",nombre:"Torre de Abraham",base:"",lat:39.386,lo
 // Cuencas hidrográficas: la navegación la ordena cada confederación, así que va siempre a la vista junto al embalse
 window.CUENCAS={tajo:{n:"Tajo",c:"#b26a00"},guadiana:{n:"Guadiana",c:"#2e7d32"},guadalquivir:{n:"Guadalquivir",c:"#6a3fa0"},jucar:{n:"Júcar",c:"#1565c0"},ebro:{n:"Ebro",c:"#00796b"},duero:{n:"Duero",c:"#5d4037"},segura:{n:"Segura",c:"#ef6c00"}};
 window.cuencaHtml=(e,corto)=>{ const c=CUENCAS[e.ch]; if(!c) return ""; return '<span class="cuenca'+(e.nav===false?" no":"")+'"><i style="background:'+c.c+'"></i><b>Cuenca del '+c.n+'</b>'+(e.nv&&!corto?' · <span>'+e.nv+'</span>':"")+'</span>'; };
-window.APPV="2412d";
+window.APPV="2412e";
 (()=>{ let id=null, sd=false, dl=null; try{ const q=new URLSearchParams(location.search); id=q.get("e"); sd=q.has("sd"); }catch(e){} let E0=EMBS.find(e=>e.id===id)||null;
   // para abrir un embalse tiene que estar descargado en el móvil (si el navegador deja guardar)
   if(E0&&!sd&&("caches" in window)){ try{ dl=JSON.parse(localStorage.getItem("mp_dl_"+E0.id)||"null"); }catch(e){} if(!dl||!dl.v){ window.PIDE=E0.id; E0=null; } }
@@ -806,7 +807,7 @@ function dibujar(){
     if(!uniC){ uniC=document.createElement("canvas"); uniX=uniC.getContext("2d"); } if(uniC.width!==w||uniC.height!==h){ uniC.width=w; uniC.height=h; }
     uniX.globalCompositeOperation="source-over"; uniX.clearRect(0,0,w,h); uniX.imageSmoothingEnabled=true; uniX.imageSmoothingQuality="high"; const ek=OV.px/D.cell*k; uniX.drawImage(OV.c,tx,ty,OV.w*ek,OV.h*ek);
     uniX.globalCompositeOperation="destination-in"; { const q=capaUso(); uniX.drawImage(q,tx+cR.x*k,ty+cR.y*k,cR.w*k,cR.h*k); } ctx.globalAlpha=.94; ctx.drawImage(uniC,0,0); ctx.globalAlpha=1; }
-  if(!TT){ const AZ=AGUA; ctx.globalAlpha=Math.min(1,estado.alfa/100*(AZ?1.25:1))*(VIS?((T&&D.cell/k<1.2)?0.5:0.55):((T&&D.cell/k<1.2)?0.5:1))*((B==="mapa"||B==="f1956")&&!UNI?0.5:1); if(AZ) ctx.drawImage(AGUA,tx+AR.x*k,ty+AR.y*k,AR.w*k,AR.h*k); else { const q=capaUso(); ctx.drawImage(q,tx+cR.x*k,ty+cR.y*k,cR.w*k,cR.h*k); } ctx.globalAlpha=1; }
+  if(!TT){ const AZ=AGUA; ctx.globalAlpha=Math.min(1,estado.alfa/100*(AZ?1.25:1))*(VIS?((T&&D.cell/k<1.2)?0.5:0.55):((T&&D.cell/k<1.2)?0.5:1))*((B==="mapa"||B==="f1956")&&!UNI?0.5:1)*(B==="sat"?(sat.vela?0.5:0):1); if(AZ) ctx.drawImage(AGUA,tx+AR.x*k,ty+AR.y*k,AR.w*k,AR.h*k); else { const q=capaUso(); ctx.drawImage(q,tx+cR.x*k,ty+cR.y*k,cR.w*k,cR.h*k); } ctx.globalAlpha=1; }
   if(estado.formas&&formas&&!TT) ctx.drawImage(formas,tx,ty,W*k,H*k);
   if(profR&&!TT){ pintaProf(); ctx.imageSmoothingEnabled=k<1; ctx.drawImage(profC,tx,ty,W*k,H*k); if(k<2.2*dpr){ const o=Math.max(1,1.6*dpr-k*0.5); ctx.globalAlpha=.55; for(const [ox,oy] of [[o,0],[-o,0],[0,o],[0,-o]]) ctx.drawImage(profC,tx+ox,ty+oy,W*k,H*k); ctx.globalAlpha=1; } ctx.imageSmoothingEnabled=true; }
   if(estado.viento&&!TT){ pintaViento(); if(vnt&&vnt.c){ const g=vnt.g; ctx.globalAlpha=.85; ctx.imageSmoothingEnabled=false; ctx.drawImage(vnt.c,tx,ty,vnt.w*g*k,vnt.h*g*k); ctx.imageSmoothingEnabled=true; ctx.globalAlpha=1; } }
@@ -887,7 +888,7 @@ function dibujar(){
   if(cort) cortPinta(w,h,k,tx,ty);
   { const T1=performance.now(); requestAnimationFrame(()=>{ coste=coste*0.6+0.4*(Math.max(0,T1-T0-tPint)+Math.max(0,performance.now()-T1-20)); }); }
 }
-const VER="2412d"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
+const VER="2412e"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
 // embalses "planos": los archivos pequeños (sol, temperatura, curvas) van empaquetados en paq*.bin
 let paq=null; const paqListo=(async()=>{ if(!(window.EMBA&&EMBA.plano)) return; try{ const ix=await (await fetch(BASE+"paq.json?v="+VER)).json(), bufs=await Promise.all(ix.partes.map(async n=>new Uint8Array(await (await fetch(BASE+n+"?v="+VER)).arrayBuffer()))), m={}; for(const k in ix.a){ const q=ix.a[k]; m[k]=URL.createObjectURL(new Blob([bufs[q[0]].subarray(q[1],q[1]+q[2])],{type:/\.json$/.test(k)?"application/json":/\.png$/.test(k)?"image/png":"image/jpeg"})); } paq=m; }catch(e){ paq={}; } try{ pedir(); }catch(e){} })();
 const RU=p=>(paq&&paq[p])||BASE+p+"?v="+VER;
@@ -1245,7 +1246,7 @@ function baseVuelo(b){ if(D.tiles&&D.tiles[b]) return; D.tiles=D.tiles||{}; cons
   const kx=[]; for(const k of ks){ const q=k.split("_"), c=q[0]*2, r=q[1]*2; kx.push(c+"_"+r,(c+1)+"_"+r,c+"_"+(r+1),(c+1)+"_"+(r+1)); }
   D.tiles[b]={T,tiles:ks,set:new Set(ks),wms:["wms/pnoa-historico",capa,500]}; D.tiles[b+"x"]={T:T/2,tiles:kx,set:new Set(kx),wms:["wms/pnoa-historico",capa,1000]}; }
 function urlVuelo(b){ const w=Math.min(1650,Math.round(W/2)), h=Math.round(w*H/W), x0=D.e0, y1=D.n1; return "https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS="+b.slice(2)+"&STYLES=&CRS=EPSG:25830&FORMAT=image/jpeg&BBOX="+x0+","+(y1-H*D.cell)+","+(x0+W*D.cell)+","+y1+"&WIDTH="+w+"&HEIGHT="+h; }
-function ponBase(b0){ estado.base=b0; document.querySelectorAll("#bases .btn").forEach(x=>x.setAttribute("aria-pressed",x.dataset.base===b0)); { const sv=$("selVuelo"), v=!!sv&&!!b0&&[...sv.options].some(o=>o.value===b0); if(sv){ sv.value=v?b0:""; sv.dataset.on=v?"1":""; } } guardar(); const b=b0==="uni"?"f2021":(b0==="vista"&&D&&D.vista?D.vista.b:b0), esV=/^v:/.test(b); { const n=$("visNota"); if(n){ n.hidden=!(b0==="vista"&&D&&D.vista&&D.vista.nota); if(!n.hidden) n.textContent=D.vista.nota; } } if(esV) baseVuelo(b);
+function ponBase(b0){ estado.base=b0; satBase(b0); document.querySelectorAll("#bases .btn").forEach(x=>x.setAttribute("aria-pressed",x.dataset.base===b0)); { const sv=$("selVuelo"), v=!!sv&&!!b0&&[...sv.options].some(o=>o.value===b0); if(sv){ sv.value=v?b0:""; sv.dataset.on=v?"1":""; } } guardar(); const b=b0==="uni"?"f2021":(b0==="vista"&&D&&D.vista?D.vista.b:b0), esV=/^v:/.test(b); { const n=$("visNota"); if(n){ n.hidden=!(b0==="vista"&&D&&D.vista&&D.vista.nota); if(!n.hidden) n.textContent=D.vista.nota; } } if(esV) baseVuelo(b);
   if(MOVIL) for(const k of Object.keys(bases)) if(k!==b&&k!=="relieve"&&!(cort&&cort.b===k)) delete bases[k];
   if(bases[b]){ pedir(); return; } bases[b]={ok:false};
   conAviso("Cargando el fondo…",cargaImg(esV?urlVuelo(b):b+".jpg")).then(im=>{ if(bases[b]) bases[b]={ok:true,img:im}; pedir(); }).catch(()=>{ delete bases[b]; const av=$("cargando"); av.textContent="No se ha podido cargar ese fondo. Prueba otra vez."; av.hidden=false; }); }
@@ -1600,7 +1601,7 @@ const horaT=()=>tiempo?new Date(tiempo.t).toLocaleTimeString("es-ES",{hour:"2-di
 function tjTiempo(){ const a=ahoraT(); if(!a) return `<article class="tj" data-ir="tie"><h3>Tiempo</h3><p>${tiempo?"El parte guardado es antiguo.":"Todavía no hay parte."} Hace falta cobertura para pedirlo.</p></article>`;
   return `<article class="tj" data-ir="tie"><h3>Tiempo ahora</h3><div class="viento">${flecha(a.dir+180)}<div class="dato"><b>${fmt(a.v,0)} km/h del ${ROS[Math.round(a.dir/45)%8]}</b><span>Rachas de ${fmt(a.r,0)} km/h · ${cieloDe(a.cod)}, ${fmt(a.temp,0)} °C</span><span style="display:block">Presión ${fmt(a.p,0)} hPa, ${tendTxt(a.tend)}</span></div></div><p class="fino">Parte de las ${horaT()}. Toca para ver horas y días.</p></article>`; }
 function pintaHoy(){ if(!D) return; const hoy=D.hoy.pct, m=new Date().getMonth(), Hh=D.hist, bj=Math.max(0,D.zFull-cotaDePct(hoy)), l=lunaDe(new Date()), f=D.hoy.fecha||"";
-  let niv=`<article class="tj"><h3>Nivel del embalse</h3><div class="gr">${fmt(hoy,1)}<small>%</small></div><p>${fmt(hoy*D.cap/100,0)} hm³ · ${bj<0.05?"lleno":fmt(bj,1)+" m bajo lleno"}</p>`+nivTend();
+  let niv=`<article class="tj"><h3>Nivel del embalse</h3><div class="gr">${fmt(hoy,1)}<small>%</small></div><p>${fmt(hoy*D.cap/100,0)} hm³ · ${bj<0.05?"lleno":fmt(bj,1)+" m bajo lleno"}</p>`+nivTend()+nivDesdeP();
   if(Hh){ const med=Hh.med[m], dp=hoy-med; niv+=`<div class="barra"><i style="width:${hoy}%"></i><u style="left:${Hh.p10[m]}%;width:${Math.max(0,Hh.p90[m]-Hh.p10[m])}%"></u><s style="left:calc(${med}% - 1px)"></s></div><p><b>${fmt(Math.abs(dp),0)} puntos ${dp>=0?"por encima":"por debajo"} de lo normal en ${MESN[m]}</b> (lo normal es el ${fmt(med,0)} %, la raya amarilla).</p>`; }
   niv+=`<p class="fino">Dato del ${esc(f)}. El nivel no se actualiza solo: se cambia cuando subo una versión nueva.</p></article>`;
   const luna=`<article class="tj"><h3>Luna y sol</h3><div class="dato"><b>${l.n}, ${fmt(l.ilu*100,0)} %</b></div><p>${$("oCielo").innerHTML}</p></article>`;
@@ -2021,7 +2022,7 @@ function pintaCal(caps){ const hoy=new Date(); if(!calMes) calMes=[hoy.getFullYe
   $("pCap").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; if(b.dataset.nv){ fNiv=b.dataset.nv==="1"; pintaCap(); } else if(b.dataset.vista){ fVista=b.dataset.vista; fDia=null; pintaCap(); } else if(b.dataset.cal){ calMes[1]+= +b.dataset.cal; if(calMes[1]<0){ calMes=[calMes[0]-1,11]; } else if(calMes[1]>11){ calMes=[calMes[0]+1,0]; } fDia=null; pintaCap(); } else if(b.dataset.dia){ fDia=fDia===b.dataset.dia?null:b.dataset.dia; pintaCap(); } });
   document.body.classList.toggle("sol",!!AJ.sol); ponPant(); setInterval(ponPil,1500); ponPil(); }
 
-const hot=window.claude&&window.claude.hot; function guardar(){ try{ hot&&hot.snapshot&&hot.snapshot(()=>({v2:1,pct:estado.pct,base:estado.base,alfa:estado.alfa,marcas:estado.marcas,tip:estado.tip,epoca:!!estado.epoca,temp:estado.temp,sube:!!estado.sube,est:estado.est,capEst:!!estado.capEst,mios:estado.mios!==false,acc:!!estado.acc,rank:!!estado.rank,zepa:estado.zepa!==false,curvas:!!estado.curvas,cauces:!!estado.cauces,veg:!!estado.veg,calor:!!estado.calor,agua3:estado.agua3!==false,comp:document.body.classList.contains("comp")})); }catch(e){} }
+const hot=window.claude&&window.claude.hot; function guardar(){ try{ hot&&hot.snapshot&&hot.snapshot(()=>({v2:1,pct:estado.pct,base:estado.base==="sat"?(sat.antes||"uni"):estado.base,alfa:estado.alfa,marcas:estado.marcas,tip:estado.tip,epoca:!!estado.epoca,temp:estado.temp,sube:!!estado.sube,est:estado.est,capEst:!!estado.capEst,mios:estado.mios!==false,acc:!!estado.acc,rank:!!estado.rank,zepa:estado.zepa!==false,curvas:!!estado.curvas,cauces:!!estado.cauces,veg:!!estado.veg,calor:!!estado.calor,agua3:estado.agua3!==false,comp:document.body.classList.contains("comp")})); }catch(e){} }
 
 const TIPM=[["pied","Piedras"],["isla","Islas y altos"],["res","Escalones"],["obra","Construcciones y caminos hundidos"],["pesca","Zonas de pesca y rampas"],["conf","Límites y confluencias"],["nom","Nombres de parajes"]]; let D0=null;
 function ponTipos(){ if(!D) return;
@@ -2055,7 +2056,7 @@ const VI_BOT=["bFormas","bCauces","bCurvas","bVeg","bAcc","bZepa","bAzul","bTemp
 function viLee(){ try{ const v=JSON.parse(localStorage.getItem("mp_vistas")); return Array.isArray(v)?v.filter(q=>q&&typeof q.n==="string"&&q.on).slice(0,VI_MAX):[]; }catch(e){ return []; } }
 function viPon(v){ try{ localStorage.setItem("mp_vistas",JSON.stringify(v)); }catch(e){} }
 function viAhora(n){ const on={}; VI_BOT.forEach(id=>{ const b=$(id); if(b) on[id]=b.getAttribute("aria-pressed")==="true"; }); const hoy=!!(D&&D.hoy)&&Math.abs(estado.pct-D.hoy.pct)<0.06;
-  return {n,base:estado.base,pct:hoy?null:Math.round(estado.pct*10)/10,tip:Object.assign({},estado.tip),on,alfa:estado.alfa,prof:profR?{m:profR.m,tol:profR.tol,piedra:!!profR.piedra}:null,fo:JSON.parse(JSON.stringify(fo())),pel:!!pe().on}; }
+  return {n,base:estado.base==="sat"?(sat.antes||"uni"):estado.base,pct:hoy?null:Math.round(estado.pct*10)/10,tip:Object.assign({},estado.tip),on,alfa:estado.alfa,prof:profR?{m:profR.m,tol:profR.tol,piedra:!!profR.piedra}:null,fo:JSON.parse(JSON.stringify(fo())),pel:!!pe().on}; }
 function viBaseVale(b){ if(!b) return false; const q=[...document.querySelectorAll("#bases .btn")].find(x=>x.dataset.base===b); if(q) return !q.hidden&&q.style.display!=="none"; const s=$("selVuelo"); return !!s&&[...s.options].some(o=>o.value===b); }
 function viAplica(v){ if(!D) return; let sinBase=false;
   if(v.base&&v.base!==estado.base){ if(viBaseVale(v.base)) ponBase(v.base); else sinBase=true; }
@@ -2201,6 +2202,134 @@ $("bEstr").onclick=()=>hojaEstr();
 $("hoja2").addEventListener("click",ev=>{ const b=ev.target.closest("[data-es]"); if(!b) return; const a=b.dataset.es;
   if(a==="ir"){ const i=+b.dataset.i, e=estrDe(i); if(!e) return; const p=estrAhora(e,cotaDePct(estado.pct))||e; cierraHoja2(); irA(p.x,p.y,-1); fichaEstr(i); return; }
   if(a==="tipo"){ const T=estado.tip||(estado.tip={}), t=b.dataset.v; T[t]=!(T[t]===true); estrPon(); guardar(); pedir(); hojaEstr(); } });
+// ---------- N4 y N6: qué ha hecho el nivel desde tu última salida, y ver el embalse como otro día (serie semanal D.niv)
+let diaSel=null;
+const diaF=(f,a)=>new Date(f+"T12:00:00").toLocaleDateString("es-ES",a?{day:"numeric",month:"long",year:"numeric"}:{day:"numeric",month:"long"});
+function nivIdx(iso,tol){ const N=D&&D.niv; if(!N||!N.length) return -1; const t0=new Date(iso+"T12:00:00").getTime(); let b=-1, bd=1e18; N.forEach((q,i)=>{ const d=Math.abs(new Date(q[0]+"T12:00:00").getTime()-t0); if(d<bd){ bd=d; b=i; } }); return bd<=(tol||5.5)*864e5?b:-1; }
+function misDias(){ // días con salida o captura en este embalse, del más reciente al más antiguo
+  const id=(window.EMBA&&EMBA.id)||"", M={}; try{ Object.values(LS("mp_jornadas",{})).forEach(x=>{ if(x.id===id&&x.d) M[x.d]="salida"; }); }catch(e){}
+  try{ for(const q of mios){ const f=String(q.fecha||"").slice(0,10); if(q.tipo==="captura"&&/^\d{4}-\d\d-\d\d$/.test(f)) M[f]=M[f]?"salida y captura":"captura"; } }catch(e){}
+  return Object.keys(M).sort().reverse().map(d=>({d,de:M[d]})); }
+function nivDesde(){ if(!D||!D.hoy) return null; const hoy=hoyIso(), id=(window.EMBA&&EMBA.id)||""; let r=misDias().find(x=>x.d<hoy)||null;
+  if(!r){ const v=LS("mp_visto",{})[id]; if(v&&v.d&&v.d<hoy) r={d:v.d,de:"visita",p:v.p}; } if(!r) return null;
+  const dias=Math.round((new Date(hoy+"T12:00:00")-new Date(r.d+"T12:00:00"))/864e5); if(dias<2) return null;
+  const i=nivIdx(r.d); let p=i>=0?D.niv[i][1]:(typeof r.p==="number"?r.p:null); if(p==null) return null;
+  const dm=cotaDePct(D.hoy.pct)-cotaDePct(p), cuando=r.de==="visita"?"la última vez que abriste este embalse":r.de==="captura"?"tu última captura aquí":"tu última salida aquí", cuanto=Math.abs(dm)<1?fmt(Math.abs(dm)*100,0)+" cm":fmt(Math.abs(dm),1)+" m";
+  return {dm,dias,p,d:r.d,txt:(Math.abs(dm)<0.1?"Está casi igual que en ":"Ha "+(dm>0?"subido ":"bajado ")+cuanto+" desde ")+cuando+" ("+diaF(r.d,dias>300)+", al "+fmt(p,1)+" %)."}; }
+function nivDesdeP(){ const n=nivDesde(); return n?`<p><b>${n.txt}</b></p>`:""; }
+function n4Abre(){ try{ if(!D||!D.hoy) return; const id=(window.EMBA&&EMBA.id)||"", hoy=hoyIso(), V=LS("mp_visto",{}), v=V[id]||{}, n=nivDesde();
+    if(n&&Math.abs(n.dm)>=0.2&&v.av!==hoy){ aviso(EMB.nombre+": "+n.txt.charAt(0).toLowerCase()+n.txt.slice(1),9000); v.av=hoy; }
+    if(v.h!==hoy){ if(v.h){ v.d=v.h; v.p=v.hp; } v.h=hoy; v.hp=D.hoy.pct; } V[id]=v; LSs("mp_visto",V); }catch(e){} }
+{ const t=setInterval(()=>{ if(D&&D.hoy&&$("cargando").hidden){ clearInterval(t); setTimeout(n4Abre,3500); } },600); }
+function diaPon(i,mueve){ const N=D.niv, q=N[i]; if(!q) return; diaSel=i; const dm=cotaDePct(q[1])-cotaDePct(D.hoy.pct), f=$("diaF"), p=$("diaP"), r=$("rDia");
+  if(f) f.textContent=diaF(q[0],true); if(p) p.textContent=fmt(q[1],1)+" % · "+(Math.abs(dm)<0.05?"como hoy":(Math.abs(dm)<1?fmt(Math.abs(dm)*100,0)+" cm":fmt(Math.abs(dm),1)+" m")+(dm>0?" más alto":" más bajo")+" que hoy"); if(r&&+r.value!==i) r.value=i;
+  if(mueve) ponPct(q[1]); }
+function hojaDia(){ const N=D&&D.niv; if(!N||N.length<3){ abreHoja2(`<h2>El embalse otro día</h2><p class="h2s">De este embalse no tengo la serie de niveles semana a semana, así que no puedo ponerlo como otro día. Puedes mover el nivel a mano con la barra de abajo.</p>`); return; }
+  const n=N.length; let i0=n-1; if(diaSel!=null&&N[diaSel]&&Math.abs(N[diaSel][1]-estado.pct)<0.06) i0=diaSel;
+  const cerca=d=>{ const t=new Date(N[n-1][0]+"T12:00:00").getTime()-d*864e5; let b=0, bd=1e18; N.forEach((q,i)=>{ const e=Math.abs(new Date(q[0]+"T12:00:00").getTime()-t); if(e<bd){ bd=e; b=i; } }); return bd<=12*864e5?b:-1; };
+  let iMin=0, iMax=0; N.forEach((q,i)=>{ if(q[1]<N[iMin][1]) iMin=i; if(q[1]>N[iMax][1]) iMax=i; });
+  const AT=[["Último dato",n-1],["Hace un mes",cerca(30)],["Hace 3 meses",cerca(91)],["Hace 6 meses",cerca(182)],["Hace un año",cerca(365)],["El más bajo",iMin],["El más alto",iMax]].filter(a=>a[1]>=0);
+  let s=`<h2>El embalse otro día</h2><p class="h2s">Mueve la barra y el mapa se pone con el agua que había ese día. Son los datos de cada semana del boletín hidrológico, del ${diaF(N[0][0],true)} al ${diaF(N[n-1][0],true)}.</p>`;
+  s+=`<div class="diaB"><b id="diaF"></b><span id="diaP"></span></div><input id="rDia" type="range" min="0" max="${n-1}" step="1" value="${i0}" aria-label="Fecha del nivel">`;
+  s+=`<div class="cg" style="margin-top:10px">`+AT.map(a=>`<button type="button" class="btn" data-dia="${a[1]}">${a[0]}</button>`).join("")+`</div>`;
+  const M=misDias().map(x=>Object.assign({i:nivIdx(x.d)},x)).filter(x=>x.i>=0).slice(0,8);
+  if(M.length) s+=`<h4 class="foh">Tus días aquí</h4><ul class="pel est">`+M.map(x=>`<li><button type="button" data-dia="${x.i}"><b>${diaF(x.d,true)}</b><span>${x.de} · agua al ${fmt(N[x.i][1],1)} %</span></button></li>`).join("")+`</ul>`;
+  s+=`<p class="h2s">Para volver al nivel de hoy, toca «Último dato» o el botón «Hoy» de la barra del nivel.</p>`;
+  abreHoja2(s); diaPon(i0,false); $("rDia").addEventListener("input",e=>diaPon(+e.target.value,true)); }
+$("bDia").onclick=()=>hojaDia();
+$("hoja2").addEventListener("click",ev=>{ const b=ev.target.closest("[data-dia]"); if(!b) return; diaPon(+b.dataset.dia,true); });
+// ---------- I1: satélite reciente. Sentinel-2 y Landsat (producto HLS, un punto cada 30 m) servidos por NASA GIBS. Se pide al elegirlo: hace falta conexión.
+const SATW="https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi", SATL=[["HLS_S30_Nadir_BRDF_Adjusted_Reflectance","Sentinel‑2"],["HLS_L30_Nadir_BRDF_Adjusted_Reflectance","Landsat"]], SATN=14;
+let sat={dias:null,sel:null,carg:"",vela:false,antes:null,pct0:null,pctS:null,err:"",mem:new Map()};
+function satCaja(){ const c=D.corners, lo=c.map(q=>q[0]), la=c.map(q=>q[1]); return {lo0:Math.min(...lo),lo1:Math.max(...lo),la0:Math.min(...la),la1:Math.max(...la)}; }
+function satUrl(capa,dia,w,h,fmt){ const b=satCaja(); return SATW+"?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS="+capa+"&STYLES=&FORMAT="+(fmt||"image/png")+"&TRANSPARENT=true&CRS=EPSG:4326&BBOX="+[b.la0,b.lo0,b.la1,b.lo1].map(v=>v.toFixed(5)).join(",")+"&WIDTH="+w+"&HEIGHT="+h+"&TIME="+dia; }
+// Al dejar el satélite (con su botón o eligiendo otro fondo) vuelve el nivel que había, si no lo has movido tú mientras tanto
+function satBase(b0){ const bs=$("bSat"); if(bs) bs.setAttribute("aria-pressed",b0==="sat");
+  if(b0!=="sat"&&(sat.sel||bases.sat)){ const p=sat.pct0, s=sat.pctS; sat.sel=null; sat.pct0=sat.pctS=null; sat.mem.clear(); delete bases.sat; if(typeof p==="number"&&typeof s==="number"&&Math.abs(estado.pct-s)<0.06) ponPct(p); }
+  satMando(); }
+// Dónde cae cada punto de la malla en una imagen pedida en grados (de la caja satCaja): columna y fila, de 0 a 1
+function satUV(fx,fy,b){ const [la,lo]=lonlat(fx,fy); return [(lo-b.lo0)/(b.lo1-b.lo0),(b.la1-la)/(b.la1-b.la0)]; }
+function satTri(x,im,s0,s1,s2,d0,d1,d2){ const den=s0[0]*(s1[1]-s2[1])+s1[0]*(s2[1]-s0[1])+s2[0]*(s0[1]-s1[1]); if(Math.abs(den)<1e-9) return;
+  const gx=(d0[0]+d1[0]+d2[0])/3, gy=(d0[1]+d1[1]+d2[1])/3, ex=p=>{ const vx=p[0]-gx, vy=p[1]-gy, m=Math.hypot(vx,vy)||1; return [p[0]+vx/m*0.8,p[1]+vy/m*0.8]; }, e0=ex(d0), e1=ex(d1), e2=ex(d2);
+  x.save(); x.beginPath(); x.moveTo(e0[0],e0[1]); x.lineTo(e1[0],e1[1]); x.lineTo(e2[0],e2[1]); x.closePath(); x.clip();
+  const a=(d0[0]*(s1[1]-s2[1])+d1[0]*(s2[1]-s0[1])+d2[0]*(s0[1]-s1[1]))/den, b=(d0[1]*(s1[1]-s2[1])+d1[1]*(s2[1]-s0[1])+d2[1]*(s0[1]-s1[1]))/den,
+        c=(d0[0]*(s2[0]-s1[0])+d1[0]*(s0[0]-s2[0])+d2[0]*(s1[0]-s0[0]))/den, d=(d0[1]*(s2[0]-s1[0])+d1[1]*(s0[0]-s2[0])+d2[1]*(s1[0]-s0[0]))/den,
+        e=(d0[0]*(s1[0]*s2[1]-s2[0]*s1[1])+d1[0]*(s2[0]*s0[1]-s0[0]*s2[1])+d2[0]*(s0[0]*s1[1]-s1[0]*s0[1]))/den, f=(d0[1]*(s1[0]*s2[1]-s2[0]*s1[1])+d1[1]*(s2[0]*s0[1]-s0[0]*s2[1])+d2[1]*(s0[0]*s1[1]-s1[0]*s0[1]))/den;
+  x.setTransform(a,b,c,d,e,f); x.drawImage(im,0,0); x.restore(); }
+// Pasa una imagen en grados a un lienzo que casa con la malla (el norte de la malla no es exactamente el de los grados): rejilla de triángulos
+function satDeforma(im,w,h){ const c=document.createElement("canvas"); c.width=w; c.height=h; const x=c.getContext("2d"), b=satCaja(), n=10, P=[], sw=im.naturalWidth||im.width, sh=im.naturalHeight||im.height;
+  for(let j=0;j<=n;j++){ P.push([]); for(let i=0;i<=n;i++){ const uv=satUV(i/n*W,j/n*H,b); P[j].push([[uv[0]*sw,uv[1]*sh],[i/n*w,j/n*h]]); } }
+  x.imageSmoothingEnabled=true; x.imageSmoothingQuality="high";
+  for(let j=0;j<n;j++) for(let i=0;i<n;i++){ const A=P[j][i], B=P[j][i+1], C=P[j+1][i], E=P[j+1][i+1]; satTri(x,im,A[0],B[0],C[0],A[1],B[1],C[1]); satTri(x,im,B[0],E[0],C[0],B[1],E[1],C[1]); }
+  return c; }
+// Días en que la pasada no cubre toda la zona: la imagen viene en negro donde no hay dato. Con una máscara basta (la misma imagen, pequeña y con transparencia)
+// se quitan solo las zonas grandes sin imagen, y ahí se deja ver el relieve del mapa. Lo oscuro de verdad (sombras del monte o de una nube) no se toca.
+async function satFalta(r,im){ const sw=im.naturalWidth, sh=im.naturalHeight, f=Math.min(1/6,200/Math.max(sw,sh)), mw=Math.max(12,Math.round(sw*f)), mh=Math.max(12,Math.round(sh*f)); let mk;
+  try{ mk=await cargaImg(satUrl(r.capa,r.d,mw,mh)); }catch(e){ return im; }
+  const a=document.createElement("canvas"); a.width=mw; a.height=mh; const xa=a.getContext("2d",{willReadFrequently:true}); xa.drawImage(mk,0,0,mw,mh); const d=xa.getImageData(0,0,mw,mh), q=d.data, n=mw*mh, N0=new Uint8Array(n), N1=new Uint8Array(n); let hay=0;
+  for(let i=0;i<n;i++) N0[i]=q[i*4+3]<128?1:0;
+  for(let y=0;y<mh;y++) for(let x=0;x<mw;x++){ let t=N0[y*mw+x]; for(let j=-1;j<=1&&t;j++) for(let i=-1;i<=1;i++){ const X=x+i, Y=y+j; if(X<0||Y<0||X>=mw||Y>=mh) continue; if(!N0[Y*mw+X]){ t=0; break; } } N1[y*mw+x]=t; }
+  for(let y=0;y<mh;y++) for(let x=0;x<mw;x++){ let t=0; for(let j=-1;j<=1&&!t;j++) for(let i=-1;i<=1;i++){ const X=x+i, Y=y+j; if(X<0||Y<0||X>=mw||Y>=mh) continue; if(N1[Y*mw+X]){ t=1; break; } } const p=(y*mw+x)*4; q[p]=q[p+1]=q[p+2]=0; q[p+3]=t?255:0; hay+=t; }
+  if(!hay) return im; xa.putImageData(d,0,0);
+  const g=document.createElement("canvas"); g.width=sw; g.height=sh; const xg=g.getContext("2d",{willReadFrequently:true}); xg.imageSmoothingEnabled=true; xg.imageSmoothingQuality="high"; xg.drawImage(a,0,0,sw,sh); const M=xg.getImageData(0,0,sw,sh).data;
+  xg.globalCompositeOperation="copy"; xg.drawImage(im,0,0); xg.globalCompositeOperation="source-over"; const D2=xg.getImageData(0,0,sw,sh), u=D2.data;
+  for(let i=0;i<u.length;i+=4){ const m=M[i+3]; if(m>240||(m>8&&u[i]<14&&u[i+1]<14&&u[i+2]<14)) u[i+3]=0; }
+  xg.putImageData(D2,0,0); g.hueco=true; return g; }
+function satSobre(c){ const r=bases.relieve&&bases.relieve.ok?bases.relieve.img:null, c2=document.createElement("canvas"); c2.width=c.width; c2.height=c.height; const x2=c2.getContext("2d"); x2.fillStyle="#dfe6e2"; x2.fillRect(0,0,c2.width,c2.height); if(r){ x2.imageSmoothingEnabled=true; x2.imageSmoothingQuality="high"; x2.drawImage(r,0,0,c2.width,c2.height); } x2.drawImage(c,0,0); return c2; }
+// Qué días de los últimos 40 hay imagen sobre el embalse y cuánta nube tapa el vaso. Se mira con miniaturas de 48 puntos.
+async function satBusca(){ const id=(window.EMBA&&EMBA.id)||"ta", key="mp_sat2_"+id+"_"+hoyIso(); try{ const g=JSON.parse(sessionStorage.getItem(key)||"null"); if(g&&g.length) return g; }catch(e){}
+  const N=48, T=[], ahora=Date.now(); for(let i=1;i<=40;i++){ const d=new Date(ahora-i*864e5).toISOString().slice(0,10); for(const [capa,nom] of SATL) T.push({d,capa,nom}); }
+  // el vaso en la miniatura, para medir la nube encima del embalse y no en la sierra de alrededor
+  const b=satCaja(), M=new Uint8Array(N*N); let nm=0; if(zq){ const px=Math.max(1,Math.floor(W/160)); for(let y=0;y<H;y+=px) for(let x=0;x<W;x+=px){ if(zq[y*W+x]!==4095){ const uv=satUV(x+.5,y+.5,b), i=Math.floor(uv[0]*N), j=Math.floor(uv[1]*N); if(i>=0&&j>=0&&i<N&&j<N&&!M[j*N+i]){ M[j*N+i]=1; nm++; } } } }
+  const usaM=nm>=12, R=[]; let k=0, fallos=0;
+  const obr=async()=>{ const cv2=document.createElement("canvas"); cv2.width=N; cv2.height=N; const cx=cv2.getContext("2d",{willReadFrequently:true});
+    while(k<T.length){ const t=T[k++]; try{ const im=await cargaImg(satUrl(t.capa,t.d,N,N)); cx.clearRect(0,0,N,N); cx.drawImage(im,0,0,N,N); const q=cx.getImageData(0,0,N,N).data; let n=0, nub=0, tot=0, caj=0;
+        for(let p=0;p<N*N;p++){ const hay=q[p*4+3]>0; if(hay) caj++; if(usaM&&!M[p]) continue; tot++; if(hay){ n++; if(Math.min(q[p*4],q[p*4+1],q[p*4+2])>165) nub++; } }
+        const cob=tot?n/tot:0; if(cob>=0.6) R.push({d:t.d,capa:t.capa,nom:t.nom,cob:Math.round(cob*100),nub:Math.round(nub/Math.max(1,n)*100),caj:Math.round(caj/(N*N)*100)}); }catch(e){ fallos++; } } };
+  await Promise.all([obr(),obr(),obr(),obr(),obr(),obr()]);
+  if(!R.length&&fallos>T.length*0.8) throw new Error("red");
+  R.sort((p,q)=>p.d<q.d?1:p.d>q.d?-1:(q.cob-p.cob)||(p.nub-q.nub)); const U=[]; for(const r of R) if(!U.some(u=>u.d===r.d)) U.push(r);
+  try{ sessionStorage.setItem(key,JSON.stringify(U)); }catch(e){} return U; }
+const satNube=n=>n<8?"despejado":n<30?"alguna nube":n<65?"bastantes nubes":"casi todo tapado", satDia=f=>new Date(f+"T12:00:00").toLocaleDateString("es-ES",{day:"numeric",month:"short"}).replace(".","");
+const satAbierta=()=>!$("hoja2").hidden&&/Satélite reciente/.test($("hoja2").textContent);
+async function satPon(r,deHoja){ if(!r||sat.carg) return; sat.carg=r.d; satMando(); if(satAbierta()) hojaSat(); let bien=false;
+  try{ const key=r.d+"|"+r.capa; let c=sat.mem.get(key);
+    if(!c){ const mpp=30; let w=Math.round(W*D.cell/mpp), h=Math.round(H*D.cell/mpp); const f=Math.min(1,(MOVIL?1500:2048)/Math.max(w,h)); w=Math.max(64,Math.round(w*f)); h=Math.max(64,Math.round(h*f));
+      const im=await conAviso("Cargando la imagen del satélite…",cargaImg(satUrl(r.capa,r.d,w,h,"image/jpeg"))), src=(r.caj==null||r.caj<99)?await satFalta(r,im):im; c=satDeforma(src,w,h); if(src.hueco) c=satSobre(c);
+      sat.mem.set(key,c); const tope=MOVIL?2:5; while(sat.mem.size>tope) sat.mem.delete(sat.mem.keys().next().value); }
+    if(estado.base!=="sat"){ sat.antes=estado.base; sat.pct0=estado.pct; }
+    bases.sat={ok:true,img:c}; sat.sel=r; ponBase("sat");
+    const i=typeof nivIdx==="function"?nivIdx(r.d,12):-1; r.pct=i>=0?D.niv[i][1]:null; if(r.pct!=null){ ponPct(r.pct); sat.pctS=estado.pct; } else sat.pctS=null; pedir(); bien=true;
+  }catch(e){ aviso("No he podido cargar la imagen del satélite. Hace falta conexión."); }
+  sat.carg=""; satMando();
+  if(bien&&deHoja){ cierraHoja2(); aviso("Satélite del "+diaF(r.d)+" ("+r.nom+")."+(typeof r.pct==="number"?" He puesto también el agua de esa semana, "+fmt(estado.pct,1)+" %, para que la orilla del mapa case con la imagen.":" De ese día no tengo el nivel: la orilla del mapa puede no casar con la imagen."),6500); }
+  else if(satAbierta()) hojaSat(); }
+function satQuita(){ if(estado.base!=="sat") return; ponBase(sat.antes||(D&&D.vista?"vista":"uni")); pedir(); }
+// Mando sobre el mapa: día anterior y siguiente, agua del mapa encima y quitar
+function satMando(){ const p=$("pSat"); if(!p) return; const on=estado.base==="sat"&&!!sat.sel&&!vista3d; if(p.hidden===on) p.hidden=!on; if(!on) return;
+  const U=(sat.dias||[]).slice(0,SATN), r=sat.sel, i=U.findIndex(q=>q.d===r.d);
+  $("oSat").textContent=sat.carg?"Cargando…":satDia(r.d); $("oSatS").textContent=r.nom+(typeof r.pct==="number"?" · agua de esa semana, "+fmt(r.pct,1)+" %":" · sin nivel de ese día")+(r.cob<95?" · cubre el "+r.cob+" % del embalse":"");
+  p.querySelector('[data-s="-1"]').disabled=!!sat.carg||i<0||i>=U.length-1; p.querySelector('[data-s="1"]').disabled=!!sat.carg||i<=0; p.querySelector('[data-s="agua"]').setAttribute("aria-pressed",!!sat.vela); satSitio(); }
+// Fila libre para el mando: por debajo de la temperatura, el viento, el resalte de profundidad o la hora del sol si están puestos
+function satSitio(){ const p=$("pSat"); if(!p||p.hidden) return; const v=id=>{ const e=$(id); return !!e&&!e.hidden; }, bj=v("pProf")&&$("pProf").classList.contains("baja"), f1=v("tChip")||v("vChip")||(v("pProf")&&!bj), f2=bj||v("pHora"), f=!f1?1:!f2?2:3; p.classList.toggle("f2",f===2); p.classList.toggle("f3",f===3); }
+setInterval(()=>{ const p=$("pSat"); if(!p) return; const on=estado.base==="sat"&&!!sat.sel&&!vista3d; if(p.hidden===on) satMando(); else if(on) satSitio(); },700);
+$("pSat").addEventListener("click",ev=>{ const b=ev.target.closest("[data-s]"); if(!b||b.disabled) return; const a=b.dataset.s, U=(sat.dias||[]).slice(0,SATN), i=sat.sel?U.findIndex(q=>q.d===sat.sel.d):-1;
+  if(a==="x") satQuita(); else if(a==="agua"){ sat.vela=!sat.vela; satMando(); pedir(); } else if(a==="hoja") hojaSat(); else if(i>=0){ const r=U[i-(+a)]; if(r) satPon(r); } });
+function hojaSat(){ const cab=`<h2>Satélite reciente</h2><p class="h2s">Imágenes de estos días de los satélites Sentinel‑2 y Landsat, que publica la NASA. Llevan un punto cada 30 m: valen para ver por dónde va la orilla y de qué color está el agua, no para ver detalle. Lo que sale negro es sombra, del monte o de una nube. Hace falta conexión.</p>`;
+  if(!sat.dias){ abreHoja2(cab+`<p class="h2s" id="satEst">${sat.err||"Mirando qué días hay imagen sobre el embalse…"}</p>`+(sat.err?`<div class="cg"><button type="button" class="btn" data-sat="otra">Probar otra vez</button></div>`:""));
+    if(!sat.err&&!sat.busca){ sat.busca=true; satBusca().then(U=>{ sat.dias=U; sat.busca=false; if(!$("hoja2").hidden&&$("satEst")) hojaSat(); }).catch(()=>{ sat.busca=false; sat.err="No he podido mirar las imágenes: hace falta conexión."; if(!$("hoja2").hidden&&$("satEst")) hojaSat(); }); } return; }
+  let s=cab; const U=sat.dias;
+  if(!U.length) s+=`<p class="h2s"><b>En los últimos 40 días no hay ninguna imagen que cubra el embalse.</b></p>`;
+  else s+=`<ul class="pel est">`+U.slice(0,SATN).map((r,i)=>{ const pu=sat.sel&&sat.sel.d===r.d, cg=sat.carg===r.d; return `<li><button type="button" data-sat="dia" data-i="${i}" aria-pressed="${!!pu}"><b>${diaF(r.d)}${pu?" · puesta":cg?" · cargando…":""}</b><span>${r.nom} · ${satNube(r.nub)}${r.cob<95?" · cubre el "+r.cob+" % del embalse":""}</span></button></li>`; }).join("")+`</ul>`;
+  if(U.length) s+=`<p class="h2s">Toca un día y se pone de fondo, con el agua de esa semana para que la orilla del mapa case con la imagen. Luego puedes pasar de un día a otro con las flechas que salen arriba, sobre el mapa. Lo de «nubes» es un cálculo rápido: mira la imagen.</p>`;
+  if(sat.sel) s+=`<div class="cg"><button type="button" class="btn" data-sat="vela" aria-pressed="${!!sat.vela}">Agua del mapa encima</button><button type="button" class="btn" data-sat="quita">Quitar el satélite</button></div>`;
+  abreHoja2(s); }
+$("bSat").onclick=()=>hojaSat();
+$("hoja2").addEventListener("click",ev=>{ const b=ev.target.closest("[data-sat]"); if(!b) return; const a=b.dataset.sat;
+  if(a==="dia"){ const r=sat.dias&&sat.dias[+b.dataset.i]; if(r&&!sat.carg){ if(sat.sel&&sat.sel.d===r.d&&estado.base==="sat") cierraHoja2(); else satPon(r,true); } }
+  else if(a==="vela"){ sat.vela=!sat.vela; satMando(); pedir(); hojaSat(); }
+  else if(a==="quita"){ satQuita(); hojaSat(); }
+  else if(a==="otra"){ sat.err=""; hojaSat(); } });
 function arrancar(previo){
   Promise.all([fetch(BASE+"datos.json?v="+VER).then(r=>r.json()), cargaImg("fondo.png"), cargaImg("relieve.jpg")]).then(([d,fondo,rel])=>{
     D=d; W=d.W; H=d.H; ponEmb(d); if(d.pesc){ PS=d.pesc; PQ=(d.pk||1)/d.pesc; } bases.relieve={ok:true,img:rel}; if(D.tiles) for(const t of Object.values(D.tiles)) t.set=new Set(t.tiles); if(D.curvas) D.curvas.set=new Set(D.curvas.tiles);
