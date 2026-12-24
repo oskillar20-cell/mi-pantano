@@ -244,6 +244,11 @@ details p{margin:6px 0 0;max-width:65ch}
     <button class="btn" id="bMarcas" aria-pressed="false" style="display:none">Marcas</button>
     <div class="capasG" id="capasG">
       <span class="eti">Qué ver en el mapa</span>
+      <h4>Mis vistas</h4>
+      <div class="cg" id="vistasL"></div>
+      <div class="vNue" id="vNue" hidden><input id="vNom" type="text" maxlength="22" placeholder="Nombre de la vista" aria-label="Nombre de la vista" enterkeyhint="done" autocomplete="off"><button class="btn" id="vOk">Guardar</button><button class="lnk" id="vNo">Cancelar</button></div>
+      <h4 id="cortH" hidden>Comparar con cortinilla</h4>
+      <div class="cg" id="cortL" hidden></div>
       <h4>Fondo</h4>
       <div class="cg"><button class="btn" data-tip="pied" aria-pressed="false">Piedras</button><button class="btn" data-tip="isla" aria-pressed="false">Islas y altos</button><button class="btn" data-tip="res" aria-pressed="false">Escalones</button><button class="btn" id="bFormas" aria-pressed="false">Caídas y lomas</button><button class="btn" id="bCauces" aria-pressed="false">Cauces</button><button class="btn" id="bCurvas" aria-pressed="false">Curvas de nivel</button><button class="btn" id="bVeg" aria-pressed="false">Árboles y vegetación</button><button class="btn" data-tip="obra" aria-pressed="false">Construcciones y caminos hundidos</button></div>
       <h4>Orilla y accesos</h4>
@@ -277,7 +282,7 @@ details p{margin:6px 0 0;max-width:65ch}
     <p id="oMios">Toca un sitio del mapa y pulsa «Guardar punto» para apuntar una captura, una piedra o lo que veas.</p>
     <p id="oPatron" hidden></p>
     <p><label class="btn" style="display:inline-block">Importar puntos de la sonda (GPX)<input id="fGpx" type="file" accept=".gpx,application/gpx+xml,text/xml" hidden></label> <span id="oGpx" role="status"></span></p>
-    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 24‑12 a</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
+    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 24‑12 c</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
     <p class="offl" id="offl" hidden><span id="offTxt"></span><button class="btn" id="offBtn">Descargar el mapa</button></p>
     <ul class="lista" id="lMios"></ul>
   </details>
@@ -577,11 +582,15 @@ window.EMBS=[{id:"torre-abraham",nombre:"Torre de Abraham",base:"",lat:39.386,lo
   {id:"el-villar",plano:true,nombre:"El Villar",base:"e/el-villar/",lat:40.9738,lon:-3.5586,lugar:"Puentes Viejas (Madrid, España)",alt:905,donde:"Madrid",ca:["mad"],ch:"tajo",nv:"sin embarcaciones; pesca libre con licencia, solo captura y suelta, jueves no festivos vedado",nav:false},
   {id:"la-jarosa",plano:true,nombre:"La Jarosa",base:"e/la-jarosa/",lat:40.6679,lon:-4.1240,lugar:"Guadarrama (Madrid, España)",alt:1086,donde:"Madrid",ca:["mad"],ch:"tajo",nv:"sin embarcaciones; coto de pesca con permiso diario, martes no festivos vedado, miércoles captura y suelta",nav:false},
   {id:"navamuno",plano:true,nombre:"Navamuño",base:"e/navamuno/",lat:40.3427,lon:-5.7785,lugar:"Candelario (Salamanca, España)",alt:1242,donde:"Salamanca",ca:["cyl"],ch:"tajo",nv:"sin embarcaciones: no está en la lista de embalses navegables; aguas trucheras, del 15 de abril al 15 de octubre",nav:false},
-  {id:"molino-de-chincha",plano:true,nombre:"Molino de Chincha",base:"e/molino-de-chincha/",lat:40.5443,lon:-2.1674,lugar:"Carrascosa de la Sierra y Cañizares (Cuenca, España)",alt:925,donde:"Cuenca",ca:["clm"],ch:"tajo",nv:"navegar, solo sin motor; pescar desde barca, prohibido (aguas trucheras)"}];
+  {id:"molino-de-chincha",plano:true,nombre:"Molino de Chincha",base:"e/molino-de-chincha/",lat:40.5443,lon:-2.1674,lugar:"Carrascosa de la Sierra y Cañizares (Cuenca, España)",alt:925,donde:"Cuenca",ca:["clm"],ch:"tajo",nv:"navegar, solo sin motor; pescar desde barca, prohibido (aguas trucheras)"},
+  {id:"portaje",plano:true,nombre:"Portaje",base:"e/portaje/",lat:39.8767,lon:-6.5195,lugar:"Torrejoncillo (Cáceres, España)",alt:301,donde:"Cáceres",ca:["ext"],ch:"tajo",nv:"remo, vela y motor, pero cerrado a la navegación del 15 de noviembre al 15 de febrero; tres reculas cerradas todo el año"}];
+// Embalses con los datos en otro repositorio (base absoluta). En pruebas en el propio ordenador se piden a esta misma carpeta, o al servidor que diga ?d1= o localStorage.mp_d1.
+(()=>{ const D1="https://oscar2324233.github.io/hondo-datos-1/"; if(!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) return; let f=""; try{ f=new URLSearchParams(location.search).get("d1")||localStorage.getItem("mp_d1")||""; }catch(e){} window.EMBS.forEach(e=>{ if(e.base&&e.base.indexOf(D1)===0) e.base=f+e.base.slice(D1.length); }); })();
+
 // Cuencas hidrográficas: la navegación la ordena cada confederación, así que va siempre a la vista junto al embalse
 window.CUENCAS={tajo:{n:"Tajo",c:"#b26a00"},guadiana:{n:"Guadiana",c:"#2e7d32"},guadalquivir:{n:"Guadalquivir",c:"#6a3fa0"},jucar:{n:"Júcar",c:"#1565c0"},ebro:{n:"Ebro",c:"#00796b"},duero:{n:"Duero",c:"#5d4037"},segura:{n:"Segura",c:"#ef6c00"}};
 window.cuencaHtml=(e,corto)=>{ const c=CUENCAS[e.ch]; if(!c) return ""; return '<span class="cuenca'+(e.nav===false?" no":"")+'"><i style="background:'+c.c+'"></i><b>Cuenca del '+c.n+'</b>'+(e.nv&&!corto?' · <span>'+e.nv+'</span>':"")+'</span>'; };
-window.APPV="2412a";
+window.APPV="2412c";
 (()=>{ let id=null, sd=false, dl=null; try{ const q=new URLSearchParams(location.search); id=q.get("e"); sd=q.has("sd"); }catch(e){} let E0=EMBS.find(e=>e.id===id)||null;
   // para abrir un embalse tiene que estar descargado en el móvil (si el navegador deja guardar)
   if(E0&&!sd&&("caches" in window)){ try{ dl=JSON.parse(localStorage.getItem("mp_dl_"+E0.id)||"null"); }catch(e){} if(!dl||!dl.v){ window.PIDE=E0.id; E0=null; } }
@@ -873,9 +882,10 @@ function dibujar(){
   ctx.lineWidth=5*f;ctx.strokeStyle="rgba(255,255,255,.9)";ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx+L,by);ctx.stroke();
   ctx.lineWidth=2*f;ctx.strokeStyle="#10212b";ctx.beginPath();ctx.moveTo(bx,by-4*f);ctx.lineTo(bx,by);ctx.lineTo(bx+L,by);ctx.lineTo(bx+L,by-4*f);ctx.stroke();
   const tt=(m>=1000?fmt(m/1000,0)+" km":m+" m")+" · N ↑"; ctx.textAlign="right"; ctx.lineWidth=3.5*f;ctx.strokeStyle="rgba(255,255,255,.92)";ctx.strokeText(tt,bx+L,by-12*f);ctx.fillStyle="#10212b";ctx.fillText(tt,bx+L,by-12*f); ctx.textAlign="left";
+  if(cort) cortPinta(w,h,k,tx,ty);
   { const T1=performance.now(); requestAnimationFrame(()=>{ coste=coste*0.6+0.4*(Math.max(0,T1-T0-tPint)+Math.max(0,performance.now()-T1-20)); }); }
 }
-const VER="2412a"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
+const VER="2412c"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
 // embalses "planos": los archivos pequeños (sol, temperatura, curvas) van empaquetados en paq*.bin
 let paq=null; const paqListo=(async()=>{ if(!(window.EMBA&&EMBA.plano)) return; try{ const ix=await (await fetch(BASE+"paq.json?v="+VER)).json(), bufs=await Promise.all(ix.partes.map(async n=>new Uint8Array(await (await fetch(BASE+n+"?v="+VER)).arrayBuffer()))), m={}; for(const k in ix.a){ const q=ix.a[k]; m[k]=URL.createObjectURL(new Blob([bufs[q[0]].subarray(q[1],q[1]+q[2])],{type:/\.json$/.test(k)?"application/json":/\.png$/.test(k)?"image/png":"image/jpeg"})); } paq=m; }catch(e){ paq={}; } try{ pedir(); }catch(e){} })();
 const RU=p=>(paq&&paq[p])||BASE+p+"?v="+VER;
@@ -887,7 +897,7 @@ function margenLas(){ return (D&&D.margenLas)||"menos de medio metro"; }
 function txtSat(z,pre){ if(D&&D.zof!=null&&(z+D.off)<D.zof-0.05) return "La orilla de ese nivel se ve en las imágenes de satélite, pero de esos años no hay cota oficial del embalse: la profundidad sale de la forma del vaso y puede fallar varios metros."; return pre+" por satélite, margen de "+margenSat()+"."; }
 function urlTes(base,key){ return MP.urlTes(D,base,key); }
 function tesela(base,key,ext){ const id=base+"/"+key; let t=teselas.get(id); if(t){ t.uso=++reloj; return t; } if(window.EMBA&&EMBA.plano&&!paq&&!urlTes(base,key)) return {ok:false};
-  t={ok:false,uso:++reloj,img:new Image()}; t.img.onload=()=>{t.ok=true;pedir();}; t.img.onerror=()=>{t.mal=true;}; { const u=urlTes(base,key); if(u){ t.img.crossOrigin="anonymous"; t.img.src=u; } else t.img.src=RU("t/"+id+(ext||".jpg")); } teselas.set(id,t);
+  t={ok:false,uso:++reloj,img:new Image()}; t.img.onload=()=>{t.ok=true;pedir();}; t.img.onerror=()=>{t.mal=true;}; { const u=urlTes(base,key); if(u){ t.img.crossOrigin="anonymous"; t.img.src=u; } else { const u2=RU("t/"+id+(ext||".jpg")); if(/^https?:/.test(u2)) t.img.crossOrigin="anonymous"; t.img.src=u2; } } teselas.set(id,t);
   { let nx=0; for(const i of teselas.keys()) if(i.indexOf("x/")>0) nx++; var lleno=teselas.size+nx*3>(MOVIL?22:70); } if(lleno){ let viejo=null,vu=Infinity; for(const [i,v] of teselas){ if(v.uso<vu){vu=v.uso;viejo=i;} } if(viejo){ teselas.get(viejo).img.src=""; teselas.delete(viejo); } }
   return t; }
 const pedir=()=>{ if(!pendiente){pendiente=true;requestAnimationFrame(dibujar);} };
@@ -915,7 +925,7 @@ function lonlat(fx,fy){ const u=fx/W, t=fy/H, c=D.corners; return [(c[0][1]*(1-u
 function enlace(fx,fy){ const [lat,lon]=lonlat(fx,fy); return `<p>${lat.toFixed(5)}, ${lon.toFixed(5)} · <a href="https://www.google.com/maps?q=${lat.toFixed(5)},${lon.toFixed(5)}" target="_blank" rel="noopener">Abrir en Google Maps</a></p>`; }
 function aguaPoi(p,cota){ // texto corto de profundidad para una marca
   if(p.t==="zpesca") return p.u||"zona de pesca";
-  if(p.st==="hondo") return cota>D.zPozo?"más de "+fmt(cota-D.zPozo,1)+" m":"zona honda";
+  if(p.st==="hondo"){ const vv=valorEn(p.x,p.y); if(vv===0||vv===4095) return cota>D.zPozo?"más de "+fmt(cota-D.zPozo,1)+" m":"zona honda"; const dd=cota-(D.zBase+vv/D.zEsc); return dd>0?"unos "+fmt(dd,1)+" m (estimado)":"en seco (estimado)"; }
   if(p.st==="fuera"||(p.z!=null&&p.z>D.zFull)) return "no se inunda";
   const d=cota-p.z; return d>0?fmt(d,1)+" m de agua":"en seco"; }
 function forma(fx,fy){ if(!pend) return ""; const i=(Math.min(H-1,Math.max(0,Math.floor(fy)))*W+Math.min(W-1,Math.max(0,Math.floor(fx))))*4; if(!(pend[i+2]&128)||(pend[i]===0&&pend[i+1]===128)) return ""; const p=pend[i]*PQ, t=(pend[i+1]-128)/40;
@@ -923,13 +933,14 @@ function forma(fx,fy){ if(!pend) return ""; const i=(Math.min(H-1,Math.max(0,Mat
 function abrirFicha(h){ const el=$("ficha"); el.innerHTML='<button id="fCerrar" aria-label="Cerrar">×</button>'+h; el.hidden=false; $("fCerrar").onclick=()=>{el.hidden=true;pin=null;fichaFija=false;pedir();};
   const mFo=pin&&pin.mio?mios.find(q=>q.id===pin.mio):null; if(mFo&&mFo.fotoData&&!el.querySelector(".fotoCap")){ const im=document.createElement("img"); im.className="fotoCap"; im.alt="Foto de la captura"; im.loading="lazy"; im.onerror=()=>im.remove(); im.onclick=()=>im.classList.toggle("grande"); im.src=mFo.fotoData; const st=el.querySelector("strong"); if(st&&st.nextSibling) el.insertBefore(im,st.nextSibling); else el.appendChild(im); }
   if(pin&&D.veg&&!el.querySelector("#mOk")){ let b=null, bm=1e9; for(const v of D.veg.pts){ const d=Math.hypot(v[0]-pin.x,v[1]-pin.y)-Math.sqrt(v[3])/D.cell/2; if(d<bm){bm=d;b=v;} }
-    if(b&&bm<4){ const cota=cotaDePct(estado.pct), pie=cota-b[4], q=document.createElement("p"); q.textContent=(b[2]<2?"Matas":b[2]<5?"Arbustos o árboles bajos":"Árboles")+" de unos "+fmt(b[2],1)+" m aquí ("+(b[3]>=10000?fmt(b[3]/10000,1)+" ha":fmt(Math.round(b[3]/10)*10,0)+" m²")+"), según el LiDAR antiguo del IGN. "+(pie<=0?"Con este nivel quedan en seco.":pie>=b[2]?"Con este nivel quedarían cubiertos, con "+fmt(pie-b[2],1)+" m de agua por encima de la copa.":"Con este nivel tienen "+fmt(pie,1)+" m de agua al pie y asoman "+fmt(b[2]-pie,1)+" m.")+" Puede que ya no estén."; el.appendChild(q); } }
+    if(b&&bm<4){ const cota=cotaDePct(estado.pct), pie=cota-b[4], q=document.createElement("p"); q.textContent=(b[2]<2?"Matas":b[2]<5?"Arbustos o árboles bajos":"Árboles")+" de unos "+fmt(b[2],1)+" m aquí ("+(b[3]>=10000?fmt(b[3]/10000,1)+" ha":fmt(Math.round(b[3]/10)*10,0)+" m²")+"), según el LiDAR antiguo del IGN. "+(pie<=0?"Con este nivel quedan en seco.":pie>=b[2]?"Con este nivel quedarían cubiertos, con "+fmt(pie-b[2],1)+" m de agua por encima de la copa.":"Con este nivel tienen "+fmt(pie,1)+" m de agua al pie y asoman "+fmt(b[2]-pie,1)+" m.")+" "+(D.veg.nota||"Puede que ya no estén."); el.appendChild(q); } }
   if(pin&&!el.querySelector("#mOk")&&!el.querySelector("#fSimil")){ const d=document.createElement("div"); d.className="acc"; d.innerHTML='<button id="fSimil">Zonas parecidas</button><button data-lleva="'+pin.x+','+pin.y+'">Llévame aquí</button><button data-corte="'+pin.x+','+pin.y+'">Corte desde aquí</button>'; el.appendChild(d); const px=pin.x, py=pin.y; d.firstChild.onclick=()=>{ if(simil&&estado.rank){ estado.rank=false; simil=null; ponRank(); pedir(); guardar(); aviso("Zonas parecidas quitadas."); } else { simil={x:px,y:py}; estado.rank=true; $("dRank").open=true; ponRank(); guardar(); } }; botonSimil(); }
   if(db&&pin&&!pin.mio&&!fichaFija&&!el.querySelector("#fGuardar")&&!el.querySelector("#mOk")){ const d=document.createElement("div"); d.className="acc"; d.innerHTML='<button class="pri" id="fGuardar">Guardar punto</button>'; el.appendChild(d); const px=pin.x, py=pin.y; d.firstChild.onclick=()=>{ const [la,lo]=lonlat(px,py); formMio(px,py,la,lo); }; } }
 function fichaPoi(i){ const p=D.pois[i], cota=cotaDePct(estado.pct); if(p.t==="zpesca"){ abrirFicha(`<strong>${p.n}</strong><p><b>Zona de pesca · ${p.u}</b></p><p>${p.d}</p><p class="nota">${p.src}</p>`+enlace(p.x,p.y)); return; } let h=`<strong>${p.n}</strong><p><b>${TIPOS[p.t][1]} · ${aguaPoi(p,cota)}</b></p>`;
   if(p.st==="ok"&&p.z<=D.zFull) h+=`<p>Suelo en la cota oficial ${fmt(p.z+D.off,1)} m. ${pctDeCota(p.z)>=100?"Solo lo cubre el agua con el embalse lleno.":"Asoma cuando el embalse baja del "+fmt(pctDeCota(p.z),0)+" %."} ${p.f===1?txtSat(p.z,"Fondo medido"):"Fondo medido con láser"+txtLaser()+", margen de "+margenLas()+"."}</p>`;
-  else if(p.st==="hondo") h+="<p>Está en la poza que no se ha visto seca desde 2018: sin dato de fondo.</p>";
-  else h+=`<p>Queda en la cota oficial ${fmt(p.z+D.off,1)} m, por encima del embalse lleno.</p>`;
+  else if(p.st==="hondo") h+=valorEn(p.x,p.y)===0?"<p>Está en la poza que no se ha visto seca desde 2018: sin dato de fondo.</p>":`<p>Fondo ESTIMADO en la cota oficial ${fmt(D.zBase+valorEn(p.x,p.y)/D.zEsc+D.off,1)} m: ni el láser ni el satélite han visto este sitio en seco (parte honda o brazo estrecho), y puede fallar bastantes metros.</p>`;
+  else if(p.z!=null) h+=`<p>Queda en la cota oficial ${fmt(p.z+D.off,1)} m, por encima del embalse lleno.</p>`;
+  else h+="<p>Queda en la orilla, fuera de lo que cubre el embalse lleno.</p>";
   abrirFicha(h+`<p>${p.d} Posición con un margen de unos ${p.p} m.</p>`+enlace(p.x,p.y)); }
 function ficha(x,y,fx,fy){
   if(fx===undefined){fx=x+.5;fy=y+.5;}
@@ -1124,7 +1135,7 @@ function calcRank(){ if(!pend) return []; const G=8, gw=Math.ceil(W/G), gh=Math.
   pre.sort((a,b)=>b.p-a.p); return pre.slice(0,6); }
 let tRank=0;
 function botonSimil(){ const b=document.getElementById("fSimil"); if(!b) return; const on=!!(simil&&estado.rank); b.textContent=on?"Quitar zonas parecidas":"Zonas parecidas"; b.classList.toggle("pel",on); }
-function ponRank(){ $("bRank").setAttribute("aria-pressed",!!estado.rank); { const rc=$("rChip"); rc.hidden=!estado.rank; rc.textContent=(simil?"Quitar zonas parecidas":"Quitar zonas de hoy")+" ×"; } $("dRank").hidden=!estado.rank; if(!estado.rank){ rank=[]; simil=null; botonSimil(); $("oRank").textContent="Con el agua y la temperatura que has puesto, saca las seis zonas donde más fondo encaja."; pedir(); return; } botonSimil();
+function ponRank(){ $("bRank").setAttribute("aria-pressed",!!estado.rank); document.body.classList.toggle("rk",!!estado.rank); { const rc=$("rChip"); rc.hidden=!estado.rank; rc.textContent=(simil?"Quitar zonas parecidas":"Quitar zonas de hoy")+" ×"; } $("dRank").hidden=!estado.rank; if(!estado.rank){ rank=[]; simil=null; botonSimil(); $("oRank").textContent="Con el agua y la temperatura que has puesto, saca las seis zonas donde más fondo encaja."; pedir(); return; } botonSimil();
   pintarCielo(); if(simil){ cargaPend().then(()=>{ const q=calcSimil(simil); rank=q.z||[]; $("nRank").textContent=rank.length; const o=$("oRank"); o.textContent=""; const b=document.createElement("b"); b.textContent=q.err?"Zonas parecidas.":"Parecidas a tu punto: "+fmt(q.d0,1)+" m de agua y "+fmt(q.s0,1)+" % de pendiente."; o.appendChild(b); o.appendChild(document.createTextNode(" "+(q.err||(rank.length?"Mismo tipo de fondo, profundidad y pendiente parecidas, con el nivel que has puesto. ":"No hay otra zona clara con ese fondo a este nivel. "))+" ")); const x=document.createElement("button"); x.className="lnk"; x.textContent="Volver a las zonas del día"; x.onclick=()=>{ simil=null; ponRank(); }; o.appendChild(x);
       $("lRank").innerHTML=rank.map((z,i)=>`<li><button class="dos" data-r="${i}" style="--c:#ffd23f"><b><i class="num">${i+1}</i>${z.par} % parecida · ${fmt(z.ha,1)} ha, ${fmt(z.d,1)} m de agua de media</b><span>A ${z.dist>=975?fmt(z.dist/1000,1)+" km":fmt(Math.round(z.dist/50)*50,0)+" m"} de tu punto. Camino más cercano a ${z.acc>=975?fmt(z.acc/1000,1)+" km":fmt(Math.round(z.acc/50)*50,0)+" m"}.</span></button></li>`).join(""); pedir(); }).catch(()=>{}); return; }
   cargaPend().then(()=>{ rank=calcRank(); const f=FASES[faseAct()]; $("nRank").textContent=rank.length; $("oRank").innerHTML="<b>"+f.n+", agua al "+fmt(estado.pct,1)+" %.</b> "+(rank.length?"Numeradas en el mapa, de más a menos fondo que encaja.":"Con este nivel y esta temperatura no hay ninguna zona clara.");
@@ -1137,7 +1148,7 @@ $("bMios").onclick=()=>{ estado.mios=estado.mios===false; $("bMios").setAttribut
 $("bCapEst").onclick=()=>{ estado.capEst=!estado.capEst; ponCapEst(); guardar(); pedir(); };
 $("bCalor").onclick=()=>{ estado.calor=!estado.calor; $("bCalor").setAttribute("aria-pressed",!!estado.calor); guardar(); pedir(); if(estado.calor){ const n=mios.filter(m=>m.tipo==="captura").length, av=$("cargando"); if(!n){ av.textContent="Aún no hay capturas guardadas."; av.hidden=false; setTimeout(()=>{ av.hidden=true; },2500); } } };
 $("bCauces").onclick=()=>{ estado.cauces=!estado.cauces; $("bCauces").setAttribute("aria-pressed",!!estado.cauces); guardar(); if(D0) ponTipos(); if(estado.cauces&&!caucesImg&&!(D&&D.cauces)) capaExtra("cauces.png",im=>{ caucesImg=im; pedir(); }); else pedir(); };
-$("bVeg").onclick=()=>{ estado.veg=!estado.veg; $("bVeg").setAttribute("aria-pressed",!!estado.veg); guardar(); if(estado.veg&&!vegImg) capaExtra("veg.png",im=>{ vegImg=im; pedir(); }); else pedir(); };
+$("bVeg").onclick=ev=>{ estado.veg=!estado.veg; $("bVeg").setAttribute("aria-pressed",!!estado.veg); guardar(); if(estado.veg&&!vegImg) capaExtra("veg.png",im=>{ vegImg=im; pedir(); }); else pedir(); if(estado.veg&&D&&D.veg&&D.veg.n===0&&ev&&ev.isTrusted) aviso("El vuelo láser del IGN no vio árboles ni matas altas dentro de este embalse."); };
 const ponAzul=v=>{ estado.agua3=v; $("bAgua3").setAttribute("aria-pressed",v); $("bAzul").setAttribute("aria-pressed",v); if(D){ if(v){ aguaV=true; if(aguaR) aguaR.v=true; } ponLeyenda(); }   /* el agua azul se repinta sola, a la resolución que toque, al dibujar */ guardar(); if(vista3d) vista3d.refrescar(); else pedir(); };
 $("bAgua3").onclick=$("bAzul").onclick=()=>ponAzul(estado.agua3===false);
 document.querySelectorAll("#fBajo .lnk").forEach(b=>b.onclick=()=>ponPct(+b.dataset.p));
@@ -1222,7 +1233,7 @@ $("rAlfa").addEventListener("input",e=>{estado.alfa=+e.target.value;pedir();guar
 
 function conAviso(txt,pr){ const av=$("cargando"); let t=setTimeout(()=>{ t=0; av.textContent=txt; av.hidden=false; },350); const fin=()=>{ if(t) clearTimeout(t); else av.hidden=true; }; return pr.then(v=>{ fin(); return v; },e=>{ if(t) clearTimeout(t); throw e; }); }
 function calienta(){ const ya=()=>{ cargaPend(true).catch(()=>{}); if(!MOVIL&&!curvasImg&&estado.curvas) cargaImg("curvas.png").then(im=>{ curvasImg=im; }).catch(()=>{}); }; setTimeout(()=>{ (window.requestIdleCallback||(f=>setTimeout(f,300)))(ya); },3500); }
-function cargaImg(src){ return new Promise((ok,mal)=>{ const im=new Image(); im.onload=()=>ok(im); im.onerror=()=>mal(new Error(src)); (async()=>{ const ab=/^(data:|blob:|https?:)/.test(src); if(/^https?:/.test(src)) im.crossOrigin="anonymous"; if(!ab&&src.indexOf("/")>0) await paqListo; im.src=ab?src:RU(src); })(); }); }
+function cargaImg(src){ return new Promise((ok,mal)=>{ const im=new Image(); im.onload=()=>ok(im); im.onerror=()=>mal(new Error(src)); (async()=>{ const ab=/^(data:|blob:|https?:)/.test(src); if(!ab&&src.indexOf("/")>0) await paqListo; const u=ab?src:RU(src); if(/^https?:/.test(u)) im.crossOrigin="anonymous"; im.src=u; })(); }); }
 // Fotos de otros años: no van en la app, se piden al IGN (vista general y teselas) cuando se eligen
 // Vuelos que cubren cada embalse (capa de consulta de vuelos del IGN) y, en los del PNOA, entre qué porcentajes estuvo el embalse ese año (parte oficial semanal)
 const VUELOS={"torre-abraham":[["SIGPAC","1997‑2003"],["PNOA2006","2006",27,49],["PNOA2009","2009",28,53],["PNOA2012","2012",42,73],["PNOA2015","2015",43,72],["PNOA2018","2018",8,49],["PNOA2024","2024",9,74]],"azutan":[["SIGPAC","1997‑2003"],["PNOA2006","2006",59,73],["PNOA2009","2009",65,73],["PNOA2012","2012",53,73],["PNOA2015","2015",57,72],["PNOA2018","2018",61,73],["PNOA2021","2021",61,71],["PNOA2024","2024",61,73]],"benageber":[["SIGPAC","1997‑2003"],["PNOA2008","2008",42,61],["PNOA2010","2010",86,100],["PNOA2012","2012",33,76],["PNOA2015","2015",25,43],["PNOA2018","2018",26,55],["PNOA2021","2021",87,100],["PNOA2024","2024",29,64]],"cijara":[["SIGPAC","1997‑2003"],["PNOA2006","2006",30,50],["PNOA2009","2009",25,55],["PNOA2010","2010",46,95],["PNOA2012","2012",37,80],["PNOA2016","2016",48,62],["PNOA2019","2019",32,62]],"garcia-sola":[["SIGPAC","1997‑2003"],["PNOA2006","2006",52,81],["PNOA2010","2010",47,94],["PNOA2012","2012",38,73],["PNOA2016","2016",38,51],["PNOA2019","2019",47,55],["PNOA2022","2022",40,72]],"jandula":[["SIGPAC","1997‑2003"],["PNOA2005","2005",37,85],["PNOA2009","2009",23,73],["PNOA2011","2011",77,100],["PNOA2013","2013",77,100],["PNOA2016","2016",42,62],["PNOA2019","2019",26,51],["PNOA2022","2022",13,29]],"orellana":[["SIGPAC","1997‑2003"],["PNOA2007","2007",63,94],["PNOA2009","2009",65,83],["PNOA2011","2011",63,97],["PNOA2013","2013",68,96],["PNOA2016","2016",64,86],["PNOA2019","2019",64,76],["PNOA2022","2022",48,60]],"torcon":[["SIGPAC","1997‑2003"],["PNOA2009","2009",29,100],["PNOA2012","2012",14,43],["PNOA2015","2015",14,43],["PNOA2018","2018",14,100],["PNOA2021","2021",14,86],["PNOA2024","2024",43,86]],"valdecanas":[["SIGPAC","1997‑2003"],["PNOA2009","2009",32,63],["PNOA2010","2010",37,94],["PNOA2012","2012",33,59],["PNOA2016","2016",37,99],["PNOA2019","2019",26,53],["PNOA2022","2022",27,67]]};
@@ -1232,7 +1243,7 @@ function baseVuelo(b){ if(D.tiles&&D.tiles[b]) return; D.tiles=D.tiles||{}; cons
   D.tiles[b]={T,tiles:ks,set:new Set(ks),wms:["wms/pnoa-historico",capa,500]}; D.tiles[b+"x"]={T:T/2,tiles:kx,set:new Set(kx),wms:["wms/pnoa-historico",capa,1000]}; }
 function urlVuelo(b){ const w=Math.min(1650,Math.round(W/2)), h=Math.round(w*H/W), x0=D.e0, y1=D.n1; return "https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS="+b.slice(2)+"&STYLES=&CRS=EPSG:25830&FORMAT=image/jpeg&BBOX="+x0+","+(y1-H*D.cell)+","+(x0+W*D.cell)+","+y1+"&WIDTH="+w+"&HEIGHT="+h; }
 function ponBase(b0){ estado.base=b0; document.querySelectorAll("#bases .btn").forEach(x=>x.setAttribute("aria-pressed",x.dataset.base===b0)); { const sv=$("selVuelo"), v=!!sv&&!!b0&&[...sv.options].some(o=>o.value===b0); if(sv){ sv.value=v?b0:""; sv.dataset.on=v?"1":""; } } guardar(); const b=b0==="uni"?"f2021":(b0==="vista"&&D&&D.vista?D.vista.b:b0), esV=/^v:/.test(b); { const n=$("visNota"); if(n){ n.hidden=!(b0==="vista"&&D&&D.vista&&D.vista.nota); if(!n.hidden) n.textContent=D.vista.nota; } } if(esV) baseVuelo(b);
-  if(MOVIL) for(const k of Object.keys(bases)) if(k!==b&&k!=="relieve") delete bases[k];
+  if(MOVIL) for(const k of Object.keys(bases)) if(k!==b&&k!=="relieve"&&!(cort&&cort.b===k)) delete bases[k];
   if(bases[b]){ pedir(); return; } bases[b]={ok:false};
   conAviso("Cargando el fondo…",cargaImg(esV?urlVuelo(b):b+".jpg")).then(im=>{ if(bases[b]) bases[b]={ok:true,img:im}; pedir(); }).catch(()=>{ delete bases[b]; const av=$("cargando"); av.textContent="No se ha podido cargar ese fondo. Prueba otra vez."; av.hidden=false; }); }
 document.querySelectorAll("#bases .btn").forEach(x=>x.onclick=()=>ponBase(x.dataset.base));
@@ -1332,7 +1343,7 @@ void main(){ float a=0.38; if(uZq.z>0.5){ vec2 q=fondoEn(vec2(vW.x/uTam.x+0.5,vW
  cieloV:`varying vec3 vD; void main(){ vD=position; gl_Position=projectionMatrix*viewMatrix*vec4(position*uR+cameraPosition,1.0); }`,
  cieloF:`uniform vec3 uSol; uniform vec3 uBruma; uniform vec3 uCielo; varying vec3 vD;
 void main(){ vec3 d=normalize(vD); float t=clamp(d.y,0.0,1.0); vec3 c=mix(uBruma,uCielo,pow(t,0.5)); float rs=max(dot(d,uSol),0.0); c+=vec3(1.0,0.95,0.82)*(pow(rs,900.0)*1.5+pow(rs,12.0)*0.10); gl_FragColor=vec4(c,1.0); }`};
-function abrir3D(){
+function abrir3D(){ if(cort) cortFuera();
   const av=$("cargando"); if(!window.THREE||!THREE.OrbitControls){ av.textContent="No se ha podido cargar la vista 3D. Revisa la conexión y recarga."; av.hidden=false; return; }
   av.textContent="Preparando la vista 3D…"; av.hidden=false;
   Promise.all([cargaSup(),cargaAlt()]).then(([S,ALT])=>{
@@ -2035,6 +2046,73 @@ function ponEmb(d){ const q=(sel,t)=>{ const e=document.querySelector(sel); if(e
   { const ta=EMBA.id==="torre-abraham"; document.querySelectorAll(".s-ta").forEach(e=>{ e.hidden=!ta; }); document.querySelectorAll(".s-gen").forEach(e=>{ e.hidden=ta; });
     const cc=$("cvCtra"); if(cc) cc.textContent=ta?"Carretera CM‑403":"Carretera";
     const rg=$("realGen"), F=d.fuentes; if(rg&&F&&!ta) rg.innerHTML=[["El fondo",F.fondo],["Lo más hondo",F.hondo],["La foto aérea",F.foto],["Cauces",F.cauces],["Piedras",F.piedras]].filter(q=>q[1]).map(q=>"<p><b>"+q[0]+":</b> "+esc(q[1])+"</p>").join(""); } try{ ponLeyenda(); }catch(e){} }
+// ---------- mis vistas: combinaciones guardadas de fondo, capas, nivel y colores, para volver a ellas de un toque (se guardan en este móvil y valen en todos los embalses)
+const VI_BOT=["bFormas","bCauces","bCurvas","bVeg","bAcc","bZepa","bAzul","bTemp","bSol","bViento","bInu","bMios","bCalor","bCapEst"], VI_MAX=8; let viQuita=false;
+function viLee(){ try{ const v=JSON.parse(localStorage.getItem("mp_vistas")); return Array.isArray(v)?v.filter(q=>q&&typeof q.n==="string"&&q.on).slice(0,VI_MAX):[]; }catch(e){ return []; } }
+function viPon(v){ try{ localStorage.setItem("mp_vistas",JSON.stringify(v)); }catch(e){} }
+function viAhora(n){ const on={}; VI_BOT.forEach(id=>{ const b=$(id); if(b) on[id]=b.getAttribute("aria-pressed")==="true"; }); const hoy=!!(D&&D.hoy)&&Math.abs(estado.pct-D.hoy.pct)<0.06;
+  return {n,base:estado.base,pct:hoy?null:Math.round(estado.pct*10)/10,tip:Object.assign({},estado.tip),on,alfa:estado.alfa,prof:profR?{m:profR.m,tol:profR.tol,piedra:!!profR.piedra}:null,fo:JSON.parse(JSON.stringify(fo())),pel:!!pe().on}; }
+function viBaseVale(b){ if(!b) return false; const q=[...document.querySelectorAll("#bases .btn")].find(x=>x.dataset.base===b); if(q) return !q.hidden&&q.style.display!=="none"; const s=$("selVuelo"); return !!s&&[...s.options].some(o=>o.value===b); }
+function viAplica(v){ if(!D) return; let sinBase=false;
+  if(v.base&&v.base!==estado.base){ if(viBaseVale(v.base)) ponBase(v.base); else sinBase=true; }
+  ponPct(typeof v.pct==="number"?v.pct:D.hoy.pct);
+  estado.tip=Object.assign({},v.tip||{}); ponTipos();
+  if(v.fo){ FO=null; try{ localStorage.setItem("mp_fondo",JSON.stringify(v.fo)); }catch(e){} fo(); foGuarda(); $("bFon").setAttribute("aria-pressed",foActivo()); }
+  { const p=pe(); if(p.on!==!!v.pel){ p.on=!!v.pel; peGuarda(); } }
+  profR=v.prof?{m:+v.prof.m||4,tol:+v.prof.tol||1,piedra:!!v.prof.piedra}:null; profK=""; ponProfUI();
+  if(typeof v.alfa==="number"){ const r=$("rAlfa"); r.value=v.alfa; r.dispatchEvent(new Event("input")); }
+  for(let k=0;k<2;k++) VI_BOT.forEach(id=>{ const b=$(id); if(!b||!(id in v.on)) return; if((b.getAttribute("aria-pressed")==="true")!==!!v.on[id]) b.click(); });
+  $("ficha").hidden=true; pin=null; guardar(); pedir();
+  aviso("Vista «"+v.n+"» puesta."+(sinBase?" Este embalse no tiene ese fondo: se queda el que había.":"")); }
+function viPinta(){ const e=$("vistasL"); if(!e) return; const L=viLee(); if(!L.length) viQuita=false;
+  e.innerHTML=L.map((v,i)=>`<button class="btn${viQuita?" vq":""}" data-v="${i}"${viQuita?` aria-label="Quitar la vista ${esc(v.n)}"`:""}>${viQuita?"✕ ":""}${esc(v.n)}</button>`).join("")+(viQuita?`<button class="lnk" id="vQuita">Hecho</button>`:`<button class="btn" id="vMas" title="Guarda el fondo, las capas, el nivel y los colores que tienes puestos ahora, para volver a ellos de un toque">+ Guardar esta vista</button>`+(L.length?`<button class="lnk" id="vQuita">Quitar…</button>`:"")); }
+function viGuarda(){ const i0=$("vNom"), n=(i0.value||"").trim().slice(0,22), L=viLee(), nom=n||("Vista "+(L.length+1)), j=L.findIndex(q=>q.n.toLowerCase()===nom.toLowerCase());
+  if(j<0&&L.length>=VI_MAX){ aviso("Caben "+VI_MAX+" vistas. Quita alguna antes de guardar otra."); return; }
+  const v=viAhora(j>=0?L[j].n:nom); if(j>=0) L[j]=v; else L.push(v); viPon(L); $("vNue").hidden=true; i0.value=""; i0.blur(); viPinta(); aviso(j>=0?"Vista «"+v.n+"» actualizada.":"Vista «"+v.n+"» guardada."); }
+$("vistasL").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+  if(b.id==="vMas"){ $("vNue").hidden=false; const i0=$("vNom"); i0.value=""; try{ i0.focus(); }catch(e){} return; }
+  if(b.id==="vQuita"){ viQuita=!viQuita; $("vNue").hidden=true; viPinta(); return; }
+  const L=viLee(), v=L[+b.dataset.v]; if(!v) return;
+  if(viQuita){ L.splice(+b.dataset.v,1); viPon(L); viPinta(); aviso("Vista «"+v.n+"» quitada."); } else viAplica(v); });
+$("vOk").onclick=viGuarda; $("vNo").onclick=()=>{ $("vNue").hidden=true; $("vNom").blur(); }; $("vNom").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); viGuarda(); } });
+viPinta();
+// ---------- cortinilla: a la izquierda de la raya, una foto antigua, el mapa viejo o la foto del año más bajo; a la derecha, el mapa como esté puesto
+let cort=null, cortN=null, cortF=null;
+function cortLista(){ const L=[]; if(D&&D.vista&&D.vista.b){ const m=/(\d{4})/.exec(D.vista.nota||""); L.push([D.vista.b,"Embalse bajo"+(m?" · "+m[1]:"")]); }
+  document.querySelectorAll("#bases .btn").forEach(b=>{ const k=b.dataset.base; if(b.hidden||!/^f\d|^mapa$/.test(k)||L.some(q=>q[0]===k)) return; L.push([k,b.textContent.trim()]); }); return L; }
+function cortBotones(){ const e=$("cortL"), t=$("cortH"); if(!e) return; const L=cortLista(), sv=$("selVuelo"), O=sv?[...sv.options].filter(o=>o.value&&!L.some(q=>q[0]===o.value)).map(o=>[o.value,o.textContent]):[], enO=!!cort&&O.some(q=>q[0]===cort.b); e.hidden=t.hidden=!(L.length||O.length);
+  e.innerHTML=L.map(q=>`<button class="btn" data-cort="${esc(q[0])}" aria-pressed="${!!cort&&cort.b===q[0]}">${esc(q[1])}</button>`).join("")+(O.length?`<select class="selv" id="selCort" data-on="${enO?1:""}" aria-label="Comparar con la foto de otro año"><option value="">${L.length?"Otro año…":"Elige el año…"}</option>`+O.map(q=>`<option value="${esc(q[0])}"${enO&&cort.b===q[0]?" selected":""}>${esc(q[1])}</option>`).join("")+`</select>`:""); }
+function cortMando(){ const m=$("cortM"), c=$("cortC"); if(!m) return; if(!cort){ m.hidden=c.hidden=true; return; } m.hidden=c.hidden=false; $("cortCt").textContent=cort.n; m.style.left=(cort.x*100)+"%"; { const an=mapa.getBoundingClientRect().width||1, hw=Math.min(.45,((c.offsetWidth||150)/2+8)/an); c.style.left=(Math.min(1-hw,Math.max(hw,cort.x))*100)+"%"; } }
+function cortFuera(){ if(!cort) return; const b=cort.b; cort=null; if(MOVIL&&bases[b]){ const B=estado.base==="uni"?"f2021":(estado.base==="vista"&&D&&D.vista?D.vista.b:estado.base); if(b!==B) delete bases[b]; }
+  if(cortN){ cortN.width=cortN.height=0; cortF.width=cortF.height=0; cortN=cortF=null; } cortMando(); cortBotones(); pedir(); }
+function cortPon(b,nom){ if(cort&&cort.b===b){ cortFuera(); return; } if(vista3d){ aviso("La cortinilla se ve en el mapa 2D."); return; } const x=cort?cort.x:0.5; if(cort) cortFuera(); cort={b,x,n:nom}; const esV=/^v:/.test(b); if(esV) baseVuelo(b);
+  if(!bases[b]){ bases[b]={ok:false}; conAviso("Cargando la foto para comparar…",cargaImg(esV?urlVuelo(b):b+".jpg")).then(im=>{ if(bases[b]) bases[b]={ok:true,img:im}; pedir(); }).catch(()=>{ delete bases[b]; if(cort&&cort.b===b) cortFuera(); aviso("No se ha podido cargar esa foto. Prueba otra vez."); }); }
+  cortBotones(); cortMando(); pedir(); aviso("A la izquierda de la raya, "+(b==="mapa"?"el mapa viejo":"la foto")+"; a la derecha, tu mapa. Arrastra el círculo."); }
+function cortRaya(w,h,todo){ const f=DPR, cx=Math.round(w*cort.x); ctx.setTransform(1,0,0,1,0,0); if(todo) ctx.drawImage(cortN,0,0); if(cx>0) ctx.drawImage(cortF,0,0,cx,h,0,0,cx,h);
+  ctx.fillStyle="rgba(16,33,43,.45)"; ctx.fillRect(cx-2.5*f,0,5*f,h); ctx.fillStyle="#fff"; ctx.fillRect(cx-1.25*f,0,2.5*f,h); }
+function cortPinta(w,h,k,tx,ty){ if(!cortN){ cortN=document.createElement("canvas"); cortF=document.createElement("canvas"); } if(cortN.width!==w||cortN.height!==h){ cortN.width=cortF.width=w; cortN.height=cortF.height=h; }
+  { const n=cortN.getContext("2d"); n.setTransform(1,0,0,1,0,0); n.drawImage(cv,0,0); }
+  const x=cortF.getContext("2d"), B=cort.b, bb=bases[B]; x.setTransform(1,0,0,1,0,0); x.fillStyle="#dfe6e2"; x.fillRect(0,0,w,h);
+  if(bb&&bb.ok){ x.imageSmoothingEnabled=true; x.imageSmoothingQuality="high"; x.drawImage(bb.img,tx,ty,W*k,H*k);
+    for(const nb of [B,B+"x"]){ const T=D.tiles&&D.tiles[nb]; if(!T||!T.set||!(D.cell/k<(nb===B?(T.u||2.2):(D.xk||0.62)))) continue; const tc=T.T/D.cell, c0=Math.max(0,Math.floor(-tx/k/tc)), c1=Math.floor((w-tx)/k/tc), r0=Math.max(0,Math.floor(-ty/k/tc)), r1=Math.floor((h-ty)/k/tc);
+      for(let r=r0;r<=r1;r++) for(let c=c0;c<=c1;c++){ const key=c+"_"+r; if(!T.set.has(key)) continue; const t=tesela(nb,key); if(t.ok) x.drawImage(t.img,tx+c*tc*k,ty+r*tc*k,tc*k+1,tc*k+1); } } }
+  cortRaya(w,h,false); }
+{ const m=document.createElement("button"); m.id="cortM"; m.className="cortM"; m.hidden=true; m.type="button"; m.setAttribute("aria-label","Mover la cortinilla a izquierda o derecha"); m.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg>';
+  const c=document.createElement("div"); c.id="cortC"; c.className="cortC"; c.hidden=true; c.innerHTML='<span id="cortCt"></span><button type="button" id="cortX" aria-label="Quitar la cortinilla">×</button>'; mapa.appendChild(m); mapa.appendChild(c);
+  const mueve=px=>{ if(!cort) return; const r=mapa.getBoundingClientRect(); cort.x=Math.min(.94,Math.max(.06,(px-r.left)/r.width)); cortMando(); if(cortN&&!pendiente&&!cv.style.transform&&cortN.width===cv.width&&cortN.height===cv.height) cortRaya(cv.width,cv.height,true); else pedir(); };
+  m.addEventListener("pointerdown",e=>{ if(!cort) return; e.preventDefault(); e.stopPropagation(); try{ m.setPointerCapture(e.pointerId); }catch(_){}
+    const mv=ev=>{ ev.preventDefault(); mueve(ev.clientX); }, fin=()=>{ m.removeEventListener("pointermove",mv); m.removeEventListener("pointerup",fin); m.removeEventListener("pointercancel",fin); pedir(); };
+    m.addEventListener("pointermove",mv); m.addEventListener("pointerup",fin); m.addEventListener("pointercancel",fin); });
+  m.addEventListener("keydown",e=>{ if(!cort||(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")) return; e.preventDefault(); const r=mapa.getBoundingClientRect(); mueve(r.left+r.width*(cort.x+(e.key==="ArrowLeft"?-.04:.04))); });
+  $("cortX").onclick=()=>cortFuera();
+  $("cortL").addEventListener("click",e=>{ const b=e.target.closest("[data-cort]"); if(!b) return; cortPon(b.dataset.cort,b.textContent.trim()); if(cort) document.body.classList.remove("hoja"); });
+  $("cortL").addEventListener("change",e=>{ const s=e.target; if(s.id!=="selCort") return; if(!s.value){ if(cort) cortFuera(); return; } const o=s.options[s.selectedIndex]; cortPon(s.value,"Foto de "+o.textContent.split(" · ")[0].trim()); if(cort) document.body.classList.remove("hoja"); }); }
+// ---------- versión nueva de la app estando dentro de un embalse: se mira al abrir y cada vez que la app vuelve a primer plano; cuando el móvil ya la tiene guardada, avisa y con un toque se carga (si no, entra sola la próxima vez que se abra)
+if("serviceWorker" in navigator){ let prim=!!navigator.serviceWorker.controller, nuevaV=false, tMira=0, tToca=0;
+  const avisaV=()=>{ const e=$("toast"); aviso("Hay versión nueva de la app. Toca aquí para cargarla.",15000); e.classList.add("toca"); e.onclick=()=>{ e.onclick=null; location.reload(); }; clearTimeout(tToca); tToca=setTimeout(()=>{ e.classList.remove("toca"); e.onclick=null; },15000); };
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(!prim){ prim=true; return; } nuevaV=true; avisaV(); });
+  const mira=()=>{ const t=Date.now(); if(t-tMira<600000) return; tMira=t; if(nuevaV){ avisaV(); return; } try{ navigator.serviceWorker.getRegistration().then(r=>{ if(r) r.update().catch(()=>{}); }).catch(()=>{}); }catch(e){} };
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden) mira(); }); setTimeout(mira,5000); }
 function arrancar(previo){
   Promise.all([fetch(BASE+"datos.json?v="+VER).then(r=>r.json()), cargaImg("fondo.png"), cargaImg("relieve.jpg")]).then(([d,fondo,rel])=>{
     D=d; W=d.W; H=d.H; ponEmb(d); if(d.pesc){ PS=d.pesc; PQ=(d.pk||1)/d.pesc; } bases.relieve={ok:true,img:rel}; if(D.tiles) for(const t of Object.values(D.tiles)) t.set=new Set(t.tiles); if(D.curvas) D.curvas.set=new Set(D.curvas.tiles);
@@ -2046,6 +2124,7 @@ function arrancar(previo){
     $("clave").innerHTML=Object.values(TIPOS).map(t=>`<span><i style="background:${t[0]}"></i>${t[1]}</span>`).join("")+Object.values(LINEAS).map(t=>`<span><i class="ln" style="border-color:${t[0]}"></i>${t[2]}</span>`).join("")+FORMAS.map((t,i)=>`<span><i style="background:${t[0]}"></i>${D.um&&i<2?(i?"Caída ("+D.um[0]+" a "+D.um[1]+" %)":"Caída fuerte (más del "+D.um[1]+" %)"):t[1]}</span>`).join("");
     ajustar(); verTodo(); ponPct(previo&&previo.pct?previo.pct:d.hoy.pct); $("cargando").hidden=true;
     ponBase(D.vista?"vista":"uni");
+    cortBotones();
     { const h=tempDeHoy(), pv=previo&&typeof previo.temp==="number"; ponAgua({epoca:!!(previo&&previo.epoca===true), temp:pv?previo.temp:h.t, est:(previo&&EST[previo.est])?previo.est:estDeMes(new Date().getMonth())}); }
     if(previo&&previo.acc===true){ estado.acc=true; $("bAcc").setAttribute("aria-pressed","true"); }
     if(previo&&previo.rank===true){ estado.rank=true; ponRank(); }

@@ -36,7 +36,7 @@ async function bajar(emb){ const id=emb.id; if(marcha.has(id)||!hay) return; con
     if(fall){ di({fase:"error",txt:"Han fallado "+fall+" archivos. Vuelve a pulsar con buena conexión: sigue por donde iba."}); return; }
     // fuera lo que ya no vale de versiones anteriores
     const vivos=new Set(man.archivos.concat(man.extra||[]).map(p=>abs(emb.base+p))); vivos.add(K0);
-    for(const rq of await C.keys()){ const u=rq.url.split("?")[0]; if(rq.url.indexOf(location.origin)===0&&!vivos.has(u)) await C.delete(rq); }
+    { const fuera=/^https?:/.test(emb.base)?abs(emb.base+"../../"):null; for(const rq of await C.keys()){ const u=rq.url.split("?")[0]; if((rq.url.indexOf(location.origin)===0||(fuera&&rq.url.indexOf(fuera)===0))&&!vivos.has(u)) await C.delete(rq); } }
     for(const p of Object.keys(est)) if(!vivos.has(abs(emb.base+p))) delete est[p]; await guarda();
     let d=null; try{ d=await (await C.match(abs(emb.base+"datos.json"))).json(); }catch(e){}
     // segunda tanda: el detalle más fino propio (relieve y foto de cerca) y las fotos de detalle del IGN

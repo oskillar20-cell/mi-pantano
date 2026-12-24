@@ -382,3 +382,35 @@ i.rio-b{background:#27181c}
 .rio-in a{color:#7d2435;font-weight:600}
 .rio-ir{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px!important}
 .rio-ir a.ini-b{display:inline-flex;align-items:center;text-decoration:none;color:#621b28}
+
+/* Mis vistas: combinaciones guardadas de fondo, capas, nivel y colores */
+.capasG .vNue{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:8px 0 0}
+.capasG .vNue[hidden]{display:none}
+.capasG .vNue input{flex:1 1 150px;min-width:0;font:500 16px/1.2 var(--body);padding:8px 13px;border:1.5px solid #dedbdc;border-radius:999px;background:#fff;color:var(--ink);min-height:38px}
+.capasG .vNue input:focus{outline:2px solid #7d2435;outline-offset:1px}
+.capasG .vNue .btn{font:600 14px/1.15 var(--body);padding:9px 13px;border-radius:999px;min-height:38px;margin:0}
+.capasG .cg .btn.vq{border-color:#b3261e;color:#b3261e}
+.capasG .cg .lnk{align-self:center}
+
+/* Cortinilla para comparar fotos: mando redondo sobre la raya y etiqueta con el aspa para quitarla */
+.cortM{position:absolute;top:50%;z-index:3;width:48px;height:48px;margin:-24px 0 0 -24px;border:0;border-radius:50%;background:#fff;color:#7d2435;box-shadow:0 2px 10px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;padding:0;cursor:ew-resize;touch-action:none;-webkit-tap-highlight-color:transparent}
+.cortM[hidden],.cortC[hidden]{display:none}
+.cortM svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.cortM:focus-visible{outline:3px solid #7d2435;outline-offset:2px}
+.cortC{position:absolute;top:50%;z-index:3;transform:translate(-50%,-76px);display:flex;align-items:center;gap:2px;background:rgba(39,24,28,.92);color:#fff;border-radius:999px;padding:3px 4px 3px 13px;font:600 13px/1 var(--body);white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.cortC button{border:0;background:none;color:#fff;font:400 21px/1 var(--body);width:32px;height:32px;border-radius:50%;padding:0;cursor:pointer}
+.capasG .cg .selv{background:#f1f0f0;border-radius:999px;padding:9px 13px;min-height:38px;font:600 14px/1.15 var(--body);max-width:100%}
+.capasG .cg .selv[data-on="1"]{background:#7d2435;color:#fff;box-shadow:none}
+
+/* App instalada en iPhone (pantalla completa): lo que va arriba sobre el mapa baja por debajo de la hora y la batería; antes el botón de quitar zonas quedaba tapado */
+body.app .rchip{top:calc(10px + env(safe-area-inset-top,0px))}
+body.app .cargando{top:calc(14px + env(safe-area-inset-top,0px))}
+body.app .tchip,body.app .pprof{top:calc(74px + env(safe-area-inset-top,0px))}
+body.app .pprof.baja,body.app .phora{top:calc(128px + env(safe-area-inset-top,0px))}
+@media (orientation:landscape),(min-width:700px){body.app .tchip,body.app .pprof{top:8px}body.app .pprof.baja,body.app .phora{top:64px}}
+/* con las zonas numeradas a la vista, el nombre del embalse deja sitio al botón de quitarlas */
+body.rk .pil{max-width:calc(100% - 196px)}
+body.rk .pil b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* aviso que se puede tocar (versión nueva) */
+.toast.toca{cursor:pointer;padding-right:44px}
+.toast.toca::after{content:"↻";position:absolute;right:16px;top:50%;translate:0 -50%;font-size:20px}
