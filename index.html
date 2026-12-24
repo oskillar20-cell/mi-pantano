@@ -156,14 +156,18 @@ details p{margin:6px 0 0;max-width:65ch}
 <div class="guia" id="guia" hidden role="dialog" aria-modal="true" aria-labelledby="gTit">
   <div class="guia-c">
     <button id="gCerrar" aria-label="Cerrar la guía">×</button>
-    <h2 id="gTit">Cómo se usa este mapa</h2>
-    <p style="margin:0 0 10px"><button class="btn" id="gRec">Verlo paso a paso sobre el mapa</button></p>
+    <h2 id="gTit">Ayuda</h2>
+    <p class="gBot"><button class="btn" id="gQue">Señalar un botón y que me lo explique</button> <button class="btn" id="gRec">Verlo paso a paso sobre el mapa</button></p>
+    <input id="gBus" type="search" enterkeyhint="search" autocomplete="off" placeholder="Busca: curvas, GPS, sin cobertura…" aria-label="Buscar en la ayuda">
+    <div id="gRes" hidden></div>
+    <div id="gCuerpo">
     <p class="gi">Es el fondo del embalse de Torre de Abraham. Eliges cuánta agua hay y te enseña qué profundidad queda en cada sitio, qué hay sumergido y por dónde se llega.</p>
+    <div class="gsec"><h3><i style="background:#27181c"></i>Preguntas frecuentes</h3><div class="gAc"><details id="gFue" hidden><summary>¿De dónde sale el fondo de este embalse?</summary><p></p></details></div><div id="gFaq" class="gAc"></div></div>
     <div class="gsec"><h3><i style="background:#7d2435"></i>Lo básico</h3><ul>
       <li><b>Embalses:</b> en la pantalla de inicio eliges el embalse. La primera vez se descarga al móvil; después se abre al momento y funciona sin cobertura. Para volver a la lista, toca el nombre del embalse, arriba a la izquierda.</li>
       <li><b>Moverte:</b> arrastra con un dedo y pellizca para acercar. Al acercar, la imagen se estira un instante y se afina sola.</li>
       <li><b>El agua:</b> mueve el deslizador o escribe el porcentaje. «Hoy» pone el nivel actual y «Lleno» el 100 %.</li>
-      <li><b>El color del agua:</b> azul muy claro es orilla y cada vez más oscuro hacia lo hondo, con una línea fina por cada metro y otra más marcada cada 5 m. Las rayas son la poza sin medir. Si apagas «Agua azul» la profundidad sale por colores (amarillo orilla, verde 2 a 3 m, azul hondo), que afina más. La escala está abajo a la izquierda.</li>
+      <li><b>El color del agua:</b> azul muy claro es orilla y cada vez más oscuro hacia lo hondo, con una línea fina por cada metro y otra más marcada cada 5 m. Las rayas son la poza sin medir. Si apagas «Agua azul» la profundidad sale por colores (amarillo orilla, verde 2 a 3 m, azul hondo), que afina más.</li>
       <li><b>Tocar un punto:</b> te dice cuánta agua hay ahí, a partir de qué porcentaje queda en seco y te lo abre en Google Maps.</li>
     </ul></div>
     <div class="gsec"><h3><i style="background:#d81b60"></i>Qué son las marcas</h3><ul>
@@ -175,23 +179,7 @@ details p{margin:6px 0 0;max-width:65ch}
       <li><b>Números del 1 al 6:</b> las mejores zonas para empezar. Salen con «Dónde empezar hoy».</li>
       <li><b>Chinchetas:</b> tus puntos guardados, cada una con el color y el dibujo de su tipo: <i class="ib i-pesca"></i>captura, <i class="ib i-roca"></i>piedra, <i class="ib i-arbol"></i>madera, <i class="ib i-ruina"></i>ruinas, <i class="ib i-canal"></i>cauce, <i class="ib i-escalon"></i>caída, <i class="ib i-rampa"></i>acceso o rampa y <i class="ib i-estrella"></i>lo demás.</li>
     </ul></div>
-    <div class="gsec"><h3><i style="background:#1e9c93"></i>Las capas, con el botón «Capas»</h3><ul>
-      <li><b>Caídas y lomas:</b> pinta dónde el fondo cae con fuerza, dónde hay lomas y dónde vaguadas.</li>
-      <li><b>Curvas de nivel:</b> líneas de igual profundidad. En Torre de Abraham, una por metro; en los embalses más hondos, una cada 2 m o más, con una gruesa cada cinco.</li>
-      <li><b>Zonas sin navegar:</b> en rojo, donde no se puede entrar con embarcación; en otros colores, donde hay fechas o límites. Mira siempre «Normas de pesca y navegación».</li>
-      <li><b>Fondo «Completo»:</b> es el de siempre y junta todo: foto aérea de 2021 fuera del agua y, bajo el agua que pongas, el relieve del fondo con el color de la profundidad. Ya no hay que cambiar de mapa: lo que se sacó de las fotos de 1956 y 1997 y de los mapas va en las marcas, los cauces y los caminos, que enciendes y apagas.</li>
-      <li><b>Más años:</b> al final de los fondos hay un desplegable con las fotos aéreas de otros años. Al lado de cada año va entre qué porcentajes estuvo el embalse ese año: los años bajos enseñan en seco lo que hoy tapa el agua. Se piden al IGN en el momento, así que hace falta cobertura.</li>
-      <li><b>Cauces:</b> en azul con borde blanco: gruesos los ríos y finos los arroyos. Salen del relieve del fondo. Van a trazos donde el fondo es estimado y el valle es estrecho, y no se dibujan donde el fondo estimado es ancho, porque ahí no se sabe por dónde iba el río. En Torre de Abraham, bajo el agua de 2020 siguen los cauces de la foto aérea de 1956 y pueden ir desplazados unas decenas de metros.</li>
-      <li><b>Números sobre el agua:</b> al acercarte, cada curva lleva sus metros de profundidad con el nivel que tengas puesto. De lejos solo salen las de 5, 10, 15 m.</li>
-      <li><b>Vegetación:</b> matas en verde claro, arbustos en verde y árboles en verde oscuro, dentro del embalse. Toca encima y te dice la altura y si con ese nivel quedan cubiertos. Es de un vuelo láser antiguo: puede haber cambiado.</li>
-      <li><b>Zonas calientes:</b> pinta en rojo dónde has sacado peces; cuantas más capturas juntas, más intenso. Las capturas con el sitio aproximado no cuentan.</li>
-      <li><b>Zonas parecidas:</b> en cualquier ficha. Busca otros sitios con el mismo tipo de fondo y profundidad y pendiente parecidas con el nivel que tengas puesto. Úsalo sobre un punto donde ya sacaste pez.</li>
-      <li><b>Zonas según el agua:</b> elige la época del año y pon la temperatura que marque tu sonda. La época dice en qué parte del ciclo está el pez y la temperatura si va adelantado o retrasado. Lo que encaja con el black bass en esa fase queda claro y el resto se oscurece.</li>
-      <li><b>Dónde empezar hoy:</b> numera las seis mejores zonas con el agua y la temperatura que tengas puestas.</li>
-      <li><b>Agua de otro día:</b> pone el mapa con el agua de la semana que elijas o de uno de tus días de pesca. Sale de la serie semanal de niveles.</li>
-      <li><b>Satélite reciente:</b> la imagen de estos días del satélite Sentinel‑2 (un punto cada 10 m) como fondo: se ve por dónde va la orilla de verdad y de qué color está el agua. Con las flechas pasas de un día a otro. Hace falta cobertura.</li>
-      <li><b>Claridad del agua:</b> pinta en azul el agua clara, en verde la tomada y en marrón la turbia, con la última pasada limpia del satélite. Es una estimación, y con ella se pone sola la casilla del agua de la pestaña Hoy. Hace falta cobertura.</li>
-    </ul></div>
+    <div class="gsec"><h3><i style="background:#1e9c93"></i>Todos los botones, uno a uno</h3><p class="gi" style="margin:0 0 6px">Lo mismo que sale al tocar el interrogante y luego un botón, ordenado por apartados.</p><div id="gFun" class="gAc"></div></div>
     <div class="gsec"><h3><i style="background:#e91e63"></i>Tus capturas</h3><ul>
       <li>Toca un sitio y pulsa <b>«Guardar punto»</b>. Eliges captura, especie y peso, o piedra, o lo que sea.</li>
       <li>Se guarda con el agua y la temperatura de ese momento, así que ajusta antes los mandos.</li>
@@ -210,10 +198,12 @@ details p{margin:6px 0 0;max-width:65ch}
       <li>Mira <b>«Historial del agua»</b>: cuánto sube y baja este embalse cada año.</li>
       <li>Es una ayuda para buscar, no una carta de navegación. Lo que manda en el agua es tu sonda.</li>
     </ul></div>
+    <div class="gsec"><h3><i style="background:#f59f00"></i>Novedades</h3><ul id="gNov"></ul></div>
+    </div>
     <button class="btn" id="gOk">Entendido</button>
   </div>
 </div>
-<section class="pag" id="pHoy"><h1 id="hoyTit">Torre de Abraham</h1><p class="sub" id="hoyF"></p><div id="hoyC"></div><div id="hoyD"></div><p style="text-align:center"><button class="bot sec" id="hoyRec">Recorrido guiado</button> <button class="bot sec" id="hoyGuia">Cómo se usa la app</button></p></section>
+<section class="pag" id="pHoy"><h1 id="hoyTit">Torre de Abraham</h1><p class="sub" id="hoyF"></p><div id="hoyC"></div><div id="hoyD"></div><p style="text-align:center"><button class="bot sec" id="hoyRec">Recorrido guiado</button> <button class="bot sec" id="hoyGuia">Ayuda y preguntas frecuentes</button></p></section>
 <section class="pag" id="pCap"><h1>Mis capturas</h1><p class="sub">Toca una para verla en el mapa.</p><p style="margin:0 0 12px"><button class="btn" id="bFotos">Subir fotos de capturas</button> <span class="nota" id="oFotos" role="status" style="display:block;margin-top:6px"></span></p><div id="capC"></div><article class="tj" style="margin-top:14px"><h3>Copias y mapa sin cobertura</h3><div class="util" id="capU"></div></article></section>
 <section class="pag" id="pTie"><div style="display:flex;justify-content:space-between;align-items:center"><h1>Tiempo</h1><button class="bot sec" id="tieRef">Actualizar</button></div><p class="sub">En el embalse de Torre de Abraham.</p><div id="tieC"></div></section>
 <button class="fab" id="fabCap">+ Nueva captura</button><input id="fFotos" type="file" accept="image/*" multiple hidden>
@@ -288,7 +278,7 @@ details p{margin:6px 0 0;max-width:65ch}
     <p id="oMios">Toca un sitio del mapa y pulsa «Guardar punto» para apuntar una captura, una piedra o lo que veas.</p>
     <p id="oPatron" hidden></p>
     <p><label class="btn" style="display:inline-block">Importar puntos de la sonda (GPX)<input id="fGpx" type="file" accept=".gpx,application/gpx+xml,text/xml" hidden></label> <span id="oGpx" role="status"></span></p>
-    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 24‑12 g</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
+    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 24‑12 h</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
     <p class="offl" id="offl" hidden><span id="offTxt"></span><button class="btn" id="offBtn">Descargar el mapa</button></p>
     <ul class="lista" id="lMios"></ul>
   </details>
@@ -596,7 +586,7 @@ window.EMBS=[{id:"torre-abraham",nombre:"Torre de Abraham",base:"",lat:39.386,lo
 // Cuencas hidrográficas: la navegación la ordena cada confederación, así que va siempre a la vista junto al embalse
 window.CUENCAS={tajo:{n:"Tajo",c:"#b26a00"},guadiana:{n:"Guadiana",c:"#2e7d32"},guadalquivir:{n:"Guadalquivir",c:"#6a3fa0"},jucar:{n:"Júcar",c:"#1565c0"},ebro:{n:"Ebro",c:"#00796b"},duero:{n:"Duero",c:"#5d4037"},segura:{n:"Segura",c:"#ef6c00"}};
 window.cuencaHtml=(e,corto)=>{ const c=CUENCAS[e.ch]; if(!c) return ""; return '<span class="cuenca'+(e.nav===false?" no":"")+'"><i style="background:'+c.c+'"></i><b>Cuenca del '+c.n+'</b>'+(e.nv&&!corto?' · <span>'+e.nv+'</span>':"")+'</span>'; };
-window.APPV="2412g";
+window.APPV="2412h";
 (()=>{ let id=null, sd=false, dl=null; try{ const q=new URLSearchParams(location.search); id=q.get("e"); sd=q.has("sd"); }catch(e){} let E0=EMBS.find(e=>e.id===id)||null;
   // para abrir un embalse tiene que estar descargado en el móvil (si el navegador deja guardar)
   if(E0&&!sd&&("caches" in window)){ try{ dl=JSON.parse(localStorage.getItem("mp_dl_"+E0.id)||"null"); }catch(e){} if(!dl||!dl.v){ window.PIDE=E0.id; E0=null; } }
@@ -890,7 +880,7 @@ function dibujar(){
   if(cort) cortPinta(w,h,k,tx,ty);
   { const T1=performance.now(); requestAnimationFrame(()=>{ coste=coste*0.6+0.4*(Math.max(0,T1-T0-tPint)+Math.max(0,performance.now()-T1-20)); }); }
 }
-const VER="2412g"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
+const VER="2412h"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
 // embalses "planos": los archivos pequeños (sol, temperatura, curvas) van empaquetados en paq*.bin
 let paq=null; const paqListo=(async()=>{ if(!(window.EMBA&&EMBA.plano)) return; try{ const ix=await (await fetch(BASE+"paq.json?v="+VER)).json(), bufs=await Promise.all(ix.partes.map(async n=>new Uint8Array(await (await fetch(BASE+n+"?v="+VER)).arrayBuffer()))), m={}; for(const k in ix.a){ const q=ix.a[k]; m[k]=URL.createObjectURL(new Blob([bufs[q[0]].subarray(q[1],q[1]+q[2])],{type:/\.json$/.test(k)?"application/json":/\.png$/.test(k)?"image/png":"image/jpeg"})); } paq=m; }catch(e){ paq={}; } try{ pedir(); }catch(e){} })();
 const RU=p=>(paq&&paq[p])||BASE+p+"?v="+VER;
@@ -1173,7 +1163,7 @@ function recorridoMapa(){ if(!window.MAS||!MAS.recorrido){ ponGuia(true); return
     {el:"#bMarca",antes:vis,t:"Apuntar un pez o un sitio",p:"Un toque lo guarda donde estás. Luego, si quieres, le pones especie, peso y foto."},
     {el:"#tabs",margen:0,antes:vis,t:"Lo demás",p:"Hoy: nivel, avisos y por dónde empezar. Capturas: tus peces y su patrón. Tiempo: viento y presión por horas."},
     {el:"#pil",antes:vis,t:"Cambiar de embalse",p:"Toca el nombre para ir a otro embalse, a la pantalla de inicio o al cuaderno."},
-    {t:"Listo",p:"La guía completa está en Hoy, abajo del todo. Y recuerda: parte del fondo es estimado. En el agua manda tu sonda."}
+    {el:"#bQue",antes:vis,t:"¿Qué hace cada cosa?",p:"Toca el interrogante y luego cualquier botón o marca del mapa: te explico qué es y para qué sirve."}, {t:"Listo",p:"La ayuda entera, con las preguntas frecuentes, está en Hoy, abajo del todo. Y recuerda: parte del fondo es estimado. En el agua manda tu sonda."}
   ],()=>{ try{ localStorage.setItem("ta_guia","1"); }catch(e){} }); }
 window.__recorrido=recorridoMapa;
 function ponGuia(v){ $("guia").hidden=!v; if(v){ $("guia").querySelector(".guia-c").scrollTop=0; $("gCerrar").focus(); } else { try{ localStorage.setItem("ta_guia","1"); }catch(e){} } }
@@ -2041,7 +2031,7 @@ function ponEmb(d){ const q=(sel,t)=>{ const e=document.querySelector(sel); if(e
   q("header.top h1","Fondo de "+EMBA.nombre); q("#hoyTit",EMBA.nombre); const ts=document.querySelector("#pTie .sub"); if(ts) ts.textContent="En el embalse de "+EMBA.nombre+".";
   if(d.zonas){ const b=$("bZepa"); if(b) b.textContent=d.zonas.boton; document.querySelectorAll("span").forEach(sp=>{ if(/^ZEPA zona/.test(sp.textContent.trim())) sp.remove(); });
     const cl=document.querySelector("#lEnt"); if(cl&&cl.previousElementSibling) d.zonas.leyenda.forEach(([c,t])=>{ const sp=document.createElement("span"); sp.innerHTML='<i style="background:'+c+';opacity:.7"></i>'+t; cl.previousElementSibling.appendChild(sp); }); }
-  if(d.fuentes){ const g=$("gTit"); if(g&&g.nextElementSibling){ g.nextElementSibling.textContent="Es el fondo del embalse de "+EMBA.nombre+". Eliges cuánta agua hay y te enseña qué profundidad queda en cada sitio. "+d.fuentes.fondo+" "+d.fuentes.hondo; } }
+  if(d.fuentes){ const g=document.querySelector("#guia .gi"), fu=$("gFue"); if(g) g.textContent="Es el fondo del embalse de "+EMBA.nombre+". Eliges cuánta agua hay y te enseña qué profundidad queda en cada sitio, qué hay sumergido y por dónde se llega."; if(fu){ fu.hidden=false; fu.querySelector("p").textContent=d.fuentes.fondo+" "+d.fuentes.hondo; } }
   if(!d.bases&&!d.id) d.bases={uni:"Completo",f2021:"2021",f1997:"1997",f1956:"1956",ign:"Mapa IGN",mapa:"Mapa viejo"};   // Torre de Abraham: solo los fondos que tiene
   { const g=$("bases"); if(g){ g.hidden=false; if(d.bases&&!d.bases.relieve) d.bases=Object.assign({uni:d.bases.uni,relieve:"Relieve"},d.bases); if(d.bases) g.querySelectorAll(".btn").forEach(b=>{ const t=d.bases[b.dataset.base]; b.hidden=!t; if(t){ b.textContent=t; b.title=(d.basesTit||{})[b.dataset.base]||""; } }); if(!(d.bases&&d.bases[estado.base])&&!(/^v:/.test(estado.base||"")&&(d.vuelos||VUELOS[d.id||"torre-abraham"]||[]).some(v=>"v:"+v[0]===estado.base))) estado.base="uni";
       const sv=$("selVuelo"); if(sv){ const V=d.vuelos=d.vuelos||VUELOS[d.id||"torre-abraham"]||[]; sv.hidden=!V.length; sv.innerHTML='<option value="">Más años…</option>'+V.map(v=>'<option value="v:'+v[0]+'">'+v[1]+(v[2]!=null?" · ese año "+v[2]+" a "+v[3]+" %":"")+'</option>').join(""); sv.onchange=()=>{ if(!sv.value) return; ponBase(sv.value); const q=V.find(v=>"v:"+v[0]===sv.value); if(q) aviso("Foto aérea de "+q[1]+", pedida al IGN ahora"+(q[2]!=null?". Ese año el embalse estuvo entre el "+q[2]+" y el "+q[3]+" %.":"."),6500); }; }  if(d.vista){ const VV=d.vista, bv=g.querySelector('[data-base="vista"]'), ex=[]; bv.hidden=false; if(VV.tit) bv.title=VV.tit; g.querySelector('[data-base="uni"]').hidden=true;
@@ -2595,6 +2585,293 @@ function icoEstilo(){ if(document.getElementById("icoCss")) return; let s=""; fo
   const e=document.createElement("style"); e.id="icoCss"; e.textContent=s; document.head.appendChild(e); }
 try{ icoEstilo(); }catch(e){}
 // ---------- fin ICO
+// ---------- AYU: ayuda (qué hace cada cosa). Sale de /home/claude/ico/ayuda_txt.js (los textos: UNA sola fuente) y ayuda.js (la mecánica)
+// ---- AYU: qué hace cada cosa. UNA sola fuente para el modo «¿Qué hace esto?», la pulsación larga, el «?» de las tarjetas, la guía y su buscador.
+// NORMA: cada función que se añada a la app lleva aquí su entrada en la misma versión, y la versión su línea en AYUN. Lo comprueba lt/t_ayuda.py antes de publicar.
+// clave:[título, qué hace, para qué sirve, de dónde sale el dato, icono]
+const AYU={
+que:["El interrogante","Tócalo y luego toca cualquier botón, cualquier marca del mapa o el nombre de una tarjeta: te digo qué es, para qué sirve y de dónde sale el dato. También vale dejar el dedo un momento sobre un botón.","","",""],
+capas:["Capas","Abre «Agua y capas». Ahí pones cuánta agua hay, eliges el fondo y enciendes lo que quieras ver encima: piedras, cauces, curvas, tus capturas y todo lo demás.","El mapa abre limpio a propósito: enciende solo lo que te haga falta en cada momento.","",""],
+"3d":["3D","Pasa del mapa plano a la vista en relieve, y vuelve. Se abre mirando a la zona que tengas en pantalla. Un dedo mueve, dos dedos giran e inclinan y el doble toque te lleva a un punto.","Para entender de un vistazo una caída, una punta o qué islas salen al bajar el agua.","Es el mismo fondo y la misma orilla del mapa, a escala real.",""],
+todo:["Todo","Encuadra el embalse entero en la pantalla.","Para volver a situarte cuando te has acercado mucho.","",""],
+gps:["GPS","Te pone en el mapa donde estás, con el agua que tienes debajo según el mapa, y el mapa te sigue. Si arrastras el mapa deja de seguirte: «Centrar» vuelve a ti.","Para ir a un punto guardado, seguir una profundidad, grabar el rastro o apuntar una captura justo donde estás.","La posición es la del GPS del móvil, con su margen en metros. Funciona con la app abierta en pantalla: con el móvil bloqueado o en otra app, el iPhone la para.",""],
+nivel:["Cuánta agua hay","Mueve la barra y el mapa enseña el embalse con ese nivel: qué queda en seco, qué islas asoman y cuántos metros hay en cada sitio. El número es el porcentaje de llenado y al lado van los metros que faltan para estar lleno.","Para ver cómo queda un sitio con más o con menos agua antes de ir.","El paso de porcentaje a altura del agua sale de la curva de volumen del embalse.",""],
+hoy:["Hoy","Pone el nivel que tiene el embalse ahora.","","Es el último dato semanal del boletín hidrológico, no una lectura de hoy mismo. La fecha del dato está en la pestaña Hoy, en «Nivel del embalse».",""],
+lleno:["Lleno","Pone el embalse al 100 %.","","",""],
+medio:["Medio y Bajo","Atajos para poner el embalse al 50 % y al 20 %.","","",""],
+embalse:["El nombre del embalse","Arriba a la izquierda van el embalse y el porcentaje de agua que tienes puesto. Tócalo para ir a otro embalse, a la pantalla de inicio o al cuaderno.","","",""],
+mapa:["Tocar el mapa","Toca cualquier punto y sale su ficha: cuánta agua hay ahí con el nivel puesto, a partir de qué porcentaje queda en seco y sus coordenadas. Desde la ficha lo guardas, vas hasta él, buscas zonas parecidas o sacas un corte del fondo.","","La ficha dice de dónde sale el fondo en ese punto: medido con láser, sacado por satélite o estimado.",""],
+apuntar:["Apuntar","Guarda un punto en un toque: un pez, una piedra, madera, un cauce o lo que veas. Con el GPS encendido se guarda donde estás; sin GPS, en el centro del mapa, así que coloca antes el mapa. Desde aquí también subes fotos, escribes coordenadas, mides, sacas un corte o sigues una profundidad.","Apunta en el momento: el punto se queda con el nivel y la temperatura que tengas puestos.","",""],
+"tab-mapa":["Mapa","El mapa del fondo del embalse.","","",""],
+"tab-hoy":["Hoy","El resumen del día para este embalse: nivel, tiempo, los ratos con mejor pinta, por dónde empezar, cómo plantear la pesca, la luna, tus licencias, la hora de volver y los ajustes. Abajo del todo están el historial del agua y las normas.","","",""],
+"tab-cap":["Capturas","Tus capturas y puntos guardados, tu patrón, las copias de seguridad, la papelera y el grupo para compartir con amigos.","","",""],
+"tab-tie":["Tiempo","El parte para este embalse: viento, presión, cielo, próximas horas y días, y avisos.","","Previsión de Open‑Meteo. Hace falta cobertura.",""],
+"base-vista":["Fondo a la vista","El fondo de siempre: la foto aérea del día que el embalse estuvo más vacío y, donde esa foto tenía agua, el relieve del fondo. Encima va el agua con el nivel que pongas.","Es el que más enseña: cuanto más vacío estaba el embalse en la foto, más fondo se ve tal cual es.","Debajo de los botones pone de qué año es la foto y cómo de lleno estaba el embalse.",""],
+"base-uni":["Completo","Foto aérea fuera del agua y relieve del fondo bajo el agua, todo en uno.","","",""],
+"base-relieve":["Relieve","Quita la foto y deja solo el relieve sombreado, fuera y dentro del agua.","Se leen mejor las vaguadas, las lomas y los escalones.","",""],
+"base-f1956":["Antes de la presa","La foto aérea antigua, con el valle como era antes de llenarse el embalse.","Para ver cauces, caminos, cercas y construcciones que hoy están bajo el agua.","Foto histórica en blanco y negro.",""],
+"base-ign":["Mapa IGN","El mapa topográfico del Instituto Geográfico Nacional, con nombres, caminos y curvas de nivel de tierra.","","Se pide al IGN en el momento: hace falta cobertura.",""],
+historico:["Histórico","Fotos aéreas de otros años. Al lado de cada año va entre qué porcentajes estuvo el embalse: los años bajos enseñan en seco lo que hoy tapa el agua.","","Se piden al IGN en el momento: hace falta cobertura.","fecha"],
+color:["Color","Cuánto se ve el color de la profundidad encima de la foto: a la izquierda manda la foto y a la derecha el color.","","",""],
+vistas:["Mis vistas","Guarda el fondo, las capas, el nivel y los colores que tienes puestos ahora, con el nombre que quieras, para volver a ellos de un toque. «Quitar…» borra las que no uses.","Por ejemplo, una vista para buscar piedra con el embalse bajo y otra para navegar.","Se guardan en este móvil.",""],
+cortinilla:["Comparar con cortinilla","Pone otra foto encima del mapa con una cortina que arrastras a un lado y a otro, para comparar el mismo sitio en dos momentos: con el embalse bajo, antes de la presa u otro año.","","",""],
+"tip-pied":["Piedras","Marca las rocas y los lechos de piedra localizados, cada uno en su sitio.","La piedra aislada sobre fondo limpio es de lo primero que hay que probar.","Vistas en las fotos aéreas con el embalse bajo y en el relieve del láser. No están todas: solo las que se han podido ver. Sin comprobar en el agua.","roca"],
+"tip-isla":["Islas y altos","Marca las lomas del fondo. Si el agua las cubre son altos sumergidos y te dice cuánta agua tienen encima; si asoman, son islas.","Los altos sumergidos son paradas de pez y, con poca agua, un peligro para la hélice.","Salen del relieve del fondo y cambian solos con el nivel que pongas.","isla"],
+"tip-res":["Escalones","Marca los resaltes bruscos del fondo. Salen al acercarte.","Un escalón es un cambio de profundidad en poco espacio: el pez lo usa de pasillo.","Detectados en el relieve del láser. Sin comprobar uno a uno.","escalon"],
+bFormas:["Caídas y lomas","Pinta dónde el fondo cae con fuerza, dónde hay lomas y dónde vaguadas.","Para ver la forma del fondo sin leer las curvas una a una.","Calculado con el relieve del fondo.","collado"],
+bCauces:["Cauces","Dibuja por dónde iban los ríos y los arroyos antes del embalse: gruesos los ríos y finos los arroyos.","El cauce viejo es el camino del pez y suele ser lo más hondo de cada brazo.","Salen del relieve del fondo. Van a trazos donde el fondo es estimado y no se dibujan donde no se sabe por dónde iba el río.","canal"],
+bCurvas:["Curvas de nivel","Líneas de igual profundidad sobre el fondo.","Curvas juntas es caída fuerte; curvas separadas, fondo llano.","Sacadas del relieve del fondo. En Torre de Abraham hay una por metro; en los embalses más hondos, una cada 2 m o más, con una gruesa cada cinco.","curvas"],
+bEstr:["Puntas, pozas y más","Puntas, collados, pozas, barras, bocas de arroyo y curvas del cauce. Eliges cuáles ver y te las da también en lista.","Son las estructuras que se buscan con la sonda, ya localizadas. La flecha de cada punta señala hacia dónde sigue la cresta bajo el agua.","Sacadas del relieve medido; cambian con el nivel. Sin comprobar una a una.","punta"],
+bVeg:["Árboles y vegetación","Matas en verde claro, arbustos en verde y árboles en verde oscuro, dentro del embalse. Toca encima y te dice la altura y si con ese nivel quedan cubiertos.","Los árboles y las matas inundados son refugio de pez y también enganche de señuelos.","Del vuelo láser del IGN, que tiene unos años: puede haber cambiado.","arbol"],
+"tip-obra":["Construcciones y caminos hundidos","Casas, cortijos, ruinas, puentes, molinos, paredes y cercas que quedaron dentro del embalse, cada uno con su dibujo, y a puntos los caminos y carreteras antiguos que hoy tapa el agua. Toca una marca y te dice qué es y cuánta agua tiene encima.","Paredes, cimientos y puentes viejos son estructura dura donde se para el pez.","Sacadas de las fotos aéreas antiguas y de los mapas viejos. Cada ficha dice el margen de su posición.","casa"],
+bAcc:["Caminos y entradas","Pinta los caminos y carreteras de alrededor y marca los aparcamientos y dónde un camino toca el agua con el nivel que tengas puesto.","Para saber por dónde entrar con el coche y dónde meter el pato o la barca según esté el embalse.","Que un camino llegue al agua no quiere decir que se pueda pasar: puede ser privado o estar cortado.","acceso"],
+entradas:["Entradas desde la carretera","Los rombos verdes E1, E2 y siguientes son los sitios donde un camino sale de la carretera hacia el embalse. Toca uno, en el mapa o en la lista, y se marcan en verde los caminos que llevan desde ahí hasta el agua, con los puntos de orilla a los que llegan.","Para elegir por dónde entrar según el sitio al que quieras llegar.","Que un camino llegue al agua no quiere decir que se pueda pasar: puede ser privado o estar cortado.","acceso"],
+"tip-pesca":["Zonas de pesca y rampas","Marca los sitios de pesca conocidos del embalse.","","Recogidos de las normas y de la información pública del embalse.","pesca"],
+bZepa:["Zonas prohibidas","Pinta las zonas con prohibición o con límites: en rojo, donde no se puede entrar con embarcación; en otros colores, donde hay fechas o condiciones. Con el GPS encendido, la app avisa si entras.","","Trazadas con las normas publicadas. Lo que vale es la norma oficial: mira siempre «Normas de pesca y navegación» antes de ir.","limite"],
+"tip-nom":["Nombres de parajes","Escribe en el mapa los nombres de los parajes, los arroyos y los cerros.","Para entenderte con otros pescadores y con las normas, que hablan por nombres.","Del mapa topográfico.","nombre"],
+"tip-conf":["Límites y confluencias","Marca dónde se juntan dos ríos y dónde está el límite de navegación de cada cola.","","Los límites salen de las normas del embalse.","conf"],
+bAzul:["Agua azul","Pinta el agua en azules, más oscura cuanto más hondo, con una línea fina por metro y otra más marcada cada 5 m. Al acercarte, cada línea lleva sus metros con el nivel que tengas puesto: si subes o bajas el agua, los números cambian solos. Si lo apagas, la profundidad sale por colores (amarillo la orilla, verde 2 a 3 m, azul lo hondo), que afina más.","Para leer de un vistazo cuántos metros hay en cada sitio.","Las rayas son poza sin medir.","agua"],
+bTemp:["Temperatura del agua","La temperatura de la superficie del agua, zona a zona.","El agua templada de una cola en invierno, o la fresca en verano, mueve al pez.","Medida por satélite (Landsat, banda térmica). Es la superficie, no el fondo, y de un día sin nubes, no de ahora mismo.","termo"],
+bClar:["Claridad del agua","Pinta en azul el agua clara, en verde la tomada y en marrón la turbia.","Decide el color y el tamaño del señuelo. Con ella se pone sola la casilla del agua de «Cómo plantearlo», en la pestaña Hoy.","Es una estimación con la última pasada limpia del satélite Sentinel‑2, no una medida en el agua. Hace falta cobertura.","ojo"],
+bSol:["Sol y sombra","Horas de sol directo sobre el agua, a qué hora llega por la mañana y a qué hora se va por la tarde. Con «−» y «+» mueves la hora.","Orillas en sombra en verano y al sol en invierno.","Calculado con el relieve y la posición del sol. No cuenta las nubes ni los árboles.","sol"],
+bViento:["Viento en las orillas","Con el viento de ahora, pinta qué orillas quedan batidas y cuáles al abrigo.","La orilla batida mueve comida; la de abrigo es más cómoda para el pato.","Calculado con el viento del parte y la forma del embalse. Hace falta cobertura para pedir el parte.","viento"],
+bInu:["Recién inundado","La franja que el agua ha cubierto, o ha dejado al aire, en la última semana.","La orilla recién cubierta es comida nueva: el pez sube a ella.","Sale de comparar el nivel de esta semana con el de la anterior.","planta"],
+bDia:["Agua de otro día","Pone el mapa con el agua que había otro día: la semana que elijas o uno de tus días de pesca.","Para ver cómo estaba el embalse el día que sacaste aquel pez.","Sale de la serie de niveles semana a semana.","fecha"],
+bSat:["Satélite reciente","La foto del embalse de estos días hecha por satélite, como fondo del mapa. Con las flechas pasas de un día a otro, la fecha abre la lista de días con sus nubes y «Agua» pone encima el agua del mapa para comparar la orilla.","Se ve por dónde va la orilla de verdad y de qué color está el agua.","Satélite Sentinel‑2, un punto cada 10 m y una pasada cada 2 o 3 días. Hace falta cobertura.","sat"],
+bProf:["Resaltar profundidad","Resalta en el mapa el agua que está a la profundidad que elijas, con el nivel que tengas puesto. «±1 m» cambia el margen, «Seguir» te guía con el GPS sobre esa profundidad y vibra si te sales, y «Piedra» deja solo donde además hay piedra localizada cerca.","Si el pez está a 4 m, ves de golpe todo el embalse a 4 m.","","prof"],
+bPel:["Peligros para la hélice","Marca en rojo lo que queda cerca de la superficie con el nivel puesto: altos, piedras, construcciones y fondo con poca agua. Tú pones el calado. Con el GPS encendido avisa al acercarte.","","Solo sale lo que está en el mapa: lo que no se ha localizado no avisa. Navega con cuidado.","peligro"],
+bFon:["Colores y curvas","Eliges la paleta del agua, cada cuántos metros va una curva, si el poco fondo va en rojo y rangos de profundidad con su color.","","Vale para todos los embalses y se guarda en este móvil.","paleta"],
+bMios:["Mis capturas","Enseña u oculta las chinchetas de tus capturas y puntos guardados. Cada chincheta lleva el dibujo de su tipo: pez, piedra, madera, ruinas, cauce, caída o acceso.","","","pesca"],
+bCalor:["Zonas calientes","Pinta en rojo dónde has sacado peces: cuantas más capturas juntas, más intenso.","","Solo cuentan tus capturas situadas en el mapa. Las que tienen el sitio aproximado no cuentan.","fuego"],
+bCapEst:["Capturas de esta época","Deja solo los peces que sacaste en la época del año elegida abajo: invierno, primavera, verano u otoño.","Para ver dónde te han entrado en estas fechas otros años.","","fecha"],
+epoca:["Zonas según el agua","Eliges la época del año y pones la temperatura que marque tu sonda. Lo que encaja con el black bass en esa fase queda claro y el resto se oscurece.","La época dice en qué parte del ciclo está el pez; la temperatura, si va adelantado o retrasado.","Es una regla general aplicada a la forma del fondo. No sale de capturas.","diana"],
+bRank:["Dónde empezar hoy","Numera las seis zonas donde más fondo encaja con el agua y la temperatura que tengas puestas. Para quitarlas, la etiqueta roja «Quitar zonas de hoy» que sale sobre el mapa.","Seis sitios por donde empezar cuando no conoces el embalse.","Sale de la forma del fondo, no de capturas.","uno"],
+bTiempo:["Ver el parte del tiempo","Pide el parte para el embalse. Lo tienes entero en la pestaña Tiempo.","","Hace falta cobertura.","nube"],
+bCopia:["Guardar copia de mis puntos","Saca un archivo con todos tus puntos y capturas para guardarlo donde quieras o mandártelo. Con «Cargar una copia» lo recuperas en este móvil o en otro.","Hazla de vez en cuando: tus puntos viven en este móvil.","","descarga"],
+offBtn:["Descargar el mapa","Guarda el embalse en el móvil para que abra al momento y funcione sin cobertura. Se hace desde la pantalla de inicio.","","","descarga"],
+simil:["Zonas parecidas","Busca otros sitios del embalse con el mismo tipo de fondo y con profundidad y pendiente parecidas, con el nivel puesto, y los numera en el mapa. Para quitarlas, la etiqueta roja «Quitar zonas parecidas» que sale sobre el mapa, o este mismo botón.","Úsalo sobre un punto donde ya sacaste pez.","Sale de la forma del fondo.",""],
+lleva:["Llévame aquí","Marca ese punto como destino. Con el GPS encendido dibuja la línea hasta él y te dice distancia y rumbo, y avisa al llegar. «Quitar destino» lo borra.","","",""],
+corte:["Corte desde aquí","Saca el perfil del fondo entre este punto y el siguiente que toques.","Para ver cómo cae una orilla o cómo es un alto por dentro.","",""],
+guardar:["Guardar punto","Guarda ese sitio como pez, piedra, madera, ruinas, cauce, caída, acceso u otra cosa, con tu nota. Queda con el nivel y la temperatura que tengas puestos.","","Se guarda en este móvil y, si tienes grupo, también en el grupo.",""],
+relieve3d:["Relieve en 3D","En ×1 el relieve va a escala real: las laderas, las orillas y el fondo tienen la pendiente que tienen de verdad. Si subes el número, las caídas y las lomas se exageran para verlas mejor.","","Los metros de profundidad son siempre los reales, pongas el realce que pongas.",""],
+agua3:["Agua azul en 3D","Con el botón encendido el fondo va con la foto aérea y el agua en azul, más oscura cuanto más hondo. Apagado, vuelven los colores de profundidad con sus curvas.","","",""],
+nav3d:["Mandos de dirección","Avanzar, retroceder, girar, subir, bajar y volver a mirar desde arriba. Al moverte se quedan solos en pantalla: toca el mapa y vuelven los demás botones.","","",""],
+"ap-pez":["Pez","Apunta una captura ya y la rellenas después: especie, peso, foto y nota.","","",""],
+"ap-sitio":["Sitio","Apunta un sitio que no es una captura: piedra, madera, ruinas, cauce, caída o acceso.","","",""],
+"ap-fotos":["Subir fotos que ya tengo","Eliges fotos de capturas del móvil y la app las coloca solas en el sitio y la fecha que lleva cada foto.","","Usa la posición y la fecha guardadas en la propia foto. Las fotos que no llevan posición no se colocan solas: al terminar te dice cuántas son.",""],
+"ap-coord":["Escribir coordenadas","Para un punto que te han pasado o que traes de la sonda: escribes latitud y longitud y lo coloca en el mapa.","","",""],
+"ap-rastro":["Salida y rastro de hoy","Marcas la salida, que es donde dejas el coche o donde embarcas, y la app graba por dónde vas. «Llévame a la salida» te lleva de vuelta y te dice lo que tardas con la velocidad que pongas. El rastro se puede guardar en un archivo GPX.","Para saber cuánto te has alejado y a qué hora tienes que dar la vuelta.","Con el GPS del móvil. El rastro se graba con la app abierta en pantalla.",""],
+"ap-medir":["Medir sobre el mapa","Tocas varios sitios y te suma la distancia. Si pones a cuánto va tu barco, te dice también el tiempo.","","",""],
+"ap-corte":["Corte del fondo","Tocas dos sitios y ves el perfil del fondo entre ellos.","","",""],
+"ap-veril":["Seguir una profundidad","Eliges los metros y el GPS te dice hacia dónde ir para no salirte de esa profundidad.","Para recorrer un veril entero sin mirar la sonda a cada momento.","",""],
+"ap-ancla":["Avisarme si me muevo","Marca dónde estás y te avisa con sonido y vibración si el viento o la corriente te sacan de ahí.","","",""],
+"ap-mob":["Alguien al agua","Marca el sitio al instante y te lleva de vuelta a él.","","",""],
+"tj-nivel":["Nivel del embalse","Cuánto tiene hoy el embalse, cómo ha cambiado en la última semana, cómo estaba hace un año y si está por encima o por debajo de lo normal para el mes.","","Serie semanal del boletín hidrológico. No se actualiza sola: llega con cada versión nueva de la app, y la tarjeta dice de qué fecha es el dato.",""],
+"tj-tiempo":["Tiempo","El resumen del parte de ahora: viento, rachas, cielo, temperatura y presión. Toca la tarjeta para ver horas y días.","","Previsión de Open‑Meteo. Hace falta cobertura.",""],
+"tj-ratos":["Ratos con mejor pinta","La hora de antes y la de después del amanecer y del atardecer.","","Es la regla de siempre, luz baja y poco viento. No es una predicción.",""],
+"tj-plan":["Cómo plantearlo","Con la época, la temperatura y si el agua está clara, tomada o turbia, te propone ritmo, señuelos y colores para hoy y los días siguientes. La claridad la eliges tú o se la pides al satélite.","","Reglas generales de pesca, no una predicción para este embalse.",""],
+"tj-termo":["Termoclina","Dice si en esta época el agua suele estar mezclada o partida en una capa templada sobre otra fría, y a qué profundidad anda el corte.","En verano, por debajo de la termoclina suele haber poco oxígeno y poco pez.","Regla general de los embalses de la península, no una medida de este. En la sonda se ve como una raya de ecos a esa profundidad.",""],
+"tj-dias":["Tus peces en días como hoy","Tus capturas de esta misma época en este embalse.","","Sale solo de lo que tú has apuntado.",""],
+"tj-zonas":["Qué te ha dado cada zona","Con dos capturas o más situadas en el mapa, te dice qué zona rinde más, en qué época y a qué profundidad, y saca un plan de jornada.","","Sale solo de tus capturas.",""],
+"tj-luna":["Luna y sol","La fase de la luna, la valoración solunar del día y a qué hora sale y se pone el sol en el embalse.","","Luna y sol son calculados. La valoración es la tabla solunar tradicional, no algo medido aquí.",""],
+"tj-papeles":["Papeles para pescar aquí","Qué licencia de pesca y qué permiso de navegación hacen falta en este embalse y cuándo caducan los tuyos.","","Lo que hace falta sale de las normas del embalse. Las fechas de caducidad las pones tú.",""],
+"tj-ajustes":["Ajustes para el agua","Más contraste para días de mucho sol, pantalla siempre encendida, vibración, grabar el rastro con el GPS y tu marca en el mapa: punto, barca, lancha, kayak, tabla, pato, flotador, tortuga, delfín, patito o tiburón, con su color.","","Se guardan en este móvil.",""],
+"tj-volver":["Hora de volver","Pones a qué hora piensas volver. Cuando llega la hora, la app te avisa y te deja mandar tu posición por WhatsApp con un toque.","","La app sola no puede avisar a nadie si el móvil se apaga: lo más seguro es mandar el plan antes de salir.",""],
+"tj-material":["Tu material","Apuntas cañas, hilos o el motor y cada cuánto toca cambiarlos o revisarlos.","","Se guarda en este móvil.",""],
+"tj-cuentas":["Cuentas del viaje","Apuntas quién paga cada cosa, gasolina, comida o licencias, y te dice quién debe a quién.","","Se guarda en este móvil.",""],
+"tj-historial":["Historial del agua","Cuánto sube y baja este embalse cada año y cómo ha estado mes a mes.","Para saber si lo que ves hoy es normal o es un año raro.","Serie semanal del boletín hidrológico.",""],
+"tj-normas":["Normas de pesca y navegación","Motor, fechas, distancia a la presa, especies y vedados de este embalse.","","Resumen de las normas publicadas. Si cambia la norma, manda la oficial.",""],
+"tj-capturas":["Mis capturas","La lista de tus capturas. Toca una y te lleva a su sitio en el mapa.","","",""],
+"tj-patron":["Tu patrón","Lo que más se repite en tus capturas.","Para repetir lo que te funciona.","Sale solo de lo que tú has apuntado.",""],
+"tj-otros":["Otros puntos guardados","Tus puntos que no son capturas: piedras, madera, accesos y demás.","","",""],
+"tj-copias":["Copias y mapa sin cobertura","Guardar y cargar la copia de tus puntos, traer los puntos de la sonda con un archivo GPX, la papelera, la versión de la app que tienes puesta y el informe de diagnóstico.","","La papelera guarda 30 días lo que borres. El informe de diagnóstico no lleva posiciones, puntos ni claves.",""],
+"tj-grupo":["Compartir con amigos","Creas un grupo, o te unes al de un amigo con su clave, y los puntos, las capturas y las fotos de cada uno los ven los demás en su móvil.","","Lo del grupo solo lo ve quien tiene la clave. Al crear o unirte, los puntos que ya tienes en este móvil se suben al grupo.",""],
+"tj-viento":["Viento ahora","Fuerza, dirección y rachas. La flecha señala hacia dónde empuja el viento, con el norte arriba como en el mapa.","","Previsión de Open‑Meteo para el embalse.",""],
+"tj-presion":["Presión","La presión de ahora, cuánto ha subido o bajado en las últimas 24 horas y cuánto lo hará en las próximas.","","Previsión de Open‑Meteo para el embalse.",""],
+"tj-cielo":["Cielo","Cómo está el cielo y la temperatura del aire.","","Previsión de Open‑Meteo para el embalse.",""],
+"tj-horas":["Próximas horas","Hora a hora: viento y racha, temperatura y probabilidad de lluvia.","","Previsión de Open‑Meteo para el embalse.",""],
+"tj-dias2":["Próximos días","Día a día: cielo, temperaturas, viento máximo y racha, y probabilidad de lluvia.","","Previsión de Open‑Meteo para el embalse.",""],
+"tj-avisos":["Avisos para las próximas 24 h","Lo que conviene saber antes de salir: a qué horas se espera niebla y a qué horas rachas fuertes de viento.","","Sale del parte de Open‑Meteo. La niebla de valle en un embalse falla a menudo.",""]
+};
+// En qué apartado de la guía va cada entrada (todas tienen que estar en alguno)
+const AYUG=[["El mapa y sus mandos",["que","capas","3d","todo","gps","nivel","hoy","lleno","medio","embalse","mapa","apuntar","tab-mapa","tab-hoy","tab-cap","tab-tie"]],
+["Qué fondo ves",["base-vista","base-uni","base-relieve","base-f1956","base-ign","historico","color","vistas","cortinilla"]],
+["Fondo",["tip-pied","tip-isla","tip-res","bFormas","bCauces","bCurvas","bEstr","bVeg","tip-obra"]],
+["Orilla y accesos",["bAcc","entradas","tip-pesca","bZepa","tip-nom","tip-conf"]],
+["Agua",["bAzul","bTemp","bClar","bSol","bViento","bInu","bDia","bSat","bProf","bPel","bFon"]],
+["Tus capturas en el mapa",["bMios","bCalor","bCapEst","epoca","bRank","bTiempo"]],
+["La ficha de un punto",["simil","lleva","corte","guardar"]],
+["Vista 3D",["relieve3d","agua3","nav3d"]],
+["Apuntar y herramientas del agua",["ap-pez","ap-sitio","ap-fotos","ap-coord","ap-rastro","ap-medir","ap-corte","ap-veril","ap-ancla","ap-mob"]],
+["Pestaña Hoy",["tj-nivel","tj-tiempo","tj-ratos","tj-plan","tj-termo","tj-dias","tj-zonas","tj-luna","tj-papeles","tj-ajustes","tj-volver","tj-material","tj-cuentas","tj-historial","tj-normas"]],
+["Pestaña Capturas",["tj-capturas","tj-patron","tj-otros","tj-copias","tj-grupo","bCopia","offBtn"]],
+["Pestaña Tiempo",["tj-viento","tj-presion","tj-cielo","tj-horas","tj-dias2","tj-avisos"]]];
+// Qué elemento de la pantalla es cada entrada. Se mira en este orden; los botones con id igual a la clave no hace falta ponerlos.
+const AYUS=[["#bQue,#hQue","que"],["#bCapas","capas"],["#b3d","3d"],["#zTodo","todo"],["#bGps,#gpsCentra","gps"],["#gpsMarca,#bMarca","apuntar"],["#gpsQuita,[data-lleva]","lleva"],["#bHoyMini,#bHoy","hoy"],["#bLleno","lleno"],["#fBajo [data-p]","medio"],["#mini,#rMini,#rPct,.pct,#nPct","nivel"],["#pil","embalse"],
+["#tabs [data-tab=mapa]","tab-mapa"],["#tabs [data-tab=hoy]","tab-hoy"],["#tabs [data-tab=cap]","tab-cap"],["#tabs [data-tab=tie]","tab-tie"],
+["[data-base=vista]","base-vista"],["[data-base=uni]","base-uni"],["[data-base=relieve]","base-relieve"],["[data-base=f1956]","base-f1956"],["[data-base=ign]","base-ign"],["#selVuelo,#bases [data-base]","historico"],["#rAlfa","color"],["#vMas,#vQuita,#vistasL [data-v]","vistas"],["[data-cort],#selCort","cortinilla"],
+["[data-tip=pied]","tip-pied"],["[data-tip=isla]","tip-isla"],["[data-tip=res]","tip-res"],["[data-tip=obra]","tip-obra"],["[data-tip=pesca]","tip-pesca"],["[data-tip=nom]","tip-nom"],["[data-tip=conf]","tip-conf"],
+["#lEnt button,#lEnt [data-e]","entradas"],["#dHist","tj-historial"],["#dNormas","tj-normas"],["#bEpoca,#nTemp,#rTemp,[data-est]","epoca"],["#fSimil,#rChip","simil"],["[data-corte]","corte"],["#fGuardar","guardar"],
+["#exag,#rEx","relieve3d"],["#bAgua3","agua3"],["#nav3d button","nav3d"],["#pProf","bProf"],["#pSat","bSat"],["#pHora","bSol"],["#tChip","bTemp"],["#cChip","bClar"],["#vChip","bViento"],
+["#hoja2 [data-a=pez]","ap-pez"],["#hoja2 [data-a=sitio]","ap-sitio"],["#hoja2 [data-a=fotos],#bFotos","ap-fotos"],["#hoja2 [data-a=coord]","ap-coord"],["#hoja2 [data-a=rastro]","ap-rastro"],["#hoja2 [data-a=medir]","ap-medir"],["#hoja2 [data-a=corte]","ap-corte"],["#hoja2 [data-a=veril]","ap-veril"],["#hoja2 [data-a=ancla]","ap-ancla"],["#hoja2 [data-a=mob]","ap-mob"]];
+// Las tarjetas de Hoy, Capturas y Tiempo se reconocen por su título
+const AYUT=[[/^nivel del embalse/,"tj-nivel"],[/^tiempo( ahora)?$|^sin parte/,"tj-tiempo"],[/^ratos con mejor/,"tj-ratos"],[/^donde empezar/,"bRank"],[/^como plantearlo/,"tj-plan"],[/^termoclina/,"tj-termo"],[/^tus peces en dias/,"tj-dias"],[/^que te ha dado/,"tj-zonas"],[/^luna y sol/,"tj-luna"],[/^papeles para pescar/,"tj-papeles"],[/^ajustes para el agua/,"tj-ajustes"],[/^hora de volver/,"tj-volver"],[/^tu material/,"tj-material"],[/^cuentas del viaje/,"tj-cuentas"],[/^historial del agua/,"tj-historial"],[/^normas de pesca/,"tj-normas"],
+[/^mis capturas|^aun no hay capturas|^capturas/,"tj-capturas"],[/^tu patron/,"tj-patron"],[/^otros puntos/,"tj-otros"],[/^copias y mapa/,"tj-copias"],[/^compartir con amigos/,"tj-grupo"],
+[/^viento ahora/,"tj-viento"],[/^presion/,"tj-presion"],[/^cielo/,"tj-cielo"],[/^proximas horas/,"tj-horas"],[/^proximos dias/,"tj-dias2"],[/^avisos para/,"tj-avisos"]];
+// Qué es cada dibujo del mapa: [nombre, qué es y por qué importa, icono si no es el mismo]
+const AYUM={
+casa:["Casa o cortijo","Una construcción que quedó dentro del embalse. Aunque esté caída, sus cimientos y sus paredes son estructura dura en el fondo."],
+casas:["Grupo de casas","Varias construcciones juntas: un cortijo grande, naves o un poblado. Mucha pared y mucho escombro en poco sitio."],
+ruina:["Ruinas","Restos de un pueblo o de una construcción: paredes, solares y escombro."],
+columnas:["Restos antiguos","Restos romanos o de un templo que quedaron en el vaso del embalse."],
+castillo:["Castillo o torre","Un castillo, una alcazaba o una torre junto al agua o dentro de ella."],
+ermita:["Ermita, convento o cementerio","Un edificio religioso o un cementerio antiguo que quedó en el embalse."],
+dolmen:["Dolmen o necrópolis","Un dolmen, unas tumbas o una necrópolis: sale a la vista con el embalse bajo."],
+molino:["Molino o noria","Un molino o una noria del río antiguo. Suele estar pegado al cauce viejo, con su azud y su canal."],
+puente:["Puente o paso antiguo","Un puente o un paso de la carretera o del camino viejo. Los pilares y los estribos dan sombra, corriente y pared."],
+presa:["Presa o azud","La presa del embalse, o una presa o un azud antiguos que quedaron dentro."],
+cerca:["Cercado","Cercas de piedra de fincas antiguas: líneas de piedra sobre fondo limpio."],
+muro:["Pared","Una pared de piedra que entra en el agua o cruza un brazo."],
+planta:["Huerta","Huertas antiguas con sus cercados y sus acequias."],
+arbol:["Arboleda","Una arboleda o un olivar que quedó en el vaso. Puede quedar madera en pie."],
+pino:["Pinar","Un pinar inundado: troncos en pie o caídos."],
+roca:["Roca","Una roca, un espolón o unas peñas localizadas."],
+cantos:["Lecho de piedra","Una mancha de piedra suelta o de bolos en el fondo."],
+isla:["Isla","Una loma que con el nivel puesto asoma del agua."],
+alto:["Alto sumergido","Una loma bajo el agua, con el agua que tiene encima. Sale en rojo si queda por encima del calado que tengas puesto en «Peligros para la hélice»."],
+escalon:["Escalón","Un resalte brusco del fondo detectado por láser. Sin comprobar."],
+conf:["Confluencia","Donde se juntan dos ríos o dos arroyos."],
+limite:["Límite de navegación","Hasta aquí se puede navegar en esta cola, según las normas del embalse."],
+pesca:["Zona de pesca","Un sitio de pesca conocido del embalse."],
+rampa:["Rampa o embarcadero","Un sitio preparado para meter la barca."],
+camino:["Camino o calzada antigua","Un camino viejo que hoy tapa el agua: una franja dura y llana en el fondo."],
+canal:["Canal viejo","Un canal o una acequia antiguos."],
+punta:["Punta","Una lengua de tierra que entra en el agua. La flecha señala hacia dónde sigue la cresta bajo el agua."],
+collado:["Collado","Un paso bajo entre dos altos: por ahí cruza el pez de un lado a otro."],
+poza:["Poza","Un hoyo más hondo que lo que tiene alrededor."],
+barra:["Barra","Una loma alargada bajo el agua. La raya marca hacia dónde va y cuánto mide."],
+boca:["Boca de arroyo","Donde un arroyo entra en el embalse."],
+curva:["Curva del cauce","Un recodo del cauce viejo: la cara de fuera es la más honda y la más cortada."],
+acceso:["Entrada al agua","Donde un camino toca el agua con el nivel que tengas puesto."],
+parking:["Aparcamiento","Un sitio donde se puede dejar el coche."],
+chincheta:["Un punto tuyo","Una captura o un sitio que has guardado tú. El dibujo dice de qué tipo es: pez, piedra, madera, ruinas, cauce, caída o acceso.","estrella"],
+rank:["Zona numerada","Una de las zonas de «Dónde empezar hoy» o de «Zonas parecidas». El número es el orden: la 1 es la que más encaja.","uno"],
+entrada:["Entrada desde la carretera","Donde un camino sale de la carretera hacia el embalse. Tócala y verás la ruta hasta el agua.","acceso"]
+};
+// Preguntas frecuentes: [pregunta, respuesta, palabras para el buscador]
+const AYUF=[
+["¿Funciona sin cobertura?","Sí. El embalse se descarga al móvil desde la pantalla de inicio y a partir de ahí el mapa, el fondo, las marcas, el GPS y tus puntos van sin conexión. Lo que sí necesita cobertura: el parte del tiempo, el viento en las orillas, el satélite reciente, la claridad del agua, el mapa del IGN, las fotos de otros años y el grupo de amigos.","offline conexion datos internet descargar"],
+["¿Cómo la pongo en el móvil como una app?","En iPhone: botón de compartir y «Añadir a pantalla de inicio». En Android, con Chrome: el menú de los tres puntos y «Instalar aplicación» o «Añadir a pantalla de inicio». Queda con su icono y se abre a pantalla completa.","instalar icono iphone android"],
+["¿Cómo se actualiza?","Sola. La app busca la versión nueva al abrirla y al volver a ella; cuando la tiene sale un aviso: tócalo y se recarga. Si no sale, cierra la app del todo y ábrela. La versión que tienes puesta está en Capturas, en «Copias y mapa sin cobertura».","version nueva actualizar"],
+["¿Qué hace cada botón?","Toca el interrogante y luego el botón, la marca del mapa o el nombre de la tarjeta que quieras: sale qué es, para qué sirve y de dónde sale el dato. También vale dejar el dedo un momento sobre un botón.","ayuda explicacion interrogante"],
+["¿Los metros de profundidad son exactos?","Depende del sitio, y la ficha de cada punto te lo dice. Donde el fondo se midió con láser estando en seco, el margen es de medio metro o menos. Donde sale del satélite o es estimado, el margen es mayor. Las rayas son poza sin medir. En el agua manda tu sonda.","precision error fiable sonda laser estimado"],
+["¿Cómo veo los metros que hay en cada sitio?","De tres maneras. Toca el punto y la ficha te da los metros con el nivel puesto. Acércate y cada curva del agua lleva su número; si subes o bajas el nivel, cambian solos. O usa «Resaltar profundidad» para pintar todo lo que está, por ejemplo, a 4 m.","curvas numeros profundidad isobatas"],
+["¿De dónde sale el nivel de «Hoy»?","Del boletín hidrológico, que da un dato por semana. No es una lectura de hoy mismo: la fecha del dato está en la pestaña Hoy. El nivel llega con cada versión nueva de la app.","nivel porcentaje boletin fecha"],
+["¿Qué significan los colores del agua?","Con «Agua azul», azul muy claro es orilla y cada vez más oscuro hacia lo hondo, con una línea fina por metro y otra más marcada cada 5 m. Sin «Agua azul», la profundidad sale por colores: amarillo la orilla, verde 2 a 3 m y azul lo hondo. Las rayas son poza sin medir.","colores azul rayas leyenda"],
+["¿Qué son los dibujos del mapa?","Cada marca lleva el dibujo de lo que es: casa, ruinas, puente, molino, árbol, roca, isla, punta, poza. Están todos en «Qué son las marcas», aquí abajo. O toca el interrogante y luego la marca: te lo dice al momento.","iconos marcas simbolos dibujos"],
+["¿Cómo quito los números de «Zonas parecidas» o de «Dónde empezar hoy»?","Con la etiqueta roja que sale arriba a la derecha del mapa: «Quitar zonas parecidas» o «Quitar zonas de hoy». También se quitan volviendo a pulsar el mismo botón que las puso.","quitar puntos numerados zonas similares"],
+["¿Cómo apunto una captura?","Con el botón «+ Apuntar»: «Pez» lo guarda ya donde estás y lo rellenas después. O toca el sitio en el mapa y pulsa «Guardar punto». Se queda con el nivel y la temperatura que tengas puestos.","guardar pez captura punto"],
+["¿Puedo subir fotos que ya tenía?","Sí. En «+ Apuntar», «Subir fotos que ya tengo»: la app coloca cada foto en el sitio y la fecha que lleva guardados la propia foto.","fotos galeria subir"],
+["¿Dónde se guardan mis puntos? ¿Los pierdo si cambio de móvil?","Se guardan en este móvil. Para no perderlos: «Guardar copia de mis puntos» en Capturas y, en el móvil nuevo, «Cargar una copia». Si tienes un grupo de amigos, también están en el grupo.","copia seguridad cambiar movil perder"],
+["¿Cómo comparto mis capturas con amigos?","En Capturas, «Compartir con amigos»: creas un grupo y les pasas la clave, o te unes al suyo con la que te den. Lo del grupo solo lo ve quien tiene la clave.","grupo amigos compartir clave"],
+["¿Cómo traigo los puntos de mi sonda?","En Capturas, «Importar puntos de la sonda (GPX)». Exporta los puntos de la sonda a un archivo GPX y elígelo ahí.","garmin lowrance gpx waypoints sonda importar"],
+["He borrado un punto sin querer","Está en la papelera 30 días: Capturas, «Papelera».","borrar recuperar papelera"],
+["¿Por qué el GPS deja de seguirme?","Por dos cosas. Si arrastras el mapa, deja de centrarte: pulsa «Centrar». Y el iPhone para el GPS de las apps web cuando bloqueas el móvil o cambias de app: deja la app abierta en pantalla. En Hoy, «Ajustes para el agua», tienes «Pantalla siempre encendida».","gps posicion bloqueado seguir centrar"],
+["¿Cómo cambio mi marca del GPS?","En la pestaña Hoy, «Ajustes para el agua», «Tu marca en el mapa»: punto, barca, lancha, kayak, tabla, pato, flotador, tortuga, delfín, patito o tiburón, y el color.","marca icono barca pato kayak tortuga delfin"],
+["¿Cómo veo el embalse como estaba otro día u otro año?","Con «Agua de otro día» pones el nivel de la semana que elijas. Con «Satélite reciente» ves la foto de estos días. Con «Histórico» y con la cortinilla ves las fotos aéreas de otros años.","otro dia año historico antes"],
+["¿Cómo cambio de embalse?","Toca el nombre del embalse, arriba a la izquierda del mapa.","cambiar embalse lista inicio"],
+["¿Puedo fiarme de las zonas prohibidas?","Están trazadas con las normas publicadas, pero lo que vale es la norma oficial. Mira «Normas de pesca y navegación», abajo en la pestaña Hoy, antes de ir.","zepa prohibido navegar normas multa"],
+["¿Qué es medido y qué es estimado?","Medido: el fondo con láser donde estuvo en seco, la orilla a cada nivel por satélite, la temperatura de la superficie y las fotos. Calculado a partir de lo medido: curvas, cauces, puntas, pozas, sol y sombra. Estimado: el fondo de las pozas sin medir, la claridad del agua y las reglas de pesca de la pestaña Hoy. Cada función dice lo suyo en «De dónde sale».","medido estimado fiable dato"],
+["¿Para qué pongo la temperatura del agua?","Para «Zonas según el agua» y «Dónde empezar hoy»: con la época y la temperatura de tu sonda, la app aclara el fondo que encaja con el pez en esa fase.","temperatura epoca zonas"],
+["Algo va mal o va lento","En Capturas, «Copias y mapa sin cobertura», pulsa «Diagnóstico» y manda el informe a quien lleva la app: no lleva posiciones, puntos ni claves. Y prueba a cerrar la app del todo y abrirla.","error fallo lento diagnostico"],
+["¿Vale para navegar?","Es una ayuda para buscar pesca, no una carta de navegación. Lo que no está localizado no sale. En el agua manda tu sonda.","navegacion seguridad carta"]
+];
+// Novedades: [versión, qué trae]. La de arriba tiene que ser la versión que se publica.
+const AYUN=[["24/12 h","Un interrogante que explica cada botón, cada marca del mapa y cada tarjeta, y preguntas frecuentes con buscador."],
+["24/12 g","Dibujos de verdad en las marcas del mapa y en los botones de capas, tu marca del GPS según en qué vas y más números en las curvas del agua."],
+["24/12 f","Satélite reciente con un punto cada 10 m y claridad del agua."],
+["24/12 e","Aviso de cómo ha cambiado el nivel al abrir un embalse y «Agua de otro día»."]];
+// ---- AYUDA, la mecánica: modo «¿Qué hace esto?», pulsación larga, «?» de las tarjetas, guía con buscador
+let ayuModo=false, ayuEl=null, ayuFn=null, ayuTragaHasta=0, ayuLT=0, ayuL=null, ayuLarga=false;
+const ayuN=s=>icoSin(s).replace(/[^a-z0-9ñ ]+/g," ").replace(/\s+/g," ").trim();
+// Qué entrada de AYU le toca a un elemento de la pantalla (o null)
+function ayuClave(el){ if(!el||!el.closest) return null;
+  for(let i=0;i<AYUS.length;i++){ if(el.closest(AYUS[i][0])) return AYUS[i][1]; }
+  const b=el.closest("button[id],input[id],select[id]"); if(b&&AYU[b.id]) return b.id;
+  const a=el.closest("#pHoy article,#pCap article,#pTie article"); if(a){ const h=a.querySelector("h3"); if(h){ const t=ayuN(h.textContent); for(let i=0;i<AYUT.length;i++) if(AYUT[i][0].test(t)) return AYUT[i][1]; } }
+  return null; }
+// El elemento sobre el que hay que actuar si luego pulsan «Encender» o «Abrir»
+function ayuElDe(el,k){ if(!el||!el.closest) return null; const b=el.closest("button,[role=button],select,input,summary"); return b||null; }
+// En el modo de ayuda las barras y los desplegables no reciben el toque: se busca cuál hay debajo del dedo
+function ayuBajo(x,y){ const L=document.querySelectorAll("input[type=range],input[type=number],select"); for(let i=0;i<L.length;i++){ const e=L[i]; if(!e.offsetParent) continue; const r=e.getBoundingClientRect(); if(x>=r.left-4&&x<=r.right+4&&y>=r.top-8&&y<=r.bottom+8) return e; } return null; }
+function ayuCuerpo(k){ const a=AYU[k]; if(!a) return ""; return "<p>"+a[1]+"</p>"+(a[2]?"<p><b>Para qué sirve.</b> "+a[2]+"</p>":"")+(a[3]?"<p class=\"ayd\"><b>De dónde sale.</b> "+a[3]+"</p>":""); }
+const ayuIco=i=>i&&ICO[i]?"<i class=\"ib i-"+i+"\"></i>":"";
+function ayuAbre(k,el,extra){ let c=$("ayuC"); if(!c){ c=document.createElement("div"); c.id="ayuC"; c.className="ayuC"; c.setAttribute("role","dialog"); c.setAttribute("aria-modal","true"); c.setAttribute("aria-label","Qué hace esto"); document.body.appendChild(c); c.addEventListener("click",ayuClic); }
+  const a=AYU[k]; if(!a&&!extra) return; ayuEl=el||null; ayuFn=extra&&extra.fn||null;
+  let acc=extra&&extra.acc||""; if(!acc&&el&&el.tagName==="BUTTON"&&k!=="que"){ const pr=el.getAttribute("aria-pressed"); acc=pr==="true"?"Apagarlo":pr==="false"?"Encenderlo":"Usarlo ahora"; }
+  c.innerHTML="<div class=\"ayuT\">"+(extra&&extra.h?extra.h:"<h2>"+ayuIco(a[4])+a[0]+"</h2>"+ayuCuerpo(k))+"<div class=\"ayuP\">"+(acc?"<button type=\"button\" class=\"btn\" data-ay=\"haz\">"+acc+"</button>":"")+"<button type=\"button\" class=\"btn pri\" data-ay=\"vale\">Vale</button></div></div>";
+  c.hidden=false; c.dataset.k=k||""; const v=c.querySelector("[data-ay=vale]"); try{ v.focus({preventScroll:true}); }catch(e){} }
+function ayuCierra(){ const c=$("ayuC"); if(c) c.hidden=true; ayuEl=null; ayuFn=null; }
+function ayuPon(on){ ayuModo=!!on; document.body.classList.toggle("que",ayuModo); let b=$("ayuB");
+  if(ayuModo&&!b){ b=document.createElement("div"); b.id="ayuB"; b.className="ayuB"; b.setAttribute("role","status"); b.innerHTML="<span><b>¿Qué hace cada cosa?</b> Toca un botón, una marca o una tarjeta y te lo explico.</span><button type=\"button\" data-ay=\"faq\">Preguntas</button><button type=\"button\" data-ay=\"fin\">Salir</button>"; document.body.appendChild(b); b.addEventListener("click",ayuClic); }
+  if(b) b.hidden=!ayuModo; ["bQue","hQue"].forEach(i=>{ const e=$(i); if(e) e.setAttribute("aria-pressed",ayuModo); });
+  if(!ayuModo) ayuCierra(); const lb=$("bQueL"); if(lb) lb.remove(); try{ localStorage.setItem("mp_que1","1"); }catch(e){} }
+function ayuClic(ev){ const b=ev.target.closest("[data-ay]"); if(!b){ if(ev.target.id==="ayuC") ayuCierra(); return; } const a=b.dataset.ay;
+  if(a==="vale") ayuCierra();
+  else if(a==="fin") ayuPon(false);
+  else if(a==="faq"){ ayuPon(false); ponGuia(true); }
+  else if(a==="haz"){ const el=ayuEl, fn=ayuFn; ayuPon(false); ayuCierra(); if(fn) fn(); else if(el&&el.isConnected) el.click(); } }
+// Tocar el mapa en el modo de ayuda: si hay una marca debajo, explica ese dibujo; si no, qué hace tocar el mapa
+function ayuMapa(ev){ let o=null; try{ const r=cv.getBoundingClientRect(); o=objetivo((ev.clientX-r.left)*DPR,(ev.clientY-r.top)*DPR,true); }catch(e){} try{ $("ficha").hidden=true; pin=null; pedir(); }catch(e){}
+  if(!o){ ayuAbre("mapa",null); return; } let ic=null, nom="";
+  if(o.t==="poi"){ const p=D.pois[o.i]; if(p){ ic=icoDe(p); nom=p.n; } }
+  else if(o.t==="alto"){ const q=D.humps[o.i]; ic=q&&cotaDePct(estado.pct)>=q.z?"alto":"isla"; }
+  else if(o.t==="res") ic="escalon"; else if(o.t==="estr"){ const e=estrDe(o.i); ic=e&&e.t; }
+  else if(o.t==="acc") ic="acceso"; else if(o.t==="ent") ic="entrada"; else if(o.t==="rank") ic="rank";
+  else if(o.t==="mio"){ ic="chincheta"; const m=mios.find(q=>q.id===o.id); nom=m?tituloMio(m):""; }
+  const a=AYUM[ic]; if(!a){ ayuAbre("mapa",null); return; }
+  ayuAbre(null,null,{h:"<h2>"+ayuIco(a[2]||ic)+a[0]+"</h2>"+(nom?"<p class=\"ayn\">Esta es: <b>"+esc(nom)+"</b></p>":"")+"<p>"+a[1]+"</p>",acc:"Abrir su ficha",fn:()=>abre(o)}); }
+document.addEventListener("click",ev=>{ const t=ev.target; if(!t||!t.closest) return;
+  if(Date.now()<ayuTragaHasta){ ayuTragaHasta=0; ev.preventDefault(); ev.stopPropagation(); return; }
+  if(t.closest("#ayuB,#ayuC")) return;
+  if(t.closest("#bQue,#hQue")){ ev.preventDefault(); ev.stopPropagation(); ayuPon(!ayuModo); return; }
+  if(t.closest("#gQue")){ ev.preventDefault(); ev.stopPropagation(); ponGuia(false); ponTab("mapa"); ayuPon(true); return; }
+  if(!ayuModo){ const h3=t.closest("#pHoy article h3,#pCap article h3,#pTie article h3"); if(h3){ const r=h3.getBoundingClientRect(); if(ev.clientX>r.right-46){ const k=ayuClave(h3); if(k){ ev.preventDefault(); ev.stopPropagation(); ayuAbre(k,null); } } } return; }
+  if(t.closest("#guia")) return;
+  if(t.id==="lienzo") return;      // el mapa se atiende al soltar el dedo (más abajo): el lienzo no da «click» con el dedo
+  let el=t, k=ayuClave(t); if(!k||t.tagName==="LABEL"||t.tagName==="DIV"||t.tagName==="SECTION"){ const u=ayuBajo(ev.clientX,ev.clientY); if(u){ const k2=ayuClave(u); if(k2){ el=u; k=k2; } } }
+  if(k){ ev.preventDefault(); ev.stopPropagation(); ayuAbre(k,ayuElDe(el,k)); } },true);
+// Pulsación larga sobre un botón: su explicación, sin entrar en el modo. No en los mandos que se mantienen pulsados.
+let ayuT0=null;
+document.addEventListener("pointerdown",ev=>{ clearTimeout(ayuLT); ayuL=null; ayuT0=(ayuModo&&ev.isPrimary!==false&&ev.target&&ev.target.id==="lienzo")?{x:ev.clientX,y:ev.clientY,t:Date.now()}:null; if(ayuModo||ev.isPrimary===false) return; const t=ev.target; if(!t||!t.closest||t.closest("#ayuC,#ayuB,#lienzo,#tres,#nav3d,#pProf,#pHora,#pSat,#guia,input,select,textarea,.naves,.icol")) return;
+  const b=t.closest("button,[role=button]"); if(!b) return; const k=ayuClave(b); if(!k) return; ayuL={x:ev.clientX,y:ev.clientY};
+  ayuLT=setTimeout(()=>{ if(!ayuL) return; ayuL=null; ayuLarga=true; ayuAbre(k,ayuElDe(b,k)); },650); },true);
+document.addEventListener("pointermove",ev=>{ if(ayuL&&Math.hypot(ev.clientX-ayuL.x,ev.clientY-ayuL.y)>10){ clearTimeout(ayuLT); ayuL=null; } },true);
+document.addEventListener("pointerup",ev=>{ clearTimeout(ayuLT); ayuL=null; if(ayuLarga){ ayuLarga=false; ayuTragaHasta=Date.now()+450; }
+  // toque corto sobre el mapa en el modo de ayuda: el mapa hace lo suyo (abrir la ficha) y justo después se cambia por la explicación
+  const a=ayuT0; ayuT0=null; if(a&&ayuModo&&Math.hypot(ev.clientX-a.x,ev.clientY-a.y)<10&&Date.now()-a.t<700){ const p={clientX:ev.clientX,clientY:ev.clientY}; setTimeout(()=>{ if(ayuModo) ayuMapa(p); },0); } },true);
+document.addEventListener("pointercancel",()=>{ clearTimeout(ayuLT); ayuL=null; ayuLarga=false; },true);
+document.addEventListener("contextmenu",ev=>{ if(ayuLarga||Date.now()<ayuTragaHasta) ev.preventDefault(); },true);
+window.addEventListener("keydown",ev=>{ if(ev.key==="Escape"){ const c=$("ayuC"); if(c&&!c.hidden) ayuCierra(); else if(ayuModo) ayuPon(false); } });
+// La guía: preguntas frecuentes, todos los botones por apartados, novedades y buscador. Todo sale de AYU, AYUM, AYUF y AYUN.
+function ayuGuia(){ const f=$("gFaq"), fu=$("gFun"), nv=$("gNov"), bu=$("gBus"); if(!f||!fu) return;
+  f.innerHTML=AYUF.map(q=>"<details><summary>"+q[0]+"</summary><p>"+q[1]+"</p></details>").join("");
+  fu.innerHTML=AYUG.map(g=>"<details><summary>"+g[0]+" <small>"+g[1].length+"</small></summary>"+g[1].map(k=>"<div class=\"ayi\"><b>"+ayuIco(AYU[k][4])+AYU[k][0]+"</b>"+ayuCuerpo(k)+"</div>").join("")+"</details>").join("");
+  if(nv) nv.innerHTML=AYUN.map(n=>"<li><b>"+n[0]+".</b> "+n[1]+"</li>").join("");
+  if(bu) bu.addEventListener("input",()=>ayuBusca(bu.value)); }
+function ayuBusca(q){ const W=ayuN(q).split(" ").filter(w=>w.length>1), res=$("gRes"), cu=$("gCuerpo"); if(!res||!cu) return; if(!W.length){ res.hidden=true; res.innerHTML=""; cu.hidden=false; return; }
+  const va=t=>{ t=ayuN(t); return W.every(w=>t.indexOf(w)>=0); }, L=[];
+  { const fu=$("gFue"); if(fu&&!fu.hidden){ const tx=fu.querySelector("p").textContent; if(va("de donde sale el fondo de este embalse laser satelite "+tx)) L.push("<details><summary>¿De dónde sale el fondo de este embalse?</summary><p>"+esc(tx)+"</p></details>"); } }
+  AYUF.forEach(f=>{ if(va(f[0]+" "+f[1]+" "+(f[2]||""))) L.push("<details open><summary>"+f[0]+"</summary><p>"+f[1]+"</p></details>"); });
+  Object.keys(AYU).forEach(k=>{ const a=AYU[k]; if(va(a[0]+" "+a[1]+" "+a[2]+" "+a[3])) L.push("<details"+(L.length<3?" open":"")+"><summary>"+ayuIco(a[4])+a[0]+"</summary>"+ayuCuerpo(k)+"</details>"); });
+  Object.keys(AYUM).forEach(k=>{ const a=AYUM[k]; if(va(a[0]+" "+a[1])) L.push("<details><summary>"+ayuIco(a[2]||k)+a[0]+" <small>marca del mapa</small></summary><p>"+a[1]+"</p></details>"); });
+  res.innerHTML=L.length?"<p class=\"ayr\">"+L.length+(L.length===1?" resultado":" resultados")+"</p>"+L.slice(0,40).join(""):"<p class=\"gi\">No encuentro nada con «"+esc(q)+"». Prueba con otra palabra.</p>"; res.hidden=false; cu.hidden=true; }
+// Los dos interrogantes: en la columna de botones del mapa y en la cabecera de «Agua y capas»
+(function(){ try{ const z=document.querySelector(".zoom"), bc=$("bCapas"); if(z&&!$("bQue")){ const b=document.createElement("button"); b.type="button"; b.id="bQue"; b.textContent="?"; b.setAttribute("aria-pressed","false"); b.setAttribute("aria-label","Qué hace cada cosa: toca aquí y luego un botón o una marca"); b.title="Qué hace cada cosa"; z.insertBefore(b,bc||z.firstChild);
+    let v=false; try{ v=!localStorage.getItem("mp_que1"); }catch(e){} if(v){ const l=document.createElement("span"); l.id="bQueL"; l.className="bQueL"; l.textContent="Toca aquí y luego cualquier botón: te digo qué hace"; b.appendChild(l); setTimeout(()=>{ if(l.isConnected) l.remove(); },14000); } }
+  const hc=$("hCerrar"); if(hc&&!$("hQue")){ const q=document.createElement("button"); q.type="button"; q.id="hQue"; q.textContent="?"; q.setAttribute("aria-pressed","false"); q.setAttribute("aria-label","Qué hace cada botón: toca aquí y luego el botón"); hc.parentNode.insertBefore(q,hc); }
+  ayuGuia(); }catch(e){} })();
+// ---------- fin AYU
 function arrancar(previo){
   Promise.all([fetch(BASE+"datos.json?v="+VER).then(r=>r.json()), cargaImg("fondo.png"), cargaImg("relieve.jpg")]).then(([d,fondo,rel])=>{
     D=d; W=d.W; H=d.H; ponEmb(d); if(d.pesc){ PS=d.pesc; PQ=(d.pk||1)/d.pesc; } bases.relieve={ok:true,img:rel}; if(D.tiles) for(const t of Object.values(D.tiles)) t.set=new Set(t.tiles); if(D.curvas) D.curvas.set=new Set(D.curvas.tiles);
