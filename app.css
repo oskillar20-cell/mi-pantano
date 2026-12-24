@@ -442,19 +442,6 @@ body.t3d .pprof.psat{display:none!important}
 #bClar[aria-busy="true"]{opacity:.6}
 body.t3d #cChip{display:none!important}
 /* fin I2 */
-/* ICO: iconos */
-.ib{display:inline-block;width:20px;height:20px;border-radius:50%;background-repeat:no-repeat;background-position:center;background-size:66%;vertical-align:-5px;margin:0 5px 0 1px;box-shadow:0 0 0 1.5px #fff,0 0 0 2.3px rgba(16,33,43,.22)}
-.ficha strong .ib{width:24px;height:24px;vertical-align:-5px;margin-right:8px}
-.guia .ib,.gsec .ib{width:18px;height:18px;vertical-align:-4px;margin:0 4px 0 2px}
-.capasG .btn.ci{display:inline-flex;align-items:center;gap:7px;padding-left:8px}
-.capasG .btn.ci::before{content:"";flex:none;width:23px;height:23px;border-radius:50%;background-repeat:no-repeat;background-position:center;background-size:64%;box-shadow:0 0 0 1.5px #fff,0 0 0 2.3px rgba(16,33,43,.2)}
-.capasG .btn.ci[aria-pressed="true"]::before{box-shadow:0 0 0 1.5px #fff}
-.naves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
-.naves button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border:1.5px solid #dedbdc;border-radius:14px;background:#fff;font:600 12px/1.15 var(--body);color:var(--ink,#27181c);min-width:0}
-.naves button[aria-pressed="true"]{border-color:#7d2435;box-shadow:inset 0 0 0 1.5px #7d2435;background:#fbf3f4}
-.naves svg{width:40px;height:40px;display:block}
-.esd{display:none}
-/* fin ICO */
 /* N3: metros en 3D */
 .cur3{bottom:100px}
 @media (max-width:560px){.cur3{top:102px;bottom:auto}}
@@ -484,6 +471,19 @@ body.app .cur3{top:calc(110px + env(safe-area-inset-top))}
 .pani .aniR .sep{flex:1}
 body.que .pani{outline:1.5px dashed rgba(255,255,255,.7);outline-offset:2px}
 /* fin T1 */
+/* ICO: iconos */
+.ib{display:inline-block;width:20px;height:20px;border-radius:50%;background-repeat:no-repeat;background-position:center;background-size:66%;vertical-align:-5px;margin:0 5px 0 1px;box-shadow:0 0 0 1.5px #fff,0 0 0 2.3px rgba(16,33,43,.22)}
+.ficha strong .ib{width:24px;height:24px;vertical-align:-5px;margin-right:8px}
+.guia .ib,.gsec .ib{width:18px;height:18px;vertical-align:-4px;margin:0 4px 0 2px}
+.capasG .btn.ci{display:inline-flex;align-items:center;gap:7px;padding-left:8px}
+.capasG .btn.ci::before{content:"";flex:none;width:23px;height:23px;border-radius:50%;background-repeat:no-repeat;background-position:center;background-size:64%;box-shadow:0 0 0 1.5px #fff,0 0 0 2.3px rgba(16,33,43,.2)}
+.capasG .btn.ci[aria-pressed="true"]::before{box-shadow:0 0 0 1.5px #fff}
+.naves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.naves button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border:1.5px solid #dedbdc;border-radius:14px;background:#fff;font:600 12px/1.15 var(--body);color:var(--ink,#27181c);min-width:0}
+.naves button[aria-pressed="true"]{border-color:#7d2435;box-shadow:inset 0 0 0 1.5px #7d2435;background:#fbf3f4}
+.naves svg{width:40px;height:40px;display:block}
+.esd{display:none}
+/* fin ICO */
 /* L1: lance */
 .pani.plan{grid-template-columns:auto minmax(0,1fr) auto}
 .pani.plan>.ib{width:34px;height:34px;margin:0;background-size:62%;box-shadow:0 0 0 2px #fff}

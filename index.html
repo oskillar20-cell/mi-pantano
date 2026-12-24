@@ -249,7 +249,7 @@ details p{margin:6px 0 0;max-width:65ch}
       <h4 id="cortH" hidden>Comparar con cortinilla</h4>
       <div class="cg" id="cortL" hidden></div>
       <h4>Fondo</h4>
-      <div class="cg"><button class="btn" data-tip="pied" aria-pressed="false">Piedras</button><button class="btn" data-tip="isla" aria-pressed="false">Islas y altos</button><button class="btn" data-tip="res" aria-pressed="false">Escalones</button><button class="btn" id="bFormas" aria-pressed="false">Caídas y lomas</button><button class="btn" id="bCauces" aria-pressed="false">Cauces</button><button class="btn" id="bCurvas" aria-pressed="false">Curvas de nivel</button><button class="btn" id="bEstr" aria-pressed="false" title="Puntas, collados, pozas, barras, bocas de arroyo y curvas del cauce, sacados del relieve medido. Eliges cuáles ver y te las da en lista">Puntas, pozas y más</button><button class="btn" id="bVeg" aria-pressed="false">Árboles y vegetación</button><button class="btn" data-tip="obra" aria-pressed="false">Construcciones y caminos hundidos</button></div>
+      <div class="cg"><button class="btn" data-tip="pied" aria-pressed="false">Piedras</button><button class="btn" data-tip="isla" aria-pressed="false">Islas y altos</button><button class="btn" data-tip="res" aria-pressed="false">Escalones</button><button class="btn" id="bFormas" aria-pressed="false">Caídas y lomas</button><button class="btn" id="bCauces" aria-pressed="false">Cauces</button><button class="btn" id="bCurvas" aria-pressed="false">Curvas de nivel</button><button class="btn" id="bEstr" aria-pressed="false" title="Puntas, collados, pozas, barras, bocas de arroyo y curvas del cauce, sacados del relieve medido. Eliges cuáles ver y te las da en lista">Puntas, pozas y más</button><button class="btn" id="bVeg" aria-pressed="false">Árboles y vegetación</button><button class="btn" id="bRoca" aria-pressed="false" hidden>Fondo de roca</button><button class="btn" data-tip="obra" aria-pressed="false">Construcciones y caminos hundidos</button></div>
       <h4>Orilla y accesos</h4>
       <div class="cg"><button class="btn" id="bAcc" aria-pressed="false">Caminos y entradas</button><button class="btn" data-tip="pesca" aria-pressed="false">Zonas de pesca y rampas</button><button class="btn" id="bZepa" aria-pressed="true" title="Zonas con prohibición o límites: se pintan en rojo y la app avisa si entras con el GPS">Zonas prohibidas (ZEPA)</button><button class="btn" data-tip="nom" aria-pressed="false">Nombres de parajes</button><button class="btn" data-tip="conf" aria-pressed="false">Límites y confluencias</button></div>
       <h4>Agua</h4>
@@ -282,7 +282,7 @@ details p{margin:6px 0 0;max-width:65ch}
     <p id="oMios">Toca un sitio del mapa y pulsa «Guardar punto» para apuntar una captura, una piedra o lo que veas.</p>
     <p id="oPatron" hidden></p>
     <p><label class="btn" style="display:inline-block">Importar puntos de la sonda (GPX)<input id="fGpx" type="file" accept=".gpx,application/gpx+xml,text/xml" hidden></label> <span id="oGpx" role="status"></span></p>
-    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 24‑12 j</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
+    <p><button class="btn" id="bCopia">Guardar copia de mis puntos</button><span class="nota" id="oVer" style="display:block;margin-top:8px;opacity:.7">Versión 24‑12 k</span> <label class="btn" style="display:inline-block">Cargar una copia<input id="fCopia" type="file" accept=".json,application/json" hidden></label> <span id="oCopia" role="status"></span></p>
     <p class="offl" id="offl" hidden><span id="offTxt"></span><button class="btn" id="offBtn">Descargar el mapa</button></p>
     <ul class="lista" id="lMios"></ul>
   </details>
@@ -590,7 +590,7 @@ window.EMBS=[{id:"torre-abraham",nombre:"Torre de Abraham",base:"",lat:39.386,lo
 // Cuencas hidrográficas: la navegación la ordena cada confederación, así que va siempre a la vista junto al embalse
 window.CUENCAS={tajo:{n:"Tajo",c:"#b26a00"},guadiana:{n:"Guadiana",c:"#2e7d32"},guadalquivir:{n:"Guadalquivir",c:"#6a3fa0"},jucar:{n:"Júcar",c:"#1565c0"},ebro:{n:"Ebro",c:"#00796b"},duero:{n:"Duero",c:"#5d4037"},segura:{n:"Segura",c:"#ef6c00"}};
 window.cuencaHtml=(e,corto)=>{ const c=CUENCAS[e.ch]; if(!c) return ""; return '<span class="cuenca'+(e.nav===false?" no":"")+'"><i style="background:'+c.c+'"></i><b>Cuenca del '+c.n+'</b>'+(e.nv&&!corto?' · <span>'+e.nv+'</span>':"")+'</span>'; };
-window.APPV="2412j";
+window.APPV="2412k";
 (()=>{ let id=null, sd=false, dl=null; try{ const q=new URLSearchParams(location.search); id=q.get("e"); sd=q.has("sd"); }catch(e){} let E0=EMBS.find(e=>e.id===id)||null;
   // para abrir un embalse tiene que estar descargado en el móvil (si el navegador deja guardar)
   if(E0&&!sd&&("caches" in window)){ try{ dl=JSON.parse(localStorage.getItem("mp_dl_"+E0.id)||"null"); }catch(e){} if(!dl||!dl.v){ window.PIDE=E0.id; E0=null; } }
@@ -835,7 +835,7 @@ function dibujar(){
     if(D._rios&&D.cell/k<=12&&trazaCajas(ctx,D._rios,null,tx,ty,k,w,h)){ ctx.lineWidth=2.8*f; ctx.strokeStyle="rgba(255,255,255,.6)"; ctx.stroke(); ctx.lineWidth=1.2*f; ctx.strokeStyle="#3d8bff"; ctx.stroke(); }
     if(D.cell/k<14){ ctx.font="600 "+(11*f)+"px system-ui,sans-serif"; ctx.textAlign="center"; for(const l of D.cauces){ if(!l.n||l.c<1) continue; const q=l.pts[Math.floor(l.pts.length*0.45)], x=tx+q[0]*k, y=ty+q[1]*k-7*f; if(x<0||y<0||x>w||y>h) continue; ctx.lineWidth=3*f; ctx.strokeStyle="rgba(255,255,255,.9)"; ctx.strokeText(l.n,x,y); ctx.fillStyle="#0b3aa8"; ctx.fillText(l.n,x,y); } ctx.textAlign="left"; } }
   else if(estado.cauces&&caucesImg){ ctx.globalAlpha=0.62; ctx.drawImage(caucesImg,tx,ty,W*k,H*k); ctx.globalAlpha=1; }
-  if(estado.veg&&vegImg){ ctx.imageSmoothingEnabled=false; ctx.globalAlpha=D.cell/k<1.2?0.32:D.cell/k<2.6?0.6:0.9; ctx.drawImage(vegImg,tx,ty,W*k,H*k); ctx.globalAlpha=1; ctx.imageSmoothingEnabled=true; }
+  if(estado.veg&&vegImg){ ctx.imageSmoothingEnabled=false; ctx.globalAlpha=D.cell/k<1.2?0.32:D.cell/k<2.6?0.6:0.9; ctx.drawImage(vegImg,tx,ty,W*k,H*k); ctx.globalAlpha=1; ctx.imageSmoothingEnabled=true; } pintaRoca(ctx,tx,ty,k,w,h,dpr);
   if(D.nombres){ const g=DPR; if(D.cell/(k/g)<26){ ctx.save(); ctx.font=`italic 600 ${11*g}px -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif`; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.lineJoin="round"; const ya=[];
       for(const n of D.nombres){ const x=tx+n.x*k, y=ty+n.y*k; if(x<0||y<0||x>w||y>h) continue; if(ya.some(q=>Math.abs(q[0]-x)<70*g&&Math.abs(q[1]-y)<14*g)) continue; ya.push([x,y]); ctx.lineWidth=3*g; ctx.strokeStyle="rgba(16,33,43,.78)"; ctx.strokeText(n.n,x,y); ctx.fillStyle="#fff3c4"; ctx.fillText(n.n,x,y); } ctx.restore(); } }
   if(estado.acc&&D.vias){ const traza=pts=>{ ctx.beginPath(); pts.forEach((p,i)=>{const x=tx+p[0]*k,y=ty+p[1]*k; i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); };
@@ -884,7 +884,7 @@ function dibujar(){
   if(cort) cortPinta(w,h,k,tx,ty);
   { const T1=performance.now(); requestAnimationFrame(()=>{ coste=coste*0.6+0.4*(Math.max(0,T1-T0-tPint)+Math.max(0,performance.now()-T1-20)); }); }
 }
-const VER="2412j"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
+const VER="2412k"; // cambia en cada versión: obliga a pedir de nuevo las imágenes aunque el móvil tenga guardadas las viejas
 // embalses "planos": los archivos pequeños (sol, temperatura, curvas) van empaquetados en paq*.bin
 let paq=null; const paqListo=(async()=>{ if(!(window.EMBA&&EMBA.plano)) return; try{ const ix=await (await fetch(BASE+"paq.json?v="+VER)).json(), bufs=await Promise.all(ix.partes.map(async n=>new Uint8Array(await (await fetch(BASE+n+"?v="+VER)).arrayBuffer()))), m={}; for(const k in ix.a){ const q=ix.a[k]; m[k]=URL.createObjectURL(new Blob([bufs[q[0]].subarray(q[1],q[1]+q[2])],{type:/\.json$/.test(k)?"application/json":/\.png$/.test(k)?"image/png":"image/jpeg"})); } paq=m; }catch(e){ paq={}; } try{ pedir(); }catch(e){} })();
 const RU=p=>(paq&&paq[p])||BASE+p+"?v="+VER;
@@ -950,6 +950,7 @@ function ficha(x,y,fx,fy){
   else if(v===0) h=(cota>D.zPozo?`<strong>Más de ${fmt(cota-D.zPozo,1)} m</strong>`:"<strong>Zona honda</strong>")+"<p>Sin dato de fondo: es la poza que no se ha visto seca desde 2018. Mira la foto de 1956 para ver qué hay.</p>";
   else { const z=D.zBase+vv/D.zEsc, d=cota-z, p=pctDeCota(z), fu=fuente[Math.min(H-1,Math.max(0,Math.floor(fy)))*W+Math.min(W-1,Math.max(0,Math.floor(fx)))], sat=fu===1, est=fu===2;
     h=(d>0?`<strong>${fmt(d,1)} m de agua</strong>`:`<strong>En seco, ${fmt(-d,1)} m sobre el agua</strong>`)+`<p>Con el embalse al ${fmt(estado.pct,1)} %. Fondo en la cota oficial ${fmt(z+D.off,1)} m${p<100?", asoma por debajo del "+fmt(p,0)+" %":""}. ${est?"<b>Profundidad ESTIMADA, no medida</b>: aquí ni el láser ni el satélite han visto el fondo en seco. Sale de la cota oficial del cauce en la presa, de la pendiente de las orillas y de la forma del vaso, y puede fallar bastantes metros.":sat?txtSat(z,"Medido"):"Medido con láser"+txtLaser()+", margen de "+margenLas()+"."}</p>`+(est?"":forma(fx,fy)); }
+  h+=rocaFicha(fx,fy);
   h+=`<p>${lat.toFixed(5)}, ${lon.toFixed(5)} · <a href="https://www.google.com/maps?q=${lat.toFixed(5)},${lon.toFixed(5)}" target="_blank" rel="noopener">Abrir en Google Maps</a></p>`;
   if(estado.sol&&sol&&sol.Hh){ const q=solEn(fx,fy), mm=sol.J.meses[sol.mes]; if(q) h+=q.t1?`<p><b>Sol aquí en ${MESES[sol.mes]}: ${fmt(q.h,1)} h</b>, de ${hm(q.t1)} a ${hm(q.t2)}${q.h<(q.t2-q.t1)/60-0.4?" con ratos de sombra entre medias":""}. ${Math.abs(q.h-mm.h[1])<0.3?"Como la media del embalse.":fmt(Math.abs(q.h-mm.h[1]),1)+" h "+(q.h>mm.h[1]?"más":"menos")+" que la media del embalse."} El día dura ${fmt(mm.dia,1)} h (sale a las ${hm(mm.sale)} y se pone a las ${hm(mm.pone)}).</p>`:`<p><b>Aquí no da el sol directo en ${MESES[sol.mes]}</b>: el relieve lo tapa todo el día.</p>`; }
   if(estado.clar&&clar&&clar.C){ const q=clarEn(fx,fy); if(q) h+=q; }
@@ -1459,11 +1460,11 @@ function abrir3D(){ if(cort) cortFuera();
       for(let y=0,i=0;y<h;y++){ const o=Math.min(H-1,y*fq)*W; for(let xx=0;xx<w;xx++,i++){ const v=zq[o+Math.min(W-1,xx*fq)]; let a=0; if(v===0) a=255; else if(v<4095){ const t=(zv-v)/R; a=t>=1?255:t<=0?0:(t*255)|0; } p[i]=(a<<24)>>>0; } } x.putImageData(im,0,0); m3z=z; return m3; }
     function refrescar(){ const az=estado.agua3!==false; let img=(bases[estado.base]&&bases[estado.base].ok)?bases[estado.base].img:bases.relieve.img;
       if(az){ if(bases.f2021&&bases.f2021.ok) img=bases.f2021.img; else if(!bases.f2021){ bases.f2021={ok:false}; cargaImg("f2021.jpg").then(im=>{ bases.f2021={ok:true,img:im}; if(vista3d) vista3d.refrescar(); }).catch(()=>{ delete bases.f2021; }); } }
-      const zf=az&&zq?((D.vista&&D.vista.z)||(D.foto&&D.foto.cota)||null):null, fi=[az?1:0,estado.base,img.src||"",estado.cauces&&caucesImg?1:0,estado.veg&&vegImg?1:0,estado.formas&&formas?1:0,estado.epoca&&velo?"e"+estado.pct:0,az?zf:estado.pct+"|"+estado.alfa+"|"+estado.modo+"|"+estado.prof].join("~");
+      const zf=az&&zq?((D.vista&&D.vista.z)||(D.foto&&D.foto.cota)||null):null, fi=[az?1:0,estado.base,img.src||"",estado.cauces&&caucesImg?1:0,estado.veg&&vegImg?1:0,estado.roca&&rocaImg?1:0,estado.formas&&formas?1:0,estado.epoca&&velo?"e"+estado.pct:0,az?zf:estado.pct+"|"+estado.alfa+"|"+estado.modo+"|"+estado.prof].join("~");
       if(!az||fi!==firma){ firma=fi; lc.globalAlpha=1; lc.globalCompositeOperation="source-over"; lc.drawImage(img,0,0,lz.width,lz.height);
         if(az){ if(zf!=null&&img===((bases.f2021&&bases.f2021.img)||null)){ if(!t3){ t3=document.createElement("canvas"); t3.width=lz.width; t3.height=lz.height; } const tc=t3.getContext("2d"); tc.globalCompositeOperation="source-over"; tc.clearRect(0,0,t3.width,t3.height); tc.drawImage(bases.relieve.img,0,0,t3.width,t3.height); tc.globalCompositeOperation="multiply"; tc.fillStyle="#d8c7a6"; tc.fillRect(0,0,t3.width,t3.height); tc.globalCompositeOperation="destination-in"; tc.drawImage(mascFoto(zf),0,0,t3.width,t3.height); tc.globalCompositeOperation="source-over"; lc.drawImage(t3,0,0); } }
         else { lc.globalAlpha=estado.alfa/100; lc.drawImage(capaUso(),0,0,lz.width,lz.height); lc.globalAlpha=1; }
-        if(estado.cauces&&caucesImg){ lc.globalAlpha=0.55; lc.drawImage(caucesImg,0,0,lz.width,lz.height); lc.globalAlpha=1; } if(estado.veg&&vegImg) lc.drawImage(vegImg,0,0,lz.width,lz.height); if(estado.formas&&formas) lc.drawImage(formas,0,0,lz.width,lz.height); if(estado.epoca&&velo) lc.drawImage(velo,0,0,lz.width,lz.height); tex.needsUpdate=true; }
+        if(estado.cauces&&caucesImg){ lc.globalAlpha=0.55; lc.drawImage(caucesImg,0,0,lz.width,lz.height); lc.globalAlpha=1; } if(estado.veg&&vegImg) lc.drawImage(vegImg,0,0,lz.width,lz.height); if(estado.roca&&rocaImg){ lc.imageSmoothingEnabled=false; lc.drawImage(rocaImg,0,0,lz.width,lz.height); lc.imageSmoothingEnabled=true; } if(estado.formas&&formas) lc.drawImage(formas,0,0,lz.width,lz.height); if(estado.epoca&&velo) lc.drawImage(velo,0,0,lz.width,lz.height); tex.needsUpdate=true; }
       U.uReal.value=az?1:0; U.uFotoZ.value=(az&&zf!=null)?zf-ZR:-1e6; if(!az) U.uDetOn.value=0; agua.material=az?aguaR:aguaS; coloca(); pinta(); if(az) pideDetalle(); n3Pide(true); }
     // foto fina: al parar de moverse, se pide al IGN la foto de la zona que se mira (la misma del fondo general) y se pone encima con el borde difuminado
     let detT=0, detImg=null, detK="";
@@ -2034,7 +2035,7 @@ function pintaCal(caps){ const hoy=new Date(); if(!calMes) calMes=[hoy.getFullYe
   $("pCap").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; if(b.dataset.nv){ fNiv=b.dataset.nv==="1"; pintaCap(); } else if(b.dataset.vista){ fVista=b.dataset.vista; fDia=null; pintaCap(); } else if(b.dataset.cal){ calMes[1]+= +b.dataset.cal; if(calMes[1]<0){ calMes=[calMes[0]-1,11]; } else if(calMes[1]>11){ calMes=[calMes[0]+1,0]; } fDia=null; pintaCap(); } else if(b.dataset.dia){ fDia=fDia===b.dataset.dia?null:b.dataset.dia; pintaCap(); } });
   document.body.classList.toggle("sol",!!AJ.sol); ponPant(); setInterval(ponPil,1500); ponPil(); }
 
-const hot=window.claude&&window.claude.hot; function guardar(){ try{ hot&&hot.snapshot&&hot.snapshot(()=>({v2:1,pct:estado.pct,base:estado.base==="sat"?(sat.antes||"uni"):estado.base,alfa:estado.alfa,marcas:estado.marcas,tip:estado.tip,epoca:!!estado.epoca,temp:estado.temp,sube:!!estado.sube,est:estado.est,capEst:!!estado.capEst,mios:estado.mios!==false,acc:!!estado.acc,rank:!!estado.rank,zepa:estado.zepa!==false,curvas:!!estado.curvas,cauces:!!estado.cauces,veg:!!estado.veg,calor:!!estado.calor,agua3:estado.agua3!==false,comp:document.body.classList.contains("comp")})); }catch(e){} }
+const hot=window.claude&&window.claude.hot; function guardar(){ try{ hot&&hot.snapshot&&hot.snapshot(()=>({v2:1,pct:estado.pct,base:estado.base==="sat"?(sat.antes||"uni"):estado.base,alfa:estado.alfa,marcas:estado.marcas,tip:estado.tip,epoca:!!estado.epoca,temp:estado.temp,sube:!!estado.sube,est:estado.est,capEst:!!estado.capEst,mios:estado.mios!==false,acc:!!estado.acc,rank:!!estado.rank,zepa:estado.zepa!==false,curvas:!!estado.curvas,cauces:!!estado.cauces,veg:!!estado.veg,roca:!!estado.roca,calor:!!estado.calor,agua3:estado.agua3!==false,comp:document.body.classList.contains("comp")})); }catch(e){} }
 
 const TIPM=[["pied","Piedras"],["isla","Islas y altos"],["res","Escalones"],["obra","Construcciones y caminos hundidos"],["pesca","Zonas de pesca y rampas"],["conf","Límites y confluencias"],["nom","Nombres de parajes"]]; let D0=null;
 function ponTipos(){ if(!D) return;
@@ -2459,6 +2460,52 @@ $("cChip").onclick=()=>hojaClar();
 document.addEventListener("click",ev=>{ const b=ev.target.closest("[data-clar]"); if(!b) return; const a=b.dataset.clar;
   if(a==="quita"){ clarApaga(); cierraHoja2(); } else if(a==="mira"){ if(!$("hoja2").hidden&&/Claridad del agua/.test($("hoja2").textContent)) cierraHoja2(); clarPon(true,!!b.closest("#pHoy")); } else if(a==="mapa") clarPon(false); });
 // ---------- fin I2
+// ---------- T1: año a año (línea del tiempo con marcha). Sale de /home/claude/ico/anios.js
+// ---- T1: año a año. La serie de llenado del embalse (hist.json: mensual desde que hay datos y semanal los últimos cinco años) en una barra de tiempo con marcha y parada.
+const ANI={on:false,S:null,a:0,b:0,i:0,rg:"t",play:false,raf:0,tAnt:0,tPct:0,pct0:null}; let histJ=null, histP=null;
+const A64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+const aniDec=s=>{ const L=[]; for(let i=0;i+1<s.length;i+=2) L.push((A64.indexOf(s[i])*64+A64.indexOf(s[i+1]))/10); return L; };
+function aniSerie(e){ const S=[]; if(e.m){ let y=+e.m0.slice(0,4), m=+e.m0.slice(5,7); for(const p of aniDec(e.m)){ S.push({t:Date.UTC(y,m-1,15,12),p,k:"m"}); if(++m>12){ m=1; y++; } } }
+  const t0=Date.parse(e.w0+"T12:00:00Z"); aniDec(e.w).forEach((p,i)=>S.push({t:t0+i*6048e5,p,k:"w"}));
+  // el final de la serie es el nivel de hoy de la app
+  const h=D.hoy&&typeof D.hoy.pct==="number"?D.hoy.pct:null; if(h!=null&&S.length){ const u=S[S.length-1]; if(Date.now()-u.t>3*864e5) S.push({t:Date.now(),p:h,k:"h"}); else { u.p=h; u.k="h"; } }
+  return S; }
+function aniCarga(){ if(histJ) return Promise.resolve(histJ); if(!histP) histP=fetch("hist.json").then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>(histJ=j)).catch(e=>{ histP=null; throw e; }); return histP; }
+const aniMes=t=>new Date(t).toLocaleDateString("es-ES",{month:"long",year:"numeric",timeZone:"UTC"}), aniDia=t=>new Date(t).toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).replace(/\./g,""), aniCorta=t=>new Date(t).toLocaleDateString("es-ES",{month:"short",year:"numeric",timeZone:"UTC"}).replace(/\./g,"");
+const ANIP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', ANIS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.600v14H7zM13.400 5H17v14h-3.600z"/></svg>';
+function aniRango(rg){ const n=ANI.S.length; ANI.rg=rg; ANI.b=n-1; ANI.a=rg==="1"?Math.max(0,n-54):rg==="5"?Math.max(0,n-262):0; ANI.i=Math.max(ANI.a,Math.min(ANI.b,ANI.i)); const r=$("rAni"); r.min=ANI.a; r.max=ANI.b; r.step="any";
+  $("aniA").textContent=aniCorta(ANI.S[ANI.a].t); $("aniB").textContent="hoy"; document.querySelectorAll("#pAni [data-n^=r]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.n==="r"+rg)); }
+// pct de la serie en una posición (puede ser entre dos datos) y el dato más cercano, para el rótulo
+function aniEn(i){ const S=ANI.S, i0=Math.max(ANI.a,Math.min(ANI.b,Math.floor(i))), i1=Math.min(ANI.b,i0+1), f=Math.max(0,Math.min(1,i-i0)); return {p:S[i0].p+(S[i1].p-S[i0].p)*f,q:S[f<0.5?i0:i1]}; }
+// gráfica pequeña del tramo: el llenado a lo largo del tiempo y una raya en la fecha que se está viendo
+function aniGraf(){ const c=$("aniG"); if(!c||!ANI.S) return; const w=c.clientWidth||300, hh=c.clientHeight||34, d=Math.min(3,window.devicePixelRatio||1); if(c.width!==Math.round(w*d)||c.height!==Math.round(hh*d)){ c.width=Math.round(w*d); c.height=Math.round(hh*d); }
+  const x=c.getContext("2d"), W_=c.width, H_=c.height, n=Math.max(1,ANI.b-ANI.a), X=i=>(i-ANI.a)/n*W_, Y=p=>H_-1-Math.max(0,Math.min(100,p))/100*(H_-3); x.clearRect(0,0,W_,H_);
+  x.beginPath(); x.moveTo(0,H_); for(let i=ANI.a;i<=ANI.b;i++) x.lineTo(X(i),Y(ANI.S[i].p)); x.lineTo(W_,H_); x.closePath(); x.fillStyle="rgba(255,255,255,.2)"; x.fill();
+  x.beginPath(); for(let i=ANI.a;i<=ANI.b;i++){ const px=X(i), py=Y(ANI.S[i].p); i===ANI.a?x.moveTo(px,py):x.lineTo(px,py); } x.lineWidth=1.3*d; x.strokeStyle="rgba(255,255,255,.75)"; x.lineJoin="round"; x.stroke();
+  const px=Math.max(1*d,Math.min(W_-1*d,X(ANI.i))); x.fillStyle="#ffb300"; x.fillRect(px-1*d,0,2*d,H_); x.beginPath(); x.arc(px,Y(aniEn(ANI.i).p),3.2*d,0,6.2832); x.fill(); }
+function aniPinta(fino){ if(!ANI.S) return; const o=aniEn(ANI.i), p=o.p, hm=p*D.cap/100, bj=Math.max(0,D.zFull-cotaDePct(Math.max(7,p)));
+  $("oAni").textContent=o.q.k==="h"?"Hoy":o.q.k==="m"?aniMes(o.q.t):aniDia(o.q.t);
+  $("oAni2").textContent=fmt(p,p<10?1:0)+" % · "+fmt(hm,hm<10?1:0)+" hm³"+(p>=7?" · "+(bj<0.05?"lleno":fmt(bj,1)+" m bajo lleno"):" · casi vacío");
+  $("rAni").value=ANI.i; aniGraf(); const t=performance.now(); if(fino||t-ANI.tPct>45){ ANI.tPct=t; ponPct(Math.max(7,p),fino?undefined:"r"); } }
+function aniTic(t){ if(!ANI.play||!ANI.on) return; const dt=Math.min(450,ANI.tAnt?t-ANI.tAnt:16);      /* si el móvil pinta despacio, la fecha avanza igual: va por tiempo real */ ANI.tAnt=t; const n=Math.max(1,ANI.b-ANI.a), dur=ANI.rg==="1"?9000:ANI.rg==="5"?16000:32000; ANI.i=Math.min(ANI.b,ANI.i+dt*n/dur);
+  if(ANI.i>=ANI.b){ aniPlay(false); return; } aniPinta(false); ANI.raf=requestAnimationFrame(aniTic); }
+function aniPlay(v){ ANI.play=!!v&&ANI.on; cancelAnimationFrame(ANI.raf); const b=$("aniPlay"); b.innerHTML=ANI.play?ANIS:ANIP; b.setAttribute("aria-label",ANI.play?"Parar":"Poner en marcha"); b.setAttribute("aria-pressed",ANI.play);
+  if(ANI.play){ if(ANI.i>=ANI.b-0.001) ANI.i=ANI.a; ANI.tAnt=0; ANI.raf=requestAnimationFrame(aniTic); } else if(ANI.on) aniPinta(true); }
+function aniPon(v){ const bt=$("bAnios");
+  if(v&&!ANI.S){ bt.setAttribute("aria-pressed","true"); conAviso("Cargando la historia del embalse…",aniCarga()).then(j=>{ const e=j&&j.e&&j.e[EMB.id]; if(!e||!D||!D.cap){ aviso("De este embalse no tengo la serie de llenado."); bt.setAttribute("aria-pressed","false"); return; } ANI.S=aniSerie(e); if(ANI.S.length<3){ ANI.S=null; aviso("De este embalse no tengo la serie de llenado."); bt.setAttribute("aria-pressed","false"); return; } aniPon(true); })
+      .catch(()=>{ bt.setAttribute("aria-pressed","false"); aviso(navigator.onLine===false?"Sin cobertura. La historia del embalse se descarga la primera vez que la abres.":"No he podido cargar la historia del embalse. Prueba otra vez."); }); return; }
+  if(!v&&!ANI.on){ bt.setAttribute("aria-pressed","false"); return; }
+  ANI.on=!!v; bt.setAttribute("aria-pressed",ANI.on); $("pAni").hidden=!ANI.on;
+  if(ANI.on){ ANI.pct0=estado.pct; document.body.classList.remove("hoja"); if(typeof ponTab==="function"&&document.body.dataset.tab!=="mapa") ponTab("mapa"); ANI.i=ANI.S.length-1; aniRango(ANI.rg||"t"); ANI.i=ANI.b; aniPlay(false); }
+  else { ANI.play=false; cancelAnimationFrame(ANI.raf); if(ANI.pct0!=null) ponPct(ANI.pct0); ANI.pct0=null; } }
+$("bAnios").onclick=()=>aniPon(!ANI.on);
+$("pAni").addEventListener("click",ev=>{ const b=ev.target.closest("[data-n]"); if(!b||!ANI.on) return; const a=b.dataset.n;
+  if(a==="x") aniPon(false); else if(a==="play") aniPlay(!ANI.play);
+  else if(a==="r1"||a==="r5"||a==="rt"){ aniPlay(false); aniRango(a.slice(1)); ANI.i=ANI.a; aniPlay(true); }
+  else if(a==="min"||a==="max"){ aniPlay(false); let k=ANI.a; for(let i=ANI.a;i<=ANI.b;i++){ const d=ANI.S[i].p-ANI.S[k].p; if(a==="min"?d<0:d>0) k=i; } ANI.i=k; aniPinta(true); } });
+$("rAni").addEventListener("input",()=>{ if(!ANI.on) return; const v=+$("rAni").value; if(ANI.play){ ANI.play=false; cancelAnimationFrame(ANI.raf); const b=$("aniPlay"); b.innerHTML=ANIP; b.setAttribute("aria-label","Poner en marcha"); b.setAttribute("aria-pressed","false"); } ANI.i=Math.max(ANI.a,Math.min(ANI.b,v)); aniPinta(false); });
+$("rAni").addEventListener("change",()=>{ if(ANI.on) aniPinta(true); });
+// ---------- fin T1
 // ---------- ICO: iconos del mapa (casa, ruina, puente, árbol, roca, isla…), de los botones de capas y de tu marca con el GPS. Sale de /home/claude/ico/ico.js y pega.js
 // ico.js: iconos de Hondo. Cada icono son capas [trazado SVG en caja de 24, relleno, trazo, grosor]. Claves de color: w blanco, c color de la marca, k oscuro.
 // Sirve igual para pintar en el lienzo del mapa (Path2D) que para sacar un SVG (botones de filtros, fichas, ajustes).
@@ -2479,6 +2526,7 @@ const ICO={
   arbol:[["M10.8 21v-4.8a6.8 6.8 0 1 1 2.4 0V21z","w"]],
   pino:[["M12 2.4l4.6 6.1h-2l3.6 5h-2.5l4 5.2h-6.5v2.8h-2.4v-2.8H4.3l4-5.2H5.8l3.6-5h-2z","w"]],
   roca:[["M2.8 19.8 5.6 11.4l4.6-5.6 5.4 1.6 5 6.2.8 6.2z","w"],["M10.2 5.8l2.4 6.6-4 7.4M12.6 12.4l4.6 2.6","","c",1.2]],
+  canchal:[["M2.4 19.8 4.4 13 8 8.6l4.2 1.2 2.8 4.6.6 5.4z","w"],["M13.4 19.8l1.3-4.4 3.1-2.1 2.7 2.4 1.1 4.1z","w"],["M8 8.6l1.5 4.9-2.5 6.3M17.8 13.3l.5 3","","c",1.2]],
   cantos:[["M7.4 12.2a4.5 3.3 0 1 0 0 6.6 4.5 3.3 0 0 0 0-6.6zM16.6 13.6a4 2.9 0 1 0 0 5.8 4 2.9 0 0 0 0-5.8zM12.6 5.6a3.8 2.9 0 1 0 0 5.8 3.8 2.9 0 0 0 0-5.8z","w"]],
   isla:[["M3.6 16.6c2.6-4 5.6-5.4 8.4-5.4s5.8 1.4 8.4 5.4z","w"],["M2.6 20q2.35-1.9 4.7 0t4.7 0 4.7 0 4.7 0M12.5 11.2c.4-2.4 0-4.4-.9-6M11.6 5.2C9.9 4.3 8.2 4.8 7.2 6.2M11.6 5.2c1-1.6 3-2.1 4.7-1.3M11.6 5.2c1.8.1 3.2 1.3 3.7 2.9M11.6 5.2c-1.5.6-2.4 2-2.4 3.4","","w",1.6]],
   alto:[["M3.6 20.6c2.6-5.4 5.6-7.6 8.4-7.6s5.8 2.2 8.4 7.6z","w"],["M2.6 6.4q2.35-1.9 4.7 0t4.7 0 4.7 0 4.7 0","","w",1.7]],
@@ -2568,7 +2616,7 @@ function naveDib(ctx,id,x,y,t,col,rumbo,f){ const N=NAVE[id]; if(!N) return fals
 function naveSvg(id,col,t){ const N=NAVE[id]; if(!N) return ""; const cc=k=>k==="c"?col:(ICOK[k]||k), L=N.capas.map(([d,fi,st,w])=>`<path d="${d}" fill="${fi?cc(fi):"none"}" fill-rule="evenodd"${st?` stroke="${cc(st)}" stroke-width="${w||1.5}" stroke-linecap="round" stroke-linejoin="round"`:""}/>`).join("");
   return `<svg viewBox="0 0 48 48" width="${t||40}" height="${t||40}" aria-hidden="true">`+(N.disco?`<circle cx="24" cy="24" r="22" fill="${col}" stroke="#fff" stroke-width="2"/><g transform="translate(24 24) scale(.82) translate(-24 -24)">${L}</g>`:(N.sil?`<path d="${N.sil}" fill="none" stroke="#fff" stroke-width="3.6" stroke-linejoin="round"/>`:"")+L)+`</svg>`; }
 // ---- pegamento con la app: qué icono y qué color lleva cada marca, cola de marcas con rótulos que no se pisan, y botones
-const ICOL={casa:"#8f2438",casas:"#8f2438",ruina:"#8f2438",columnas:"#8f2438",castillo:"#8f2438",ermita:"#8f2438",dolmen:"#8f2438",molino:"#8f2438",puente:"#6a3fa0",presa:"#27181c",cerca:"#8d6e63",muro:"#8d6e63",planta:"#4e8f2f",arbol:"#2e7d32",pino:"#2e7d32",roca:"#5f6b73",cantos:"#78909c",isla:"#c98a1b",alto:"#1565c0",escalon:"#e09a00",conf:"#1976d2",limite:"#d32f2f",pesca:"#00897b",rampa:"#0277bd",punta:"#f59f00",collado:"#8e5bd0",poza:"#1e6fd0",barra:"#3c9a45",boca:"#00a3bf",curva:"#f4622d",acceso:"#ef6c00",camino:"#795548",parking:"#1565c0",agua:"#0288d1",canal:"#0288d1",estrella:"#00acc1",peligro:"#d32f2f",nombre:"#455a64",curvas:"#1e6fd0",termo:"#e4572e",ojo:"#00897b",sol:"#f59f00",viento:"#00a3bf",fecha:"#6a3fa0",sat:"#27181c",prof:"#1565c0",paleta:"#8e5bd0",fuego:"#e53935",diana:"#8f2438",uno:"#27181c",marcha:"#6a3fa0",nube:"#5f6b73",descarga:"#455a64",punto:"#0a66ff"};
+const ICOL={casa:"#8f2438",casas:"#8f2438",ruina:"#8f2438",columnas:"#8f2438",castillo:"#8f2438",ermita:"#8f2438",dolmen:"#8f2438",molino:"#8f2438",puente:"#6a3fa0",presa:"#27181c",cerca:"#8d6e63",muro:"#8d6e63",planta:"#4e8f2f",arbol:"#2e7d32",pino:"#2e7d32",roca:"#5f6b73",canchal:"#b05c24",cantos:"#78909c",isla:"#c98a1b",alto:"#1565c0",escalon:"#e09a00",conf:"#1976d2",limite:"#d32f2f",pesca:"#00897b",rampa:"#0277bd",punta:"#f59f00",collado:"#8e5bd0",poza:"#1e6fd0",barra:"#3c9a45",boca:"#00a3bf",curva:"#f4622d",acceso:"#ef6c00",camino:"#795548",parking:"#1565c0",agua:"#0288d1",canal:"#0288d1",estrella:"#00acc1",peligro:"#d32f2f",nombre:"#455a64",curvas:"#1e6fd0",termo:"#e4572e",ojo:"#00897b",sol:"#f59f00",viento:"#00a3bf",fecha:"#6a3fa0",sat:"#27181c",prof:"#1565c0",paleta:"#8e5bd0",fuego:"#e53935",diana:"#8f2438",uno:"#27181c",marcha:"#6a3fa0",nube:"#5f6b73",descarga:"#455a64",punto:"#0a66ff"};
 const icoSin=t=>(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 // Qué icono le toca a una marca del mapa: por su tipo y, dentro del tipo, por lo que dice su nombre
 function icoDe(p){ if(p._ico) return p._ico; const n=icoSin(p.n), t=p.t, H=(...w)=>w.some(q=>n.indexOf(q)>=0), E=(...w)=>w.some(q=>n.indexOf(q)===0); let i="casa";
@@ -2601,59 +2649,13 @@ function mkPinta(ctx,f,w,h,puestos){ const L=mk.L||[]; mk.L=[]; if(!L.length) re
 function naveBotones(){ const col=AJ.icol||"#0a66ff", act=AJ.ico||"punto"; return [["punto","Punto"]].concat(Object.keys(NAVE).map(k=>[k,NAVE[k].n])).map(([q,n])=>`<button type="button" data-ico="${q}" aria-pressed="${act===q}">${q==="punto"?`<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><circle cx="24" cy="24" r="11" fill="${col}" stroke="#fff" stroke-width="3.5"/></svg>`:naveSvg(q,col,40)}<span>${n}</span></button>`).join(""); }
 
 // Botones de «Qué ver en el mapa»: cada uno con su icono. Las reglas se generan aquí con los mismos dibujos del mapa (no van repetidas en la hoja de estilos).
-const ICOB=[['[data-tip="pied"]',"roca"],['[data-tip="isla"]',"isla"],['[data-tip="res"]',"escalon"],['[data-tip="obra"]',"casa"],['[data-tip="pesca"]',"pesca"],['[data-tip="nom"]',"nombre"],['[data-tip="conf"]',"conf"],["#bFormas","collado"],["#bCauces","canal"],["#bCurvas","curvas"],["#bEstr","punta"],["#bVeg","arbol"],["#bAcc","acceso"],["#bZepa","limite"],["#bAzul","agua"],["#bTemp","termo"],["#bClar","ojo"],["#bSol","sol"],["#bViento","viento"],["#bInu","planta"],["#bDia","fecha"],["#bAnios","marcha"],["#bSat","sat"],["#bProf","prof"],["#bPel","peligro"],["#bFon","paleta"],["#bMios","pesca"],["#bCalor","fuego"],["#bCapEst","fecha"],["#bEpoca","diana"],["#bRank","uno"],["#bTiempo","nube"],["#bCopia","descarga"],["#offBtn","descarga"]];
+const ICOB=[['[data-tip="pied"]',"roca"],['[data-tip="isla"]',"isla"],['[data-tip="res"]',"escalon"],['[data-tip="obra"]',"casa"],['[data-tip="pesca"]',"pesca"],['[data-tip="nom"]',"nombre"],['[data-tip="conf"]',"conf"],["#bFormas","collado"],["#bCauces","canal"],["#bCurvas","curvas"],["#bEstr","punta"],["#bVeg","arbol"],["#bRoca","canchal"],["#bAcc","acceso"],["#bZepa","limite"],["#bAzul","agua"],["#bTemp","termo"],["#bClar","ojo"],["#bSol","sol"],["#bViento","viento"],["#bInu","planta"],["#bDia","fecha"],["#bAnios","marcha"],["#bSat","sat"],["#bProf","prof"],["#bPel","peligro"],["#bFon","paleta"],["#bMios","pesca"],["#bCalor","fuego"],["#bCapEst","fecha"],["#bEpoca","diana"],["#bRank","uno"],["#bTiempo","nube"],["#bCopia","descarga"],["#offBtn","descarga"]];
 const icoUrl=(id,col)=>'url("data:image/svg+xml,'+encodeURIComponent(icoSvg(id,col,24).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" '))+'")';
 function icoEstilo(){ if(document.getElementById("icoCss")) return; let s=""; for(const id of Object.keys(ICOL)) if(ICO[id]) s+=`.ib.i-${id}{background-color:${ICOL[id]};background-image:${icoUrl(id,ICOL[id])}}`;
   const G=document.getElementById("capasG"); for(const [sel,id] of ICOB){ const b=sel.charAt(0)==="#"?document.getElementById(sel.slice(1)):(G&&G.querySelector(sel)); if(!b) continue; b.classList.add("ci"); s+=(sel.charAt(0)==="#"?sel:'.capasG .btn'+sel)+`.ci::before{background-color:${ICOL[id]};background-image:${icoUrl(id,ICOL[id])}}`; }
   const e=document.createElement("style"); e.id="icoCss"; e.textContent=s; document.head.appendChild(e); }
 try{ icoEstilo(); }catch(e){}
 // ---------- fin ICO
-// ---------- T1: año a año (línea del tiempo con marcha). Sale de /home/claude/ico/anios.js
-// ---- T1: año a año. La serie de llenado del embalse (hist.json: mensual desde que hay datos y semanal los últimos cinco años) en una barra de tiempo con marcha y parada.
-const ANI={on:false,S:null,a:0,b:0,i:0,rg:"t",play:false,raf:0,tAnt:0,tPct:0,pct0:null}; let histJ=null, histP=null;
-const A64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-const aniDec=s=>{ const L=[]; for(let i=0;i+1<s.length;i+=2) L.push((A64.indexOf(s[i])*64+A64.indexOf(s[i+1]))/10); return L; };
-function aniSerie(e){ const S=[]; if(e.m){ let y=+e.m0.slice(0,4), m=+e.m0.slice(5,7); for(const p of aniDec(e.m)){ S.push({t:Date.UTC(y,m-1,15,12),p,k:"m"}); if(++m>12){ m=1; y++; } } }
-  const t0=Date.parse(e.w0+"T12:00:00Z"); aniDec(e.w).forEach((p,i)=>S.push({t:t0+i*6048e5,p,k:"w"}));
-  // el final de la serie es el nivel de hoy de la app
-  const h=D.hoy&&typeof D.hoy.pct==="number"?D.hoy.pct:null; if(h!=null&&S.length){ const u=S[S.length-1]; if(Date.now()-u.t>3*864e5) S.push({t:Date.now(),p:h,k:"h"}); else { u.p=h; u.k="h"; } }
-  return S; }
-function aniCarga(){ if(histJ) return Promise.resolve(histJ); if(!histP) histP=fetch("hist.json").then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>(histJ=j)).catch(e=>{ histP=null; throw e; }); return histP; }
-const aniMes=t=>new Date(t).toLocaleDateString("es-ES",{month:"long",year:"numeric",timeZone:"UTC"}), aniDia=t=>new Date(t).toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).replace(/\./g,""), aniCorta=t=>new Date(t).toLocaleDateString("es-ES",{month:"short",year:"numeric",timeZone:"UTC"}).replace(/\./g,"");
-const ANIP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', ANIS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.600v14H7zM13.400 5H17v14h-3.600z"/></svg>';
-function aniRango(rg){ const n=ANI.S.length; ANI.rg=rg; ANI.b=n-1; ANI.a=rg==="1"?Math.max(0,n-54):rg==="5"?Math.max(0,n-262):0; ANI.i=Math.max(ANI.a,Math.min(ANI.b,ANI.i)); const r=$("rAni"); r.min=ANI.a; r.max=ANI.b; r.step="any";
-  $("aniA").textContent=aniCorta(ANI.S[ANI.a].t); $("aniB").textContent="hoy"; document.querySelectorAll("#pAni [data-n^=r]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.n==="r"+rg)); }
-// pct de la serie en una posición (puede ser entre dos datos) y el dato más cercano, para el rótulo
-function aniEn(i){ const S=ANI.S, i0=Math.max(ANI.a,Math.min(ANI.b,Math.floor(i))), i1=Math.min(ANI.b,i0+1), f=Math.max(0,Math.min(1,i-i0)); return {p:S[i0].p+(S[i1].p-S[i0].p)*f,q:S[f<0.5?i0:i1]}; }
-// gráfica pequeña del tramo: el llenado a lo largo del tiempo y una raya en la fecha que se está viendo
-function aniGraf(){ const c=$("aniG"); if(!c||!ANI.S) return; const w=c.clientWidth||300, hh=c.clientHeight||34, d=Math.min(3,window.devicePixelRatio||1); if(c.width!==Math.round(w*d)||c.height!==Math.round(hh*d)){ c.width=Math.round(w*d); c.height=Math.round(hh*d); }
-  const x=c.getContext("2d"), W_=c.width, H_=c.height, n=Math.max(1,ANI.b-ANI.a), X=i=>(i-ANI.a)/n*W_, Y=p=>H_-1-Math.max(0,Math.min(100,p))/100*(H_-3); x.clearRect(0,0,W_,H_);
-  x.beginPath(); x.moveTo(0,H_); for(let i=ANI.a;i<=ANI.b;i++) x.lineTo(X(i),Y(ANI.S[i].p)); x.lineTo(W_,H_); x.closePath(); x.fillStyle="rgba(255,255,255,.2)"; x.fill();
-  x.beginPath(); for(let i=ANI.a;i<=ANI.b;i++){ const px=X(i), py=Y(ANI.S[i].p); i===ANI.a?x.moveTo(px,py):x.lineTo(px,py); } x.lineWidth=1.3*d; x.strokeStyle="rgba(255,255,255,.75)"; x.lineJoin="round"; x.stroke();
-  const px=Math.max(1*d,Math.min(W_-1*d,X(ANI.i))); x.fillStyle="#ffb300"; x.fillRect(px-1*d,0,2*d,H_); x.beginPath(); x.arc(px,Y(aniEn(ANI.i).p),3.2*d,0,6.2832); x.fill(); }
-function aniPinta(fino){ if(!ANI.S) return; const o=aniEn(ANI.i), p=o.p, hm=p*D.cap/100, bj=Math.max(0,D.zFull-cotaDePct(Math.max(7,p)));
-  $("oAni").textContent=o.q.k==="h"?"Hoy":o.q.k==="m"?aniMes(o.q.t):aniDia(o.q.t);
-  $("oAni2").textContent=fmt(p,p<10?1:0)+" % · "+fmt(hm,hm<10?1:0)+" hm³"+(p>=7?" · "+(bj<0.05?"lleno":fmt(bj,1)+" m bajo lleno"):" · casi vacío");
-  $("rAni").value=ANI.i; aniGraf(); const t=performance.now(); if(fino||t-ANI.tPct>45){ ANI.tPct=t; ponPct(Math.max(7,p),fino?undefined:"r"); } }
-function aniTic(t){ if(!ANI.play||!ANI.on) return; const dt=Math.min(450,ANI.tAnt?t-ANI.tAnt:16);      /* si el móvil pinta despacio, la fecha avanza igual: va por tiempo real */ ANI.tAnt=t; const n=Math.max(1,ANI.b-ANI.a), dur=ANI.rg==="1"?9000:ANI.rg==="5"?16000:32000; ANI.i=Math.min(ANI.b,ANI.i+dt*n/dur);
-  if(ANI.i>=ANI.b){ aniPlay(false); return; } aniPinta(false); ANI.raf=requestAnimationFrame(aniTic); }
-function aniPlay(v){ ANI.play=!!v&&ANI.on; cancelAnimationFrame(ANI.raf); const b=$("aniPlay"); b.innerHTML=ANI.play?ANIS:ANIP; b.setAttribute("aria-label",ANI.play?"Parar":"Poner en marcha"); b.setAttribute("aria-pressed",ANI.play);
-  if(ANI.play){ if(ANI.i>=ANI.b-0.001) ANI.i=ANI.a; ANI.tAnt=0; ANI.raf=requestAnimationFrame(aniTic); } else if(ANI.on) aniPinta(true); }
-function aniPon(v){ const bt=$("bAnios");
-  if(v&&!ANI.S){ bt.setAttribute("aria-pressed","true"); conAviso("Cargando la historia del embalse…",aniCarga()).then(j=>{ const e=j&&j.e&&j.e[EMB.id]; if(!e||!D||!D.cap){ aviso("De este embalse no tengo la serie de llenado."); bt.setAttribute("aria-pressed","false"); return; } ANI.S=aniSerie(e); if(ANI.S.length<3){ ANI.S=null; aviso("De este embalse no tengo la serie de llenado."); bt.setAttribute("aria-pressed","false"); return; } aniPon(true); })
-      .catch(()=>{ bt.setAttribute("aria-pressed","false"); aviso(navigator.onLine===false?"Sin cobertura. La historia del embalse se descarga la primera vez que la abres.":"No he podido cargar la historia del embalse. Prueba otra vez."); }); return; }
-  if(!v&&!ANI.on){ bt.setAttribute("aria-pressed","false"); return; }
-  ANI.on=!!v; bt.setAttribute("aria-pressed",ANI.on); $("pAni").hidden=!ANI.on;
-  if(ANI.on){ ANI.pct0=estado.pct; document.body.classList.remove("hoja"); if(typeof ponTab==="function"&&document.body.dataset.tab!=="mapa") ponTab("mapa"); ANI.i=ANI.S.length-1; aniRango(ANI.rg||"t"); ANI.i=ANI.b; aniPlay(false); }
-  else { ANI.play=false; cancelAnimationFrame(ANI.raf); if(ANI.pct0!=null) ponPct(ANI.pct0); ANI.pct0=null; } }
-$("bAnios").onclick=()=>aniPon(!ANI.on);
-$("pAni").addEventListener("click",ev=>{ const b=ev.target.closest("[data-n]"); if(!b||!ANI.on) return; const a=b.dataset.n;
-  if(a==="x") aniPon(false); else if(a==="play") aniPlay(!ANI.play);
-  else if(a==="r1"||a==="r5"||a==="rt"){ aniPlay(false); aniRango(a.slice(1)); ANI.i=ANI.a; aniPlay(true); }
-  else if(a==="min"||a==="max"){ aniPlay(false); let k=ANI.a; for(let i=ANI.a;i<=ANI.b;i++){ const d=ANI.S[i].p-ANI.S[k].p; if(a==="min"?d<0:d>0) k=i; } ANI.i=k; aniPinta(true); } });
-$("rAni").addEventListener("input",()=>{ if(!ANI.on) return; const v=+$("rAni").value; if(ANI.play){ ANI.play=false; cancelAnimationFrame(ANI.raf); const b=$("aniPlay"); b.innerHTML=ANIP; b.setAttribute("aria-label","Poner en marcha"); b.setAttribute("aria-pressed","false"); } ANI.i=Math.max(ANI.a,Math.min(ANI.b,v)); aniPinta(false); });
-$("rAni").addEventListener("change",()=>{ if(ANI.on) aniPinta(true); });
-// ---------- fin T1
 // ---------- L1: lance desde la orilla (carpfishing). Sale de /home/claude/ico/lance.js
 // ---- L1: lance desde la orilla. Desde un puesto (tocado en el mapa o tu GPS), qué agua queda a tiro con el nivel puesto: fondo que alcanzas a cada distancia,
 // dónde empieza el agua, la caída más cercana, qué hay sumergido a tiro y, tocando un sitio, el lance hasta él con su perfil. Todo sale de la malla del fondo (una celda cada 5 o 10 m).
@@ -2664,10 +2666,10 @@ const lanEn=(x,y,cota)=>{ if(x<0||y<0||x>=W||y>=H) return null; const v=valorEn(
 // de dónde sale el fondo en un punto: 0 láser, 1 satélite, 2 estimado (lo mismo que dice la ficha de cada punto)
 const lanFu=(x,y)=>{ try{ return fuente[Math.min(H-1,Math.max(0,Math.floor(y)))*W+Math.min(W-1,Math.max(0,Math.floor(x)))]||0; }catch(e){ return 0; } }, lanFuT=f=>f===2?" Ojo: aquí el fondo es estimado y puede fallar bastantes metros.":f===1?" Fondo por satélite: margen de 1 a 2 m.":"";
 function lanCalc(){ const o=LAN.o; LAN.res=null; LAN.pct=estado.pct; if(!o||!D) return; const cota=cotaDePct(estado.pct), c=D.cell, Rm=LANR[LANR.length-1], ps=Math.min(2.5,c/2), v=Math.round(15/ps);
-  const A=LANR.map(()=>({d:0,n:0,poza:false,cae:null})); let agua=null, sx_=0, sy_=0;
+  const A=LANR.map(()=>({d:0,n:0,poza:false,cae:null,roca:null})); let agua=null, sx_=0, sy_=0; const roc=(typeof rocaCelda==="function"&&typeof rocaSet!=="undefined"&&rocaSet)?rocaCelda:null;
   for(let g=0;g<360;g+=4){ const sx=Math.sin(g*Math.PI/180), sy=-Math.cos(g*Math.PI/180), P=[];
     for(let m=ps;m<=Rm+0.01;m+=ps){ const x=o.x+sx*m/c, y=o.y+sy*m/c, d=lanEn(x,y,cota); if(d===null) break; P.push(d); const poza=Number.isNaN(d);
-      if(poza||d>0.05){ if(agua==null||m<agua) agua=m; sx_+=sx; sy_+=sy; for(let j=0;j<LANR.length;j++) if(m<=LANR[j]+0.01){ const a=A[j]; a.n++; if(poza) a.poza=true; else if(d>a.d){ a.d=d; a.x=x; a.y=y; a.m=m; a.g=g; } } }
+      if(poza||d>0.05){ if(agua==null||m<agua) agua=m; sx_+=sx; sy_+=sy; const er=roc&&!poza&&roc(x,y); for(let j=0;j<LANR.length;j++) if(m<=LANR[j]+0.01){ const a=A[j]; a.n++; if(poza) a.poza=true; else if(d>a.d){ a.d=d; a.x=x; a.y=y; a.m=m; a.g=g; } if(er&&(!a.roca||m<a.roca.m)) a.roca={m,g,d,x,y}; } }
       const i=P.length-1; if(i>=v){ const d0=P[i-v]; if(!poza&&!Number.isNaN(d0)&&d0>0.05&&d-d0>=2){ const q={m:Math.max(ps,m-15),g,de:d0,a:d,dd:d-d0,x:o.x+sx*(m-7.5)/c,y:o.y+sy*(m-7.5)/c}; for(let j=0;j<LANR.length;j++) if(m<=LANR[j]+0.01&&(!A[j].cae||q.dd>A[j].cae.dd)) A[j].cae=q; } } } }
   // qué hay sumergido a tiro (todas las marcas del embalse, estén o no encendidas)
   const H=[], pon=(n,ic,x,y,z)=>{ const m=Math.hypot(x-o.x,y-o.y)*c; if(m>Rm) return; const d=z!=null?cota-z:lanEn(x,y,cota); if(!(d>0.2)) return; H.push({n,ic,x,y,m,d}); };
@@ -2681,11 +2683,13 @@ function lanPanel(){ const p=$("pLan"); if(!p) return; p.hidden=!LAN.on; if(!LAN
   const o1=$("oLan"), o2=$("oLan2"), g=$("lanG"); if(!LAN.o){ o1.textContent="Toca tu puesto en el mapa"; o2.textContent="El sitio desde el que lanzas. Con el GPS encendido, pulsa «Mi GPS»."; g.hidden=true; return; }
   if(LAN.pct!==estado.pct||!LAN.res) lanCalc(); const r=LAN.res, c=D.cell, j=LANR.indexOf(LAN.R), a=r.A[j], cota=cotaDePct(estado.pct);
   if(LAN.t){ const dx=LAN.t.x-LAN.o.x, dy=LAN.t.y-LAN.o.y, m=Math.hypot(dx,dy)*c, gr=(Math.atan2(dx,-dy)*180/Math.PI+360)%360, d=lanEn(LAN.t.x,LAN.t.y,cota);
-    o1.textContent="Lance de "+fmt(m,0)+" m al "+lanRumbo(gr); o2.textContent=(d===null?"Cae fuera del mapa":Number.isNaN(d)?"Cae en lo más hondo, sin medir":d>0.05?"Cae en "+fmt(d,1)+" m de agua":"Cae en seco con este nivel")+" · rumbo "+fmt(gr,0)+"°"+(m>LANR[LANR.length-1]?" · más lejos de 130 m":"")+(d>0.05?"."+lanFuT(lanFu(LAN.t.x,LAN.t.y)):""); g.hidden=false; lanPerfil(); return; }
+    o1.textContent="Lance de "+fmt(m,0)+" m al "+lanRumbo(gr); o2.textContent=(d===null?"Cae fuera del mapa":Number.isNaN(d)?"Cae en lo más hondo, sin medir":d>0.05?"Cae en "+fmt(d,1)+" m de agua"+((typeof rocaCelda==="function"&&rocaCelda(LAN.t.x,LAN.t.y))?", sobre roca":""):"Cae en seco con este nivel")+" · rumbo "+fmt(gr,0)+"°"+(m>LANR[LANR.length-1]?" · más lejos de 130 m":"")+(d>0.05?"."+lanFuT(lanFu(LAN.t.x,LAN.t.y)):""); g.hidden=false; lanPerfil(); return; }
   g.hidden=true;
+  if(typeof rocaHay==="function"&&rocaHay()&&!rocaSet&&!LAN.rocaPide){ LAN.rocaPide=true; rocaCarga().then(()=>{ if(LAN.on&&LAN.o){ LAN.res=null; lanCalc(); lanPanel(); pedir(); } }).catch(()=>{}); }      /* la roca a tiro, en los embalses que traen esa capa: se carga sola la primera vez */
   if(!a.n){ o1.textContent="A "+LAN.R+" m no llegas al agua"; o2.textContent=r.agua!=null?"Con este nivel el agua empieza a "+fmt(r.agua,0)+" m de tu puesto.":"Con este nivel no hay agua a menos de 130 m. Prueba otro puesto o sube el agua."; return; }
   o1.textContent="A "+LAN.R+" m: "+(a.d>0?"hasta "+fmt(a.d,1)+" m de fondo":"fondo sin medir");
   const T=[]; if(r.agua!=null&&r.agua>6) T.push("El agua empieza a "+fmt(r.agua,0)+" m"); if(a.cae) T.push("la caída más fuerte, a "+fmt(a.cae.m,0)+" m al "+lanRumbo(a.cae.g)+": de "+fmt(a.cae.de,1)+" a "+fmt(a.cae.a,1)+" m"); else T.push("fondo en rampa suave, sin caída marcada");
+  if(a.roca) T.push("roca a "+fmt(a.roca.m,0)+" m al "+lanRumbo(a.roca.g)+", con "+fmt(a.roca.d,1)+" m de agua");
   const co=lanCosas(LAN.R); if(co) T.push("a tiro: "+co); if(a.poza) T.push("parte del fondo está sin medir"); let s=T.join(" · "); o2.textContent=s.charAt(0).toUpperCase()+s.slice(1)+"."+(a.d>0?lanFuT(lanFu(a.x,a.y)):"")+" Toca el agua para ver un lance."; }
 // perfil del lance elegido: del puesto hacia el sitio tocado, hasta la distancia marcada
 function lanPerfil(){ const cvp=$("lanG"); if(!cvp||!LAN.t||!LAN.o) return; const c=D.cell, cota=cotaDePct(estado.pct), dx=LAN.t.x-LAN.o.x, dy=LAN.t.y-LAN.o.y, mt=Math.hypot(dx,dy)*c||1, ux=dx/(mt/c), uy=dy/(mt/c), L=Math.max(LAN.R,Math.min(200,mt*1.12)), n=Math.round(L/1.5), P=[];
@@ -2700,7 +2704,7 @@ function lanPerfil(){ const cvp=$("lanG"); if(!cvp||!LAN.t||!LAN.o) return; cons
 function lanVista(){ if(!LAN.o||vista3d) return; const c=D.cell, k=0.94*Math.min(cv.width,cv.height*0.47)/(2*138/c); vista.k=k; vista.tx=cv.width/2-LAN.o.x*k; vista.ty=cv.height*0.245-LAN.o.y*k; }      /* el círculo de 130 m entero en la mitad de arriba, que abajo va el mando */
 function lanAbre(x,y){ if(vista3d){ try{ $("b3d").click(); }catch(e){} } if(typeof ANI!=="undefined"&&ANI.on) aniPon(false); $("ficha").hidden=true; pin=null; fichaFija=false; cierraHoja2(); document.body.classList.remove("hoja"); if(document.body.dataset.tab!=="mapa") ponTab("mapa");
   LAN.on=true; LAN.t=null; LAN.o=(x==null)?null:{x,y}; LAN.res=null; if(LAN.o){ lanCalc(); const r=LAN.res; if(r.agua==null) aviso("Desde ahí no hay agua a menos de 130 m con este nivel. Te dejo el puesto puesto: sube el agua o pulsa «Mover».",6000); lanVista(); } else aviso("Toca en el mapa el sitio desde el que lanzas.",5000); lanPanel(); pedir(); }
-function lanCierra(){ LAN.on=false; LAN.o=null; LAN.t=null; LAN.res=null; lanPanel(); pedir(); }
+function lanCierra(){ LAN.on=false; LAN.o=null; LAN.t=null; LAN.res=null; LAN.rocaPide=false; lanPanel(); pedir(); }
 function lanToque(fx,fy){ if(!LAN.on) return false; if(!LAN.o){ LAN.o={x:fx,y:fy}; LAN.t=null; lanCalc(); lanVista(); } else LAN.t={x:fx,y:fy}; lanPanel(); return true; }
 function pintaLance(ctx,tx,ty,k,f){ if(!LAN.on||!LAN.o||!D) return; if(LAN.pct!==estado.pct){ lanCalc(); lanPanel(); } const o=LAN.o, c=D.cell, x=tx+o.x*k, y=ty+o.y*k, px=m=>m/c*k, r=LAN.res; ctx.save(); ctx.lineJoin="round"; ctx.lineCap="round";
   ctx.beginPath(); ctx.arc(x,y,px(LAN.R),0,6.2832); ctx.fillStyle="rgba(255,255,255,.09)"; ctx.fill();
@@ -2708,7 +2712,7 @@ function pintaLance(ctx,tx,ty,k,f){ if(!LAN.on||!LAN.o||!D) return; if(LAN.pct!=
   let g=(r&&r.rumbo!=null?r.rumbo:20)*Math.PI/180; if(LAN.t){ const gt=Math.atan2(LAN.t.x-o.x,-(LAN.t.y-o.y)); let dg=g-gt; dg=Math.atan2(Math.sin(dg),Math.cos(dg)); if(Math.abs(dg)<0.62) g=gt+(dg>=0?0.62:-0.62); }      /* el rótulo del anillo, apartado de la punta del lance */
   ctx.font="700 "+(11.5*f)+"px -apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Helvetica Neue\",Arial,sans-serif"; ctx.textAlign="center"; ctx.textBaseline="middle";
   for(const R of LANR){ if(R!==LAN.R&&px(20)<40*f) continue; const lx=x+Math.sin(g)*px(R), ly=y-Math.cos(g)*px(R), t=R+" m", tw=ctx.measureText(t).width+10*f; ctx.fillStyle=R===LAN.R?"#ffb300":"rgba(39,24,28,.9)"; ctx.beginPath(); const rr=8.5*f; ctx.moveTo(lx-tw/2+rr,ly-rr); ctx.arcTo(lx+tw/2,ly-rr,lx+tw/2,ly+rr,rr); ctx.arcTo(lx+tw/2,ly+rr,lx-tw/2,ly+rr,rr); ctx.arcTo(lx-tw/2,ly+rr,lx-tw/2,ly-rr,rr); ctx.arcTo(lx-tw/2,ly-rr,lx+tw/2,ly-rr,rr); ctx.closePath(); ctx.fill(); ctx.fillStyle=R===LAN.R?"#1b1300":"#fff"; ctx.fillText(t,lx,ly+0.5*f); }
-  if(r){ r.H.forEach(q=>{ if(q.m<=LAN.R+0.5) icoMarca(ctx,tx+q.x*k,ty+q.y*k,9*f,ICOL[q.ic]||"#8f2438",q.ic,{f}); }); const ca=r.A[LANR.indexOf(LAN.R)].cae; if(ca) icoMarca(ctx,tx+ca.x*k,ty+ca.y*k,9*f,ICOL.escalon,"escalon",{f}); }
+  if(r){ r.H.forEach(q=>{ if(q.m<=LAN.R+0.5) icoMarca(ctx,tx+q.x*k,ty+q.y*k,9*f,ICOL[q.ic]||"#8f2438",q.ic,{f}); }); const ca=r.A[LANR.indexOf(LAN.R)].cae; if(ca) icoMarca(ctx,tx+ca.x*k,ty+ca.y*k,9*f,ICOL.escalon,"escalon",{f}); const ro=r.A[LANR.indexOf(LAN.R)].roca; if(ro&&!estado.roca) icoMarca(ctx,tx+ro.x*k,ty+ro.y*k,9*f,ICOL.canchal||"#b05c24","canchal",{f}); }
   if(LAN.t){ const X=tx+LAN.t.x*k, Y=ty+LAN.t.y*k; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(X,Y); ctx.lineWidth=5.5*f; ctx.strokeStyle="rgba(16,33,43,.6)"; ctx.stroke(); ctx.lineWidth=2.8*f; ctx.strokeStyle="#ffb300"; ctx.stroke(); ctx.beginPath(); ctx.arc(X,Y,6.5*f,0,6.2832); ctx.fillStyle="#ffb300"; ctx.fill(); ctx.lineWidth=2.2*f; ctx.strokeStyle="#fff"; ctx.stroke(); }
   icoMarca(ctx,x,y,10.5*f,"#27181c","pesca",{f,forma:"pin"}); ctx.restore(); }
 $("pLan").addEventListener("click",ev=>{ const b=ev.target.closest("[data-l]"); if(!b||!LAN.on) return; const a=b.dataset.l;
@@ -2719,6 +2723,44 @@ $("ficha").addEventListener("click",ev=>{ const b=ev.target.closest("[data-lance
 $("hoja2").addEventListener("click",ev=>{ const b=ev.target.closest("[data-a=lance]"); if(!b) return; ev.stopPropagation(); const g=gps&&enMapa(gps); lanAbre(g?gps.x:null,g?gps.y:null); });
 $("bAnios").addEventListener("click",()=>{ if(LAN.on) lanCierra(); },true);
 // ---------- fin L1
+// ---------- R1: fondo de roca (zonas de roca del láser de 1 m). Sale de /home/claude/ico/roca.js
+let rocaImg=null, rocaPx=null, rocaSet=null, rocaP=null;
+// Carga única de la capa de conjunto y, de paso, el conjunto de celdas con roca (unas miles): sirve a la ficha y al lance sin leer píxeles cada vez.
+function rocaCarga(){ if(!rocaHay()) return Promise.resolve(null); if(rocaSet) return Promise.resolve(rocaSet); if(rocaP) return rocaP;
+  rocaP=cargaImg("roca.png").then(im=>{ const t=document.createElement("canvas"); t.width=W; t.height=H; const x=t.getContext("2d",{willReadFrequently:true}); x.drawImage(im,0,0); const d=x.getImageData(0,0,W,H).data, st=new Set();
+    for(let i=3,j=0;i<d.length;i+=4,j++) if(d[i]) st.add(j); t.width=t.height=0; rocaImg=im; rocaSet=st; return st; }).catch(e=>{ rocaP=null; throw e; }); return rocaP; }
+const rocaCelda=(x,y)=>!!(rocaSet&&x>=0&&y>=0&&x<W&&y<H&&rocaSet.has(Math.floor(y)*W+Math.floor(x)));
+const ROCAC="#b05c24", rocaHay=()=>!!(D&&D.roca&&D.roca.tiles&&D.roca.tiles.length);
+// de qué nivel para arriba hay dato (por debajo el láser no vio el fondo en seco)
+const rocaDesde=()=>{ try{ return (D.roca.z0!=null)?Math.max(0,Math.min(100,pctDeCota(D.roca.z0))):null; }catch(e){ return null; } };
+function rocaPon(v,ev){ estado.roca=!!v&&rocaHay(); $("bRoca").setAttribute("aria-pressed",!!estado.roca); guardar();
+  const sigue=()=>{ pedir(); if(vista3d){ try{ vista3d.refrescar(); }catch(e){} } };
+  if(estado.roca&&!rocaSet) conAviso("Cargando la capa…",rocaCarga()).then(sigue).catch(()=>{ estado.roca=false; $("bRoca").setAttribute("aria-pressed","false"); aviso("No se ha podido cargar la capa de roca. Prueba con cobertura."); }); else sigue();
+  if(estado.roca&&ev&&ev.isTrusted){ const p=rocaDesde(); aviso("En tostado, la roca que hace relieve en el fondo: canchos, lajas y berrocales. Acércate para ver cada uno con su forma."+(p!=null&&p>1?" Solo hay dato del "+fmt(p,0)+" % para arriba: más abajo el láser no vio el fondo.":""),7000); } }
+// alfa de la capa de conjunto en una celda (0 = sin roca). Solo con la capa cargada.
+function rocaEn(fx,fy){ if(!rocaImg) return 0; try{ if(!rocaPx){ const c=document.createElement("canvas"); c.width=c.height=1; rocaPx=c.getContext("2d",{willReadFrequently:true}); }
+    const C=D.roca, tc=C.T/D.cell, c=Math.floor(fx/tc), r=Math.floor(fy/tc), key=c+"_"+r, t=(C.set&&C.set.has(key))?teselas.get("roca/"+key):null; rocaPx.clearRect(0,0,1,1);
+    if(t&&t.ok){ const n=t.img.naturalWidth||t.img.width, q=n/tc; rocaPx.drawImage(t.img,Math.max(0,Math.min(n-1,Math.floor((fx-c*tc)*q))),Math.max(0,Math.min(n-1,Math.floor((fy-r*tc)*q))),1,1,0,0,1,1); return rocaPx.getImageData(0,0,1,1).data[3]?255:0; }      /* la tesela de 2 m manda: ahí se sabe con detalle */
+    return rocaCelda(fx,fy)?128:0; }catch(e){ return rocaCelda(fx,fy)?128:0; } }
+function rocaFicha(fx,fy){ if(!estado.roca||!rocaHay()||!rocaImg) return ""; const a=rocaEn(fx,fy);
+  if(a>0) return "<p><b>Fondo de roca.</b> Aquí el láser ve roca que hace relieve (canchos, lajas o bolos)"+(a===255?"":", en parte de esta celda de "+fmt(D.cell,0)+" m")+".</p>";
+  const fu=fuente[Math.min(H-1,Math.max(0,Math.floor(fy)))*W+Math.min(W-1,Math.max(0,Math.floor(fx)))]; return fu?"<p class=\"nota\">Aquí no hay dato de roca: el láser no vio este fondo en seco.</p>":""; }
+// de lejos, un punto por cada zona; a media distancia, la capa de conjunto (celdas de 10 m); de cerca, las teselas de 2 m
+function pintaRoca(ctx,tx,ty,k,w,h,f){ if(!estado.roca||!rocaHay()) return; const C=D.roca, mpp=D.cell/k, mc=mpp*f; ctx.save();
+  if(rocaImg&&mpp<6){ ctx.imageSmoothingEnabled=false;
+    if(mpp>2.6){ ctx.globalAlpha=.92; ctx.drawImage(rocaImg,tx,ty,W*k,H*k); }
+    else { const tc=C.T/D.cell, c0=Math.max(0,Math.floor(-tx/k/tc)), c1=Math.floor((w-tx)/k/tc), y0=Math.max(0,Math.floor(-ty/k/tc)), y1=Math.floor((h-ty)/k/tc); let falta=false;
+      ctx.imageSmoothingEnabled=true;
+      for(let r=y0;r<=y1;r++) for(let c=c0;c<=c1;c++){ const key=c+"_"+r; if(!C.set||!C.set.has(key)) continue; const t=tesela("roca",key,".png"); if(t.ok) ctx.drawImage(t.img,tx+c*tc*k,ty+r*tc*k,tc*k,tc*k); else falta=true; }
+      if(falta){ ctx.imageSmoothingEnabled=false; ctx.globalAlpha=.7; ctx.drawImage(rocaImg,tx,ty,W*k,H*k); } } }
+  if(mpp>2.6&&C.p){ ctx.globalAlpha=1; const lejos=mc>100, r0=(lejos?1.25:mc>40?1.6:2.2)*f, min=lejos?(C.p.length>600?12:5):mc>40&&C.p.length>600?4:0; ctx.fillStyle=ROCAC; ctx.strokeStyle="rgba(255,255,255,.92)";      /* de lejos, solo las zonas con más roca: si no, en un embalse de granito la orilla entera se vuelve una raya */
+    const P=[]; for(const q of C.p){ if(q[2]<min) continue; const x=tx+q[0]*k, y=ty+q[1]*k; if(x<-9||y<-9||x>w+9||y>h+9) continue; P.push(x,y,r0*(q[2]>=40?1.6:q[2]>=10?1.25:1)); }
+    const traza=()=>{ ctx.beginPath(); for(let i=0;i<P.length;i+=3){ ctx.moveTo(P[i]+P[i+2],P[i+1]); ctx.arc(P[i],P[i+1],P[i+2],0,6.2832); } };
+    if(!lejos){ ctx.lineWidth=2*f; traza(); ctx.stroke(); }           /* primero todos los bordes claros y encima todos los puntos: así, donde hay muchos juntos, manda el color */
+    traza(); ctx.fill(); }
+  ctx.restore(); }
+$("bRoca").onclick=ev=>rocaPon(!estado.roca,ev);
+// ---------- fin R1
 // ---------- AYU: ayuda (qué hace cada cosa). Sale de /home/claude/ico/ayuda_txt.js (los textos: UNA sola fuente) y ayuda.js (la mecánica)
 // ---- AYU: qué hace cada cosa. UNA sola fuente para el modo «¿Qué hace esto?», la pulsación larga, el «?» de las tarjetas, la guía y su buscador.
 // NORMA: cada función que se añada a la app lleva aquí su entrada en la misma versión, y la versión su línea en AYUN. Lo comprueba lt/t_ayuda.py antes de publicar.
@@ -2757,6 +2799,7 @@ bCauces:["Cauces","Dibuja por dónde iban los ríos y los arroyos antes del emba
 bCurvas:["Curvas de nivel","Líneas de igual profundidad sobre el fondo.","Curvas juntas es caída fuerte; curvas separadas, fondo llano.","Sacadas del relieve del fondo. En Torre de Abraham hay una por metro; en los embalses más hondos, una cada 2 m o más, con una gruesa cada cinco.","curvas"],
 bEstr:["Puntas, pozas y más","Puntas, collados, pozas, barras, bocas de arroyo y curvas del cauce. Eliges cuáles ver y te las da también en lista.","Son las estructuras que se buscan con la sonda, ya localizadas. La flecha de cada punta señala hacia dónde sigue la cresta bajo el agua.","Sacadas del relieve medido; cambian con el nivel. Sin comprobar una a una.","punta"],
 bVeg:["Árboles y vegetación","Matas en verde claro, arbustos en verde y árboles en verde oscuro, dentro del embalse. Toca encima y te dice la altura y si con ese nivel quedan cubiertos.","Los árboles y las matas inundados son refugio de pez y también enganche de señuelos.","Del vuelo láser del IGN, que tiene unos años: puede haber cambiado.","arbol"],
+bRoca:["Fondo de roca","Pinta en tostado las zonas donde el fondo es roca que hace relieve: canchos, lajas, crestones, berrocales y cortados. De lejos sale un punto por zona para que veas dónde hay; al acercarte, cada cancho con su forma, con detalle de 2 m. Si tocas un punto, la ficha te dice si ahí hay roca.","Para buscar el duro: dónde se pega el pez a la piedra, dónde vas a enrocar y qué orillas son de roca cuando suba o baje el agua.","Sale del láser de medio metro del IGN, midiendo lo «nudoso» que es el suelo, y lo he contrastado a ojo con la foto del mismo vuelo. Solo hay dato donde el láser vio el fondo en seco: más abajo no se sabe. Por eso el botón solo sale en los embalses donde ese láser pilló el embalse bajo y la comprobación a ojo salió bien: de momento, Cíjara y Valdecañas. No distingue la roca de un montón de escombro (las ruinas también salen). No ve los lechos de grava o canto rodado, que para el láser son lisos, ni las piedras sueltas de menos de unos 3 m.","canchal"],
 "tip-obra":["Construcciones y caminos hundidos","Casas, cortijos, ruinas, puentes, molinos, paredes y cercas que quedaron dentro del embalse, cada uno con su dibujo, y a puntos los caminos y carreteras antiguos que hoy tapa el agua. Toca una marca y te dice qué es y cuánta agua tiene encima.","Paredes, cimientos y puentes viejos son estructura dura donde se para el pez.","Sacadas de las fotos aéreas antiguas y de los mapas viejos. Cada ficha dice el margen de su posición.","casa"],
 bAcc:["Caminos y entradas","Pinta los caminos y carreteras de alrededor y marca los aparcamientos y dónde un camino toca el agua con el nivel que tengas puesto.","Para saber por dónde entrar con el coche y dónde meter el pato o la barca según esté el embalse.","Que un camino llegue al agua no quiere decir que se pueda pasar: puede ser privado o estar cortado.","acceso"],
 entradas:["Entradas desde la carretera","Los rombos verdes E1, E2 y siguientes son los sitios donde un camino sale de la carretera hacia el embalse. Toca uno, en el mapa o en la lista, y se marcan en verde los caminos que llevan desde ahí hasta el agua, con los puntos de orilla a los que llegan.","Para elegir por dónde entrar según el sitio al que quieras llegar.","Que un camino llegue al agua no quiere decir que se pueda pasar: puede ser privado o estar cortado.","acceso"],
@@ -2787,7 +2830,7 @@ offBtn:["Descargar el mapa","Guarda el embalse en el móvil para que abra al mom
 simil:["Zonas parecidas","Busca otros sitios del embalse con el mismo tipo de fondo y con profundidad y pendiente parecidas, con el nivel puesto, y los numera en el mapa. Para quitarlas, la etiqueta roja «Quitar zonas parecidas» que sale sobre el mapa, o este mismo botón.","Úsalo sobre un punto donde ya sacaste pez.","Sale de la forma del fondo.",""],
 lleva:["Llévame aquí","Marca ese punto como destino. Con el GPS encendido dibuja la línea hasta él y te dice distancia y rumbo, y avisa al llegar. «Quitar destino» lo borra.","","",""],
 corte:["Corte desde aquí","Saca el perfil del fondo entre este punto y el siguiente que toques.","Para ver cómo cae una orilla o cómo es un alto por dentro.","",""],
-lance:["Lance desde aquí","Pensado para pescar desde la orilla. Pones tu puesto, tocando el mapa o con el GPS, y salen los círculos de 40, 60, 80, 100 y 130 m. Te dice el fondo máximo que alcanzas a la distancia que elijas, a cuántos metros empieza el agua, dónde está la caída más fuerte y qué hay sumergido a tiro. Toca el agua y ves ese lance: distancia, rumbo, metros de agua donde cae y el perfil del fondo hasta allí. Si subes o bajas el nivel, se recalcula solo.","Para elegir puesto y saber a qué distancia tienes la caída, el fondo que buscas o la piedra antes de montar las cañas.","Sale de la malla del fondo, con una celda cada 5 o 10 m: las distancias y los metros son aproximados, y la caída es la mayor bajada en 15 m. Las rayas son poza sin medir. Si el fondo de esa zona sale del satélite o es estimado, te lo avisa en el propio mando.","pesca"],
+lance:["Lance desde aquí","Pensado para pescar desde la orilla. Pones tu puesto, tocando el mapa o con el GPS, y salen los círculos de 40, 60, 80, 100 y 130 m. Te dice el fondo máximo que alcanzas a la distancia que elijas, a cuántos metros empieza el agua, dónde está la caída más fuerte, qué hay sumergido a tiro y, en los embalses con capa de roca, a cuántos metros tienes la roca. Toca el agua y ves ese lance: distancia, rumbo, metros de agua donde cae y el perfil del fondo hasta allí. Si subes o bajas el nivel, se recalcula solo.","Para elegir puesto y saber a qué distancia tienes la caída, el fondo que buscas o la piedra antes de montar las cañas.","Sale de la malla del fondo, con una celda cada 5 o 10 m: las distancias y los metros son aproximados, y la caída es la mayor bajada en 15 m. Las rayas son poza sin medir. Si el fondo de esa zona sale del satélite o es estimado, te lo avisa en el propio mando.","pesca"],
 guardar:["Guardar punto","Guarda ese sitio como pez, piedra, madera, ruinas, cauce, caída, acceso u otra cosa, con tu nota. Queda con el nivel y la temperatura que tengas puestos.","","Se guarda en este móvil y, si tienes grupo, también en el grupo.",""],
 relieve3d:["Relieve en 3D","En ×1 el relieve va a escala real: las laderas, las orillas y el fondo tienen la pendiente que tienen de verdad. Si subes el número, las caídas y las lomas se exageran para verlas mejor.","","Los metros de profundidad son siempre los reales, pongas el realce que pongas.",""],
 agua3:["Agua azul en 3D","Con el botón encendido el fondo va con la foto aérea y el agua en azul, más oscura cuanto más hondo. Apagado, vuelven los colores de profundidad con sus curvas.","","",""],
@@ -2833,7 +2876,7 @@ nav3d:["Mandos de dirección","Avanzar, retroceder, girar, subir, bajar y volver
 // En qué apartado de la guía va cada entrada (todas tienen que estar en alguno)
 const AYUG=[["El mapa y sus mandos",["que","capas","3d","todo","gps","nivel","hoy","lleno","medio","embalse","mapa","apuntar","tab-mapa","tab-hoy","tab-cap","tab-tie"]],
 ["Qué fondo ves",["base-vista","base-uni","base-relieve","base-f1956","base-ign","historico","color","vistas","cortinilla"]],
-["Fondo",["tip-pied","tip-isla","tip-res","bFormas","bCauces","bCurvas","bEstr","bVeg","tip-obra"]],
+["Fondo",["tip-pied","tip-isla","tip-res","bFormas","bCauces","bCurvas","bEstr","bVeg","bRoca","tip-obra"]],
 ["Orilla y accesos",["bAcc","entradas","tip-pesca","bZepa","tip-nom","tip-conf"]],
 ["Agua",["bAzul","bTemp","bClar","bSol","bViento","bInu","bDia","bAnios","bSat","bProf","bPel","bFon"]],
 ["Tus capturas en el mapa",["bMios","bCalor","bCapEst","epoca","bRank","bTiempo"]],
@@ -2925,7 +2968,8 @@ const AYUF=[
 ["¿Vale para navegar?","Es una ayuda para buscar pesca, no una carta de navegación. Lo que no está localizado no sale. En el agua manda tu sonda.","navegacion seguridad carta"]
 ];
 // Novedades: [versión, qué trae]. La de arriba tiene que ser la versión que se publica.
-const AYUN=[["24/12 j","«Lance desde aquí», para pescar desde la orilla: pones tu puesto y ves qué fondo alcanzas a 40, 60, 80, 100 y 130 m, dónde cae y el perfil de cada lance. Está en la ficha de cualquier punto y en «Apuntar»."],
+const AYUN=[["24/12 k","«Fondo de roca»: las zonas de roca del fondo dibujadas con detalle de 2 m en los embalses que tienen láser de medio metro (de momento Cíjara y Valdecañas). «Lance desde aquí» te dice además a cuántos metros tienes la roca."],
+["24/12 j","«Lance desde aquí», para pescar desde la orilla: pones tu puesto y ves qué fondo alcanzas a 40, 60, 80, 100 y 130 m, dónde cae y el perfil de cada lance. Está en la ficha de cualquier punto y en «Apuntar»."],
 ["24/12 i","«Año a año»: la historia del agua del embalse en una barra de tiempo, con marcha y parada. Y los metros de cada curva también en la vista 3D."],
 ["24/12 h","Un interrogante que explica cada botón, cada marca del mapa y cada tarjeta, y preguntas frecuentes con buscador."],
 ["24/12 g","Dibujos de verdad en las marcas del mapa y en los botones de capas, tu marca del GPS según en qué vas y más números en las curvas del agua."],
@@ -3014,7 +3058,7 @@ function ayuBusca(q){ const W=ayuN(q).split(" ").filter(w=>w.length>1), res=$("g
 // ---------- fin AYU
 function arrancar(previo){
   Promise.all([fetch(BASE+"datos.json?v="+VER).then(r=>r.json()), cargaImg("fondo.png"), cargaImg("relieve.jpg")]).then(([d,fondo,rel])=>{
-    D=d; W=d.W; H=d.H; ponEmb(d); if(d.pesc){ PS=d.pesc; PQ=(d.pk||1)/d.pesc; } bases.relieve={ok:true,img:rel}; if(D.tiles) for(const t of Object.values(D.tiles)) t.set=new Set(t.tiles); if(D.curvas) D.curvas.set=new Set(D.curvas.tiles);
+    D=d; W=d.W; H=d.H; ponEmb(d); if(d.pesc){ PS=d.pesc; PQ=(d.pk||1)/d.pesc; } bases.relieve={ok:true,img:rel}; if(D.tiles) for(const t of Object.values(D.tiles)) t.set=new Set(t.tiles); if(D.curvas) D.curvas.set=new Set(D.curvas.tiles); if(D.roca) D.roca.set=new Set(D.roca.tiles); $("bRoca").hidden=!(D.roca&&D.roca.tiles&&D.roca.tiles.length);
     const t=document.createElement("canvas"); t.width=W; t.height=H; const tc=t.getContext("2d",{willReadFrequently:true}); tc.drawImage(fondo,0,0); const px=tc.getImageData(0,0,W,H).data;
     zq=new Uint16Array(W*H); fuente=new Uint8Array(W*H); for(let i=0,j=0;i<zq.length;i++,j+=4){ zq[i]=px[j]<<8|px[j+1]; fuente[i]=px[j+2]; } t.width=t.height=0;
     capa=null;   // el lienzo de los colores de profundidad se crea la primera vez que hace falta (capaUso)
@@ -3028,7 +3072,7 @@ function arrancar(previo){
     if(previo&&previo.acc===true){ estado.acc=true; $("bAcc").setAttribute("aria-pressed","true"); }
     if(previo&&previo.rank===true){ estado.rank=true; ponRank(); }
     { let off=false; try{ off=localStorage.getItem("mp_zepa")==="0"; }catch(e){} estado.zepa=!off; $("bZepa").setAttribute("aria-pressed",!off); }
-    if(previo&&previo.agua3===false){ estado.agua3=false; $("bAgua3").setAttribute("aria-pressed","false"); $("bAzul").setAttribute("aria-pressed","false"); ponLeyenda(); } if(previo&&previo.capEst){ estado.capEst=true; ponCapEst(); } if(previo&&previo.mios===false){ estado.mios=false; $("bMios").setAttribute("aria-pressed","false"); } if(previo&&previo.calor){ estado.calor=true; $("bCalor").setAttribute("aria-pressed","true"); } if(previo&&previo.cauces) $("bCauces").click(); if(previo&&previo.veg) $("bVeg").click(); iniTiempo(); pintarCielo(); ponPct(estado.pct);
+    if(previo&&previo.agua3===false){ estado.agua3=false; $("bAgua3").setAttribute("aria-pressed","false"); $("bAzul").setAttribute("aria-pressed","false"); ponLeyenda(); } if(previo&&previo.capEst){ estado.capEst=true; ponCapEst(); } if(previo&&previo.mios===false){ estado.mios=false; $("bMios").setAttribute("aria-pressed","false"); } if(previo&&previo.calor){ estado.calor=true; $("bCalor").setAttribute("aria-pressed","true"); } if(previo&&previo.cauces) $("bCauces").click(); if(previo&&previo.veg) $("bVeg").click(); if(previo&&previo.roca&&rocaHay()) rocaPon(true); iniTiempo(); pintarCielo(); ponPct(estado.pct);
     cargaZepa().then(pedir).catch(()=>{});
     if(previo&&previo.curvas===true) $("bCurvas").onclick();
     ponComp(false); $("hoyF").textContent=new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}); { const h=cuencaHtml(EMBA); if(h){ let q=$("hoyCu"); if(!q){ q=document.createElement("p"); q.id="hoyCu"; q.className="sub"; $("hoyF").after(q); } q.innerHTML=h; } }
