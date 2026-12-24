@@ -484,6 +484,16 @@ body.app .cur3{top:calc(110px + env(safe-area-inset-top))}
 .pani .aniR .sep{flex:1}
 body.que .pani{outline:1.5px dashed rgba(255,255,255,.7);outline-offset:2px}
 /* fin T1 */
+/* L1: lance */
+.pani.plan{grid-template-columns:auto minmax(0,1fr) auto}
+.pani.plan>.ib{width:34px;height:34px;margin:0;background-size:62%;box-shadow:0 0 0 2px #fff}
+.pani.plan output{white-space:normal;font-size:16px;line-height:1.15}
+.pani.plan small{white-space:normal;line-height:1.3;max-height:6.6em;overflow:hidden}
+.pani.plan .um{font:500 12px/1 var(--body);font-style:normal;opacity:.8;margin-left:2px}
+.pani.plan #lanG{grid-column:1/-1;position:static;width:100%!important;height:62px!important;display:block;margin:2px 0 0;pointer-events:none;border-radius:8px}
+.pani.plan #lanG[hidden]{display:none}
+.pani.plan .aniR button{padding:0 9px}
+/* fin L1 */
 /* AYU: ayuda */
 body.app .zoom #bQue,.zoom #bQue{position:relative;overflow:visible;font:700 21px/1 var(--display);color:#7d2435}
 body.app .zoom #bQue[aria-pressed=true],.zoom #bQue[aria-pressed=true],.hojaCab #hQue[aria-pressed=true]{background:#7d2435;color:#fff}
