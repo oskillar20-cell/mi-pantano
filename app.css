@@ -414,3 +414,8 @@ body.rk .pil b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* aviso que se puede tocar (versión nueva) */
 .toast.toca{cursor:pointer;padding-right:44px}
 .toast.toca::after{content:"↻";position:absolute;right:16px;top:50%;translate:0 -50%;font-size:20px}
+
+/* Z1: estructuras del fondo */
+.esd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;border:1px solid rgba(0,0,0,.4);vertical-align:-1px}
+.pel.est button{flex-direction:column;align-items:flex-start;gap:2px}
+.pel.est button span{color:#5b6b73;white-space:normal;font-size:14px;line-height:1.3}
