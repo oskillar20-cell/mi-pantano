@@ -105,8 +105,8 @@ function pagLic(){ const L=lics().sort((a,b)=>a.f.localeCompare(b.f)), en=EMBS.f
     +'<p class="cu-n">La app no comprueba nada con la administración: solo te recuerda la fecha que tú pongas. Qué licencia hace falta en cada embalse sale de sus normas.</p>';
   return h; }
 
-const TIPO={captura:"Captura",piedra:"Piedra o estructura",acceso:"Acceso o rampa",otro:"Sitio guardado"};
-function titPunto(d){ if(!d) return "Punto"; if(d.tipo==="captura") return (d.especie||"Captura")+(typeof d.peso==="number"&&d.peso>0?" de "+num(d.peso,2).replace(/,?0+$/,"")+" kg":""); return ((TIPO[d.tipo]||"Sitio guardado")+(d.nota?": "+d.nota:"")).slice(0,70); }
+const TIPO={captura:"Captura",piedra:"Piedra o estructura",peligro:"Peligro para el barco",acceso:"Acceso o rampa",otro:"Sitio guardado"};
+function titPunto(d){ if(!d) return "Punto"; if(d.tipo==="captura") return (d.especie||"Captura")+(typeof d.peso==="number"&&d.peso>0?" de "+(d.pesoEst===d.peso?"unos ":"")+num(d.peso,2).replace(/,?0+$/,"")+" kg":""); return ((TIPO[d.tipo]||"Sitio guardado")+(d.nota?": "+d.nota:"")).slice(0,70); }
 async function pagPap(){ const P=window.__papelera; if(!P) return '<p class="cu-p">Este navegador no deja guardar la papelera.</p>'; const L=await P.lista(), dias=P.dias||30;
   if(!L.length) return '<p class="cu-p">La papelera está vacía.</p><p class="cu-n">Cuando borres una captura o un punto, se queda aquí '+dias+' días por si fue sin querer. También lo que borre otra persona del grupo.</p>';
   return '<p class="cu-p">Lo borrado se guarda '+dias+' días. Al recuperarlo vuelve a su sitio en el mapa y, si estás en un grupo, también a los demás.</p><ul class="cu-l">'+L.map(x=>{ const d=x.d||{}, e=EMBS.find(q=>q.id===(d.emb||"torre-abraham")), hace=Math.max(0,Math.floor((Date.now()-x.t)/DIA)), quedan=Math.max(0,dias-hace);
