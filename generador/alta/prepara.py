@@ -175,7 +175,7 @@ if toca("mdt", os.path.exists(d0 + "c1_5.npy")):
     np.save(d0 + "c1_5.npy", z5); guarda(); del z5
 
 # ---------------------------------------------------------------- agua del día del vuelo, vaso máximo, zona de estudio y muro
-if toca("agua", os.path.exists(d0 + "roi.npy")):
+if toca("agua", os.path.exists(d0 + "roi.npy") and "v_vuelo_aprox" in cfg):
     z5 = np.load(d0 + "c1_5.npy"); z5 = np.where(np.isfinite(z5), z5, 9999.).astype(np.float32); P = cfg["presa"]
     zmin = z5[:H * k, :W * k].reshape(H, k, W, k).min((1, 3))
     muro = muro_de((H, W), e0, n1, cell, 3, alarga=0.15)
@@ -201,7 +201,7 @@ if toca("agua", os.path.exists(d0 + "roi.npy")):
     # volumen aproximado con el agua a la cota del vuelo: capacidad menos lo que cabe entre esa cota y el lleno según el láser
     zs = np.sort(z[vm & ~av]); zg = np.arange(cfg["z_agua_vuelo"], nmn + 0.01, 0.05)
     Ag = (int(av.sum()) + np.searchsorted(zs, zg, side="right")) * cell * cell / 1e6
-    cfg["v_vuelo_aprox"] = round(float(cfg["cap"]) - float(np.trapz(Ag, zg)), 1) if len(zg) > 1 else float(cfg["cap"])
+    cfg["v_vuelo_aprox"] = round(float(cfg["cap"]) - float(np.sum((Ag[1:] + Ag[:-1]) / 2 * np.diff(zg))), 1) if len(zg) > 1 else float(cfg["cap"])
     cfg["aplanado"] = bool(niv >= nmn - 0.3)                  # el modelo del IGN trae el embalse aplanado a su nivel de lleno: dentro no hay láser
     for kk, vv in (("hilos", 3), ("zBase", int(np.floor(float(cfg["cauce_oficial"]) - 4))), ("zEsc", 50), ("z3", int(np.floor((float(cfg["cauce_oficial"]) - 12) / 10) * 10)),
                    ("T_curvas", 3000 if cell >= 15 else 2000), ("banda", 5), ("pf", 5)):

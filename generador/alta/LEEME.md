@@ -7,9 +7,12 @@ Programas que montan un embalse desde cero. Se ejecutan desde esta carpeta, con 
 2. `corre_sat.py <id> s2` y `corre_sat.py <id> landsat`: orillas de Sentinel‑2 y Landsat (`corre_todo.sh <id>` hace 1 y 2; `cola.sh` encadena varios).
 3. `fondo.py <id>`: fondo por satélite atado al láser y a la curva de volumen del boletín.
 4. `monta_a.py`, `monta_b.py`, `monta_c.py`: fondo.png, curvas, formas, cauces, caminos, accesos, islas, puentes y zonas.
-5. `monta_d.py <id> fotos,datos,mini,paq,lista`: fotos de fondo, datos.json, miniatura, paquete y archivos.json, en `out/<id>/`.
-6. `alta_app.py <id>`: lo copia a los dos repositorios (carpeta del embalse, EMBS, sw.js, embalses.json, hist.json, alt y nivel/mapa.json).
-7. `version.py <versión> "<novedad>"`: sube la versión de la app. Después, pruebas (`p/ver_app.py <id>`) y push a `main`.
+5. `monta_sol.py <id>` y `monta_temp.py <id>`: mapas de sol y de temperatura del agua; los dejan en `out/<id>/paq/` y van en el paquete.
+   Hay que pasarlos antes del paso `paq` de `monta_d.py`. `monta_temp.py <id> --perfil` enseña cuánto se aparta el agua según la
+   distancia a la orilla, corregida y sin corregir: sirve para comprobar en otro embalse que la corrección de la orilla sigue valiendo.
+6. `monta_d.py <id> fotos,datos,mini,paq,lista`: fotos de fondo, datos.json, miniatura, paquete y archivos.json, en `out/<id>/`.
+7. `alta_app.py <id>`: lo copia a los dos repositorios (carpeta del embalse, EMBS, sw.js, embalses.json, hist.json, alt y nivel/mapa.json).
+8. `version.py <versión> "<novedad>"`: sube la versión de la app. Después, pruebas (`p/ver_app.py <id>`) y push a `main`.
 
-Faltan por pasar a programa: mapas de sol y de temperatura, estructuras del fondo (estr.json) y vegetación.
+Faltan por pasar a programa: estructuras del fondo (estr.json), escalones (resaltes) y vegetación.
 Los datos de trabajo (`dat/<id>/` salvo esos dos JSON, y `out/`) no se suben: se regeneran.
