@@ -11,8 +11,11 @@ Programas que montan un embalse desde cero. Se ejecutan desde esta carpeta, con 
    Hay que pasarlos antes del paso `paq` de `monta_d.py`. `monta_temp.py <id> --perfil` enseña cuánto se aparta el agua según la
    distancia a la orilla, corregida y sin corregir: sirve para comprobar en otro embalse que la corrección de la orilla sigue valiendo.
 6. `monta_d.py <id> fotos,datos,mini,paq,lista`: fotos de fondo, datos.json, miniatura, paquete y archivos.json, en `out/<id>/`.
-7. `alta_app.py <id>`: lo copia a los dos repositorios (carpeta del embalse, EMBS, sw.js, embalses.json, hist.json, alt y nivel/mapa.json).
-8. `version.py <versión> "<novedad>"`: sube la versión de la app. Después, pruebas (`p/ver_app.py <id>`) y push a `main`.
+7. `monta_estr.py <id>`: estructuras del fondo (puntas, pozas, collados, barras y curvas del cauce), en `out/<id>/estr.json`.
+   Necesita el `datos.json` del paso anterior. Las bocas de arroyo no van aquí: las calcula la app.
+8. `alta_app.py <id>`: lo copia a los dos repositorios (carpeta del embalse, EMBS, sw.js, embalses.json, hist.json, alt, nivel/mapa.json
+   y las estructuras en `estr.json`).
+9. `version.py <versión> "<novedad>"`: sube la versión de la app. Después, pruebas (`p/ver_app.py <id>`) y push a `main`.
 
-Faltan por pasar a programa: estructuras del fondo (estr.json), escalones (resaltes) y vegetación.
+Faltan por pasar a programa: escalones (resaltes; con el modelo de 5 m no salen) y vegetación (necesita el servicio wms-mapa-lidar.idee.es).
 Los datos de trabajo (`dat/<id>/` salvo esos dos JSON, y `out/`) no se suben: se regeneran.

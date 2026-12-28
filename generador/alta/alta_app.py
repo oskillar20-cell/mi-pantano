@@ -2,7 +2,7 @@
 """Da de alta en la app un embalse ya montado en out/<id>/ (lo deja monta_d.py). No publica: solo deja los cambios en los dos repositorios.
 Uso: python3 alta_app.py <id> [<id> ...]
 Toca, en hondo-datos-1: e/<id>/, alt/<id>.png y nivel/mapa.json; en mi-pantano: mini/<id>.jpg, alt/lista.json, hist.json, embalses.json,
-la lista EMBS de index.html y la lista de miniaturas de sw.js. Se puede repetir: lo que ya está, lo sustituye."""
+estr.json (si hay out/<id>/estr.json), la lista EMBS de index.html y la lista de miniaturas de sw.js. Se puede repetir: lo que ya está, lo sustituye."""
 import sys, os, json, re, shutil, hashlib
 AQUI = os.path.dirname(os.path.abspath(__file__))
 APP = os.environ.get("HONDO_APP", "/home/user/mi-pantano")
@@ -67,6 +67,9 @@ def alta(ide):
     if ide not in ids:
         s = s[:b2] + ',"' + ide + '"' + s[b2:]
         open(APP + "/sw.js", "w", encoding="utf-8").write(s)
+    # 8) estructuras del fondo (las deja monta_estr.py)
+    if os.path.exists(o + "/estr.json"):
+        Es = lee(APP + "/estr.json"); Es["e"][ide] = dict(v=A["lista"]["v"], **lee(o + "/estr.json")); escribe(APP + "/estr.json", Es)
     print(ide, "dado de alta:", len(ar["archivos"]) + 1, "archivos,", A["lista"]["mb"], "MB; v", A["lista"]["v"])
 
 if __name__ == "__main__":

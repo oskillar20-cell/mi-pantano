@@ -114,11 +114,12 @@ def _raiz(par, i):
 def altos(T, dom, orden):
     """Altos del fondo: se baja el agua desde arriba y se apunta cada isla cuando se une a tierra o a otra isla más alta.
     T [H, W]; dom: celdas del vaso; orden: índices planos de las celdas del vaso de más alta a más baja.
-    Devuelve (cima [índice], cota de la cima, cota del collado, celdas de la isla al unirse)."""
+    Devuelve (cima [índice], cota de la cima, cota del collado, celdas de la isla al unirse, celda del collado [índice])."""
     H, W = T.shape; n = H * W
     par = np.arange(n + 1); cima = np.full(n + 1, -1, np.int64); area = np.zeros(n + 1, np.int64); tierra = np.zeros(n + 1, np.bool_)
     tierra[n] = True; act = np.zeros(n, np.bool_)
     oc = np.empty(len(orden), np.int64); oz = np.empty(len(orden), np.float64); os_ = np.empty(len(orden), np.float64); oa = np.empty(len(orden), np.int64); no = 0
+    oi = np.empty(len(orden), np.int64)
     Tf = T.ravel(); df = dom.ravel()
     for k in range(len(orden)):
         i = orden[k]; act[i] = True; cima[i] = i; area[i] = 1
@@ -143,9 +144,9 @@ def altos(T, dom, orden):
                 elif tierra[ri]: m, v = rj, ri
                 elif Tf[cima[ri]] < Tf[cima[rj]]: m, v = ri, rj
                 else: m, v = rj, ri
-                oc[no] = cima[m]; oz[no] = Tf[cima[m]]; os_[no] = zi; oa[no] = area[m]; no += 1
+                oc[no] = cima[m]; oz[no] = Tf[cima[m]]; os_[no] = zi; oa[no] = area[m]; oi[no] = i; no += 1
                 par[m] = v; area[v] += area[m]
-    return oc[:no], oz[:no], os_[:no], oa[:no]
+    return oc[:no], oz[:no], os_[:no], oa[:no], oi[:no]
 
 
 def lineas(padre, acum, dentro, umbral, clases):

@@ -345,7 +345,7 @@ C["zonas_ha"] = Z; log("zonas sin navegar:", Z)
 
 # ---------------------------------------------------------------- 5. altos sumergidos
 idx = np.flatnonzero(vaso.ravel()); T64 = T.astype(np.float64)
-oc, oz, os_, oa = rios.altos(T64, vaso, idx[np.argsort(-T64.ravel()[idx], kind="stable")])
+oc, oz, os_, oa, _ = rios.altos(T64, vaso, idx[np.argsort(-T64.ravel()[idx], kind="stable")])
 fc = fuente.ravel()[oc]; pr = oz - os_
 ok = (oa * cell * cell >= 1600) & (oz <= zFull) & (fc != 2) & (pr >= np.where(fc == 0, 1.5, 2.0))
 o = np.flatnonzero(ok); o = o[np.argsort(-oa[o], kind="stable")]
