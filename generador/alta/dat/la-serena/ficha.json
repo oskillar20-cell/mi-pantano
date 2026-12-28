@@ -1,0 +1,91 @@
+{
+ "nombre": "La Serena",
+ "lugar": "Castuera (Badajoz)",
+ "donde": "Badajoz",
+ "ca": [
+  "ext",
+  "clm",
+  "and"
+ ],
+ "caN": {
+  "clm": "solo para la orilla de Guadalmez, en la cola del Zújar",
+  "and": "solo para la orilla de El Viso, en la cola del Zújar"
+ },
+ "ch": "guadiana",
+ "nv": "remo, vela y motor, con tres colas cerradas",
+ "alt": 352,
+ "presaR": 200,
+ "rio": "Zújar",
+ "boletin": "boletín hidrológico semanal del Ministerio",
+ "foto": {
+  "capa": "PNOA2022",
+  "anio": 2022,
+  "cota": 318.0,
+  "como": "muy bajo"
+ },
+ "f2023": {
+  "cota": 316.4
+ },
+ "notas_fotos": {
+  "f1956": "Vuelo americano de 1956 y 1957, de antes del embalse: se ve el valle del Zújar seco, con el río, los puentes, las huertas y los molinos",
+  "f1975": "Vuelo Interministerial (de 1973 a 1986), en blanco y negro, de antes de esta presa: el agua que se ve junto a la presa es la del antiguo embalse del Zújar (de 1964)",
+  "f1981": "Vuelo Nacional (de 1981 a 1986), en blanco y negro, de antes de esta presa: el agua que se ve junto a la presa es la del antiguo embalse del Zújar (de 1964)",
+  "mapa": "Mapa topográfico antiguo del IGN (primera edición a escala 1:50.000): ríos, arroyos, caminos, molinos y nombres de antes del embalse"
+ },
+ "zonas": {
+  "boton": "Zonas sin navegar",
+  "leyenda": [
+   [
+    "#c62828",
+    "Navegación prohibida (resolución del Guadiana)"
+   ]
+  ],
+  "ficha": {
+   "1": "<p><b>Zona sin navegar.</b> La Confederación del Guadiana prohíbe navegar aguas arriba del punto que marca el BOE (resolución de 10‑08‑2020) en las colas del Guadalemar, del Zújar y del Esteras. En el Guadalemar el texto dice «con motor» y no aclara si a remo se puede: trátalo como cerrado hasta confirmarlo. Pescar desde la orilla no lo regula esa norma.</p>"
+  }
+ },
+ "normas": {
+  "rev": "28-12-2026",
+  "motor": null,
+  "hoy": "remo, vela y motor, con tres colas cerradas",
+  "bloques": [
+   {
+    "t": "Navegación: Confederación Hidrográfica del Guadiana",
+    "f": "Resolución de 10‑08‑2020 (BOE‑A‑2020‑9897), partes II, III y V",
+    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-9897",
+    "p": [
+     "Permitido: remo y vela, motor eléctrico y motor de explosión (tabla de embalses navegables de la resolución).",
+     "Zonas sin navegar, en rojo en el mapa. No se puede pasar aguas arriba de estos puntos: en el río Guadalemar, el puente de la carretera de Siruela a Talarrubias (X 310986, Y 4320362); en el río Zújar, el puente de la carretera de Capilla a Guadalmez (X 319605, Y 4295563), y en el río Esteras, el punto X 328299, Y 4300971. Coordenadas ETRS89, huso 30.",
+     "En el Guadalemar la resolución dice «con motor» y no aclara si a remo se puede pasar: trátalo como cerrado hasta confirmarlo con la Confederación.",
+     "El rojo lo he dibujado yo cortando el embalse en cada coordenada del BOE: el punto es oficial, el contorno exacto de la zona es mi trazado.",
+     "Prohibido navegar o flotar a menos de 200 m de la presa (círculo rojo del mapa).",
+     "Prohibido acercarse a menos de 50 m de las islas, fondear junto a ellas o desembarcar. Al bajar el agua aparecen islas nuevas.",
+     "Barco o cualquier cosa con motor: declaración responsable presentada antes en la Confederación. Para uso particular se puede navegar desde el día siguiente a presentarla.",
+     "Pato o float tube sin motor y de hasta 2,5 m: cuenta como flotación y no necesita declaración responsable.",
+     "Solo de día, de la salida a la puesta del sol, y con más de un metro de agua.",
+     "Si vienes de otra cuenca, limpia y seca todo antes por el mejillón cebra.",
+     "Motor: 240 CV como máximo y 16 nudos (30 km/h); los de dos tiempos de carburación no se autorizan. Con motor de explosión, la franja de 50 m junto a la orilla solo se cruza en perpendicular y a 3 nudos como mucho.",
+     "Baterías selladas y bien sujetas. Las de plomo abiertas están prohibidas.",
+     "He repasado los cambios que la Confederación ha publicado después en el BOE (25‑04‑2023, 22‑05‑2024, 02‑07‑2024, 19‑11‑2024, 13‑07‑2026, 24‑08‑2026 y 05‑11‑2026): ninguno nombra La Serena. El de 25‑03‑2026 no he podido abrirlo; por el que lo levanta en noviembre, trata del embalse de Montijo."
+    ]
+   },
+   {
+    "t": "Pesca: Junta de Extremadura",
+    "f": "Orden de 7‑11‑2022 general de vedas, Cuadro de Tramos de 16‑02‑2024 (DOE nº 39) y Cuadro de Especies de 14‑01‑2025 (DOE nº 18)",
+    "url": "https://doe.juntaex.es/pdfs/doe/2024/390o/24060655.pdf",
+    "p": [
+     "Casi todo el embalse es de Extremadura (Badajoz): licencia de pesca extremeña. En la cola del Zújar, la orilla de Guadalmez es de Castilla‑La Mancha (Ciudad Real) y la de El Viso, de Andalucía (Córdoba): desde esas orillas mandan la licencia y las normas de su comunidad, que no he repasado.",
+     "Horario: desde una hora antes de amanecer hasta una hora después del ocaso (artículo 9.1). No hay pesca nocturna general.",
+     "Hasta tres cañas por persona, en 10 m de orilla como máximo y con tres señuelos por caña (artículo 8.1).",
+     "Las especies del catálogo de exóticas invasoras no se pueden devolver vivas al agua (artículo 5.2).",
+     "Black bass, lucio y demás exóticas: no he comprobado si el Cuadro de Especies nombra este embalse entre los que no tienen talla, cupo ni temporada; míralo antes de dar nada por hecho.",
+     "Carpa y carpín: sin talla, cupo ni temporada.",
+     "Barbos: talla mínima 18 cm y 6 por pescador y día. Bogas: 12 cm y 6. Tenca: 15 cm y 10. Sin muerte durante sus remontes de freza (artículo 7.2).",
+     "Calandino y pardilla: 6 cm y 15 al día. Cacho: 8 cm y 15.",
+     "En el Cuadro de Tramos de 2024 no he encontrado ningún tramo vedado ni sin muerte con el nombre de este embalse ni de sus ríos (Zújar, Guadalemar y Esteras), y la actualización de marzo de 2026 (DOE nº 59) tampoco los nombra. La copia del cuadro que he podido leer llegaba cortada al final, así que no lo doy por repasado entero. Los cotos van en otra lista de la Junta (pescayrios.juntaextremadura.es) que no he repasado.",
+     "Es lo que he leído en la norma; no lo he contrastado con los agentes ni con la guardería."
+    ]
+   }
+  ]
+ }
+}

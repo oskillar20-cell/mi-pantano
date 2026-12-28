@@ -1,0 +1,126 @@
+"""Relieve completo de un embalse nuevo: láser del IGN fuera del agua del día del vuelo, orillas de satélite por debajo
+y, en lo que nunca se ha visto en seco, un valle estimado que cumple el volumen oficial y la cota oficial del cauce en la presa."""
+import heapq
+import numpy as np
+from scipy import ndimage as nd
+
+S8 = np.ones((3, 3), bool)
+
+
+def gauss_nan(A, s, minimo=0.2):
+    w = np.isfinite(A).astype(np.float32)
+    g = nd.gaussian_filter(np.nan_to_num(A).astype(np.float32), s); q = nd.gaussian_filter(w, s)
+    return np.where(q > minimo, g / np.maximum(q, 1e-6), np.nan)
+
+
+def rellena(A, donde, vueltas=60):
+    """Rellena los nan de A dentro de `donde` con la media de sus vecinos ya conocidos, de fuera adentro."""
+    A = A.copy(); falta = donde & ~np.isfinite(A)
+    k = np.array([[1, 2, 1], [2, 0, 2], [1, 2, 1]], np.float32)
+    for _ in range(vueltas):
+        if not falta.any():
+            break
+        w = np.isfinite(A).astype(np.float32)
+        s = nd.convolve(np.nan_to_num(A).astype(np.float32), k, mode="nearest"); q = nd.convolve(w, k, mode="nearest")
+        pon = falta & (q > 0)
+        A[pon] = s[pon] / q[pon]; falta &= ~pon
+    return A
+
+
+def nivel_vuelo(z5, agua5, k):
+    """Cota del agua el día del vuelo en cada celda (hay embalses volados en varios días, con niveles distintos):
+    la del agua más cercana."""
+    H, W = z5.shape[0] // k, z5.shape[1] // k
+    zz = np.where(agua5, z5, np.nan)[:H * k, :W * k].reshape(H, k, W, k)
+    with np.errstate(all="ignore"):
+        n = np.nanmedian(zz.transpose(0, 2, 1, 3).reshape(H, W, k * k), 2)
+    hay = np.isfinite(n)
+    _, (iy, ix) = nd.distance_transform_edt(~hay, return_indices=True)
+    return n[iy, ix].astype(np.float32)
+
+
+def eje_valle(R, T0, semilla, acum_min, cell):
+    """Red de cauces dentro de la región R sobre el relieve provisional T0. Devuelve (padre, eje bool, acum)."""
+    import rios
+    padre, acum = rios.red(T0, semilla)
+    return padre, R & (acum >= acum_min), acum
+
+
+def valle(R, eje, padre, z_borde, z_presa, i_presa, cell, vol_hm3, log=print):
+    """Fondo estimado de R (bool): el eje baja en línea recta desde z_borde, donde entra cada cauce, hasta z_presa en la presa;
+    a los lados sube hasta z_borde en la orilla de R. La forma del corte (exponente) se ajusta para cumplir vol_hm3.
+    padre: índice plano de la celda de aguas abajo (-1 si no hay); i_presa: índice plano de la celda del eje junto a la presa."""
+    H, W = R.shape; n = H * W
+    ej = np.where(eje.ravel())[0]
+    if i_presa not in set(ej.tolist()):
+        ej = np.append(ej, i_presa)
+    es = np.zeros(n, bool); es[ej] = True
+    # largo de cada paso y orden de aguas abajo a arriba
+    pa = padre.ravel()
+    def paso(i, j):
+        return cell * (1.4142 if (i // W != j // W and i % W != j % W) else 1.0)
+    hijos = {}
+    for i in ej:
+        j = pa[i]
+        if j >= 0 and es[j] and i != i_presa:
+            hijos.setdefault(int(j), []).append(int(i))
+    # largo aguas arriba más largo desde cada celda del eje (hasta donde el eje entra en R)
+    orden = []; pila = [int(i_presa)]
+    while pila:
+        i = pila.pop(); orden.append(i); pila.extend(hijos.get(i, []))
+    Lup = {}
+    for i in reversed(orden):
+        Lup[i] = max([Lup[h] + paso(h, i) for h in hijos.get(i, [])], default=0.0)
+    ze = {int(i_presa): float(z_presa)}
+    for i in orden:
+        for h in hijos.get(i, []):
+            ds = paso(h, i)
+            ze[h] = ze[i] + (z_borde - ze[i]) * ds / (Lup[h] + ds)
+    usados = np.array(list(ze.keys())); zeje = np.full(n, np.nan, np.float32); zeje[usados] = [ze[i] for i in usados]
+    E = np.zeros(n, bool); E[usados] = True; E = E.reshape(H, W); zeje = zeje.reshape(H, W)
+    d_eje, (iy, ix) = nd.distance_transform_edt(~E, return_indices=True)
+    za0 = zeje[iy, ix]
+    # la cota del eje más cercano salta donde se pasa de un tramo del eje a otro (dentro de una curva cerrada, entre dos cauces):
+    # se suaviza por el lado bajo, sin bajar nunca de la del eje propio, para que el eje siga siendo lo más hondo
+    zm = nd.maximum_filter(np.where(R, za0, -1e9), size=9)
+    zs = gauss_nan(np.where(R, zm, np.nan), 3.0)
+    za = np.where(E, za0, np.maximum(np.where(np.isfinite(zs), zs, za0), za0))
+    za = np.minimum(za, z_borde).astype(np.float32)
+    d_or = nd.distance_transform_edt(R)
+    f = np.where(R, d_eje / np.maximum(d_eje + d_or, 1e-6), 1.0)
+    def monta(p):
+        return np.where(R, za + (z_borde - za) * f ** p, np.nan)
+    def vol(p):
+        return float(np.nansum(z_borde - monta(p)) * cell * cell / 1e6)
+    lo, hi = 0.15, 8.0
+    v_lo, v_hi = vol(lo), vol(hi)          # el volumen crece con p (corte más lleno)
+    if vol_hm3 <= v_lo:
+        p = lo
+    elif vol_hm3 >= v_hi:
+        p = hi
+    else:
+        for _ in range(40):
+            p = (lo + hi) / 2
+            if vol(p) < vol_hm3:
+                lo = p
+            else:
+                hi = p
+    Z = monta(p)
+    log(f"valle estimado: {int(R.sum()) * cell * cell / 1e4:.0f} ha, eje de {max(Lup.values()) / 1000:.1f} km, exponente {p:.2f}, volumen {vol(p):.1f} hm3 (oficial {vol_hm3:.1f}), "
+        f"hondura máxima {z_borde - np.nanmin(Z):.1f} m")
+    return Z.astype(np.float32), E, dict(p=float(p), vol=vol(p), largo=float(max(Lup.values())))
+
+
+def cuenco_suelto(R, z_borde, cell, pend=0.05, tope=3.0):
+    """Charcos sueltos que nunca se han visto secos: cuenco poco hondo desde su orilla."""
+    d = nd.distance_transform_edt(R) * cell
+    return np.where(R, z_borde - np.minimum(pend * d, tope), np.nan).astype(np.float32)
+
+
+def vaso(T, semilla_yx, tope, muro=None):
+    """Celdas unidas al embalse con cota <= tope (sin pasar del muro de la presa)."""
+    m = T <= tope
+    if muro is not None:
+        m &= ~muro
+    lab, _ = nd.label(m, S8)
+    return lab == lab[semilla_yx]
