@@ -158,6 +158,21 @@ def curva_cota2(r, A, V, zl, cell, v_tabla, margen=0.75, log=print):
     return zt, dict(v_anc=v_anc, z_anc=z_anc, c=c, c_bajo=c_bajo, c_todo=c_todo, pares=Q, vu=vu, zu=zu, area=area, n=len(Q), res=float(np.std(Q[:, 1] - zi)))
 
 
+def pares_zV(us, vs, A, V, zl, margen=1.5, cerca=150):
+    """Cota del agua de cada escena medida sobre el láser. Devuelve las que caen dentro del tramo con láser, filas [V, z, tasa de fallo].
+    cerca: celdas de láser que tiene que haber a menos de 1 m de la cota medida (si hay pocas, la cota no está bien medida)."""
+    con = np.where(np.isfinite(zl))[0]; o = con[np.argsort(zl[con])]; zo = zl[o]
+    if len(zo) < 100:
+        return np.zeros((0, 3))
+    z_lo, z_hi = np.percentile(zo, 0.2), np.percentile(zo, 99.8)
+    P = np.array([(vs[j],) + U.nivel_escena(zo, o, A[s], V[s])[:2] for j, s in enumerate(us)])
+    b = (P[:, 1] >= z_lo + margen) & (P[:, 1] <= z_hi - 0.3)
+    b &= (np.searchsorted(zo, P[:, 1] + 1) - np.searchsorted(zo, P[:, 1] - 1)) >= cerca
+    if b.sum() > 12:
+        b &= P[:, 2] <= np.percentile(P[b, 2], 85)
+    return P[b]
+
+
 def mide_zV(us, vs, A, V, zl, margen=1.5, log=print):
     """Cota del agua de cada escena medida sobre el láser, y curva creciente z(V) con las que caen dentro del tramo con láser.
     Devuelve (vu, zu, pares[V, z, fallo])."""

@@ -31,6 +31,23 @@ def r1(x):
 S = np.load(d0 + "fondo_sat.npz"); vt, zt = S["vt"].astype(float), S["zt"].astype(float)
 Vc = np.linspace(float(vt[0]), cap, 601); zc = np.interp(Vc, vt, zt); zc[-1] = zFull
 zc = np.maximum.accumulate(zc)
+# Por debajo del suelo de lo medido (vt[0]) el fondo es estimado, pero el embalse puede bajar más y la barra de nivel de la app llega al 7 %:
+# la curva sigue hasta vacío para que la app sepa a qué cota queda el agua. Con tabla oficial, la cota de cada volumen es la de la tabla
+# (el fondo estimado está hecho para que quepa lo que dice la tabla); sin ella, la que da el propio fondo estimado.
+if Vc[0] > 0.069 * cap:                                  # si lo medido ya baja del 7 %, la barra no llega más abajo y no hace falta
+    vb = np.linspace(0.0, Vc[0], 61)[1:-1]; OFc = cfg.get("curva_oficial")
+    if OFc:
+        from scipy.interpolate import PchipInterpolator
+        po_c = np.array(OFc["puntos"], float); po_c = po_c[np.argsort(po_c[:, 1])]; po_c[:, 0] += float(OFc.get("dato", 0.0))
+        zb = PchipInterpolator(po_c[:, 1], po_c[:, 0])(np.clip(vb, po_c[0, 1], po_c[-1, 1]))
+    else:
+        zs_ = np.sort(T[vaso & (T < zc[0])].astype(np.float64)); zg_ = np.linspace(float(zs_[0]), float(zc[0]), 400)
+        cs_ = np.concatenate([[0.0], np.cumsum(zs_)]); n_ = np.searchsorted(zs_, zg_)
+        vg_ = (n_ * zg_ - cs_[n_]) * cell * cell / 1e6; vg_ *= Vc[0] / max(vg_[-1], 1e-6)       # lo que cabe en el fondo estimado hasta cada cota
+        zb = np.interp(vb, vg_, zg_)
+    zb = np.minimum(np.maximum.accumulate(zb), zc[0])
+    Vc = np.concatenate([vb, Vc]); zc = np.concatenate([zb, zc])
+    log(f"curva alargada por debajo de lo medido: {len(vb)} puntos, de {vb[0]:.1f} hm3 ({zb[0]:.1f} m) a {vb[-1]:.1f} hm3 ({zb[-1]:.1f} m); " + ("tabla oficial" if OFc else "fondo estimado del mapa"))
 def cota_pct(p):
     return float(np.interp(p / 100 * cap, Vc, zc))
 def pct_cota(z):
@@ -130,6 +147,12 @@ def nivel_foto(im, nombre):
     return zs, b
 
 VISTAS = d0 + "vistas/"
+def cubre_vuelo(nom):
+    """Si un vuelo antiguo (f1975, f1981, f1997) pasó por el embalse: fracción con imagen según vistas/cubre.json (lo deja prepara.py)."""
+    try:
+        return float(json.load(open(VISTAS + "cubre.json")).get(nom, 1.0)) >= 0.05
+    except (OSError, ValueError):
+        return True
 ANCHO2 = 2000 if max(W, H) > 2200 else None                    # las fotos secundarias van más pequeñas en los embalses grandes
 def reduce(im):
     if ANCHO2 and im.width > ANCHO2:
@@ -163,6 +186,9 @@ if "fotos" in pasos:
     for nom in ("f1956", "mapa"):
         im = Image.open(VISTAS + nom + ".jpg"); log(nom + ".jpg", im.size, jpg(im, o0 + nom + ".jpg", 82))
     for nom in ("f1975", "f1981", "f1997", "ign"):
+        if not cubre_vuelo(nom):                             # ese vuelo no pasó por aquí: ni foto ni botón
+            if os.path.exists(o0 + nom + ".jpg"): os.remove(o0 + nom + ".jpg")
+            log(nom + ": el vuelo no cubre el embalse; se deja fuera"); continue
         im = reduce(Image.open(VISTAS + nom + ".jpg")); log(nom + ".jpg", im.size, jpg(im, o0 + nom + ".jpg", 80))
     # foto del vuelo del láser de 2023, si cubre el embalse
     f23 = VISTAS + "f2023.jpg"
@@ -223,42 +249,16 @@ if "datos" in pasos:
             ": mucho fondo en seco y con más detalle que la foto de " + str(anio) if (z23 is not None and pct_cota(z23) < 35) or (z23 is None and r23[1] < 35) else "")
     bases.update({"f1997": "Vuelo 1997", "f1981": "1981‑86", "f1975": "1973‑86", "f1956": "Vuelo 1956", "ign": "Mapa IGN", "mapa": "Mapa antiguo"})
     for nom, capa2, tit in (("f1981", "Nacional_1981-1986", "Vuelo Nacional (de 1981 a 1986), en blanco y negro"), ("f1975", "Interministerial_1973-1986", "Vuelo Interministerial (de 1973 a 1986), en blanco y negro")):
+        if not cubre_vuelo(nom):
+            bases.pop(nom, None); basesTit.pop(nom, None); continue
         tiles[nom] = dict(T=1000, tiles=teselas(1000, cubre=con_dato(Image.open(VISTAS + nom + ".jpg"))), wms=["wms/pnoa-historico", capa2, 1000])
         basesTit[nom] = NF.get(nom, tit)
+    if not cubre_vuelo("f1997"):
+        bases.pop("f1997", None); basesTit.pop("f1997", None); tiles.pop("f1997", None)
     cub = json.load(open(VISTAS + "cubre.json")); vuelos = [["SIGPAC", "1997‑2003"]] if cub.get("sigpac", 0) > 0.9 else []
     for a in range(2004, 2031):
         if cub.get(f"pnoa{a}", 0) > 0.9 and rango(a):
             vuelos.append([f"PNOA{a}", str(a), rango(a)[0], rango(a)[1]])
-    # ---- textos de dónde sale cada cosa
-    ha = A["ha_lleno"]; pl, ps, pe_ = (100 * A[k] / ha for k in ("ha_laser", "ha_sat", "ha_est")); q = FI["sat_vs_laser por encima del agua del vuelo"]
-    nS, nL = FI["escenas"].get("s2", 0), FI["escenas"].get("landsat", 0); zw = float(cfg["z_agua_vuelo"]); pw = pct_cota(zw)
-    hondo_ha = ha - A["ha_laser"] - A["ha_sat"] - A["brazos"]["ha"] - A.get("ha_huecos", 0)
-    of = lambda z: es(z + off, 1)
-    fu = {}
-    fu["fondo"] = (f"El {round(pl)} % del vaso está medido con el modelo láser del IGN de 5 m (margen de medio metro): el día del vuelo el embalse estaba hacia el {round(pw)} %, "
-        f"así que el láser vio en seco lo que queda entre ese nivel y lleno. Lo que ese día estaba bajo el agua y alguna vez se ha visto en seco (el {round(ps)} %) sale de las orillas de "
-        f"{nS + nL} imágenes de satélite ({nS} de Sentinel‑2 desde {FI['fechas']['s2'][0][:4]} y {nL} de Landsat desde {FI['fechas']['landsat'][0][:4]}): cada imagen da la orilla de un nivel, "
-        f"y el {F.get('boletin', 'boletín del Ministerio')} dice cuánta agua había esa semana. De este embalse no tengo la curva oficial de cota y volumen, así que la cota de cada orilla sale del propio mapa: "
-        f"por encima del agua del día del vuelo, de la curva del láser; por debajo, de sumar nivel a nivel la superficie de agua que se ve en las imágenes. "
-        f"Donde hay láser para comparar, lo sacado por satélite falla {es(q['mae'], 1)} m de media ({es(q['p90'], 1)} m en el peor 10 %) y queda {es(abs(q['sesgo']), 1)} m {'bajo' if q['sesgo'] < 0 else 'alto'}. "
-        + (f"Lleno son {es(zFull + off, 1)} m oficiales y cae a {es(zFull, 1)} m en las alturas del IGN (sale de medir sobre el láser la orilla de {FI['zV']['n']} imágenes y ponerles el volumen oficial de su día): "
-           f"las cotas que enseña la app son las oficiales, {es(abs(off), 1)} m por {'encima' if off > 0 else 'debajo'} de las del relieve. " if abs(off) > 0.05 else "")
-        + f"Comprobación con el mapa terminado: el volumen a lleno sale en {es(A['vol_mapa'], 0)} hm³ frente a los {es(cap, 0)} oficiales. "
-        + (f"El mapa va en celdas de {cell} m (los embalses pequeños, de 10 m): lo que mida menos que eso no sale. " if cell > 10 else "")
-        + "Punto a punto, lo medido por satélite tiene un margen de 1 a 2 m; lo del láser, medio metro.")
-    fu["hondo"] = (f"Por debajo de la cota {of(A['z_min'])} m (el {round(100 * hondo_ha / ha)} % del vaso) el embalse no ha bajado nunca en esas imágenes ni en los vuelos: las formas del fondo ahí no están medidas. "
-        + (f"El mapa sigue ahí el cauce del {F.get('rio', 'río')} tal como se ve en la foto aérea de 1956, de antes de la presa ({es(A['cauce56']['largo_km'], 1)} km de río), y le da al valle el agua que falta "
-           f"({es(A['v_min'], 0)} hm³), con lo más hondo junto a la presa, a la cota {of(A['z_presa'])} m, la del cauce. " if "cauce56" in A else
-           f"El mapa reparte ahí el agua que falta ({es(A['v_min'], 0)} hm³) por el eje del valle, con lo más hondo junto a la presa, a la cota {of(A['z_presa'])} m, la del cauce. ")
-        + "Así el volumen y la profundidad máxima de esa zona son los oficiales, pero el sitio exacto de cada hoyo o escalón ahí abajo es una estimación, y va rayada. "
-        + f"Los brazos y recodos que el día del vuelo tenían menos de 120 m de agua de orilla a orilla ({es(A['brazos']['ha'], 0)} ha corregidas) van estimados con la pendiente de su orilla: "
-          "ahí el satélite no distingue bien la orilla y suele dar el fondo más alto de lo que está.")
-    fu["cauces"] = ("Los cauces siguen la línea más honda de cada valle, desde donde entra cada río o arroyo hasta la presa. Donde hay láser, sobre el relieve medido; en lo que el láser no vio se apoyan en el "
-        "modelo por satélite. " + ("En la parte estimada del fondo (la rayada) el río principal va por donde se le ve en la foto aérea de 1956; los demás cauces ahí van a trazos, porque no se sabe por dónde iban."
-        if "cauce56" in A else "En la parte estimada del fondo (la rayada) no se sabe por dónde iba el río: ahí el cauce no se dibuja, o va a trazos donde el valle es tan estrecho que no puede ir lejos."))
-    fu["foto"] = (f"La foto es el vuelo del PNOA de {anio}. El nivel de ese día no se saca bien de la foto sola; según el boletín, ese año el embalse estuvo entre el {rg[0]} y el {rg[1]} %." if FO.get("acot") else
-        f"La foto es el vuelo del PNOA de {anio}, hecho con el embalse {como}, hacia el {round(pf_)} %: se ve en seco el fondo entre ese nivel y lleno.")
-    fu["nivel"] = (f"Nivel: {F.get('boletin', 'boletín hidrológico semanal del Ministerio')}, un dato por semana y en hm³ enteros. La cota sale de pasar ese volumen por la curva del mapa; no es la cota oficial del día.")
     # ---- hipsometría del mapa terminado frente a la curva
     Tv = T[vaso & np.isfinite(T)].astype(np.float64); Tv.sort()
     zz = np.arange(np.ceil(A["z_min"]) + 0.0, zFull + 1e-6, 0.5); n_bajo = np.searchsorted(Tv, zz, side="right")
@@ -268,6 +268,86 @@ if "datos" in pasos:
     ds = np.abs(sup_m - sup_c) / np.maximum(sup_c, 1) * 100
     hipso = dict(dmed=r1(ds.mean()), dmax=r1(ds.max()), vmapa=round(float(A["vol_mapa"]), 2), vof=cap, de=r1(zz[0]), a=r1(zFull), dz=round(float(dz.mean()), 2), dzmax=round(float(dz.max()), 2))
     log("hipsometría del mapa frente a la curva:", hipso)
+    # ---- textos de dónde sale cada cosa
+    ha = A["ha_lleno"]; pl, ps, pe_ = (100 * A[k] / ha for k in ("ha_laser", "ha_sat", "ha_est")); q = FI["sat_vs_laser por encima del agua del vuelo"]
+    nS, nL = FI["escenas"].get("s2", 0), FI["escenas"].get("landsat", 0); zw = float(cfg["z_agua_vuelo"]); pw = pct_cota(zw)
+    hondo_ha = ha - A["ha_laser"] - A["ha_sat"] - A["brazos"]["ha"] - A.get("ha_huecos", 0)
+    of = lambda z: es(z + off, 1)
+    # el relieve del IGN puede estar hecho con vuelos de días distintos, con el agua a alturas distintas: niveles a más de 1 m unos de otros
+    grupos = []
+    for L, h in sorted(FI.get("niveles_vuelo") or []):
+        if grupos and L - grupos[-1][0] <= 1.0:
+            grupos[-1] = [L, grupos[-1][1] + h, grupos[-1][2] + L * h]
+        else:
+            grupos.append([L, h, L * h])
+    tot_v = sum(g[1] for g in grupos) or 1.0; grupos = [(g[2] / g[1], g[1]) for g in grupos if g[1] >= 0.02 * tot_v]
+    if len(grupos) > 1:
+        dom = max(grupos, key=lambda g: g[1]); otros = sorted(g[0] for g in grupos if g is not dom)
+        vuelo = (f". Ese modelo está hecho con vuelos de días distintos: el {round(100 * dom[1] / tot_v)} % del agua que traen se voló con el embalse a la cota {of(dom[0])} m "
+                 f"(hacia el {round(pct_cota(dom[0]))} %) y el resto con el agua " + (f"a {of(otros[0])} m ({round(pct_cota(otros[0]))} %)" if len(otros) == 1 else
+                 f"entre {of(otros[0])} y {of(otros[-1])} m (del {round(pct_cota(otros[0]))} al {round(pct_cota(otros[-1]))} %)")
+                 + "; en cada zona el láser vio en seco lo que quedaba por encima del agua de su día. Lo que en su vuelo estaba bajo el agua")
+    else:
+        vuelo = (f": el día del vuelo el embalse estaba hacia el {round(pw)} %, así que el láser vio en seco lo que queda entre ese nivel y lleno. Lo que ese día estaba bajo el agua")
+    CO = FI.get("curva_oficial"); sg = FI.get("sesgo_cota_imagenes") or {}; nmn = float(cfg.get("nmn_oficial", zFull))
+    if CO:
+        fuente_co = CO["fuente"].split(",")[0]
+        txt_cota = (f"La altura del agua de cada imagen sale de la tabla oficial de cota y volumen del embalse ({fuente_co}): con el volumen del boletín de esa semana, la tabla da la cota. "
+            + (f"Medidas sobre el láser, las orillas de las imágenes quedaban de media {es(abs(sg.get('s2', 0)), 1)} m (Sentinel) y {es(abs(sg.get('landsat', 0)), 1)} m (Landsat) por debajo de esa cota; ese desfase está descontado. "
+               if sg and max(abs(v) for v in sg.values()) >= 0.1 else "")
+            + (f"En esa tabla, los {es(cap, 0)} hm³ que el boletín da como 100 % caen a la cota {es(zFull, 1)} m, no a los {es(nmn, 0)} m del nivel máximo normal: el mapa toma {es(zFull, 1)} m como lleno. " if abs(zFull - nmn) >= 0.3 else ""))
+    else:
+        txt_cota = ("De este embalse no tengo la curva oficial de cota y volumen, así que la cota de cada orilla sale del propio mapa: por encima del agua del día del vuelo, de la curva del láser; "
+                    "por debajo, de sumar nivel a nivel la superficie de agua que se ve en las imágenes. ")
+    lf = float(FI.get("laser_falso_ha") or 0)
+    txt_falso = (f"En {es(lf, 0)} ha el relieve del IGN daba tierra donde las imágenes ven agua con el embalse varios metros más bajo (rellenos del modelo junto al agua del día del vuelo y en las costuras entre vuelos): ahí manda el satélite. " if lf >= 1 else "")
+    RI = FI.get("rio") or {}
+    txt_cola = (f"En las colas (de {es(RI['km'][0], 0)} a {es(RI['km'][1], 0)} km de la presa) el río corre por encima del embalse hasta que este llega: el agua del río no se cuenta como embalse, y el cauce queda a la cota "
+                f"a la que las imágenes ven llegar el embalse a cada tramo (de {es(RI['cotas'][0] + off, 0)} a {es(RI['cotas'][1] + off, 0)} m), no más abajo. " if RI.get("medidos") else "")
+    fu = {}
+    fu["fondo"] = (f"El {round(pl)} % del vaso está medido con el modelo láser del IGN de 5 m (margen de medio metro){vuelo} y alguna vez se ha visto en seco (el {round(ps)} %) sale de las orillas de "
+        f"{nS + nL} imágenes de satélite ({nS} de Sentinel‑2 desde {FI['fechas']['s2'][0][:4]} y {nL} de Landsat desde {FI['fechas']['landsat'][0][:4]}): cada imagen da la orilla de un nivel, "
+        f"y el {F.get('boletin', 'boletín del Ministerio')} dice cuánta agua había esa semana. " + txt_cota
+        + f"Donde hay láser para comparar, lo sacado por satélite falla {es(q['mae'], 1)} m de media ({es(q['p90'], 1)} m en el peor 10 %) y queda {es(abs(q['sesgo']), 1)} m {'bajo' if q['sesgo'] < 0 else 'alto'}. "
+        + (f"Lleno son {es(zFull + off, 1)} m oficiales y cae a {es(zFull, 1)} m en las alturas del IGN (sale de medir sobre el láser la orilla de {FI['zV']['n']} imágenes y ponerles el volumen oficial de su día): "
+           f"las cotas que enseña la app son las oficiales, {es(abs(off), 1)} m por {'encima' if off > 0 else 'debajo'} de las del relieve. " if abs(off) > 0.05 else "")
+        + txt_falso + txt_cola
+        + f"Comprobación con el mapa terminado: el volumen a lleno sale en {es(A['vol_mapa'], 0)} hm³ frente a los {es(cap, 0)} oficiales"
+        + (f". A niveles intermedios el mapa y {'la tabla oficial' if CO else 'la curva de volumen'} no casan igual de bien: a igual volumen, sus cotas se separan {es(hipso['dz'], 1)} m de media y hasta {es(hipso['dzmax'], 1)} m en el peor nivel. "
+           if hipso["dzmax"] >= 0.5 else ". ")
+        + (f"El mapa va en celdas de {cell} m (los embalses pequeños, de 10 m): lo que mida menos que eso no sale. " if cell > 10 else "")
+        + "Punto a punto, lo medido por satélite tiene un margen de 1 a 2 m; lo del láser, medio metro.")
+    # imágenes con el embalse claramente por debajo del nivel más bajo que se usa (el quinto más bajo; con curva oficial, el segundo):
+    # si las hay, se dice, porque son muy pocas para medir con ellas
+    bajas = []
+    for t_ in ("s2", "landsat"):
+        if os.path.exists(d0 + f"mat_{t_}.npz"):
+            zz_ = np.load(d0 + f"mat_{t_}.npz", allow_pickle=True)
+            bajas += [(float(v_), str(f_)[:4]) for v_, f_ in zip(zz_["vs"], zz_["fs"]) if v_ < A["v_min"] * 0.97 - 0.5]      # un 3 % menos de agua, por lo menos
+    if bajas:
+        an_ = sorted({b_[1] for b_ in bajas}); vb_ = min(b_[0] for b_ in bajas)
+        co_ = (json.load(open("bd/curvas_oficiales.json")).get(ide) or {}).get("puntos") if os.path.exists("bd/curvas_oficiales.json") else None
+        hasta_ = (f"hasta la cota {es(float(np.interp(vb_, [p_[1] for p_ in co_], [p_[0] for p_ in co_])), 1)} m" if co_ else f"hasta quedarse en {es(vb_, 0)} hm³")
+        txt_bajo = (f"el embalse solo ha bajado en {len(bajas)} de las imágenes (en {' y '.join([', '.join(an_[:-1]), an_[-1]]) if len(an_) > 1 else an_[0]}, {hasta_}): "
+                    "son muy pocas para medir con ellas, así que las formas del fondo ahí no están medidas. ")
+    else:
+        txt_bajo = "ni las imágenes ni los vuelos llegan a enseñar el fondo en seco: sus formas ahí no están medidas. "
+    log("imágenes por debajo del nivel mínimo usado:", sorted(bajas))
+    fu["hondo"] = (f"Por debajo de la cota {of(A['z_min'])} m (el {round(100 * hondo_ha / ha)} % del vaso) " + txt_bajo
+        + (f"El mapa sigue ahí el cauce del {F.get('rio', 'río')} tal como se ve en la foto aérea de 1956, de antes de la presa ({es(A['cauce56']['largo_km'], 1)} km de río), y le da al valle el agua que falta "
+           f"({es(A['v_min'], 0)} hm³), con lo más hondo junto a la presa, a la cota {of(A['z_presa'])} m, la del cauce. " if "cauce56" in A else
+           f"El mapa reparte ahí el agua que falta ({es(A['v_min'], 0)} hm³) por el eje del valle, con lo más hondo junto a la presa, a la cota {of(A['z_presa'])} m, la del cauce. ")
+        + "Así el volumen y la profundidad máxima de esa zona son los oficiales, pero el sitio exacto de cada hoyo o escalón ahí abajo es una estimación, y va rayada. "
+        + f"Los brazos y recodos que el día del vuelo tenían menos de 120 m de agua de orilla a orilla ({es(A['brazos']['ha'], 0)} ha corregidas) van estimados con la pendiente de su orilla: "
+          "ahí el satélite no distingue bien la orilla y suele dar el fondo más alto de lo que está.")
+    if F.get("nota_fondo"):                                                # aviso propio del embalse (un azud en la cola, una obra que cambia el agua…): va detrás, en el mismo párrafo
+        fu["hondo"] += " " + F["nota_fondo"]
+    fu["cauces"] = ("Los cauces siguen la línea más honda de cada valle, desde donde entra cada río o arroyo hasta la presa. Donde hay láser, sobre el relieve medido; en lo que el láser no vio se apoyan en el "
+        "modelo por satélite. " + ("En la parte estimada del fondo (la rayada) el río principal va por donde se le ve en la foto aérea de 1956; los demás cauces ahí van a trazos, porque no se sabe por dónde iban."
+        if "cauce56" in A else "En la parte estimada del fondo (la rayada) no se sabe por dónde iba el río: ahí el cauce no se dibuja, o va a trazos donde el valle es tan estrecho que no puede ir lejos."))
+    fu["foto"] = (f"La foto es el vuelo del PNOA de {anio}. El nivel de ese día no se saca bien de la foto sola; según el boletín, ese año el embalse estuvo entre el {rg[0]} y el {rg[1]} %." if FO.get("acot") else
+        f"La foto es el vuelo del PNOA de {anio}, hecho con el embalse {como}, hacia el {round(pf_)} %: se ve en seco el fondo entre ese nivel y lleno.")
+    fu["nivel"] = (f"Nivel: {F.get('boletin', 'boletín hidrológico semanal del Ministerio')}, un dato por semana y en hm³ enteros. La cota sale de pasar ese volumen por " + ("la tabla oficial de cota y volumen del embalse; no es una lectura de la escala del día." if CO else "la curva del mapa; no es la cota oficial del día."))
     pois = [{k: v for k, v in p.items() if not k.startswith("_")} for p in Cj["pois"]]
     lo, la = M.lonlat([0, W, 0, W], [0, 0, H, H]); cl, ca_ = M.lonlat(W / 2, H / 2)
     D = dict(id=ide, nombre=F["nombre"], W=W, H=H, cell=cell, e0=e0, n1=n1, corners=[[round(float(a), 6), round(float(b), 6)] for a, b in zip(lo, la)], cap=cap if cap % 1 else int(cap),

@@ -14,7 +14,8 @@ import astro
 ide = sys.argv[1]
 d0 = f"/home/user/alta/dat/{ide}/"; o0 = f"/home/user/alta/out/{ide}/paq/sol/"; os.makedirs(o0, exist_ok=True)
 cfg = json.load(open(d0 + "marco.json")); e0, n1, W, H, cell = cfg["marco"]
-zFull = float(cfg.get("zfull_ign", cfg["nmn_oficial"]))
+import compone as C_
+zFull = C_.z_lleno(d0, cfg)
 px = 30 if 30 % cell == 0 else 2 * cell; k = px // cell
 ALT_MIN = 0.5            # el sol cuenta cuando sube medio grado sobre el horizonte
 LEJOS = 12000            # hasta dónde se mira el relieve que puede tapar el sol (m)

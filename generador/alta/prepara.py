@@ -1,13 +1,13 @@
 """Paso 0 del alta de un embalse: presa, marco, relieve láser, agua del día del vuelo, zona de estudio, listas de imágenes de
 satélite, vectores (OpenStreetMap por Overture y nomenclátor del IGN) y vistas de las fotos aéreas.
-Uso: python3 prepara.py <id> [pasos]      pasos: presa,marco,mdt,agua,listas,vec,vistas (por defecto, todos los que falten)
+Uso: python3 prepara.py <id> [pasos]      pasos: presa,marco,mdt,vec,agua,listas,vistas (por defecto, todos los que falten)
 dat/<id>/marco.json debe traer: clave [cuenca, nombre en el boletín], cap (hm3), nmn_oficial (m), cauce_oficial (m) y
 presa_ll [lat, lon] (un punto sobre la presa) o presa [[e, n], [e, n]] (los dos estribos, UTM 30N ETRS89)."""
 import sys, os, json, time, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
 from scipy import ndimage as nd
 from PIL import Image, ImageDraw
-import mdt, geo, compone as C, agua_laser as AL
+import mdt, geo, rios, compone as C, agua_laser as AL
 
 ide = sys.argv[1]; pasos = sys.argv[2].split(",") if len(sys.argv) > 2 else None
 d0 = f"dat/{ide}/"; fc = d0 + "marco.json"; cfg = json.load(open(fc))
@@ -174,22 +174,71 @@ if toca("mdt", os.path.exists(d0 + "c1_5.npy")):
     log(f"relieve de 5 m ({cid}): {z5.shape}, {time.time() - t:.0f} s, sin dato {np.isnan(z5).mean():.4f}")
     np.save(d0 + "c1_5.npy", z5); guarda(); del z5
 
+# ---------------------------------------------------------------- vectores: OpenStreetMap (Overture) y nomenclátor del IGN
+if toca("vec", os.path.exists(d0 + "vec/ngbe.json")):
+    import overture, ngbe, pyarrow.parquet as pq
+    os.makedirs(d0 + "vec", exist_ok=True); bb = geo.Marco(e0, n1, W, H, cell).caja_lonlat()
+    for tema, tipo in (("transportation", "segment"), ("base", "water"), ("places", "place"), ("base", "infrastructure"), ("base", "land_use"), ("divisions", "division_area")):
+        f = d0 + f"vec/{tema}_{tipo}.parquet"
+        if os.path.exists(f):
+            continue
+        t = time.time()
+        for i in range(3):
+            try:
+                T = overture.lee(tema, tipo, bb); pq.write_table(T, f); log(f"   {tema} {tipo}: {T.num_rows} filas, {time.time() - t:.0f} s"); break
+            except Exception as ex:
+                log(f"   {tema} {tipo}: ERROR {str(ex)[:200]}"); time.sleep(5)
+    json.dump(ngbe.lee(bb[1], bb[0], bb[3], bb[2], log=log), open(d0 + "vec/ngbe.json", "w"), ensure_ascii=False)
+
 # ---------------------------------------------------------------- agua del día del vuelo, vaso máximo, zona de estudio y muro
 if toca("agua", os.path.exists(d0 + "roi.npy") and "v_vuelo_aprox" in cfg):
     z5 = np.load(d0 + "c1_5.npy"); z5 = np.where(np.isfinite(z5), z5, 9999.).astype(np.float32); P = cfg["presa"]
     zmin = z5[:H * k, :W * k].reshape(H, k, W, k).min((1, 3))
     muro = muro_de((H, W), e0, n1, cell, 3, alarga=0.15)
-    lab, _ = nd.label((zmin <= nmn + 4) & ~muro, C.S8); vm = None; zsem = -1e9
-    for (y, x) in lados(P, e0, n1, cell, max(120, 6 * cell)):
-        y0, x0 = max(0, y - 3), max(0, x - 3); v = np.where(muro[y0:y + 4, x0:x + 4], 9999., zmin[y0:y + 4, x0:x + 4]); j = np.unravel_index(np.argmin(v), v.shape)
-        l = lab[y0 + j[0], x0 + j[1]]
-        if l and (vm is None or float(v[j]) > zsem):          # el lado del embalse es el de la lámina de agua más alta
-            vm = lab == l; zsem = float(v[j])
-    if vm is None:
+    # Qué lado de la presa es el embalse lo dice el relieve de 25 m (paso mdt): el punto de dentro es el del vaso más alejado de
+    # cualquier orilla; el de fuera, la celda más baja del borde del marco (el río, ya aguas abajo).
+    zb = np.load(d0 + f"basto25_{cfg['cobertura'][-1]}.npy"); zb = np.where(np.isfinite(zb), zb, 9999.)
+    mb = muro_de(zb.shape, e0, n1, 25, 3, alarga=0.3); labb, _ = nd.label((zb <= nmn + 2) & ~mb, C.S8); ref = None
+    for (y, x) in lados(P, e0, n1, 25, 250):
+        l = labb[min(max(y, 0), zb.shape[0] - 1), min(max(x, 0), zb.shape[1] - 1)]
+        if l and (ref is None or (labb == l).sum() > ref.sum()):
+            ref = labb == l
+    if ref is None:
         raise SystemExit("el vaso no arranca en la presa: revisar")
+    dref = nd.distance_transform_edt(ref); yb, xb = np.unravel_index(np.argmax(dref), dref.shape)
+    dentro = (min(H - 1, int((yb + .5) * 25 / cell)), min(W - 1, int((xb + .5) * 25 / cell)))
+    bor = np.full(zmin.shape, 9999., np.float32); bor[0], bor[-1], bor[:, 0], bor[:, -1] = zmin[0], zmin[-1], zmin[:, 0], zmin[:, -1]
+    fuera = np.unravel_index(np.argmin(bor), bor.shape)
+    # Si la presa no cierra (aliviaderos con compuertas, diques que no están en OpenStreetMap, una bóveda con la cuerda mal puesta),
+    # se tapa el paso más bajo por el que el embalse se saldría, las veces que haga falta, hasta que cierre 4 m por encima del lleno.
+    yy_, xx_ = np.ogrid[-4:5, -4:5]; disco = yy_ ** 2 + xx_ ** 2 <= 16; tapones = []
+    for _ in range(40):
+        zt = np.where(muro, 9999., zmin).astype(np.float64); sem = np.zeros(zmin.shape, bool); sem[fuera] = True
+        padre, _o = rios._inunda(zt, sem); ztf = zt.ravel(); i = dentro[0] * W + dentro[1]; mx = -1e9; im = i
+        while i >= 0:
+            if ztf[i] > mx:
+                mx, im = ztf[i], i
+            i = padre[i]
+        if mx >= nmn + 4:
+            break
+        y, x = divmod(int(im), W); y0, x0 = max(0, y - 4), max(0, x - 4); y1, x1 = min(H, y + 5), min(W, x + 5)
+        muro[y0:y1, x0:x1] |= disco[y0 - y + 4:y1 - y + 4, x0 - x + 4:x1 - x + 4]; tapones.append((x, y, round(float(mx), 1)))
+    else:
+        raise SystemExit(f"la presa no cierra ni con 40 tapones: revisar ({tapones[:5]})")
+    if tapones:
+        cfg["tapones"] = tapones; log(f"   la presa no cerraba: {len(tapones)} tapones en los pasos más bajos (celda x, y y cota): {tapones}")
+    lab, _ = nd.label((zmin <= nmn + 4) & ~muro, C.S8); l = lab[dentro]
+    if l == 0:
+        raise SystemExit("el punto de dentro del embalse cae fuera del vaso: revisar")
+    vm = lab == l
     if vm[[0, -1], :].any() or vm[:, [0, -1]].any():
         log("   aviso: el vaso hasta 4 m por encima del lleno toca el borde del marco (colas de los ríos)")
-    a5, N = AL.agua(z5, np.kron(vm, np.ones((k, k), bool)), log=log)
+    # puentes de OpenStreetMap (paso vec): su tablero no es fondo, y en las imágenes de satélite tapa el agua
+    import puentes as PU
+    Lp = PU.lineas(d0 + "vec/", geo.Marco(e0, n1, W, H, cell))
+    p5 = (PU.cerca(z5.shape, Lp, 5, escala=k) & np.kron(nd.binary_dilation(vm, iterations=1), np.ones((k, k), bool))) if Lp else None     # solo los del embalse
+    nv5, N = AL.agua_nivel(z5, np.kron(vm, np.ones((k, k), bool)), log=log, puentes=p5, tope=nmn + 1.0); del p5
+    a5 = np.isfinite(nv5)
     z, av = AL.a_celda(z5, a5, k); av &= vm
     tot = sum(h for _, h in N); niv = None
     for L, h in sorted(N, reverse=True):                       # el nivel más alto con agua de verdad (no una charca suelta)
@@ -197,13 +246,17 @@ if toca("agua", os.path.exists(d0 + "roi.npy") and "v_vuelo_aprox" in cfg):
             niv = L; break
     np.save(d0 + f"z{cell}.npy", z); np.save(d0 + "agua_vuelo.npy", av); np.save(d0 + "vaso_max.npy", vm); np.save(d0 + "muro.npy", muro)
     np.save(d0 + "roi.npy", nd.binary_dilation(vm, iterations=3))
+    np.save(d0 + "nivel.npy", C.nivel_vuelo(nv5, a5, k)); del nv5, a5
+    np.save(d0 + "puentes.npy", (PU.cerca((H, W), Lp, 3) & vm) if Lp else np.zeros((H, W), bool))
     cfg["niveles_vuelo"] = [[round(L, 2), round(h, 1)] for L, h in N]; cfg["z_agua_vuelo"] = round(niv + 0.35, 2)
     # volumen aproximado con el agua a la cota del vuelo: capacidad menos lo que cabe entre esa cota y el lleno según el láser
     zs = np.sort(z[vm & ~av]); zg = np.arange(cfg["z_agua_vuelo"], nmn + 0.01, 0.05)
     Ag = (int(av.sum()) + np.searchsorted(zs, zg, side="right")) * cell * cell / 1e6
     cfg["v_vuelo_aprox"] = round(float(cfg["cap"]) - float(np.sum((Ag[1:] + Ag[:-1]) / 2 * np.diff(zg))), 1) if len(zg) > 1 else float(cfg["cap"])
     cfg["aplanado"] = bool(niv >= nmn - 0.3)                  # el modelo del IGN trae el embalse aplanado a su nivel de lleno: dentro no hay láser
-    for kk, vv in (("hilos", 3), ("zBase", int(np.floor(float(cfg["cauce_oficial"]) - 4))), ("zEsc", 50), ("z3", int(np.floor((float(cfg["cauce_oficial"]) - 12) / 10) * 10)),
+    for kk, vv in (("hilos", 3), ("zBase", int(np.floor(float(cfg["cauce_oficial"]) - 4))),
+                   # la cota se guarda en 4094 escalones: 2 cm cada uno si la presa no pasa de unos 75 m; si es más alta, escalones mayores para que quepa hasta 5 m por encima del lleno
+                   ("zEsc", int(min(50, 4094 // (nmn + 5 - np.floor(float(cfg["cauce_oficial"]) - 4))))), ("z3", int(np.floor((float(cfg["cauce_oficial"]) - 12) / 10) * 10)),
                    ("T_curvas", 3000 if cell >= 15 else 2000), ("banda", 5), ("pf", 5)):
         cfg.setdefault(kk, vv)
     log(f"vaso hasta {nmn + 4:.0f} m: {vm.sum() * cell * cell / 1e4:.0f} ha; agua del día del vuelo {av.sum() * cell * cell / 1e4:.0f} ha a {niv} m "
@@ -239,7 +292,8 @@ if toca("listas", os.path.exists(d0 + "landsat.json")):
         return sorted(sal, key=lambda x: str(x[0]))
     baja = aclara([x for x in S if x[3] < corte], lambda x: x[3], 3); alta = [x for x in S if x[3] >= corte][::3]
     json.dump([x[:3] for x in baja + alta], open(d0 + "s2.json", "w")); log(f"Sentinel: teselas {tes}; {len(S)} fechas con volumen; por debajo de {corte:.0f} hm3 {len(baja)}, por encima (una de cada tres) {len(alta)}")
-    t = time.time(); L = sat.escenas_landsat(bbr); K = []
+    pts = mc.lonlat(xs[::max(1, len(xs) // 3000)], ys[::max(1, len(ys) // 3000)])
+    t = time.time(); L = sat.escenas_landsat(bbr, puntos=pts); K = []
     for x in L:
         v = esc.vol(x[0], fd, fv)
         if v is None or v <= 0 or x[1].endswith("_T2"):
@@ -248,22 +302,6 @@ if toca("listas", os.path.exists(d0 + "landsat.json")):
     bajaL = [x for x, v in aclara([(x, v) for x, v in K if v < corte], lambda q: q[1], 5)]; altaL = [x for x, v in K if v >= corte][::4]
     json.dump(bajaL + altaL, open(d0 + "landsat.json", "w")); log(f"Landsat: {len(L)} escenas, {len(K)} con volumen y bien colocadas; bajas {len(bajaL)}, altas (una de cada cuatro) {len(altaL)}; {time.time() - t:.0f} s")
     cfg["teselas_s2"] = tes; cfg["v_corte"] = round(corte, 1); guarda()
-
-# ---------------------------------------------------------------- vectores: OpenStreetMap (Overture) y nomenclátor del IGN
-if toca("vec", os.path.exists(d0 + "vec/ngbe.json")):
-    import overture, ngbe, pyarrow.parquet as pq
-    os.makedirs(d0 + "vec", exist_ok=True); bb = geo.Marco(e0, n1, W, H, cell).caja_lonlat()
-    for tema, tipo in (("transportation", "segment"), ("base", "water"), ("places", "place"), ("base", "infrastructure"), ("base", "land_use"), ("divisions", "division_area")):
-        f = d0 + f"vec/{tema}_{tipo}.parquet"
-        if os.path.exists(f):
-            continue
-        t = time.time()
-        for i in range(3):
-            try:
-                T = overture.lee(tema, tipo, bb); pq.write_table(T, f); log(f"   {tema} {tipo}: {T.num_rows} filas, {time.time() - t:.0f} s"); break
-            except Exception as ex:
-                log(f"   {tema} {tipo}: ERROR {str(ex)[:200]}"); time.sleep(5)
-    json.dump(ngbe.lee(bb[1], bb[0], bb[3], bb[2], log=log), open(d0 + "vec/ngbe.json", "w"), ensure_ascii=False)
 
 # ---------------------------------------------------------------- vistas: las fotos aéreas y los mapas del IGN, a la escala del marco
 if toca("vistas", os.path.exists(d0 + "vistas/cubre.json")):

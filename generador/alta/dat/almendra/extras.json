@@ -1,0 +1,1213 @@
+{
+ "tramos_pesca": [
+  {
+   "n": "Escenario deportivo-social «Ermita de Argusino»",
+   "codigo": "ZA-EDS-4",
+   "fuente": "capa pesca_cyl_tramos_v de la IDE de Castilla y León (WFS), leída el 28-12-2026",
+   "ancho": 100,
+   "linea": [
+    [
+     227284.2,
+     4575852.2
+    ],
+    [
+     227288.8,
+     4575861.3
+    ],
+    [
+     227295.3,
+     4575866.9
+    ],
+    [
+     227295.4,
+     4575866.9
+    ],
+    [
+     227299.8,
+     4575866.1
+    ],
+    [
+     227307.6,
+     4575861.4
+    ],
+    [
+     227311.9,
+     4575854.9
+    ],
+    [
+     227315.1,
+     4575845.2
+    ],
+    [
+     227311.0,
+     4575784.3
+    ],
+    [
+     227312.3,
+     4575732.9
+    ],
+    [
+     227315.2,
+     4575702.3
+    ],
+    [
+     227316.8,
+     4575692.4
+    ],
+    [
+     227320.2,
+     4575682.8
+    ],
+    [
+     227324.8,
+     4575673.7
+    ],
+    [
+     227330.2,
+     4575670.5
+    ],
+    [
+     227358.1,
+     4575669.9
+    ],
+    [
+     227388.2,
+     4575673.2
+    ],
+    [
+     227391.4,
+     4575669.9
+    ],
+    [
+     227395.6,
+     4575660.5
+    ],
+    [
+     227396.9,
+     4575650.3
+    ],
+    [
+     227394.1,
+     4575644.8
+    ],
+    [
+     227386.8,
+     4575637.4
+    ],
+    [
+     227369.7,
+     4575631.1
+    ],
+    [
+     227360.9,
+     4575626.2
+    ],
+    [
+     227353.6,
+     4575619.2
+    ],
+    [
+     227346.8,
+     4575590.8
+    ],
+    [
+     227349.1,
+     4575582.0
+    ],
+    [
+     227364.3,
+     4575555.2
+    ],
+    [
+     227424.2,
+     4575519.7
+    ],
+    [
+     227494.0,
+     4575460.1
+    ],
+    [
+     227502.3,
+     4575421.2
+    ],
+    [
+     227526.4,
+     4575353.0
+    ],
+    [
+     227535.4,
+     4575334.6
+    ],
+    [
+     227576.5,
+     4575275.0
+    ],
+    [
+     227591.1,
+     4575248.3
+    ],
+    [
+     227600.3,
+     4575145.1
+    ],
+    [
+     227608.6,
+     4575094.2
+    ],
+    [
+     227613.1,
+     4575081.5
+    ],
+    [
+     227613.1,
+     4575081.5
+    ]
+   ]
+  }
+ ],
+ "pois_extra": [
+  {
+   "t": "edif",
+   "n": "Pueblo de Argusino",
+   "x": 635.5,
+   "y": 799.5,
+   "d": "Pueblo de Sayago que quedó bajo el embalse. Lo desalojaron y lo arrasaron el 17 de septiembre de 1967, y la iglesia se voló con dinamita (datos de la Wikipedia), así que no quedan casas en pie: quedan cimientos, solares y las paredes de piedra de las cortinas. Sale entero en el mapa del IGN de antes del embalse y en la foto aérea de 1956; el caserío ocupaba unos 450 por 650 m y esta marca está en el centro. La parte alta asoma cuando el agua baja de unos 695 m (35 %): según el boletín pasó en 2012, 2013, 2018, 2022 y 2026, y en septiembre de 2022, con el agua a unos 684 m (25 %), debió de quedar fuera casi todo. Los antiguos vecinos se juntan el primer domingo de mayo en la ermita de la orilla.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Casas de Argusino (parte alta)",
+   "x": 640.0,
+   "y": 786.5,
+   "d": "Casas del norte del pueblo, las más altas. Están en el mapa del IGN de antes del embalse y en la foto aérea de 1956. Son lo primero que asoma cuando el embalse baja de unos 695 m (35 %).",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Casas de Argusino (parte baja)",
+   "x": 626.0,
+   "y": 824.5,
+   "d": "Grupo de casas del sur del pueblo, el más bajo. Está en el mapa del IGN de antes del embalse y en la foto aérea de 1956. Fondo estimado: ninguna imagen de satélite lo ha pillado en seco.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Cementerio de Argusino",
+   "x": 653.0,
+   "y": 768.5,
+   "d": "Recinto de tapias de unos 35 por 30 m, al norte del pueblo. El mapa del IGN de antes del embalse lo rotula «Cem.º» y se ve en la foto aérea de 1956. Las tapias siguen ahí: en la foto de 2017, con el agua a unos 699,5 m (39 %), estaban justo en la orilla.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Molino del arroyo de Argusino",
+   "x": 647.0,
+   "y": 836.0,
+   "d": "El mapa del IGN de antes del embalse rotula «Molinos» en el arroyo que bajaba del pueblo y dibuja aquí una construcción. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Molino del arroyo de Argusino",
+   "x": 637.5,
+   "y": 852.5,
+   "d": "El mapa del IGN de antes del embalse rotula «Molinos» en el arroyo que bajaba del pueblo y dibuja aquí una construcción. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Molino del arroyo de Argusino",
+   "x": 631.0,
+   "y": 869.0,
+   "d": "El mapa del IGN de antes del embalse rotula «Molinos» en el arroyo que bajaba del pueblo y dibuja aquí una construcción. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "puente",
+   "n": "Puente de la Berna (carretera vieja)",
+   "x": 358.5,
+   "y": 1449.0,
+   "d": "Puente de la carretera de antes del embalse sobre el regato. El mapa del IGN lo rotula «Puente de la Berna», junto al kilómetro 65, y en la foto aérea de 1956 se ve la carretera, recta, cruzando por él. La carretera de ahora da un rodeo y esta quedó dentro del embalse: kilómetro y medio bajo el agua, con el puente en lo más hondo. No sé si sigue en pie: en las fotos con el embalse bajo no llega a asomar. La cota es la del fondo, no la del tablero.",
+   "p": 20
+  },
+  {
+   "t": "puente",
+   "n": "Puente viejo de la carretera (regato del Villar)",
+   "x": 786.2,
+   "y": 1744.9,
+   "d": "Puente de la carretera de antes del embalse (kilómetro 60 en el mapa del IGN) sobre el regato del Villar. Se ve en la foto aérea de 1956 y sigue en pie: en la de 2017, con el embalse al 39 %, estaba fuera del agua, sobre su terraplén. La carretera de ahora pasa por el puente nuevo de al lado. La cota es la del fondo, no la del tablero.",
+   "p": 15
+  },
+  {
+   "t": "puente",
+   "n": "Puente viejo de la carretera (arroyo del Cadozo)",
+   "x": 631.8,
+   "y": 302.3,
+   "d": "Puente de unos 60 m de la carretera de antes del embalse (kilómetro 50 en el mapa del IGN) sobre el arroyo del Cadozo. Se ve en la foto aérea de 1956 y sigue en pie: en la de 2017, con el embalse al 39 %, estaba fuera del agua, con la carretera vieja a los dos lados. La carretera de ahora (CL‑527) cruza unos 650 m aguas arriba. La cota es la del fondo, no la del tablero.",
+   "p": 15
+  },
+  {
+   "t": "puente",
+   "n": "Puente viejo del camino sobre el Tormes",
+   "x": 1141.2,
+   "y": 1439.5,
+   "d": "El mapa del IGN de antes del embalse dibuja aquí un puente por el que un camino cruzaba el Tormes, con construcciones a las dos orillas (por el sitio, una aceña). En la foto aérea de 1956 se ve el paso: una línea recta y clara de orilla a orilla. La cota es la del fondo, no la del tablero.",
+   "p": 25
+  },
+  {
+   "t": "puente",
+   "n": "Puente antiguo del Tormes (según el mapa)",
+   "x": 319.5,
+   "y": 950.5,
+   "d": "El mapa del IGN de antes del embalse dibuja aquí un puente sobre el Tormes y rotula el sitio «del Puente», con construcciones a las dos orillas. En la foto aérea de 1956 no distingo el tablero, solo peñas a los dos lados del río: puede que ya estuviera caído. Queda a más de 100 m con el embalse lleno.",
+   "p": 60
+  },
+  {
+   "t": "puente",
+   "n": "Paso de la barca (carretera vieja)",
+   "x": 1402.0,
+   "y": 1588.0,
+   "d": "La carretera de antes del embalse (kilómetro 40 en el mapa del IGN) cruzaba aquí el Tormes sin puente: en la foto aérea de 1956 baja al río por las dos orillas, con una barra de grava al lado, y los parajes de alrededor se llaman El Barco, Camino del Barco y Nava del Barco. Lo normal es que se pasara en barca; no lo he podido confirmar.",
+   "p": 80,
+   "al_cauce": true
+  },
+  {
+   "t": "puente",
+   "n": "Pasaderas de un camino",
+   "x": 1710.0,
+   "y": 2111.2,
+   "d": "Hilera de piedras de unos 40 m que llega hasta el cauce: unas pasaderas o un murete. Se ve en la foto aérea de 2017, con el embalse al 39 %; el mapa del IGN de antes del embalse dibuja un puente de camino unos 80 m al sur.",
+   "p": 20
+  },
+  {
+   "t": "puente",
+   "n": "Pontón de un camino (según el mapa)",
+   "x": 297.0,
+   "y": 1548.0,
+   "d": "El mapa del IGN de antes del embalse dibuja aquí un puente pequeño por el que un camino cruzaba el regato, y en la foto aérea de 1956 se ve el camino llegar al cauce. Posición tomada del mapa.",
+   "p": 40
+  },
+  {
+   "t": "puente",
+   "n": "Pontón de un camino (según el mapa)",
+   "x": 393.0,
+   "y": 1253.0,
+   "d": "El mapa del IGN de antes del embalse dibuja aquí un puente pequeño por el que un camino cruzaba el regato. Va en una garganta: posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "puente",
+   "n": "Pontón de piedra de La Aceña",
+   "x": 2045.0,
+   "y": 1909.3,
+   "d": "En la foto aérea de 2017, con el agua a unos 699,5 m (39 %), se ve un paso recto de unos 30 m que cruza la boca del regato, entre las ruinas de La Aceña y el río; parece un pontón de piedra. En la foto de 1956 lo tapan los árboles.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Aceña del Pisón y Batán",
+   "x": 248.5,
+   "y": 910.5,
+   "d": "Aceña (molino de río) del Tormes con este nombre en el mapa del IGN de antes del embalse. Dibuja tres construcciones en la orilla derecha, a poco más de 1 km de la presa. Es de lo más hondo del embalse. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de Abajo",
+   "x": 244.0,
+   "y": 927.0,
+   "d": "Aceña (molino de río) del Tormes con este nombre en el mapa del IGN de antes del embalse. En la orilla izquierda, casi enfrente de la del Pisón y Batán. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Aceña (sin nombre en el mapa)",
+   "x": 291.0,
+   "y": 947.0,
+   "d": "El mapa del IGN de antes del embalse dibuja aquí una construcción en la orilla del Tormes, sin rótulo; por el sitio, otra aceña. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Construcciones de Los Pasaderos",
+   "x": 472.5,
+   "y": 1027.5,
+   "d": "El mapa del IGN de antes del embalse rotula este sitio «Los Pasaderos» y dibuja dos construcciones junto al río. Unos pasaderos son piedras puestas para cruzar a pie: aquí se pasaba el Tormes, puede que sobre el azud de una aceña; no lo he podido confirmar. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Construcción (según el mapa)",
+   "x": 578.0,
+   "y": 1007.0,
+   "d": "El mapa del IGN de antes del embalse dibuja aquí una construcción en la orilla derecha del Tormes, sin rótulo. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Aceña del Tumbo",
+   "x": 616.5,
+   "y": 1031.0,
+   "d": "Aceña (molino de río) del Tormes con este nombre en el mapa del IGN de antes del embalse. Dibuja varias construcciones juntas y otra unos 200 m río arriba. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Aceña (sin nombre en el mapa)",
+   "x": 652.0,
+   "y": 1089.0,
+   "d": "El mapa del IGN de antes del embalse dibuja aquí construcciones a las dos orillas del Tormes, sin rótulo; por el sitio, otra aceña con su azud. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de Salce",
+   "x": 788.5,
+   "y": 1187.5,
+   "d": "Aceña (molino de río) del Tormes con este nombre en el mapa del IGN de antes del embalse. Al lado rotula la «Casa del Molinero». Posición tomada del mapa.",
+   "p": 50
+  },
+  {
+   "t": "edif",
+   "n": "Aceña del Caño",
+   "x": 1000.0,
+   "y": 1371.0,
+   "d": "Aceña (molino de río) del Tormes con este nombre en el mapa del IGN de antes del embalse. Ya la daba por arruinada: la rotula «(ruinas)». Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de Val de los Lobos",
+   "x": 1047.0,
+   "y": 1388.5,
+   "d": "Aceña (molino de río) del Tormes con este nombre en el mapa del IGN de antes del embalse. Posición tomada del mapa.",
+   "p": 50
+  },
+  {
+   "t": "edif",
+   "n": "Caseta (según el mapa)",
+   "x": 1141.0,
+   "y": 1469.0,
+   "d": "El mapa del IGN de antes del embalse dibuja aquí una construcción pequeña, unos 300 m al sur del puente viejo del camino. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de Falla Llana",
+   "x": 1191.0,
+   "y": 1470.0,
+   "d": "Aceña (molino de río) del Tormes con este nombre en el mapa del IGN de antes del embalse. El paraje de al lado se sigue llamando Falla Llana. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Aceñas del Barco",
+   "x": 1356.0,
+   "y": 1565.0,
+   "d": "Aceña (molino de río) del Tormes con este nombre en el mapa del IGN de antes del embalse. Estaban en la orilla derecha, junto a la carretera vieja que bajaba al paso de la barca. Posición tomada del mapa.",
+   "p": 50
+  },
+  {
+   "t": "edif",
+   "n": "Aceñas del Morcillo",
+   "x": 1441.0,
+   "y": 1576.0,
+   "d": "Aceña (molino de río) del Tormes con este nombre en el mapa del IGN de antes del embalse. Posición tomada del mapa.",
+   "p": 50
+  },
+  {
+   "t": "edif",
+   "n": "Aceña (sin más nombre en el mapa)",
+   "x": 1516.0,
+   "y": 1617.0,
+   "d": "El mapa del IGN de antes del embalse rotula aquí «Aceña», sin más nombre, y dibuja la construcción en el río. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Aceña (sin más nombre en el mapa)",
+   "x": 1542.0,
+   "y": 1647.0,
+   "d": "El mapa del IGN de antes del embalse rotula aquí «Aceña», sin más nombre, y dibuja la construcción en el río. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de Mina",
+   "x": 1716.0,
+   "y": 1789.0,
+   "d": "Aceña (molino de río) del Tormes con este nombre en el mapa del IGN de antes del embalse. Dibuja tres construcciones: una en cada orilla y otra en la isla que hacía aquí el río. Posición tomada del mapa.",
+   "p": 80
+  },
+  {
+   "t": "edif",
+   "n": "Aceña del Ángel",
+   "x": 1725.8,
+   "y": 1797.0,
+   "d": "Aceña (molino de río) del Tormes con este nombre en el mapa del IGN de antes del embalse. Va unos 100 m río arriba de la de Mina. Posición tomada del mapa.",
+   "p": 80
+  },
+  {
+   "t": "cerca",
+   "n": "Corrales de piedra junto a la Aceña del Ángel",
+   "x": 1714.2,
+   "y": 1807.6,
+   "d": "Corrales de piedra, de unos 50 por 25 m, que se ven en la foto aérea de 1956. Las paredes siguen en pie: en la foto de 2017, con el agua a unos 699,5 m (39 %), asomaban a ras de agua en mitad del embalse, junto a unas peñas. Cuidado al navegar por aquí con el embalse por debajo de la mitad.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Aceña del Estudiante",
+   "x": 1760.0,
+   "y": 1856.0,
+   "d": "Aceña (molino de río) del Tormes con este nombre en el mapa del IGN de antes del embalse. Dibuja una construcción en el río y otra unos 100 m al suroeste, en la ladera. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas de Estacas",
+   "x": 1875.5,
+   "y": 1915.5,
+   "d": "Caserío abandonado que el mapa del IGN de antes del embalse ya rotulaba «Estacas (Ruinas)», con el signo de una ermita unos 100 m al norte. Siguen las paredes: en la foto aérea de 2017, con el embalse al 39 %, se veían fuera del agua las casas, una pared recta de más de 200 m y las cercas. Asoman cuando el embalse baja de unos 717 m (dos tercios).",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas de Estacas (casas del oeste)",
+   "x": 1867.7,
+   "y": 1917.5,
+   "d": "Otro grupo de casas de Estacas, unos 80 m al oeste. Sus paredes se ven en la foto aérea de 1956 y, fuera del agua, en la de 2017 (embalse al 39 %).",
+   "p": 20
+  },
+  {
+   "t": "cerca",
+   "n": "Corral redondo de Estacas",
+   "x": 1873.6,
+   "y": 1927.5,
+   "d": "Construcción redonda de unos 20 m (una era o un corral) junto a las ruinas de Estacas. Se ve en la foto aérea de 1956 y en la de 2017, con el embalse al 39 %.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de Estacas (según el mapa)",
+   "x": 1895.0,
+   "y": 1942.0,
+   "d": "El mapa del IGN de antes del embalse dibuja una construcción en la orilla del Tormes, al pie de las ruinas de Estacas; por el sitio, su aceña. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas de El Pepino",
+   "x": 1679.0,
+   "y": 1851.5,
+   "d": "Casas con corrales que el mapa del IGN de antes del embalse rotula «El Pepino»; se ven en la foto aérea de 1956. Siguen las paredes: en la foto aérea de 2017, con el embalse al 39 %, estaban fuera del agua.",
+   "p": 20
+  },
+  {
+   "t": "cerca",
+   "n": "Corral redondo de El Pepino",
+   "x": 1684.8,
+   "y": 1847.7,
+   "d": "Corral redondo de unos 25 m junto a las ruinas de El Pepino. Se ve en la foto aérea de 1956 y en la de 2017, con el embalse al 39 %.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de La Aceña (según el mapa)",
+   "x": 2042.0,
+   "y": 1917.0,
+   "d": "El mapa del IGN de antes del embalse dibuja una construcción en la orilla del Tormes, en el paraje que todavía se llama La Aceña. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas de La Aceña",
+   "x": 2060.5,
+   "y": 1908.3,
+   "d": "Construcción con corral cercado, de unos 60 por 30 m. Está en el mapa del IGN de antes del embalse y en la foto aérea de 1956, y sus paredes siguen en pie: en la foto aérea de 2017, con el embalse al 39 %, estaban fuera del agua.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Molino de Valdebarra",
+   "x": 443.0,
+   "y": 566.0,
+   "d": "Molino con este nombre en el mapa del IGN de antes del embalse, en el arroyo del Cadozo. Dibuja dos construcciones, una a cada lado del arroyo. Posición tomada del mapa.",
+   "p": 50
+  },
+  {
+   "t": "edif",
+   "n": "Molino de Abajo",
+   "x": 381.0,
+   "y": 1084.0,
+   "d": "Molino con este nombre en el mapa del IGN de antes del embalse, en el regato que entra al Tormes por la izquierda. Va metido en una garganta: la posición es la del mapa y la cota puede cambiar bastante en pocos metros.",
+   "p": 80
+  },
+  {
+   "t": "edif",
+   "n": "Molino de Arriba",
+   "x": 377.0,
+   "y": 1198.0,
+   "d": "Molino con este nombre en el mapa del IGN de antes del embalse, en el mismo regato que el Molino de Abajo, algo más de 1 km aguas arriba. Va metido en una garganta: la posición es la del mapa y la cota puede cambiar bastante en pocos metros.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Molino (sin nombre en el mapa)",
+   "x": 394.0,
+   "y": 1192.0,
+   "d": "El mapa del IGN de antes del embalse dibuja aquí otra construcción en el recodo del regato, unos 170 m al este del Molino de Arriba, sin rótulo. Va metido en una garganta: la posición es la del mapa y la cota puede cambiar bastante en pocos metros.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Construcción junto al regato (según el mapa)",
+   "x": 327.0,
+   "y": 1493.0,
+   "d": "El mapa del IGN de antes del embalse dibuja aquí una construcción grande junto al regato, unos 500 m aguas arriba del Puente de la Berna; en la foto aérea de 1956 se ve un cercado pequeño. No sé si era un molino.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Molino de La Represada (según el mapa)",
+   "x": 1298.0,
+   "y": 1317.0,
+   "d": "El mapa del IGN de antes del embalse dibuja aquí una construcción junto a la rivera, en el paraje de La Represada (el nombre habla de una represa); por el sitio, un molino. Posición tomada del mapa.",
+   "p": 50
+  },
+  {
+   "t": "edif",
+   "n": "Construcciones junto a la rivera (según el mapa)",
+   "x": 1800.0,
+   "y": 1454.0,
+   "d": "El mapa del IGN de antes del embalse dibuja aquí dos construcciones pegadas a la rivera; por el sitio, un molino. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Molino Casero",
+   "x": 1090.0,
+   "y": 812.0,
+   "d": "Molino con este nombre en el mapa del IGN de antes del embalse, en el arroyo de las Huelgas de Salce. Queda en la cola del brazo de Salce, a poca agua incluso con el embalse lleno.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Molino de Abajo (Salce)",
+   "x": 1029.0,
+   "y": 1019.0,
+   "d": "Molino con este nombre en el mapa del IGN de antes del embalse, en el arroyo de las Huelgas de Salce, aguas abajo del pueblo. Posición tomada del mapa.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Caseta (según el mapa)",
+   "x": 192.0,
+   "y": 694.0,
+   "d": "El mapa del IGN de antes del embalse dibuja y rotula aquí una caseta; en la foto aérea de 1956 se ve una construcción pequeña.",
+   "p": 50
+  },
+  {
+   "t": "edif",
+   "n": "Casa (según el mapa)",
+   "x": 224.0,
+   "y": 615.0,
+   "d": "El mapa del IGN de antes del embalse dibuja aquí una casa; en la foto aérea de 1956 queda entre árboles.",
+   "p": 50
+  },
+  {
+   "t": "edif",
+   "n": "Construcción (según el mapa)",
+   "x": 713.0,
+   "y": 695.0,
+   "d": "El mapa del IGN de antes del embalse dibuja aquí una construcción junto a un arroyo; en la foto aérea de 1956 hay huertos cercados. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Azud de la Aceña de Mozodiel",
+   "x": 2355.3,
+   "y": 2543.8,
+   "d": "Presa de piedra de la Aceña de Mozodiel (nombre del nomenclátor del IGN). En la foto aérea de 1956 cruza el Tormes en arco, unos 200 m, desde el edificio de la aceña en la orilla izquierda; en la de 2017 se sigue viendo. Queda en la cola: con el embalse lleno tiene unos metros de agua encima y con el embalse bajo es un escalón del río. Cuidado al navegar.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Azud de la aceña de La Riverita",
+   "x": 2436.0,
+   "y": 2566.3,
+   "d": "Presa de piedra en diagonal, de unos 340 m, que llevaba el agua a la aceña de La Riverita. Está en el mapa del IGN de antes del embalse y en la foto aérea de 1956; en la de 2017 le siguen las isletas. Queda en la cola: con el embalse lleno tiene unos metros de agua encima y con el embalse bajo es un escalón del río. Cuidado al navegar.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Azud de las Hurtadas",
+   "x": 2491.5,
+   "y": 2728.0,
+   "d": "Presa de piedra en diagonal, de unos 200 m, junto a las casas de las Hurtadas. Está en el mapa del IGN de antes del embalse y en la foto aérea de 1956, y se ve entera en la de 2017. Queda en la cola: con el embalse lleno tiene unos metros de agua encima y con el embalse bajo es un escalón del río. Cuidado al navegar.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Azud de El Ventorro",
+   "x": 2560.0,
+   "y": 2799.5,
+   "d": "Presa de piedra en diagonal, de casi 400 m. Está en el mapa del IGN de antes del embalse y en la foto aérea de 1956; en la de 2017 se ve a trozos, con isletas. Queda en la cola: con el embalse lleno tiene unos metros de agua encima y con el embalse bajo es un escalón del río. Cuidado al navegar.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Azud junto a El Ventorro",
+   "x": 2582.0,
+   "y": 2839.0,
+   "d": "Presa de piedra de unos 150 m que cruza el Tormes de lado a lado. Está en el mapa del IGN de antes del embalse; en la foto aérea de 1956 se ve la línea de espuma y en la de 2017, cubierta de árboles. Queda en la cola: con el embalse lleno tiene unos metros de agua encima y con el embalse bajo es un escalón del río. Cuidado al navegar.",
+   "p": 20
+  }
+ ],
+ "pois_cambia": [
+  {
+   "t": "puente",
+   "x": 767.6,
+   "y": 1827.9,
+   "n": "Puente viejo junto a Monleras",
+   "d": "Puente de una carretera de antes del embalse sobre el regato del Villar: está en la foto aérea de 1956. Sigue en pie: en la foto de 2017, con el embalse al 39 %, carretera y puente estaban fuera del agua y enteros. La cota es la del fondo, no la del tablero.",
+   "p": 15
+  }
+ ],
+ "lineas_extra": [
+  {
+   "n": "Carretera vieja (kilómetro 65 del mapa antiguo)",
+   "pts": [
+    [
+     255,
+     1405
+    ],
+    [
+     268,
+     1407
+    ],
+    [
+     280,
+     1409.5
+    ],
+    [
+     292,
+     1413
+    ],
+    [
+     302,
+     1417
+    ],
+    [
+     312,
+     1421.5
+    ],
+    [
+     322,
+     1428
+    ],
+    [
+     335,
+     1435.5
+    ],
+    [
+     347,
+     1442.5
+    ],
+    [
+     358.6,
+     1448.8
+    ],
+    [
+     367.6,
+     1454.9
+    ],
+    [
+     377.2,
+     1461.3
+    ],
+    [
+     386.8,
+     1467.4
+    ],
+    [
+     394.8,
+     1470.9
+    ],
+    [
+     402,
+     1473.3
+    ],
+    [
+     407.6,
+     1477.3
+    ],
+    [
+     414,
+     1482.9
+    ],
+    [
+     420.4,
+     1488.8
+    ],
+    [
+     426.8,
+     1494.9
+    ],
+    [
+     433.2,
+     1501
+    ],
+    [
+     440.4,
+     1508.5
+    ]
+   ]
+  },
+  {
+   "n": "Carretera vieja del paso de la barca (orilla norte)",
+   "pts": [
+    [
+     1519.5,
+     1400
+    ],
+    [
+     1481,
+     1417
+    ],
+    [
+     1473.5,
+     1426
+    ],
+    [
+     1464.5,
+     1445.5
+    ],
+    [
+     1452.5,
+     1465
+    ],
+    [
+     1445,
+     1480
+    ],
+    [
+     1436,
+     1487.5
+    ],
+    [
+     1425.5,
+     1498
+    ],
+    [
+     1413.5,
+     1514.5
+    ],
+    [
+     1400,
+     1528
+    ],
+    [
+     1389.5,
+     1540
+    ],
+    [
+     1380,
+     1553.5
+    ],
+    [
+     1357,
+     1560.5
+    ],
+    [
+     1360,
+     1565
+    ],
+    [
+     1366,
+     1574
+    ],
+    [
+     1381,
+     1578.5
+    ],
+    [
+     1390,
+     1577
+    ],
+    [
+     1399,
+     1571
+    ],
+    [
+     1404,
+     1564
+    ],
+    [
+     1406,
+     1566
+    ],
+    [
+     1405,
+     1575
+    ],
+    [
+     1405.5,
+     1584
+    ]
+   ]
+  },
+  {
+   "n": "Carretera vieja del paso de la barca (orilla sur)",
+   "pts": [
+    [
+     1384,
+     1601
+    ],
+    [
+     1381,
+     1599.5
+    ],
+    [
+     1378,
+     1593.5
+    ],
+    [
+     1372,
+     1591.2
+    ],
+    [
+     1363,
+     1591.2
+    ],
+    [
+     1357,
+     1593.5
+    ],
+    [
+     1348,
+     1592
+    ],
+    [
+     1336,
+     1590.8
+    ],
+    [
+     1325.5,
+     1587.5
+    ],
+    [
+     1319.5,
+     1580
+    ],
+    [
+     1306,
+     1570
+    ],
+    [
+     1292.5,
+     1568.7
+    ],
+    [
+     1289.5,
+     1571
+    ],
+    [
+     1288,
+     1600
+    ],
+    [
+     1290,
+     1640
+    ],
+    [
+     1284,
+     1679
+    ]
+   ]
+  },
+  {
+   "n": "Carretera vieja junto a Monleras",
+   "pts": [
+    [
+     727.3,
+     1848.9
+    ],
+    [
+     736.9,
+     1844.1
+    ],
+    [
+     748.1,
+     1838.5
+    ],
+    [
+     754.5,
+     1835.3
+    ],
+    [
+     762.5,
+     1831.3
+    ],
+    [
+     770.5,
+     1827.3
+    ],
+    [
+     776.9,
+     1824.9
+    ],
+    [
+     784.9,
+     1821.4
+    ],
+    [
+     790,
+     1820.4
+    ]
+   ]
+  },
+  {
+   "n": "Carretera vieja (kilómetro 60 del mapa antiguo)",
+   "pts": [
+    [
+     764,
+     1725
+    ],
+    [
+     771,
+     1731.5
+    ],
+    [
+     777.3,
+     1737.7
+    ],
+    [
+     783.5,
+     1742.5
+    ],
+    [
+     789.7,
+     1747.3
+    ]
+   ]
+  },
+  {
+   "n": "Carretera vieja (kilómetro 50 del mapa antiguo)",
+   "pts": [
+    [
+     590,
+     308.5
+    ],
+    [
+     601.2,
+     305.2
+    ],
+    [
+     612.4,
+     302.9
+    ],
+    [
+     623.6,
+     302.0
+    ],
+    [
+     633.4,
+     301.8
+    ],
+    [
+     640.3,
+     301.7
+    ],
+    [
+     643.8,
+     299.9
+    ],
+    [
+     647.3,
+     297.9
+    ],
+    [
+     651.5,
+     296.8
+    ],
+    [
+     661.3,
+     295.9
+    ],
+    [
+     679.5,
+     295.1
+    ]
+   ]
+  },
+  {
+   "n": "Puente viejo del camino sobre el Tormes",
+   "pts": [
+    [
+     1140.5,
+     1434
+    ],
+    [
+     1142,
+     1445
+    ]
+   ]
+  },
+  {
+   "n": "Calle de Argusino (foto de 1956)",
+   "pts": [
+    [
+     612.4,
+     767
+    ],
+    [
+     625.2,
+     778.7
+    ],
+    [
+     627.2,
+     781.5
+    ],
+    [
+     630.4,
+     787.2
+    ],
+    [
+     633.2,
+     792
+    ],
+    [
+     635.6,
+     796.8
+    ],
+    [
+     634,
+     804.8
+    ],
+    [
+     631.2,
+     809.6
+    ],
+    [
+     629.6,
+     815.2
+    ],
+    [
+     628.8,
+     820.8
+    ],
+    [
+     629.2,
+     826.4
+    ],
+    [
+     634,
+     832
+    ],
+    [
+     642,
+     834.4
+    ]
+   ]
+  },
+  {
+   "n": "Calle de Argusino (foto de 1956)",
+   "pts": [
+    [
+     614.8,
+     805.6
+    ],
+    [
+     622,
+     803.2
+    ],
+    [
+     628,
+     801.5
+    ],
+    [
+     635.6,
+     798.5
+    ],
+    [
+     641.6,
+     797.6
+    ],
+    [
+     648,
+     800.4
+    ],
+    [
+     652.8,
+     804.8
+    ],
+    [
+     656,
+     806.4
+    ],
+    [
+     660,
+     807.2
+    ]
+   ]
+  },
+  {
+   "n": "Calle de Argusino (foto de 1956)",
+   "pts": [
+    [
+     659.2,
+     762.4
+    ],
+    [
+     649.6,
+     770.4
+    ],
+    [
+     642.4,
+     772.1
+    ],
+    [
+     641.6,
+     774.6
+    ],
+    [
+     641,
+     777
+    ],
+    [
+     640.4,
+     779.4
+    ],
+    [
+     639.8,
+     781.4
+    ],
+    [
+     638.8,
+     783.8
+    ],
+    [
+     637.8,
+     786.6
+    ],
+    [
+     637,
+     789.4
+    ],
+    [
+     636.2,
+     792.2
+    ],
+    [
+     635.8,
+     795
+    ],
+    [
+     635.6,
+     797
+    ]
+   ]
+  }
+ ]
+}

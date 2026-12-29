@@ -1,0 +1,18 @@
+{
+ "_nota": "Curvas oficiales de cota (msnm) y volumen (hm3) de embalses, con su fuente. Van al marco.json de cada embalse como curva_oficial. Comprobar siempre con las escenas (fondo.py dice cuánto se apartan) y con la coronación de la presa en el relieve (dato).",
+ "ricobayo": {"fuente": "Plan Hidrológico del Duero 2022-2027, anejo 6, capítulo 8 (Esla), tabla 92", "url": "https://www.chduero.es/documents/20126/1041862/Anejo_6___Capitulo_8.pdf",
+  "puntos": [[603.5, 0.33], [619.72, 15.24], [627.83, 34.51], [635.94, 68.45], [644.05, 124.98], [652.16, 214.21], [660.27, 348.51], [668.38, 542.47], [676.49, 812.91], [684.6, 1178.88]],
+  "superficie_ha": [4.01, 183.9, 291.2, 546, 848, 1352.6, 1959.3, 2823.9, 3845.3, 5855]},
+ "riano": {"fuente": "Plan Hidrológico del Duero 2022-2027, anejo 6, capítulo 8 (Esla), tabla 92", "url": "https://www.chduero.es/documents/20126/1041862/Anejo_6___Capitulo_8.pdf",
+  "puntos": [[1014, 0], [1020, 1.042], [1030, 4.826], [1040, 15.552], [1050, 43.666], [1060, 97.803], [1070, 182.612], [1080, 300.593], [1093, 509.234], [1100, 651.144]],
+  "superficie_ha": [0, 20.182, 64.6, 177.803, 396.052, 694.164, 1012.574, 1351.64, 1873.057, 2185.709]},
+ "porma": {"fuente": "Plan Hidrológico del Duero 2022-2027, anejo 6, capítulo 8 (Esla), tabla 92", "url": "https://www.chduero.es/documents/20126/1041862/Anejo_6___Capitulo_8.pdf",
+  "puntos": [[1023, 0], [1029, 0.342], [1040, 3.756], [1047.5, 11.463], [1055, 27.276], [1062.5, 53.688], [1070, 91.922], [1080, 161.593], [1092.1, 276.49], [1095.6, 317.834]],
+  "superficie_ha": [0, 11.459, 63.065, 150.017, 277.313, 429.67, 590.126, 803.839, 1118.124, 1249.27]},
+ "almendra": {"fuente": "Plan Hidrológico del Duero 2022-2027, anejo 6, capítulo 16 (Tormes), tabla 330", "url": "https://www.chduero.es/documents/20126/1041862/Anejo_6___Capitulo_16.pdf",
+  "puntos": [[540, 0], [640, 173.5], [658, 310.09], [676, 532.18], [685, 687.75], [694, 889.18], [703, 1154.52], [712, 1506.64], [721, 1973.12], [730, 2586.34]],
+  "superficie_ha": [0, 347, 1050, 1538, 1920, 2555, 3342, 4483, 5884, 7940]},
+ "santa-teresa": {"fuente": "Plan Hidrológico del Duero 2022-2027, anejo 6, capítulo 16 (Tormes), tabla 330", "url": "https://www.chduero.es/documents/20126/1041862/Anejo_6___Capitulo_16.pdf",
+  "puntos": [[832.7, 0], [842.7, 4], [847.7, 12], [852.7, 27.86], [857.7, 52], [862.7, 90], [867.7, 150], [872.7, 225], [880.45, 371.212], [885.7, 496]],
+  "superficie_ha": [0, 80, 240, 395, 590, 910, 1420, 1680, 2100, 2579]}
+}

@@ -1,0 +1,879 @@
+{
+ "renombra": {
+  "ra Guadalmez-Almadén": "Carretera de Guadalmez a Almadén",
+  "Antigua carretera de Talarubias a Siruela": "Antigua carretera de Talarrubias a Siruela"
+ },
+ "pois_extra": [
+  {
+   "t": "puente",
+   "n": "Puente viejo del Vado de Córdoba",
+   "x": 1178.0,
+   "y": 906.3,
+   "d": "Puente de la carretera de antes del embalse, de unos 260 m, sobre el Zújar. Se ve entero en la foto aérea de 1956, y el mapa antiguo llama a este paso Vado de Córdoba. Quedó bajo el agua junto al puente largo de ahora; en la foto de 2022, con el embalse al 13‑16 %, no asomaba. La cota es la del fondo, no la del tablero.",
+   "p": 15
+  },
+  {
+   "t": "puente",
+   "n": "Puente más antiguo del Vado de Córdoba",
+   "x": 1173.1,
+   "y": 904.8,
+   "d": "Segundo puente, más estrecho y de unos 200 m, que en la foto aérea de 1956 cruza el Zújar unos 70 m aguas abajo del de la carretera, con su propio camino. Por la traza parece el paso anterior; no está confirmado. La cota es la del fondo, no la del tablero.",
+   "p": 15
+  },
+  {
+   "t": "puente",
+   "n": "Puente viejo del Zújar (carretera de 1956)",
+   "x": 1371.5,
+   "y": 1126.9,
+   "d": "Puente de unos 125 m por el que la carretera de antes del embalse cruzaba el Zújar. Se ve en la foto aérea de 1956 y está en el mapa antiguo. El puente de ahora pasa unos 100 m al sur; este quedó debajo y en la foto de 2022, con el embalse al 13‑16 %, no se veía. La cota es la del fondo, no la del tablero.",
+   "p": 20
+  },
+  {
+   "t": "puente",
+   "n": "Puente viejo del Zújar",
+   "x": 1820.9,
+   "y": 1459.9,
+   "d": "Puente antiguo de unos 215 m. Está en la foto aérea de 1956 y el mapa de antes del embalse lo rotula «Puente». Sigue en pie bajo el agua: en la foto de 2022, con el embalse al 13‑16 %, el tablero se veía casi entero a ras de agua; en las de 2009 y 2019, con más del 26 %, estaba tapado. Cuidado al navegar con el embalse bajo. La cota es la del fondo, no la del tablero.",
+   "p": 15
+  },
+  {
+   "t": "puente",
+   "n": "Puente viejo junto al Molino del Río",
+   "x": 1936.5,
+   "y": 1530.0,
+   "d": "Puente de carretera de unos 200 m sobre el Zújar. No está en la foto de 1956 y sí en la de 1981‑86: se hizo entre medias y el embalse lo dejó dentro. En la foto de 2022, con el embalse al 13‑16 %, el tablero estaba fuera del agua y sin unir a las orillas; en las de 2009 y 2019 no se veía. Cuidado al navegar con el embalse bajo. La cota es la del fondo, no la del tablero.",
+   "p": 15
+  },
+  {
+   "t": "puente",
+   "n": "Vado del Zújar (paso antiguo)",
+   "x": 984.0,
+   "y": 978.0,
+   "d": "Paso del río de antes del embalse: en la foto aérea de 1956 los caminos de las dos orillas bajan aquí hasta una barra de grava. Fondo de grava, menos hondo que el cauce de al lado.",
+   "p": 40,
+   "al_cauce": true
+  },
+  {
+   "t": "puente",
+   "n": "Paso de la carretera vieja de Capilla",
+   "x": 2109.5,
+   "y": 1818.0,
+   "d": "Por aquí cruzaba el Zújar la carretera que dibuja el mapa del IGN de antes del embalse. En la foto de 1956 el camino baja al río, ancho y de grava; no se distingue puente.",
+   "p": 60,
+   "al_cauce": true
+  },
+  {
+   "t": "puente",
+   "n": "Vado de la Golondrina",
+   "x": 146,
+   "y": 1048,
+   "d": "Vado del Zújar con este nombre en el mapa del IGN de antes del embalse: un paso de poca agua, sobre grava o roca. Posición tomada del mapa.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "puente",
+   "n": "Vado del Cañal",
+   "x": 192,
+   "y": 1114,
+   "d": "Vado del Zújar con este nombre en el mapa del IGN de antes del embalse: un paso de poca agua, sobre grava o roca. Posición tomada del mapa.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "puente",
+   "n": "Vado de Cuesta Mala",
+   "x": 368,
+   "y": 1091,
+   "d": "Vado del Zújar con este nombre en el mapa del IGN de antes del embalse: un paso de poca agua, sobre grava o roca. Posición tomada del mapa.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "puente",
+   "n": "Vado de Perales",
+   "x": 728,
+   "y": 887,
+   "d": "Vado del Zújar con este nombre en el mapa del IGN de antes del embalse: un paso de poca agua, sobre grava o roca. Posición tomada del mapa.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "puente",
+   "n": "Vado de la Calderuela",
+   "x": 860,
+   "y": 949,
+   "d": "Vado del Zújar con este nombre en el mapa del IGN de antes del embalse: un paso de poca agua, sobre grava o roca. Posición tomada del mapa.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "puente",
+   "n": "Vado de Trigueros",
+   "x": 2008,
+   "y": 1523,
+   "d": "Vado del Zújar con este nombre en el mapa del IGN de antes del embalse: un paso de poca agua, sobre grava o roca. Posición tomada del mapa.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Molino del Pilón",
+   "x": 905.0,
+   "y": 869.5,
+   "d": "Molino del Zújar con este nombre en el mapa del IGN de antes del embalse. En la foto aérea de 1956 se ven el edificio y, al lado, su azud cruzando el río.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Azud del Molino del Pilón",
+   "x": 906.4,
+   "y": 868.8,
+   "d": "Presa de piedra del molino, en ángulo y de unos 60 m. En la foto de 1956 retiene el río: por arriba queda el remanso y por abajo, una poza grande.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Molino del Río",
+   "x": 1934.5,
+   "y": 1538.5,
+   "d": "Molino del Zújar con este nombre en el mapa del IGN de antes del embalse. En la foto de 1956 se ve al final de su caz; con el embalse muy bajo sus restos asoman como un cuadro de piedra (foto de 2022, embalse al 13‑16 %).",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Azud del Molino del Río",
+   "x": 1933.5,
+   "y": 1533.8,
+   "d": "Azud de unos 75 m que cruzaba el Zújar y desviaba el agua al molino por un caz. Se ve en la foto aérea de 1956.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Molino del Cerro",
+   "x": 1344.8,
+   "y": 904.3,
+   "d": "El mapa de antes del embalse dibuja aquí el Molino del Cerro, junto al Guadalemar y al pie del cerro Masatrigo. En la foto de 1956 se ven muros y una construcción entre árboles. Posición aproximada.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Molino de la Víbora",
+   "x": 2609.0,
+   "y": 1625.0,
+   "d": "Molino del río Esteras con este nombre en el mapa del IGN de antes del embalse. Queda en la cola, junto al límite de navegación. Posición tomada del mapa.",
+   "p": 80
+  },
+  {
+   "t": "edif",
+   "n": "Azud antiguo del Zújar",
+   "x": 1996.8,
+   "y": 2088.8,
+   "d": "Azud en diagonal de unos 150 m que cruza el río en la foto aérea de 1956, con construcciones en su punta norte; lo normal es que fuera la presa de un molino, pero no está confirmado. Queda en la cola, aguas arriba del límite de navegación.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Construcciones junto al azud",
+   "x": 1992.0,
+   "y": 2083.6,
+   "d": "Edificios en la punta del azud antiguo, en la foto aérea de 1956; el mapa de antes del embalse también los dibuja.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Nave en ruinas",
+   "x": 1991.3,
+   "y": 2093.5,
+   "d": "Construcción alargada, de unos 70 m, que se ve en la foto aérea de 1956 unos 100 m al sur del azud. No sé qué era.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Presa antigua del Guadalemar",
+   "x": 1341.5,
+   "y": 674.5,
+   "d": "El mapa de antes del embalse rotula aquí una «Presa»: un azud que remansaba el Guadalemar. En la foto de 1956 se ve el remanso, de unos 200 m, con huertas al lado. Posición del azud aproximada.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Dique o escalón sumergido (sin confirmar)",
+   "x": 1343.0,
+   "y": 781.5,
+   "d": "En la imagen de satélite de 1995, con el embalse casi vacío, aquí quedó retenida una charca de unas 23 ha con un borde recto de unos 350 m, a unos 311 m de cota. No aparece en las fotos aéreas de 1956 ni de 1981‑86: tuvo que hacerse con las obras del embalse. No sé si es un dique o una excavación.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas (según el mapa antiguo)",
+   "x": 138.9,
+   "y": 1049.9,
+   "d": "El mapa del IGN de antes del embalse rotula aquí unas ruinas. Posición tomada del mapa.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas",
+   "x": 263.1,
+   "y": 1104.2,
+   "d": "Ruinas según el mapa del IGN de antes del embalse; en la foto aérea de 1956 se ve una construcción.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Casa",
+   "x": 486.0,
+   "y": 1064.9,
+   "d": "Casa de antes del embalse. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo de la Adelfilla",
+   "x": 489.3,
+   "y": 1035.4,
+   "d": "Cortijo con este nombre en el mapa del IGN de antes del embalse. En la foto de 1956 se ven dos edificios, el segundo unos 80 m al norte.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Corral con casillas",
+   "x": 863.5,
+   "y": 928.8,
+   "d": "Cercado con construcciones pequeñas. Está dibujado en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Casa",
+   "x": 947.2,
+   "y": 966.6,
+   "d": "Casa pequeña de antes del embalse. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Nave larga",
+   "x": 1034.0,
+   "y": 862.7,
+   "d": "Construcción alargada de antes del embalse. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo",
+   "x": 1041.0,
+   "y": 730.7,
+   "d": "Cortijo de antes del embalse. Está dibujado en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Casas",
+   "x": 1061.2,
+   "y": 871.1,
+   "d": "Grupo de casas de antes del embalse. Están dibujadas en el mapa del IGN de antes del embalse y se ven en la foto aérea de 1956.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Construcción pequeña",
+   "x": 1081.3,
+   "y": 860.5,
+   "d": "Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Casas junto a la carretera vieja",
+   "x": 1178.0,
+   "y": 919.5,
+   "d": "Construcciones pegadas a la carretera de 1956, justo al sur del puente viejo. Se ven en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Casa",
+   "x": 1183.0,
+   "y": 917.5,
+   "d": "Casa a unos 80 m de la carretera vieja. Se ve en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Casilla",
+   "x": 1225.8,
+   "y": 873.6,
+   "d": "Casilla de antes del embalse, con un corral redondo unos 70 m al sureste. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo",
+   "x": 1272.7,
+   "y": 858.1,
+   "d": "Cortijo al pie del cerro Masatrigo. Está dibujado en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "cerca",
+   "n": "Cercado de piedra",
+   "x": 1318.5,
+   "y": 788.0,
+   "d": "Cercado grande de piedra, de unos 60 por 40 m. Se ve en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Casa",
+   "x": 1315.0,
+   "y": 787.3,
+   "d": "Casa junto al cercado. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Casas",
+   "x": 1329.5,
+   "y": 661.3,
+   "d": "El mapa de antes del embalse las rotula «Casas»; en la foto de 1956 se ven los edificios junto al camino.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Casa",
+   "x": 1331.0,
+   "y": 648.5,
+   "d": "Casa de antes del embalse, al borde del camino. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Casa",
+   "x": 1339.5,
+   "y": 638.8,
+   "d": "Casa suelta entre sembrados. Se ve en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Casa y huertas de la presa",
+   "x": 1344.5,
+   "y": 668.5,
+   "d": "Casa con huertos cercados junto al remanso de la presa antigua del Guadalemar. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "cerca",
+   "n": "Cercado redondo",
+   "x": 1358.3,
+   "y": 628.5,
+   "d": "Cercado redondo de unos 25 m junto a las casas. Se ve en la foto aérea de 1956.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Casa",
+   "x": 1360.0,
+   "y": 630.7,
+   "d": "Casa de antes del embalse, con su era al lado. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Casas",
+   "x": 1361.3,
+   "y": 635.1,
+   "d": "Dos construcciones a los lados del camino. Están dibujadas en el mapa del IGN de antes del embalse y se ven en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Casa de huerta",
+   "x": 1370.0,
+   "y": 651.6,
+   "d": "Construcción junto al Guadalemar. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956. Posición aproximada.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Casas y huertas",
+   "x": 1373.0,
+   "y": 604.5,
+   "d": "Casas con huertos cercados y arbolado a la orilla del Guadalemar. Están dibujadas en el mapa del IGN de antes del embalse y se ven en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "cerca",
+   "n": "Majada: dos corrales largos",
+   "x": 1636.5,
+   "y": 1301.5,
+   "d": "Dos corrales de piedra paralelos, de unos 25 m. Se ve en la foto aérea de 1956 y sus paredes siguen ahí: con el embalse muy bajo quedan al aire (foto de 2022).",
+   "p": 15
+  },
+  {
+   "t": "cerca",
+   "n": "Corral de piedra",
+   "x": 1640.5,
+   "y": 1300.3,
+   "d": "Corral de ovejas de piedra, de los de las majadas de La Serena. Se ve en la foto aérea de 1956 y sus paredes siguen ahí: con el embalse muy bajo quedan al aire (foto de 2022).",
+   "p": 15
+  },
+  {
+   "t": "cerca",
+   "n": "Corral de piedra en U",
+   "x": 1633.8,
+   "y": 1294.2,
+   "d": "Corral de ovejas de piedra, de los de las majadas de La Serena. Se ve en la foto aérea de 1956 y sus paredes siguen ahí: con el embalse muy bajo quedan al aire (foto de 2022).",
+   "p": 15
+  },
+  {
+   "t": "cerca",
+   "n": "Corral de piedra",
+   "x": 1633.7,
+   "y": 1281.0,
+   "d": "Corral de ovejas de piedra, de los de las majadas de La Serena. Se ve en la foto aérea de 1956 y sus paredes siguen ahí: con el embalse muy bajo quedan al aire (foto de 2022).",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas de una majada",
+   "x": 1621.0,
+   "y": 1288.4,
+   "d": "Ruina alargada que se ve en la foto aérea de 2022, con el embalse muy bajo; el mapa del IGN de antes del embalse dibuja aquí una casa.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas",
+   "x": 1621.4,
+   "y": 1307.2,
+   "d": "Construcción pequeña de la majada. Se ve en la foto aérea de 1956 y sus restos, en la de 2022.",
+   "p": 20
+  },
+  {
+   "t": "cerca",
+   "n": "Corral de piedra",
+   "x": 1617.5,
+   "y": 1302.6,
+   "d": "Corral de ovejas de piedra, de los de las majadas de La Serena. Se ve en la foto aérea de 1956 y sus paredes siguen ahí: con el embalse muy bajo quedan al aire (foto de 2022).",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo con patio",
+   "x": 1683.0,
+   "y": 1428.0,
+   "d": "Cortijo con las naves alrededor de un patio. Está dibujado en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas junto al puente viejo",
+   "x": 1806.8,
+   "y": 1455.2,
+   "d": "Restos de muros a la entrada del puente viejo. Están en la foto aérea de 1956 y se ven en la de 2022.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Casa de huerta",
+   "x": 1829.0,
+   "y": 1527.5,
+   "d": "Casa de las huertas que había a la orilla del Zújar. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Casa de huerta",
+   "x": 1832.0,
+   "y": 1529.3,
+   "d": "Casa de las huertas que había a la orilla del Zújar. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Casa",
+   "x": 1838.3,
+   "y": 1537.2,
+   "d": "Casa con su era. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas de una casa",
+   "x": 1846.2,
+   "y": 1537.5,
+   "d": "Ruina rectangular que se ve en la foto aérea de 2022, con el embalse muy bajo; el mapa del IGN de antes del embalse dibuja una casa aquí.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Casa",
+   "x": 1855.9,
+   "y": 1545.0,
+   "d": "Casa en un cruce de caminos. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Casa de huerta",
+   "x": 1886.2,
+   "y": 1545.0,
+   "d": "Casa de las huertas que había a la orilla del Zújar. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo con cerca",
+   "x": 1888.0,
+   "y": 1568.8,
+   "d": "Cortijo con un cercado y una era redonda al lado. Está dibujado en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Casas",
+   "x": 1930.2,
+   "y": 1577.2,
+   "d": "Dos casas a los lados de una parcela, junto al camino. Están dibujadas en el mapa del IGN de antes del embalse y se ven en la foto aérea de 1956.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Casa",
+   "x": 1972.3,
+   "y": 1642.7,
+   "d": "Casa suelta. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956. Posición aproximada.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Casa",
+   "x": 1974.4,
+   "y": 1611.9,
+   "d": "Casa pequeña con su era. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Casa de huerta",
+   "x": 2026.0,
+   "y": 1938.5,
+   "d": "Casa de las huertas que había a la orilla del Zújar. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Casa de huerta",
+   "x": 2025.0,
+   "y": 1945.2,
+   "d": "Casa de las huertas que había a la orilla del Zújar. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Casas de huerta",
+   "x": 2038.3,
+   "y": 1915.3,
+   "d": "Casas a la orilla del Zújar, donde entra un arroyo. Están dibujadas en el mapa del IGN de antes del embalse y se ven en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Casa",
+   "x": 2036.8,
+   "y": 1866.2,
+   "d": "Casa suelta. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Casa de huerta",
+   "x": 2043.8,
+   "y": 1876.5,
+   "d": "Casa junto al camino, con huerta al lado. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas de una caseta",
+   "x": 2033.6,
+   "y": 1877.8,
+   "d": "Caseta en la esquina de una cerca: está en la foto aérea de 1956 y sus muros se ven en la de 2022.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Casa de huerta",
+   "x": 2068.3,
+   "y": 1843.6,
+   "d": "Casa con huerto cercado a la orilla del Zújar. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas",
+   "x": 2072.6,
+   "y": 1790.0,
+   "d": "Ruinas según el mapa del IGN de antes del embalse; en la foto de 1956 se ven construcciones pequeñas pegadas a una pared.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Casa",
+   "x": 2078.0,
+   "y": 1815.5,
+   "d": "Casa de antes del embalse. Está dibujada en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo",
+   "x": 2091.6,
+   "y": 1811.0,
+   "d": "Cortijo con dos naves y una era. Está dibujado en el mapa del IGN de antes del embalse y se ve en la foto aérea de 1956.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Casas y huerta junto al paso",
+   "x": 2114.5,
+   "y": 1811.5,
+   "d": "Casas con huertos cercados a la orilla del Zújar, junto al paso de la carretera vieja. Están dibujadas en el mapa del IGN de antes del embalse y se ven en la foto aérea de 1956.",
+   "p": 30
+  },
+  {
+   "t": "cerca",
+   "n": "Cercado de piedra",
+   "x": 2271.5,
+   "y": 1696.5,
+   "d": "Cercado de piedra en triángulo, de unos 100 m de lado. Se ve en la foto aérea de 1956.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Casa",
+   "x": 2463.0,
+   "y": 1742.9,
+   "d": "Casa pequeña junto al río Esteras; el mapa del IGN de antes del embalse rotula ruinas al lado. Se ve en la foto aérea de 1956.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Huerta vieja con casas",
+   "x": 2048.4,
+   "y": 2016.0,
+   "d": "Huerta grande cercada, con varias construcciones, a la orilla del Zújar y por debajo de la Casa de Peñalobar. Está en el mapa del IGN de antes del embalse y en la foto aérea de 1956. Queda aguas arriba del límite de navegación.",
+   "p": 60
+  }
+ ],
+ "pois_cambia": [
+  {
+   "t": "puente",
+   "x": 1414.7,
+   "y": 344.0,
+   "n": "Puente viejo de la carretera de Talarrubias a Siruela",
+   "d": "Puente de la carretera antigua sobre el Guadalemar; ya está en la foto aérea de 1956. Con el embalse alto queda bajo el agua (tapado en las fotos de 2005 a 2019) y con el embalse bajo vuelve a verse entero (foto de 2022). Hoy la carretera cruza por el viaducto de al lado. La cota es la del fondo, no la del tablero.",
+   "p": 15
+  },
+  {
+   "t": "puente",
+   "x": 2037.6,
+   "y": 1962.0,
+   "n": "Puente de la Maldición (EX‑323)"
+  }
+ ],
+ "lineas_extra": [
+  {
+   "n": "Carretera de 1956 (Vado de Córdoba)",
+   "pts": [
+    [
+     1177.5,
+     860
+    ],
+    [
+     1174,
+     867
+    ],
+    [
+     1169.5,
+     875
+    ],
+    [
+     1166.5,
+     880
+    ],
+    [
+     1167,
+     882.5
+    ],
+    [
+     1170,
+     887
+    ],
+    [
+     1172.5,
+     891
+    ],
+    [
+     1175,
+     894.5
+    ],
+    [
+     1176.5,
+     897.5
+    ],
+    [
+     1179.7,
+     915.0
+    ],
+    [
+     1180.5,
+     922
+    ],
+    [
+     1182.5,
+     928
+    ],
+    [
+     1185.5,
+     934
+    ],
+    [
+     1189,
+     942
+    ],
+    [
+     1191,
+     948
+    ],
+    [
+     1193.5,
+     954
+    ],
+    [
+     1196,
+     964
+    ],
+    [
+     1198,
+     970
+    ],
+    [
+     1204,
+     977
+    ],
+    [
+     1212,
+     981
+    ],
+    [
+     1215,
+     986
+    ]
+   ]
+  },
+  {
+   "n": "Puente más antiguo del Vado de Córdoba",
+   "pts": [
+    [
+     1172.5,
+     898.0
+    ],
+    [
+     1173.7,
+     911.5
+    ]
+   ]
+  },
+  {
+   "n": "Carretera y puente de 1956",
+   "pts": [
+    [
+     1361,
+     1133.5
+    ],
+    [
+     1364.5,
+     1129.8
+    ],
+    [
+     1367.7,
+     1128.6
+    ],
+    [
+     1375.3,
+     1125.3
+    ],
+    [
+     1384,
+     1125
+    ]
+   ]
+  },
+  {
+   "n": "Puente viejo del Zújar",
+   "pts": [
+    [
+     1814.3,
+     1457.2
+    ],
+    [
+     1827.5,
+     1462.5
+    ]
+   ]
+  },
+  {
+   "n": "Carretera y puente viejos (Molino del Río)",
+   "pts": [
+    [
+     1945,
+     1507.2
+    ],
+    [
+     1940,
+     1509.8
+    ],
+    [
+     1936.3,
+     1513
+    ],
+    [
+     1934.3,
+     1517.5
+    ],
+    [
+     1934.0,
+     1521
+    ],
+    [
+     1934.4,
+     1523.7
+    ],
+    [
+     1938.6,
+     1536.3
+    ],
+    [
+     1938.7,
+     1538
+    ],
+    [
+     1937.5,
+     1539.5
+    ],
+    [
+     1933,
+     1540.5
+    ],
+    [
+     1925,
+     1543.2
+    ]
+   ]
+  }
+ ]
+}

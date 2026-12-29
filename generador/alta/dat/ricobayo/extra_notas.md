@@ -1,0 +1,162 @@
+# Ricobayo: lo que quedó bajo el agua (notas de trabajo)
+- Marco [238680, 4641300, 2300, 2750, 15]: celdas de 15 m. zFull 683,98. Presa de 1935.
+- El MTN50 de primera edición (wms/primera-edicion-mtn) YA dibuja el embalse en todas las hojas: no sirve para ver lo sumergido.
+- Las minutas del IGN (wms/minutas-cartograficas, capa Minutas, «Planimetrías 1870-1950», 1:25.000) SÍ son anteriores: el Esla y el Aliste salen como río estrecho. Añadida la capa `minutas` a p/zona_limpia.py.
+- Foto más antigua: AMS 1956 (embalse ya hecho). La de 2017 pilló el embalse al 26 %.
+- Por comprobar: emplazamiento original de San Pedro de la Nave, pueblo de La Pueblica, puente de Castrotorafe, puente viejo de la Estrella, aceñas del Esla, viaducto de Martín Gil (nombre de la marca de OSM).
+## Fuentes de historia
+- Folleto «Puentes» del Archivo Histórico Provincial de Zamora (enredando.info, 2025): «Antiguo Puente de la Estrella», puente de piedra sobre el Esla entre Perilla de Castro y San Cebrián de Castro (proyecto de 1863, ing. Juan de la Mata García), inaugurado en 1869, en servicio hasta 1928, «definitivamente sumergido en 1933 por el Embalse de Ricobayo»; el Puente de la Estrella actual es de 1933. Puente Quintos: proyecto de 1919, concluido en 1924, en servicio.
+- Wikipedia (Embalse de Ricobayo): obras desde mayo de 1929; central en marcha en enero de 1934; explotación oficial 4-02-1935. Iglesia de San Pedro de la Nave trasladada piedra a piedra a El Campillo (1930-1932, Alejandro Ferrant; a orillas del Esla en origen).
+- Guía Repsol (pueblos abandonados de Zamora): el pueblo de San Pedro de la Nave quedó bajo el embalse; iglesia llevada «a unos 1,5 km»; «aparece solo en época de sequía». Cita también La Pueblica como desaparecido por presas.
+- Wikipedia (Castrotorafe): del puente sobre el Esla «sólo se conservan los pilares de arranque realizados en mampostería»; se derrumbó (s. XV o XVI según el párrafo). No dice si asoman con el embalse bajo.
+## Minutas (68 recortes en v/ric/min, 190x150 celdas, 4 m/px)
+- t0 (1990-2180 x 55-205): cola alta, río con «margen del embalse» rotulado; hito, poste, caseta de aforo. Nada que marcar.
+- t1 (1925-2115 x 135-285): «Presa» (azud) en diagonal de (1988,190) a (2003,200) con «Aceña» y «Casa» en la orilla este (2003,200). Paraje La Ribera.
+- t3 (1895-2085 x 275-425): «Presa» de orilla a orilla en y≈287 (1998→2012) con «Pisón» en la orilla este (2013,290) = «Presa Pisón» del nomenclátor (2017,297.9). «Ermita» en (2015,303), fuera del agua probablemente. Puente Quintos (carretera roja) en (2000-2012, 325-330).
+- t2 (1860-2050 x 335-485): conjunto de aceña en (1950-1965, 430-448): edificio (1952,432), «Corral y casa Aceña» (1962-1970,432-437), «Molino» (1963,442), «Casa» (1965,448); posible azud en diagonal (1945,418)-(1955,432). Paraje «La Aceña» del nomenclátor en (1980,438.7). «Camino de la Aceña de S. A…» al oeste.
+- t4 (1845-2035 x 415-565): segundo conjunto de aceña en (1952-1965, 483-500): edificios (1953,485), (1956,490), (1960,488) y «Molino» rojo (1962,497); paraje «La Aceña» al oeste y «Los Frailes» al este; «Camino de la Aceña».
+- t6 (1805-1995 x 545-700): «Barca» en (1893,617) = paso de barca (rótulo rojo «desaparecida» al este, 1935-1960 x 612-620), «Casa» (1930,622); nomenclátor «La Barca» (1898,617). Corrales rojos (1853,667) y (1853,680) en la orilla oeste.
+- t5 (1585-1775 x 575-725): brazo de arroyo; «Casa de la Dehesa de Requejo» (1708,633) con corrales (1706,643), al borde de lo inundado (comprobar cota). Lo demás, hitos (H.xxx).
+- t7 (1885-2075 x 505-655): fuera del agua: Dehesa de la Guadaña, ermita y convento en ruinas de Moreruela (2040,575). Dentro, solo la barca ya anotada.
+- t8 (1645-1835 x 685-835): brazo de arroyo; «Los Paredones» con cuadrado rojo en (1760,797); edificio rojo en (1728-1736,828) al borde. «Camino del Vado del Río».
+- t9 (1745-1935 x 685-835): «Las Islas», «Castillón»; camino «Barca de Misleo» (1835-1870 x 800-815): hubo barca aguas abajo. Río de (1870,700) a (1770,830).
+- t10 (1625-1815 x 825-975): «Barca» en la orilla oeste (1655,937), «Casa de la Dehesa de Misleo» roja (1650,965, fuera), «Portales de la Barca de Misleo» en la orilla este (1770-1800,948), «(Ruinas)» rojo (1785,938).
+- t11 (1655-1845 x 935-1085): «Casa de la Barca de Misleo (en ruinas)» (1712,958) y otra casa (1743,972); rótulo rojo «Barca Misleo» (1755,972) = paso de la barca hacia (1748,968). «Casa del Molinero (en ruinas)» (1735,1028) y «Aceña de Misleo (en ruinas)» (1745,1038). 
+- t12 (1775-1965 x 965-1115): brazo de arroyos al este (1900-1950 x 1000-1090); solo un corral rojo (1877,1052). Nada más.
+- t13 (1895-2085 x 955-1105): brazo de arroyos; nada dentro.
+- t14 (1605-1795 x 1160-1310): brazo del arroyo (¿del Juncal?): «Roaces» (1690,1245) y «Ermita de Roaces» (1712,1240) junto a lo inundado (comprobar cota); la carretera roja cruza el arroyo en (1722,1258) = puente de OSM «sobre el arroyo del Juncal» (1710,1249), en uso.
+- t15 (1780-1970 x 1103-1253): gran meandro del Esla; «Ruinas del Castillo de Castrotorafe» en (1915-1935, 1225-1240); el río pasa al oeste (x≈1895-1905). Camino «de la Aceña Nueva» hacia (1940-1960,1160).
+- t16 (47-237 x 1294-1444): cola del Aliste en Vegalatrave (sin sobreimpresión de embalse): «Molino» (60,1343), «Molino» (112,1371), «Molino» (208,1385); parajes «La Puente», «Pontón». Comprobar con el relieve si entran en el lleno.
+- t17 (1492-1682 x 1278-1428): San Pedro de las Cuevas (1560,1327) y su arroyo; sin construcciones claras dentro. 
+- t18 (1605-1795 x 1240-1390): unión del arroyo del Juncal con el Esla; rótulo pequeño junto al río en (1740,1320) que parece «Puente…»: AMPLIAR (1700-1790 x 1290-1350). «Casa del Montaraz» (1750,1380) fuera.
+- t19 (1780-1970 x 1240-1390) y ampliación v/ric/z_estrella.jpg: **PUENTE VIEJO DE LA ESTRELLA (1869) EN PIE**: en la foto de 2017 (agua a 657,5 m, 26 %) se ve entero cruzando el cauce en diagonal de (1801,1298) a (1792,1313); es el «Puente sobre el río Esla» de OSM (1797.1,1305.0; 248 m). En la minuta: «Las Posadas» (casas en 1810-1818 x 1285-1295), carretera vieja (doble línea negra) y rótulo «Puente de la Estrella». El puente actual (1933) está en (1810-1840, 1380-1385), N-631. «Presas» y edificio de aceña en (1885-1895, 1290-1300) (Esla aguas arriba del puente viejo).
+- t20 (1945-2135 x 1275-1425): brazo del arroyo hacia San Cebrián de Castro; sin construcciones dentro.
+- t21 (75-265 x 1385-1535): Aliste junto a Vide de Alba (pueblo en 180-195 x 1500-1525, fuera); «Molino» arriba (210,1385); «Pozo Mango»; sin sobreimpresión de embalse. Comprobar cotas.
+- Puente viejo de la Estrella, fotos (v/ric/z_pte_viejo*.jpg): extremos exactos (1799.8,1300.4) y (1791.7,1314.7), 246 m. 1956 (agua ≈671 m): tablero fuera del agua, entero. OLISTAT: valle seco, puente entero con sombra. 2017 (657,5 m): entero, en seco salvo el cauce. 2023 y foto actual (673,75 m): se ve bajo el agua, como línea clara, con dos puntos que asoman. 2020 (676,25), 2014 (677,25), 2011 (679,0), Interministerial: no se ve. → tablero entre ≈671 y 673,75 m.
+- t22-t23 (180-465 x 1380-1535): Aliste en Losacino / Vide de Alba, sin sobreimpresión; solo «Molino» (208,1388) y paraje «El Vado». Mirar el Aliste con las fotos.
+- t24 (1428-1618 x 1379-1529): «Aceña del Marco» con edificios en (1562,1472); caminos «a la Aceña de Arriba / del Marco»; «Casa de Malpaso» (1503,1493); símbolo rojo (1535,1460).
+- t25 (1572-1762 x 1338-1488): sin construcciones claras; camino «de la Aceña» hacia (1690,1458).
+- t26 (1787-1977 x 1328-1478): zona del puente actual; dentro de lo inundado hay rótulos pequeños («Tirada», casa…) en (1880-1900, 1360-1375): AMPLIAR (1860-1930 x 1340-1400). «Camino de la Barca».
+- t27 (225-415 x 1518-1668): Aliste (sin sobreimpresión); nada legible salvo «El Vado».
+- **Cota del tablero del puente viejo de la Estrella, medida con Sentinel-2** (p/puente_s2.py, v/ric/pte_viejo_s2.json, 140 imágenes; infrarrojo sobre la línea del puente frente a dos paralelas): con nivel del boletín entre 660 y 674 m el puente destaca sobre el agua (reflectancia ≈1000-1300 frente a 30-300); a 673,8-674,0 (jul. y abr. 2023) queda a ras (60-170); desde 674,4-675 ya no se ve (2023-05-11, 2025-08-10, 2026-07-26/27). En 2018 aún se veía con 674,1-674,9 (ruido del boletín semanal ±0,5 m). → **tablero ≈ 674 m ± 0,5 (≈64 %)**; con el embalse lleno queda a unos 10 m.
+- Idea para la app: campo `za` en la marca (cota de la parte alta de la obra) para decir «asoma / a ras de agua / a X m bajo el agua».
+- t28 (355-545 x 1520-1670): Aliste en El Castillo de Alba (pueblo 400-415 x 1640-1655): «Molino … del Castillo de Alba» hacia (430,1590); «Molino» (487,1650). Sin sobreimpresión.
+- t29 (473-663 x 1583-1733): Aliste: «Molino» (549,1681); «Molino» (575,1701) ya dentro de la sobreimpresión azul (empieza en 560-590 x 1690-1730). Parajes Ruidero, Rotalamujer.
+- t30 (960-1150 x 1565-1715): arroyo junto a Santa Eufemia: «Molino» rojo (1028,1658) y (1017,1671); comprobar con el relieve si entran.
+- t31 (1245-1435 x 1545-1695): brazo del «Arroyo del Molino» (inundado de (1360,1590) a (1390,1690)); camino «de la Aceña de los Labriegos» (1255-1310 x 1670-1680). Sin edificio claro dentro.
+- t32 (1443-1633 x 1518-1668): «Barca de San Vicente» (1500-1510,1568), casas rojas en la orilla oeste (1487,1560), (1478,1553); pueblo al oeste (1455-1475 x 1550-1570). Paso de la barca ≈(1492,1565).
+- t33 (1588-1778 x 1578-1728): brazo de arroyo al este; nada dentro (caseta y corral fuera).
+- t34-t35 (255-545 x 1595-1765): Aliste en El Castillo de Alba; nada nuevo («Molino» 487,1650 ya anotado).
+- t36 (535-725 x 1655-1805): Aliste inundado (azul): «Molino» (570,1712) y «Molino» (632,1759) con edificios; parajes Valmayor, La Carbica, Rotalamujer.
+- t37 (1067-1257 x 1655-1805): brazo de arroyo (Galvanera); nada.
+- t38 (1245-1435 x 1655-1805): Esla junto al viaducto del ferrocarril («F.C. en construcción», línea gruesa de (1260,1715) a (1400,1790)): «Molino»/aceña con edificio en (1352,1727), «Presa» (1338,1741), rótulos «Puente» (1378,1738) y «Barca (desaparecida)» (1375-1395 x 1745-1750); caminos «de la Aceña de los Labriegos». AMPLIAR (1310-1420 x 1700-1770).
+- t39 (1423-1613 x 1655-1805): «Casa de la Dehesa (desaparecida, en ruinas)» rojo, aspa en (1483,1697); camino «de la Aceña» (1480,1670-1690). 
+- Ampliación z_labriegos: «Casa del Molinero» con edificio en (1350,1727) y cuadrado rojo (1335,1727); «Presa» cruzando hacia (1345-1365, 1735-1740); «… de la Barca (Desaparecida)» en (1385,1742).
+- Ampliación z_t18: el rótulo es un camino «Cuevas al Puente» y «Fuente Caño» (1748,1320): no es un puente. Nada.
+- Ampliación z_t26: «Tinada» con edificio (1885,1357); «Casa de la Aceña de Villachica» (1885-1900 x 1358-1368); marcas negras junto al río en (1868,1363) (la aceña); «Camino de la Barca» (1880-1910 x 1383-1390).
+- t40 (1603-1793 x 1655-1805): brazo hacia Montamarta; algo «(en ruinas)» con edificio en (1613,1752): AMPLIAR (1600-1650 x 1735-1765).
+- t41 (1745-1935 x 1685-1835): Montamarta; brazo hasta el pueblo; N-630 cruza en (1840-1850,1740-1760) (puente de OSM). Ermita de la Virgen del Castillo en el promontorio. Nada sumergido claro en la minuta.
+- t42 (445-635 x 1745-1895): Aliste: «Molino la T…» con marcas en (612-625,1815); «Salto de Agua» (540,1838); «Vado de …» (590,1838): AMPLIAR (560-640 x 1795-1850).
+- t43 (538-728 x 1790-1940): Aliste: «Molino la Fábrica(?)» (585-605,1812) junto al puente de la carretera de Carbajales (605-625,1817; puente de OSM en uso); «Molino de S. Lorenzo» (rótulo 662-700,1869), «Casa» (680,1878) y (707,1876), «Palomar» (715,1893); «Molino» con edificio (708,1912); «Vado de …» (712,1922) y (590,1840).
+- t44 (659-849 x 1839-1989): más abajo: «Aceña» con marcas (755,1940); «Presa» (755,1957)?; «Casa del Cañal» (795-830,1945) en la orilla este.
+- t45 (975-1165 x 1777-1927): Manzanal del Barco (1045-1075 x 1850-1880); «Aceña» con edificio (1157,1925) junto al Esla; «(casas)» (1150,1890).
+- t46 (1065-1255 x 1790-1940): «Aceña del Cuevano» con edificio (1181,1881); «(casas)» (1157,1882); «Isla del Pisón» en el río (1160-1180 x 1900-1935); «Aceña» con marcas (1150,1927).
+- t47 (1228-1418 x 1777-1927): isla «de los Cascajos» (1270-1300 x 1800-1840); nada más.
+- t48 (1453-1643 x 1727-1877): grupo de edificios junto al río en (1545-1560, 1788-1795) con rótulo de aceña: AMPLIAR (1520-1580 x 1770-1810); «(en ruinas)» (1612,1756) otra vez.
+- Ampliación z_t48: «Casas de la Aceña de …» (nombre ilegible) con edificios en (1550,1788) y (1557,1790), junto a la orilla este del Esla.
+- Ampliación z_t40: «Molino (en ruinas)» con edificio en (1613,1753), en la boca del arroyo de Montamarta.
+- t49 (1535-1725 x 1735-1885): brazos de arroyo; nada nuevo.
+- t50 (705-895 x 1935-2085): Aliste bajo: «Casa del Cañal» (800-830,1945); «Molino» con edificio (790,2027) (rótulo «Molino» 795-815,2027); «Barca» hacia (760-775,2020) (rótulo «Barca / Bustio»?); parajes El Bustio, La Rebuilla, Peñal del Diablo. El Aliste hace una curva en (800-870 x 2030-2075).
+- t51 (885-1075 x 1985-2135): arroyo de La Pueblica (¿?) al oeste: rótulos «…de Pueblica» (925-945 x 2080-2095) y «…miento de La Pueblica»(?) hacia (905-935,2095): AMPLIAR (890-960 x 2060-2125). Camino «de la Aceña» (1010-1020 x 2010-2050). Esla al sur (1000-1075 x 2085-2125); «V. El Castillo» (1050,2110) «(Determinación de Manzanal)».
+- t52 (1065-1255 x 1935-2085): Esla entre Manzanal y San Martín: la carretera (roja) cruza en (1160-1175, 1960-1968) = puente de Manzanal; «Ermita de San Mam[és] (ruinas)» (1160-1190, 2065-2072), fuera/orilla; sin aceñas legibles.
+- Ampliación z_pueblica: solo rótulos «Cuesta de La Pueblica» y vértice «de La Pueblica» (cerro en 903,2087): el pueblo no está en ese recorte.
+- Ampliación z_t50: «Presa» (795,2027) y «Molino» con edificio (801,2028) en el Aliste; «Barco/Bustio» es un arroyo-camino, no una barca.
+- t53 (1194-1384 x 1959-2109): arroyos del este; nada.
+- t54 (545-735 x 2095-2245): arroyo (¿de Villanueva?) afluente del Aliste con molinos con nombre: «Molino Basilio Rodríguez» (565,2112), «Molino Marcelino Rodríguez» (590,2132), «Molino Esteban …» (645,2150), «Mº … Domingo» (630,2165), «Molino» (690,2195). Sobreimpresión verde desde (680-700, 2180-2200). Comprobar cuáles entran.
+- t55 (715-905 x 2065-2215): **LA PUEBLICA**: pueblo (bloque rayado) en (856-866, 2147-2163), en la orilla este del Aliste (río en x≈845-850) justo antes de su unión con el Esla (850-860, 2185-2195). «Ermita [de] Santiago» con punto en (838,2187), orilla oeste. «Camino de los Molinos». Villanueva de los Corchos (767,2160) fuera.
+- t56 (885-1075 x 2065-2215): Esla aguas abajo de La Pueblica: rectángulo rayado dentro del río en (900-915, 2138-2147) (¿aceña/presa?) y cruce de caminos con rótulo en (925-945, 2155-2170): AMPLIAR (890-960 x 2125-2175). «La Vega» (980,2165). «V. El Castillo» (1045,2105).
+- t57 (1065-1255 x 2055-2205): Esla en Almendra (pueblo 1180-1195 x 2170-2190): «Aceña de Almendra» con edificios (1127,2128), (1140,2128) y «Casa» (1112,2130); otra «Aceña» con edificio (1185,2123); «Casa» (1172,2138); rótulo de aceña (1150-1165,2150); «Palomar» (1200,2157). «Ermita de San Mam… (ruinas)» (1160-1195 x 2068-2075). AMPLIAR (1100-1210 x 2110-2160).
+- t58 (1245-1435 x 2065-2215): arroyo de Almendra; puente de la carretera (1342,2140) = «Puente de Almendra» del nomenclátor, en uso. Nada sumergido.
+- Ampliación z_t56: símbolo alargado rayado dentro del río en (901-910, 2142-2146) (¿pesquera o presa de aceña?); línea de puntos que cruza el río de (905,2127) a (922,2147) (¿paso/barca?); edificios en (935,2163) y (935,2171) en la orilla sur con rótulo «…miento» ilegible. Posible zona de San Pedro de la Nave: mirar el mapa antiguo y las fotos.
+- Ampliación z_t57: «Aceña del Médico» con edificios (1124,2128) y (1135,2128), «Casa» al oeste (1105,2126); «Aceña» con edificio (1183,2120); «Casa» (1166,2131)/(1177,2128); «Aceña» con edificio (1152,2141) en la orilla sur; «Palomar» (1195,2157) fuera.
+- t59 (1388-1578 x 2098-2248): Palacios del Pan y Andavías, cola de un arroyo; nada sumergido.
+- t60 (616-806 x 2156-2306): brazo del arroyo de Río Malo: «Molino» (700,2195); «Poza del Fraile» (745,2218); puente de OSM (734.5,2205.9).
+- t61 (715-905 x 2205-2355): **SAN PEDRO DE LA NAVE**: pueblo (bloque) en (845-855, 2228-2240), orilla este del Esla (río en x≈835-845, hacia el sur), frente a la boca del arroyo de Río Malo; «Barca» en (815,2233) (paso de barca ≈(825,2233)); Villaflor (800,2250) fuera, al oeste. El Campillo queda 1,7 km al este (964,2232).
+- t62 (875-1065 x 2205-2355): El Campillo en (950-968, 2232-2242), con la cruz de la iglesia trasladada (950,2235). Brazo del arroyo de las Fernandinas. Nada sumergido.
+- t63 (1215-1405 x 2145-2295): Valdeperdices y su arroyo; nada.
+- t64 (735-925 x 2345-2495): Esla al norte de la presa: parajes Paredes y El Codeso; «Molino de M…» y «Aceña» en (850-870, 2478-2490): AMPLIAR (820-900 x 2465-2575).
+- Ampliación z_presa_a: «Molino de M…» con símbolo en (851,2480), orilla oeste; «Aceña» con símbolo en (862,2487), orilla este.
+- Ampliación z_presa_b: parajes «Manzanal» y «Lugar Viejo» (836-848 x 2540-2550); «Aceña» con símbolo (872,2548), orilla este; **puente viejo de la carretera** (doble línea) cruzando el río en diagonal de (850,2552) a (872,2570), con «Casa del Pu[ente]» (870-890 x 2558-2565): queda aguas arriba de la presa (857,2589), bajo unos 80 m de agua.
+- Precisión de las minutas: puente viejo de la Estrella a 5 celdas (75 m) de su sitio real; El Campillo a 5 celdas. Usar p≈80-100 m en lo que solo venga de la minuta.
+- t65-t67: **la presa está en (810-827, 2638-2659)** (marco.json), no en (857,2589): ese es el puente moderno de la N-122 («Puente de Ricobayo» de OSM). En la minuta, Ricobayo pueblo (800-830 x 2585-2600), poblado del Salto y «Campamentos» junto a la presa, Muelas del Pan. Ermita San Esteban: minuta (878,2597) frente a nomenclátor (868.5,2592.1) → aquí la minuta va desplazada (+9,5, +5) celdas; el puente viejo corregido queda en (840,2547)-(862,2565), unos 500 m aguas arriba del puente moderno.
+- FIN del repaso de los 68 recortes.
+## Más historia (Wikipedia)
+- Pueblica de Campeán: La Pueblica original estaba «en la desembocadura del río Aliste en el Esla»; la empresa hidroeléctrica construyó el pueblo nuevo sobre la Dehesa de Campeán en 1932; algunos vecinos se fueron a Villanueva de los Corchos o a Carbajales de Alba.
+- Viaducto Martín Gil: línea Zamora-Orense (Zamora-La Coruña), sobre el Esla en el embalse; inaugurado en octubre de 1942, primer tren oficial el 24-09-1952; arco de 192,4 m de luz libre; 480,91 m de largo; rasante a 110 m sobre el fondo del embalse; el mayor arco de hormigón del mundo hasta 1953.
+- Puente nuevo de Manzanal del Barco (structurae): terminado en 2007 (obras desde 2005), 479,25 m, vano mayor de 190 m, junto al puente antiguo de Manzanal. 
+- Puente de Ricobayo (Wikipedia en inglés, «Ricobayo Arch Bridge»): N-122 sobre el Esla, años 90, arco de 164-168 m, 219 m de largo, 23 m sobre el nivel máximo.
+## Comprobación con fotos (v/ric/cand/hojaN.jpg; paneles 1956, OLISTAT, 2017)
+- A1 (1996,195): no se distingue presa ni aceña; el edificio de la minuta cae fuera (708 m). NO se pone.
+- A2 Presa Pisón (2005,287): en OLISTAT se intuye una banda clara que cruza de (2003,283) a (2013,287); en 2017 el río va embalsado. Poner como «Presa Pisón (según la minuta y el nomenclátor)».
+- A3 aceña norte: azud en diagonal de (1948,424) a (1957,437) (1956 y OLISTAT); edificio de la aceña en (1957.5,438), que en 2017 asoma del agua; ruinas de casas en la orilla (1964,440).
+- A4 aceña sur (Los Frailes): azud antiguo en diagonal de (1947,483) a (1958,492) (1956 y OLISTAT) y edificio en (1959,492). En 2017 hay un azud RECTO y blanco (con agua saltando) en y≈485,5 de x=1945 a x=1959,5: obra más moderna; AMPLIAR.
+- B1 La Barca (1908,617): nada visible; solo el sitio del paso (llevar al cauce).
+- C1 Los Paredones: nada visible. NO se pone.
+- B2 barca de Misleo (1748,968): cauce de (1740,955) a (1745,980); nada construido visible; marcar el paso (al cauce).
+- C2 casa de la barca (1712,958): en 1956 se ven ruinas pequeñas hacia (1712,962) y (1714,957) junto al cruce de caminos; en 2017 nada claro. Cota 679: casi en la orilla. NO se pone (o solo como parte del texto de la barca).
+- A5 aceña de Misleo: **edificio en pie en (1746.5,1030.5)** en 1956, OLISTAT y 2017 (en 2017 se ve la ruina con paredes al borde del cauce, con agua saltando por un azud que va hacia el NE: línea blanca de (1747,1028) a (1757,1027) aprox.). AMPLIAR 2017.
+- C3 casa del molinero: sin rastro claro; se omite (queda dentro del texto de la aceña).
+- P1 Castrotorafe: el castillo (recinto en 1905-1912 x 1227-1233) queda en la orilla este; **en 2017 se ve una hilera de restos que cruza el río de (1897,1222) a (1912,1226)** (rocas/pilas, con espuma), y en OLISTAT una línea blanca dentada de (1893,1222) a (1905,1226): pilas del puente o azud. AMPLIAR 2017.
+- A6 aceña con presas (1890,1295): en OLISTAT, azud de (1888,1288) a (1892,1294) y edificio en (1892,1294); en 2017 ruina en (1892.5,1294.5) con el azud visible hacia el NO; en 1956 solo asoma un punto (1891,1294.5) (agua a 671). AMPLIAR 2017.
+- C4 Las Posadas: la carretera vieja se ve en seco en 1956 y 2017, de (1826,1277) por (1818,1283), (1811,1288), (1805,1294) al estribo NE del puente (1799.8,1300.4); posibles restos de Las Posadas en la orilla (1803-1810 x 1280-1284), fuera del agua. Trazar la carretera (falta el lado SO: AMPLIAR 2017 ancho).
+- A7 aceña de Villachica: **azud visible** en OLISTAT y 2017, de (1859.5,1355) a (1871,1363), y ruinas de la aceña en (1872,1364).
+- C5 casa de la aceña de Villachica: sin restos visibles. NO se pone.
+- A8 aceña del Marco: no se distingue; poner «según la minuta» hacia (1558,1472), p=100.
+- C6 casa de Malpaso (1503,1493): posible ruina en el borde de la orilla en 2017; AMPLIAR.
+- B3 barca de San Vicente: nada construido; marcar el paso (al cauce).
+- OJO: OLISTAT enseña el valle casi seco en toda esta parte (río en su cauce en (1497,1565), fondo ≈647 m): la nota de la ficha «f1997… hacia el 60 %» está MAL al menos aquí. Medir por zonas y corregir.
+- A9 casa del molinero y presa (viaducto): siempre bajo el agua en las fotos (fondo ≈642). Solo minuta.
+- B4 barca desaparecida: nada. NO se pone.
+- A10 molino en ruinas (1613,1753): sin restos visibles y en el borde del lleno. NO se pone.
+- A11 casas de la aceña (1552,1789): sin edificio visible; solo minuta.
+- A12 aceña del Cuevano (1181,1881): en OLISTAT y 2017 hay una punta de la orilla justo ahí (1180,1881) con un posible resto en el extremo; AMPLIAR OLISTAT. En OLISTAT, bulto oscuro (isla o rocas) en (1173-1176 x 1890-1893).
+- C8 casas (1157,1882): en OLISTAT, lengua estrecha con remate redondo en (1152-1163 x 1882-1884) (¿azud o espigón?): AMPLIAR OLISTAT.
+- A13, A14, A15, A16: nada visible (bajo el agua o banco liso); solo minuta. A17 (símbolo del río): NO se pone.
+- **V1 La Pueblica**: en OLISTAT se ve entera la península en punta (de 855-870 x 2142 a la punta en (860,2161)) y en 2017 (657,5 m) asoma la parte alta (857-866 x 2142-2150) con **restos de muros** en (858-865 x 2147-2151). AMPLIAR OLISTAT y 2017 (850-872 x 2138-2165).
+- C10 ermita de Santiago (838,2187): no se distingue; como mucho «según la minuta».
+- **V2 San Pedro de la Nave**: en OLISTAT, con el agua muy baja, se ven restos en la orilla este: forma redondeada/herradura en (849-851 x 2231-2233) y más marcas en (848-852 x 2233-2236). En 2017 (657,5) queda bajo el agua. AMPLIAR OLISTAT (838-862 x 2222-2246).
+- B5 barca de San Pedro: nada; marcar el paso en el cauce hacia (835,2233).
+- A18 molino de M… (851,2480): en OLISTAT, punta de la orilla oeste con posibles restos en (845-852 x 2476-2481): AMPLIAR.
+- A19 (862,2487): bajo el agua siempre; solo minuta.
+- A20 aceña (872,2548): en OLISTAT, pequeño saliente con forma de gancho en la orilla este (874-876 x 2548-2550): AMPLIAR.
+- Boletín 1997: verano a 657 m; 23-09-1997 649,1 m; 07-10 648,3; **21-10-1997 mínimo 647,3 m (161 hm³, 14 %)**; 04-11 651,6. El vuelo OLISTAT de esta zona pilló el embalse hacia 647-650 m (río en su cauce), NO al 60 %. Mínimo histórico del boletín: 125 hm³ (644,1 m) en octubre de 2017.
+- **La Pueblica, ampliación (v/ric/q_pueblica.jpg)**: en 2017 (657,5 m) se ven las paredes de las casas en la punta que asoma: grupo de muros en (860.5-864 x 2146-2149) y más muros metidos en el agua hasta (860-863 x 2149-2150); camino entre dos paredes que baja por la península de (863,2137) a (864,2146); cercado rectangular pequeño en la orilla oeste (858.6,2144.5). En OLISTAT (≈648 m) la península está seca hasta la punta (860,2161) y se ven manchas de ruinas en (858-863 x 2144-2149). Relieve: 655-658 m en (860,2146), 652 en (860,2152) (satélite). El pueblo queda entre las cotas ≈650 y 659.
+- **San Pedro de la Nave, ampliación (v/ric/q_spn.jpg)**: en OLISTAT (≈647-650 m) restos en la misma orilla: forma de herradura y manchas oscuras en (848-852 x 2231-2234), y manchas claras bajo el agua en (847.5-849 x 2232-2233). En 1956 (671 m) todo cubierto. El relieve estimado da ahí 634-641 m: unos 10 m de más hondo de lo que enseña la foto (zona estimada). Parte alta de los restos ≈648-650 m.
+- **A3 aceña norte (q_a3.jpg)**: OLISTAT: azud en diagonal (1948,421.5) → (1951,430) → (1956.5,436.5); edificio de la aceña en (1957.3,438.2) con muro/canal hasta (1960,438.8); ruinas de casas en la orilla (1961-1965 x 437-441). 2017: la aceña asoma del agua en (1957.4,438.2) (dos esquinas de pared); ruinas en la orilla (1963.5-1965 x 439-441).
+- **A4 aceña sur (q_a4.jpg)**: OLISTAT: azud antiguo en diagonal (1947,481.5) → (1957,492) y edificio en (1959,493.3). 2017: **azud MODERNO de hormigón, recto, en y≈485,5 de x=1942 a x=1959** (unos 255 m), con una obra en el estribo este (1959.3,485.8) y agua saltando; no existía en OLISTAT (1997). Retiene una poza río arriba (la aceña norte queda dentro). La ruina de la aceña vieja está en seco en (1958.8,493.5).
+- En cota_fotos.json, el trozo de la cola (celda ≈2002,400) da el agua a 680,75 (foto actual) y 681,25 (2014) con el embalse a 673,75 y 677,25: es la poza del azud moderno → **coronación ≈680,5-681 m**. Buscar qué obra es.
+- **A5 Aceña de Misleo (q_a5.jpg)**: azud de norte a sur de (1745.7,1021.3) a (1746.5,1030) (OLISTAT y 2017, con agua saltando hacia el este) y rápidos/pedrera en diagonal de (1747,1027) a (1760,1032); edificio de la aceña en ruinas, con paredes, en (1746.4,1030.6), en seco en 2017.
+- **P1 Castrotorafe (q_p1.jpg)**: DOS obras: (a) al norte, un azud en diagonal de (1891,1221.5) a (1905,1225.7) (línea blanca dentada en OLISTAT; en 2017 hilera de peñas y rápidos) con una construcción cuadrada en su extremo oeste (1891.6,1222.7) (¿aceña?); (b) al sur, una hilera de bloques sueltos hacia el castillo: (1896.5,1227.5), (1898.5,1228.5), (1902.8,1229), (1904,1229.3) → probables **pilas del puente medieval** (Wikipedia: «sólo se conservan los pilares de arranque»). Castillo en (1907-1912 x 1227-1233). AMPLIAR más.
+- **A6 aceña aguas abajo de Castrotorafe (q_a6.jpg)**: azud en dos tramos: muro de norte a sur de (1892,1282.5) a (1891.8,1287) y, tras un portillo por donde pasa el río, otro tramo curvo (1891.5,1288.5) → (1890.5,1293) hasta el edificio de la aceña, en ruinas con paredes, en (1892.4,1294.5). Visible en OLISTAT y 2017. Otra construcción posible en la orilla este (1898.5,1284.7).
+- **A7 Aceña de Villachica (q_a7.jpg)**: azud en curva (1859.5,1355.3) → (1863.5,1357) → (1865,1360) → (1866.5,1363) y dos ruinas pequeñas en (1866.5,1364.2) y (1867.6,1364.2). Visible en OLISTAT y 2017.
+- **Castrotorafe, ampliación a 0,4 m (q_p1b.jpg, 2017)**: hilera de bloques con sombra, a distancias regulares (unos 20 m), a lo largo de y≈1221-1222.7: en seco en la orilla oeste (1891.7,1222.7), (1893.2,1222.0), (1894.3,1222.0), (1895.7,1222.0); en el agua (1897.2,1221.2), (1898,1221.3), (1899.5,1221.3), (1902,1221), (1903.6,1221), (1904.6,1221) → **pilas del puente medieval** (línea de (1891.7,1222.7) a (1904.6,1221), unos 195 m). Justo aguas abajo, escalón en diagonal con agua blanca de (1896,1222.5) a (1905.5,1225.5) (azud o peñas). Peñas sueltas al sur (1895-1900 x 1227-1229; 1903-1904 x 1229). En la foto de 1956 (agua ≈671) parecían asomar dos puntos hacia (1893-1894,1222.5): comprobar.
+- **Carretera vieja del puente de la Estrella (q_ctra.jpg, 2017)**: (1821,1270) → (1815,1278) → (1810,1283) → (1806,1288) → (1803,1293) → (1801,1298) → estribo NE (1799.8,1300.4) → puente → estribo SO (1791.7,1314.7) → (1791.2,1318) → (1791.7,1323) → (1792.6,1329) → (1793.6,1334) → (1794.6,1339).
+- **Castrotorafe, pilas (q_p1c.jpg)**: en 1956 (agua ≈671 m) asoman CUATRO pilas en fila junto a la orilla oeste: (1891.2,1223.2), (1892.5,1223.2), (1893.8,1223), (1895.2,1222.8), y un punto junto a la orilla este (1905.2,1225.8). En 2023 (673,75 m) aún asoman DOS: (1891.6,1223.1) y (1894.2,1222.7). → las pilas más altas pasan de 673,75 m. Posiciones buenas (2017): (1891.7,1222.7), (1893.2,1222), (1894.3,1222), (1895.7,1222).
+- C6 Casa de Malpaso (q_c6.jpg): en OLISTAT, formas claras alineadas en (1500-1504 x 1488-1492); en 2017 bajo el agua. «Según la minuta», p=60, en (1502,1489.5).
+- Cuevano (q_cue.jpg): la aceña de la minuta (1181,1881) coincide con la punta de la orilla (1179.5,1881.2) (en seco en 2017: el relieve estimado de ahí, 645 m, está unos 10 m bajo). Islote con peñas o restos en (1172-1176 x 1890-1894) en OLISTAT; en 2017 (657,5) asoman dos puntos blancos (1173.5,1891.3) y (1175.8,1893.5) → parte alta ≈658 m.
+- A18 (q_a18.jpg): suelo rocoso, sin ruinas claras: solo minuta. A20 (q_a20.jpg): saliente en gancho en (875,2549) en OLISTAT: «según la minuta».
+- Pilas de Castrotorafe con el embalse alto (q_p1d.jpg): en 2020 (676,25 m), 2014 (677,25) y 2011 (679,0) NO se ven; en la foto actual/2023 (673,75) asoman dos. → **parte alta de las pilas más altas entre 673,75 y 676,25 m: 675 ± 1,2 m (≈66 %)**. Con el embalse por encima quedan justo bajo la superficie: peligro al navegar.
+- P2 puente viejo de Ricobayo: siempre bajo el agua (cauce a 607 m; mínimo histórico 644 m). En 2017 lo que se ve en (843.5,2551) es un pantalán flotante en cruz (embarcadero de OSM). En OLISTAT, península desde el sur (848-860 x 2556-2569) con líneas que convergen (¿la carretera vieja bajando al puente?). El puente era de la «Carretera de Zamora a Alcañices» (rótulo de la minuta). Solo «según la minuta».
+- M2, M3, M5: en la orilla misma o fuera: NO se ponen. M4 (molino del Castillo de Alba) y M6: nada visible; «según la minuta».
+- M7 (572,1707): en OLISTAT, pequeña construcción junto al cauce en (571.5,1707); un camino antiguo cruza el río en y≈1709.5 (traza a los dos lados en 2017: (560,1709)-(566,1709.5) y (577,1710)).
+- M8 (632,1759): nada claro; «según la minuta». M9 (la Fábrica): fuera del agua; NO se pone (el puente de celosía de al lado es el de la carretera, en uso).
+- M10 molino de San Lorenzo: en OLISTAT se ven las paredes de las fincas en el llano (678-695 x 1862-1878) y un punto en (679.5,1871). «Según la minuta».
+- M11 (708,1912): muesca oscura en el borde de la orilla (707.5,1910) y paredes; «según la minuta».
+- M12 aceña (755,1940): recinto rectangular en la orilla oeste (747-750 x 1940-1942) en OLISTAT; «según la minuta».
+- M13 (801,2028): punto oscuro en la punta de la orilla oeste (798,2021) en OLISTAT; «según la minuta». N2, N3, N5, N6, R1: nada visible y en el borde: NO se ponen.
+- FIN de la comprobación con fotos.
+
+## Estado (28-12, noche)
+- `extras.py` escrito y ejecutado: 43 marcas a mano, 7 cambios de puentes, 6 líneas; monta_c repetido. Ninguna marca descartada (la barca de la cola lleva `siempre`).
+- Comprobado con `p/ver_extras.py` sobre PNOA2017 (v/ric/ve_*.jpg): carretera vieja de la Estrella (las dos orillas), La Pueblica (pueblo, cercado, calleja y pared redibujadas sobre la foto a 0,3 m), pilas y escalón de Castrotorafe, azud de Santa Eulalia y las dos aceñas de la cola, Misleo, aceña de Castrotorafe y Villachica: todas caen en su sitio.
+- Falta: bloque `za` de la app (sin «la obra levanta» si el fondo es estimado), nota f1997 de la ficha, monta_d, pruebas y publicación.

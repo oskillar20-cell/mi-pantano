@@ -39,6 +39,19 @@ def nivel_vuelo(z5, agua5, k):
     return n[iy, ix].astype(np.float32)
 
 
+def nivel_de(d0, cell):
+    """Cota del agua del día del vuelo en cada celda del marco de dat/<id>/. La deja prepara.py (paso agua) en nivel.npy; si falta o es
+    más vieja que el agua del vuelo, se rehace aquí (sin puentes)."""
+    import os, agua_laser as AL
+    f = d0 + "nivel.npy"
+    if os.path.exists(f) and os.path.getmtime(f) >= os.path.getmtime(d0 + "agua_vuelo.npy"):
+        return np.load(f)
+    z5 = np.load(d0 + "c1_5.npy"); z5 = np.where(np.isfinite(z5), z5, 9999.).astype(np.float32); k = int(round(cell / 5))
+    nv5, _ = AL.agua_nivel(z5, np.kron(np.load(d0 + "vaso_max.npy"), np.ones((k, k), bool)), log=lambda *x: None)
+    n = nivel_vuelo(nv5, np.isfinite(nv5), k); np.save(f, n)
+    return n
+
+
 def eje_valle(R, T0, semilla, acum_min, cell):
     """Red de cauces dentro de la región R sobre el relieve provisional T0. Devuelve (padre, eje bool, acum)."""
     import rios
@@ -124,3 +137,26 @@ def vaso(T, semilla_yx, tope, muro=None):
         m &= ~muro
     lab, _ = nd.label(m, S8)
     return lab == lab[semilla_yx]
+
+
+def agua_de(d0, cell):
+    """Agua del día del vuelo y su cota en cada celda del marco de dat/<id>/. Añade el láser falso que deja fondo.py (laser_falso.npy):
+    celdas que el relieve da como terreno y las imágenes ven mojadas con el embalse claramente por debajo. Su fondo no puede pasar de
+    la cota que traían ni de la del agua del vuelo más cercana."""
+    import os
+    av = np.load(d0 + "agua_vuelo.npy"); nivel = nivel_de(d0, cell)
+    f = d0 + "laser_falso.npy"
+    if os.path.exists(f) and os.path.getmtime(f) >= os.path.getmtime(d0 + "agua_vuelo.npy"):
+        fa = np.load(f) & ~av
+        if fa.any():
+            nivel = np.where(fa, np.minimum(nivel, np.load(d0 + f"z{cell}.npy")), nivel).astype(np.float32); av = av | fa
+    return av, nivel
+
+
+def z_lleno(d0, cfg):
+    """Cota (del IGN) del 100 % del boletín. Con curva oficial de cota y volumen, la que da esa curva para la capacidad (la dejó fondo.py en
+    fondo_info.json); si no, la que se haya puesto a mano (zfull_ign) o el nivel máximo normal oficial menos `off`."""
+    import os, json
+    if cfg.get("curva_oficial") and os.path.exists(d0 + "fondo_info.json"):
+        return float(json.load(open(d0 + "fondo_info.json"))["z_full"])
+    return float(cfg.get("zfull_ign", cfg["nmn_oficial"] - float(cfg.get("off", 0.0))))

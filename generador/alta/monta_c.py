@@ -307,6 +307,12 @@ for q in cfg.get("limites_navegacion", []):
     z, f, st = cota_de(x, y, 2)
     pois.append(dict(t="conf", n="Límite de navegación: " + q["n"], x=round(x, 1), y=round(y, 1), d=q["d"], p=20, z=z, st=st, f=f))
 sin_agua = []
+def _alta(q):
+    """za: cota OFICIAL medida de la parte alta de una obra (tablero de un puente, coronación de un azud); zam: su margen.
+    En c.json va en la referencia del relieve, como z (la app le suma el desfase)."""
+    d_ = dict(za=round(q["za"] - A.get("off", 0.0), 2), zam=q.get("zam", 0.5)) if "za" in q else {}
+    if q.get("sec"): d_["sec"] = q["sec"]                 # qué decir cuando el embalse no llega a su pie, si «en seco» no es verdad (un azud que retiene agua del río)
+    return d_
 for q in cfg.get("pois_extra", []):                       # marcas puestas a mano, con su fuente en la descripción
     x, y = float(q["x"]), float(q["y"])
     if q.get("al_cauce"):                                 # un vado está en el río: se lleva al cauce antiguo más cercano dentro del margen
@@ -317,11 +323,12 @@ for q in cfg.get("pois_extra", []):                       # marcas puestas a man
     if st == "fuera" or (z is not None and z > zFull - 2 and not q.get("siempre")):
         sin_agua.append((q["n"], q["x"], q["y"], z)); continue     # fuera del embalse o en la misma orilla de lleno: no es algo que quede bajo el agua
     pois.append(dict(t=q["t"], n=q["n"], x=round(x, 1), y=round(y, 1), d=q["d"], p=q.get("p", 30), z=z, st=st, f=f))
+    pois[-1].update(_alta(q))
 if sin_agua: log("marcas a mano que no se ponen (fuera del embalse o a menos de 2 m del lleno):", sin_agua)
 for q in cfg.get("pois_cambia", []):                      # descripción propia para una marca de las automáticas
     c = min((p for p in pois if p["t"] == q["t"]), key=lambda p: np.hypot(p["x"] - q["x"], p["y"] - q["y"]), default=None)
     if c is not None and np.hypot(c["x"] - q["x"], c["y"] - q["y"]) < 6:
-        c.update({k: q[k] for k in ("n", "d", "p") if k in q})
+        c.update({k: q[k] for k in ("n", "d", "p") if k in q}); c.update(_alta(q))
     else:
         log("   pois_cambia sin marca cerca:", q.get("n"))
 C["pois"] = pois
@@ -340,6 +347,22 @@ for q in cfg.get("limites_navegacion", []):
     zona |= m
 zona = nd.binary_closing(zona, iterations=1) & lleno
 a = np.zeros((H // 2, W // 2, 4), np.uint8); a[zona[:H // 2 * 2, :W // 2 * 2].reshape(H // 2, 2, W // 2, 2).any((1, 3))] = (198, 40, 40, 150)
+# tramos de pesca con norma propia (escenarios deportivos, vedados): la línea oficial va por la orilla; se pinta en morado la franja de agua
+# pegada a ella (ancho en metros, 100 si no se dice). En la app el morado es la zona de tipo 2
+TP = []
+for q in cfg.get("tramos_pesca", []):
+    P = [tuple(float(v) for v in mc.de_utm(x, y)) for x, y in q["linea"]]
+    im = Image.new("L", (W, H), 0); ImageDraw.Draw(im).line(P, fill=1, width=1)
+    lin = np.asarray(im, bool)
+    m = (nd.distance_transform_edt(~lin) * cell <= float(q.get("ancho", 100))) & lleno
+    lab_, n_ = nd.label(m)
+    if n_ > 1:                                              # solo el agua del lado de la línea: fuera los trozos sueltos al otro lado de una punta
+        toca = np.unique(lab_[nd.binary_dilation(lin, iterations=2) & m]); m &= np.isin(lab_, toca[toca > 0])
+    largo = float(sum(np.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]) for i in range(len(P) - 1)) * cell)
+    TP.append(dict(n=q["n"], ha=round(float(m.sum()) * cell * cell / 1e4, 1), largo_m=round(largo), en_agua=round(float((lin & lleno).sum()) / max(int(lin.sum()), 1), 2)))
+    a[m[:H // 2 * 2, :W // 2 * 2].reshape(H // 2, 2, W // 2, 2).any((1, 3)) & (a[..., 3] == 0)] = (110, 70, 190, 150)
+if TP:
+    C["tramos_pesca"] = TP; log("tramos de pesca:", TP)
 open(O + "zepa.png", "wb").write(capas.png(a))
 C["zonas_ha"] = Z; log("zonas sin navegar:", Z)
 

@@ -1,13 +1,25 @@
 """Fondo de un embalse nuevo: láser del IGN por encima del agua del día del vuelo y orillas de satélite por debajo.
-Uso: python3 fondo.py <id>   (lee dat/<id>/: marco.json, z<celda>.npy, agua_vuelo.npy, roi.npy, s2.log, landsat.log, sat/)"""
+Uso: python3 fondo.py <id>   (lee dat/<id>/: marco.json, z<celda>.npy, agua_vuelo.npy, roi.npy, s2.log, landsat.log, sat/)
+Se hace en dos pasadas (la segunda la lanza él solo). La primera saca la curva y, con ella, dos cosas que las imágenes dejan ver:
+ - el río de las colas: a qué volumen de embalse llega el embalse a cada tramo del vaso (lib/rio_cola.py). El agua que una imagen ve en
+   un tramo al que el embalse aún no ha llegado es el río, y en la segunda pasada no se cuenta ni como superficie ni como celda mojada;
+ - el láser falso: celdas que el relieve del IGN da como terreno y las imágenes ven mojadas con el embalse claramente por debajo
+   (relleno entre vuelos con el agua a distinta altura, caras de triángulos tendidos sobre el agua). En la segunda pasada son agua."""
 import sys, json, time, os, numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
-import esc, umbral as U, fondosat as F
+import esc, umbral as U, fondosat as F, compone as C
 from scipy import ndimage as nd
 
-ide = sys.argv[1]; d0 = f"dat/{ide}/"
+ide = sys.argv[1]; d0 = f"dat/{ide}/"; PASADA = int(sys.argv[2]) if len(sys.argv) > 2 else 1
 cfg = json.load(open(d0 + "marco.json")); e0, n1, W, H, cell = cfg["marco"]
-zl_m = np.load(d0 + f"z{cell}.npy"); agua_v = np.load(d0 + "agua_vuelo.npy"); roi = np.load(d0 + "roi.npy")
+DOS = bool(cfg.get("rio_cola", True))                                      # con "rio_cola": false en marco.json se queda en una pasada
+if PASADA == 1:
+    for f_ in ("laser_falso.npy", "rio.npz"):                              # son de una pasada anterior: se rehacen
+        if os.path.exists(d0 + f_):
+            os.remove(d0 + f_)
+zl_m = np.load(d0 + f"z{cell}.npy"); roi = np.load(d0 + "roi.npy")
+agua_v, nivel_m = C.agua_de(d0, cell)                                      # en la segunda pasada, con el láser falso ya como agua
+va_rio = np.load(d0 + "rio.npz")["va"] if PASADA == 2 else None             # volumen con el que el embalse llega a cada celda (0: siempre)
 n = int(roi.sum()); fd, fv, ft = esc.serie(tuple(cfg["clave"])); cap = float(cfg["cap"])
 INFO = {}
 def log(*a):
@@ -78,9 +90,23 @@ for tipo in ("s2", "landsat"):
         continue
     t = time.time(); A, V, vs, fs = matriz(tipo)
     log(f"== {tipo}: {len(vs)} escenas, de {vs.min():.0f} a {vs.max():.0f} hm3")
+    if va_rio is not None:                                                 # el río de las colas no es embalse: ni superficie ni celda mojada
+        i_rio = []
+        for i in range(len(vs)):
+            m_ = A[i] & (va_rio > vs[i] * 1.02); i_rio.append(np.flatnonzero(m_).astype(np.int32)); A[i, m_] = False
+        ha_r = np.array([len(x) for x in i_rio]) * cell * cell / 1e4
+        log(f"   agua del río en tramos de cola a los que el embalse no había llegado (no se cuenta): media {ha_r.mean():.0f} ha por escena, máximo {ha_r.max():.0f} ha")
+        INFO.setdefault("rio_ha", {})[tipo] = dict(media=float(ha_r.mean()), max=float(ha_r.max()))
     q, sup = solo_embalse(A, V, 2 if tipo == "s2" else 3); q = q * cell * cell / 1e4
-    # una imagen con mucha agua suelta tiene la masa principal partida (brillo del sol, sombras de nubes sin marcar): no es de fiar entera
-    mala = q > 150 + 0.03 * sup[:, 2]
+    if va_rio is not None:
+        for i, x in enumerate(i_rio):
+            V[i, x] = False
+        del i_rio
+    # una imagen con mucha más agua suelta que las demás de su mismo volumen tiene la masa principal partida (brillo del sol, sombras de
+    # nubes sin marcar): no es de fiar entera. Se compara con las de su volumen porque, con el embalse bajo, el agua suelta es el río que
+    # corre por la cola (en un embalse largo, cientos de hectáreas) y esas imágenes, las más bajas, son las que más fondo enseñan.
+    o_ = np.argsort(vs); tip = np.empty(len(q)); tip[o_] = nd.median_filter(q[o_], 15, mode="nearest")
+    mala = q > tip + 150 + 0.03 * sup[:, 2]
     if mala.any():
         log(f"   fuera {int(mala.sum())} escenas con la masa de agua partida: " + ", ".join(f"{f} ({a:.0f} ha sueltas)" for f, a in zip(np.array(fs)[mala], q[mala])))
         A, V, vs, fs, q, sup = A[~mala], V[~mala], vs[~mala], list(np.array(fs)[~mala]), q[~mala], sup[~mala]
@@ -91,32 +117,123 @@ for tipo in ("s2", "landsat"):
     r.update(A=A, V=V, f=fs, n=len(r["usadas"]), vol0=vs)
     R[tipo] = r; log(f"   {round(time.time() - t)} s")
 
-# cota del agua de cada escena medida sobre el láser, y curva del láser: la forma sale de sus superficies (hipsometría) y solo se ancla con las escenas
+# superficie del embalse a cada volumen, medida en las propias imágenes (las que ven casi todo el vaso): está entre el agua unida a la
+# masa principal (le falta el remanso que el píxel no llega a unir) y toda el agua vista (le sobran pozas del río y charcas): punto medio.
+S_ = np.vstack(SUP); S_ = S_[S_[:, 1] > 0.97]; S_ = S_[np.argsort(S_[:, 0])]
+a_lo = F.isotonica(nd.median_filter(S_[:, 2], 5, mode="nearest")); a_hi = F.isotonica(nd.median_filter(S_[:, 3], 5, mode="nearest"))
+def area_esc(v, k=0.5):
+    return np.interp(v, S_[:, 0], a_lo + k * (a_hi - a_lo)) / 100.0          # km2
+# El láser vale, en cada sitio, por encima del agua que había allí el día de su vuelo: hay embalses volados en días distintos, con el agua
+# a alturas distintas (`nivel`). z_w es la cota desde la que casi todo el vaso tiene láser (por encima queda menos del 5 % de esa agua).
 base = "s2" if "s2" in R else "landsat"
-zlv = np.where(zl >= float(cfg["z_agua_vuelo"]), zl, np.nan)
-pares = {}
-for tipo in R:                                                            # todas las escenas de cada satélite, con su volumen del boletín
-    try:
-        a, b, _ = F.mide_zV(np.arange(len(R[tipo]["vol0"])), R[tipo]["vol0"], R[tipo]["A"], R[tipo]["V"], zlv, log=lambda *x: None)
-        pares[tipo] = (a, b); log(f"   {tipo}: {len(a)} niveles medidos sobre el láser, de {b[0]:.1f} a {b[-1]:.1f} m")
-    except RuntimeError as ex:
-        log(f"   {tipo}: {ex}")
-vu = np.concatenate([pares[t][0] for t in pares]); zu = np.concatenate([pares[t][1] for t in pares])
-z_w = float(cfg["z_agua_vuelo"])                                        # cota del agua del día del vuelo (donde empieza el láser)
+nivel = nivel_m[roi]
+zlv = np.where(zl >= nivel + 0.35, zl, np.nan)
+# En las laderas la orilla que da una imagen queda corrida hacia dentro del agua (el píxel de la orilla, mitad agua y mitad tierra, suele contar
+# como tierra) y la cota que marca sale baja, más cuanto más pendiente. La cota del agua de cada escena se mide donde el terreno es suave.
+gy_, gx_ = np.gradient(nd.gaussian_filter(np.where(np.isfinite(zl_m), zl_m, float(np.nanmedian(zl_m))).astype(np.float32), 1.5), cell)
+pend = (np.hypot(gx_, gy_) * 100).astype(np.float32)[roi]; del gy_, gx_
+for tope in (5, 8, 12, 1e9):
+    zlh = np.where(pend < tope, zlv, np.nan)
+    if np.isfinite(zlh).sum() * cell * cell / 1e4 >= 150:
+        break
+log(f"cota del agua de cada escena: medida en {np.isfinite(zlh).sum() * cell * cell / 1e4:.0f} ha de láser" + (f" con pendiente menor del {tope} %" if tope < 1e8 else " (todo: no hay terreno suave)"))
+INFO["pend_medida"] = float(min(tope, 100))
+nv = np.sort(nivel[agua_v[roi]]); z_w = round(float(nv[int(0.95 * (len(nv) - 1))]) + 0.35, 2)
+Q = {}
+for tipo in R:                                                            # cota del agua de cada escena medida sobre el láser, con su volumen del boletín
+    q = F.pares_zV(np.arange(len(R[tipo]["vol0"])), R[tipo]["vol0"], R[tipo]["A"], R[tipo]["V"], zlh)
+    if len(q):
+        Q[tipo] = q; log(f"   {tipo}: {len(q)} niveles medidos sobre el láser, de {q[:, 1].min():.1f} a {q[:, 1].max():.1f} m")
+    else:
+        log(f"   {tipo}: ninguna escena con la orilla sobre el láser")
+Qt = np.vstack([Q[t] for t in Q]) if Q else np.zeros((0, 3))
+# curva del láser desde z_w: la forma sale de sus superficies (hipsometría) y solo se ancla con las escenas
 zg = np.arange(z_w, float(np.nanpercentile(zl, 99.9)), 0.02)
 zs_ord = np.sort(zl[np.isfinite(zl)])
-Ag = (int(agua_v[roi].sum()) + np.searchsorted(zs_ord, zg, side="right")) * cell * cell / 1e6      # km2 a cada cota
-Vrel = np.concatenate([[0], np.cumsum((Ag[1:] + Ag[:-1]) / 2 * np.diff(zg))])                     # hm3 por encima del agua del vuelo
-resid = vu - np.interp(zu, zg, Vrel)
-V0 = float(np.median(resid))                                             # volumen oficial con el agua a la cota del vuelo
-if "zfull_ign" in cfg:                                                   # si se sabe a qué altura del IGN queda el nivel de lleno oficial, la curva se ata ahí
+Ag = (np.searchsorted(nv, zg, side="right") + np.searchsorted(zs_ord, zg, side="right")) * cell * cell / 1e6      # km2 a cada cota
+Vrel = np.concatenate([[0], np.cumsum((Ag[1:] + Ag[:-1]) / 2 * np.diff(zg))])                     # hm3 por encima de z_w
+# Curva oficial de cota y volumen (plan hidrológico, normas de explotación, SAIH): si se conoce, es la que une el volumen del boletín con
+# la cota del agua, porque el boletín sale de ella. `dato` son los metros que hay que sumar a sus cotas para pasarlas a las del IGN (se
+# comprueba con la coronación de la presa en el relieve). Por encima de su último punto se sigue con la superficie del láser.
+OF = cfg.get("curva_oficial"); z_of = None
+if OF:
+    from scipy.interpolate import PchipInterpolator
+    po_ = np.array(OF["puntos"], float); po_ = po_[np.argsort(po_[:, 1])]; po_[:, 0] += float(OF.get("dato", 0.0))
+    _zo = PchipInterpolator(po_[:, 1], po_[:, 0]); _vo = PchipInterpolator(po_[:, 0], po_[:, 1])
+    def z_of(v):
+        v = np.asarray(v, float); z = _zo(np.clip(v, po_[0, 1], po_[-1, 1]))
+        if (v > po_[-1, 1]).any():                                        # por encima del último punto: dz = dV / superficie del láser
+            zz = np.arange(po_[-1, 0], po_[-1, 0] + 6.0, 0.02); a_ = np.maximum(np.interp(zz, zg, Ag), 1e-3)
+            vv = po_[-1, 1] + np.concatenate([[0], np.cumsum((a_[1:] + a_[:-1]) / 2 * np.diff(zz))])
+            z = np.where(v > po_[-1, 1], np.interp(v, vv, zz), z)
+        return z
+    def v_of(z):
+        return float(_vo(np.clip(z, po_[0, 0], po_[-1, 0])))
+    log(f"curva oficial de cota y volumen: {len(po_)} puntos, de {po_[0, 0]:.2f} m ({po_[0, 1]:.0f} hm3) a {po_[-1, 0]:.2f} m ({po_[-1, 1]:.0f} hm3)"
+        + (f", con {float(OF.get('dato', 0)):+.2f} m para pasar sus cotas a las del IGN" if OF.get("dato") else "") + f"; el lleno del boletín ({cap:.0f} hm3) queda a {float(z_of(cap)):.2f} m")
+# La cota que marcan las imágenes sale baja: el agua de la orilla, con poco fondo, no se ve como agua (y el píxel de la orilla, mitad agua y
+# mitad tierra, suele contar como tierra). Cuánto, se mide contra lo que se sabe: la curva oficial o, si no la hay, el láser atado al nivel
+# de lleno. Se descuenta de todas las cotas medidas antes de usarlas.
+SESGO = {}; SESGO_TIPICO = {"s2": -0.35, "landsat": -0.45}                 # media de Ricobayo (-0,5 y -0,75) y Almendra (-0,2): curvas del plan del Duero
+def _ref(v):                                                              # cota de referencia de un volumen, o nan si no se sabe
+    if z_of is not None:
+        return z_of(v)
+    if "zfull_ign" in cfg:
+        V0r = cap - float(np.interp(cfg["zfull_ign"], zg, Vrel))
+        return np.where(np.asarray(v) >= V0r + Vrel[10], np.interp(v, V0r + Vrel, zg), np.nan)
+    return np.full(np.shape(v), np.nan)
+if len(Qt):
+    d_ = {t: Q[t][:, 1] - _ref(Q[t][:, 0]) for t in Q}; d_ = {t: x[np.isfinite(x)] for t, x in d_.items()}
+    tod = np.concatenate(list(d_.values())) if d_ else np.zeros(0)
+    if len(tod) >= 8:
+        for t in Q:
+            SESGO[t] = float(np.median(d_[t])) if len(d_[t]) >= 8 else float(np.median(tod))
+            Q[t] = Q[t].copy(); Q[t][:, 1] -= SESGO[t]
+        log("cota del agua que marcan las imágenes, frente a la que se sabe (" + ("curva oficial" if z_of is not None else "láser atado al nivel de lleno") + "): "
+            + ", ".join(f"{t} {SESGO[t]:+.2f} m (con {len(d_[t])} escenas)" for t in Q) + "; se descuenta")
+        Qt = np.vstack([Q[t] for t in Q])
+    else:                                                                 # sin con qué medirlo: lo medido en los embalses con curva oficial
+        for t in Q:
+            SESGO[t] = SESGO_TIPICO.get(t, -0.5); Q[t] = Q[t].copy(); Q[t][:, 1] -= SESGO[t]
+        log("cota del agua que marcan las imágenes: aquí no hay con qué medir cuánto de baja sale (faltan escenas sobre el láser con la cota sabida); "
+            "se descuenta lo medido en embalses con curva oficial: " + ", ".join(f"{t} {SESGO[t]:+.2f} m" for t in Q))
+        Qt = np.vstack([Q[t] for t in Q])
+INFO["sesgo_cota_imagenes"] = SESGO
+arr = Qt[Qt[:, 1] >= z_w + 0.2]; aba = Qt[Qt[:, 1] < z_w - 0.3]
+# Por debajo de z_w la curva sale de sumar dz = dV / superficie, con la superficie medida en las imágenes. Si hay zonas voladas con el agua
+# más baja, ahí se sabe la cota del agua de muchas escenas (medida sobre ese láser): con ellas se ajusta cuánto hay que corregir esa superficie.
+ha_bajo = float((zlv < z_w - 1).sum() * cell * cell / 1e4); cA = 1.0; aj = None
+if len(aba) >= 20 and ha_bajo >= 200:
+    vg_ = np.arange(max(1.0, float(aba[:, 0].min()) - 5), cap * 1.1, 1.0); cum_ = np.concatenate([[0], np.cumsum(1 / area_esc((vg_[1:] + vg_[:-1]) / 2))])
+    def aj(V0):
+        d = z_w - aba[:, 1]; I = np.interp(V0, vg_, cum_) - np.interp(aba[:, 0], vg_, cum_); b = (d >= 1.5) & (I > 0)
+        c = float(np.clip(np.median(I[b] / d[b]), 0.8, 1.25)) if b.sum() >= 10 else 1.0
+        return c, float(np.median(np.abs(d - I / c)))
+if z_of is not None:
+    resid = arr[:, 0] - np.interp(arr[:, 1], zg, Vrel) if len(arr) else np.zeros(1); V0 = v_of(z_w); como = "de la curva oficial"
+elif len(arr) >= 8:
+    resid = arr[:, 0] - np.interp(arr[:, 1], zg, Vrel); V0 = float(np.median(resid)); como = f"con {len(arr)} escenas"
+elif aj is not None:                                                      # sin escenas por encima de z_w: se ata con las de debajo
+    cand = np.arange(float(np.percentile(aba[:, 0], 90)), cap * 1.08, 2.0); err = [aj(v)[1] for v in cand]
+    resid = np.zeros(1); V0 = float(cand[int(np.argmin(err))]); como = f"con las {len(aba)} escenas de debajo"
+else:
+    raise SystemExit(f"solo {len(arr)} escenas con la orilla sobre el láser por encima de {z_w} m: no hay con qué atar la curva")
+if "zfull_ign" in cfg and z_of is None:                                  # si se sabe a qué altura del IGN queda el nivel de lleno oficial, la curva se ata ahí
     V0a = cap - float(np.interp(cfg["zfull_ign"], zg, Vrel))
-    log(f"curva atada a lleno ({cap:.0f} hm3 a {cfg['zfull_ign']:.2f} m del IGN): el agua del vuelo queda en {V0a:.0f} hm3; con las escenas salía {V0:.0f} ({(V0a - V0) / Ag[0]:+.2f} m)")
+    log(f"curva atada a lleno ({cap:.0f} hm3 a {cfg['zfull_ign']:.2f} m del IGN): el agua a {z_w:.2f} m queda en {V0a:.0f} hm3; con las escenas salía {V0:.0f} ({(V0a - V0) / Ag[0]:+.2f} m)")
     INFO["V0_escenas"] = V0; V0 = V0a
-log(f"agua del día del vuelo: cota {z_w:.2f} m = {V0:.0f} hm3; las {len(vu)} escenas se apartan de la curva del láser {np.std(resid - V0):.0f} hm3 de desvío típico "
-    f"({np.std(resid - V0) / (Ag.mean()):.2f} m); pendiente oficial/láser {np.polyfit(np.interp(zu, zg, Vrel), vu, 1)[0]:.3f}")
-INFO["zV"] = dict(sensores={t: int(len(pares[t][0])) for t in pares}, n=int(len(vu)), z_w=z_w, V0=V0, desv_hm3=float(np.std(resid - V0)), pend=float(np.polyfit(np.interp(zu, zg, Vrel), vu, 1)[0]))
+pend = float(np.polyfit(np.interp(arr[:, 1], zg, Vrel), arr[:, 0], 1)[0]) if len(arr) >= 8 else None
+log(f"láser desde {z_w:.2f} m = {V0:.0f} hm3 ({como}); las escenas se apartan de la curva del láser {np.std(resid - np.median(resid)):.0f} hm3 de desvío típico "
+    f"({np.std(resid - np.median(resid)) / (Ag.mean()):.2f} m)" + (f"; pendiente oficial/láser {pend:.3f}" if pend else ""))
+INFO["zV"] = dict(sensores={t: int(len(Q[t])) for t in Q}, n=int(len(Qt)), z_w=z_w, V0=V0, desv_hm3=float(np.std(resid - np.median(resid))), pend=pend)
 vu, zu = V0 + Vrel[::10], zg[::10]                                         # la curva medida pasa a ser la del láser
+if aj is not None:
+    cA, des = aj(V0); INFO["zV"]["debajo"] = dict(n=int(len(aba)), ha=ha_bajo, c=cA, desv=des, z0=float(aba[:, 1].min()))
+    log(f"hay {ha_bajo:.0f} ha de láser por debajo de {z_w:.2f} m (zonas voladas con el agua más baja) y {len(aba)} escenas con la orilla ahí, hasta {aba[:, 1].min():.1f} m: "
+        f"la superficie de las imágenes casa con ellas multiplicada por {cA:.3f}; fallo mediano {des:.2f} m")
+# niveles del agua del vuelo por zonas, para contarlo en la ficha
+nr = np.round(nivel[agua_v[roi]], 1); u_, c_ = np.unique(nr, return_counts=True)
+INFO["niveles_vuelo"] = [[float(a), float(b * cell * cell / 1e4)] for a, b in zip(u_, c_) if b * cell * cell / 1e4 >= 5]
 # volumen de mojado de cada celda: de cada satélite se sabe entre qué dos orillas queda (lo, hi). Se toma Sentinel (píxel de 10 m)
 # salvo donde sus orillas dejan un hueco ancho y las de Landsat (30 m, desde 1990) lo estrechan.
 def valido(r):
@@ -133,27 +250,58 @@ if "landsat" in R:
 if "s2" in R:
     m = valido(R["s2"]) & ((fuente == 0) | (ancho["s2"] <= np.maximum(0.6, 1.5 * an)))
     vc[m] = R["s2"]["vc"][m]; fuente[m] = 1; an[m] = ancho["s2"][m]
-bajo = "landsat" if "landsat" in R and R["landsat"]["vs"].min() < R.get("s2", R["landsat"])["vs"].min() else base      # el sensor que llega más abajo
-vsb = np.sort(R[bajo]["vs"]); v_piso = float(vsb[min(4, len(vsb) - 1)])                 # por debajo del quinto nivel más bajo no hay con qué comparar
-siempre = agua_v[roi] & ((R[bajo]["k"] == 0) | (np.nan_to_num(vc, nan=1e9) <= v_piso))
+if z_of is not None:
+    # Con curva oficial la cota de cada volumen ya se sabe, así que no hace falta guardar niveles por debajo para armar la tabla: vale todo lo que
+    # se haya visto seco en dos imágenes (la condición de `valido`), es decir, hasta el segundo nivel más bajo del sensor que más baja.
+    pisos = {t: float(np.sort(R[t]["vs"])[min(1, len(R[t]["vs"]) - 1)]) for t in R}
+    bajo = min(pisos, key=lambda t: (pisos[t], t != base)); v_piso = pisos[bajo]
+    siempre = agua_v[roi] & (((R[bajo]["k"] == 0) & ~np.isfinite(vc)) | (np.nan_to_num(vc, nan=1e9) <= v_piso))
+    log("piso con curva oficial: segundo nivel más bajo de cada sensor " + ", ".join(f"{t} {pisos[t]:.0f} hm3" for t in pisos) + f"; manda {bajo}")
+else:
+    bajo = "landsat" if "landsat" in R and R["landsat"]["vs"].min() < R.get("s2", R["landsat"])["vs"].min() else base      # el sensor que llega más abajo
+    vsb = np.sort(R[bajo]["vs"]); v_piso = float(vsb[min(4, len(vsb) - 1)])                 # por debajo del quinto nivel más bajo no hay con qué comparar
+    siempre = agua_v[roi] & ((R[bajo]["k"] == 0) | (np.nan_to_num(vc, nan=1e9) <= v_piso))
 vc[siempre] = np.nan; fuente[siempre] = 3
 v_min = v_piso
 vt = np.linspace(v_piso, cap, 3001)
-# superficie del embalse a cada volumen, medida en las propias imágenes (las que ven casi todo el vaso): está entre el agua unida a la
-# masa principal (le falta el remanso que el píxel no llega a unir) y toda el agua vista (le sobran pozas del río y charcas): punto medio.
-S_ = np.vstack(SUP); S_ = S_[S_[:, 1] > 0.97]; S_ = S_[np.argsort(S_[:, 0])]
-a_lo = F.isotonica(nd.median_filter(S_[:, 2], 5, mode="nearest")); a_hi = F.isotonica(nd.median_filter(S_[:, 3], 5, mode="nearest"))
-def area_esc(v, k=0.5):
-    return np.interp(v, S_[:, 0], a_lo + k * (a_hi - a_lo)) / 100.0          # km2
-zt, area, c = F.tabla_z(vu, zu, np.where(agua_v[roi] | np.isfinite(zl), vc, np.nan), int(siempre.sum()), cell, vt, log=log, area_baja=area_esc)
-zt_lo, _, _ = F.tabla_z(vu, zu, np.where(agua_v[roi] | np.isfinite(zl), vc, np.nan), int(siempre.sum()), cell, vt, log=lambda *x: None, area_baja=lambda v: area_esc(v, 0.0))
-zt_hi, _, _ = F.tabla_z(vu, zu, np.where(agua_v[roi] | np.isfinite(zl), vc, np.nan), int(siempre.sum()), cell, vt, log=lambda *x: None, area_baja=lambda v: area_esc(v, 1.0))
+zt, area, c = F.tabla_z(vu, zu, np.where(agua_v[roi] | np.isfinite(zl), vc, np.nan), int(siempre.sum()), cell, vt, log=log, area_baja=lambda v: cA * area_esc(v))
+zt_lo, _, _ = F.tabla_z(vu, zu, np.where(agua_v[roi] | np.isfinite(zl), vc, np.nan), int(siempre.sum()), cell, vt, log=lambda *x: None, area_baja=lambda v: cA * area_esc(v, 0.0))
+zt_hi, _, _ = F.tabla_z(vu, zu, np.where(agua_v[roi] | np.isfinite(zl), vc, np.nan), int(siempre.sum()), cell, vt, log=lambda *x: None, area_baja=lambda v: cA * area_esc(v, 1.0))
 zt_ce, _, _ = F.tabla_z(vu, zu, np.where(agua_v[roi] | np.isfinite(zl), vc, np.nan), int(siempre.sum()), cell, vt, log=lambda *x: None)
+if z_of is not None:
+    zt_p = zt.copy(); zt = np.asarray(z_of(vt), float); dif_ = zt_p - zt
+    k_ = int(np.argmax(np.abs(dif_)))
+    log(f"se usa la curva oficial; la que sale de las imágenes y el láser se aparta de ella {dif_[0]:+.2f} m en el nivel más bajo ({vt[0]:.0f} hm3), "
+        f"{dif_[-1]:+.2f} m en el lleno y, como mucho, {dif_[k_]:+.2f} m (a {vt[k_]:.0f} hm3)")
+    INFO["curva_oficial"] = dict(fuente=OF.get("fuente"), dato=float(OF.get("dato", 0.0)), puntos=len(po_), propia_min=float(dif_[0]), propia_lleno=float(dif_[-1]),
+                                 propia_max=float(dif_[k_]), propia_max_hm3=float(vt[k_]), z_lleno=float(zt[-1]))
+    zt_lo = zt_hi = zt_ce = zt
 INFO["z_min_margen"] = dict(unida=float(zt_lo[0]), toda=float(zt_hi[0]), por_celdas=float(zt_ce[0]), escenas=int(len(S_)), escenas_bajo_400=int((S_[:, 0] < 400).sum()))
-log(f"curva por debajo del agua del vuelo con la superficie medida en {len(S_)} imágenes; la cota más baja ({vt[0]:.0f} hm3) sale {zt[0]:.2f} m "
-    f"(entre {zt_lo[0]:.2f} con solo el agua unida y {zt_hi[0]:.2f} con toda; contando celdas, {zt_ce[0]:.2f})")
+if z_of is None:
+    log(f"curva por debajo del agua del vuelo con la superficie medida en {len(S_)} imágenes; la cota más baja ({vt[0]:.0f} hm3) sale {zt[0]:.2f} m "
+        f"(entre {zt_lo[0]:.2f} con solo el agua unida y {zt_hi[0]:.2f} con toda; contando celdas, {zt_ce[0]:.2f})")
 INFO["c_superficies"] = c
 zc = np.interp(vc, vt, zt).astype(np.float32); zc[~np.isfinite(vc)] = np.nan
+# Ese corrimiento de la orilla hace que una celda en ladera salga mojada más tarde (con más volumen) de lo que le toca, y su cota, alta.
+# Cuánto, se mide sobre el láser (cota por satélite menos cota láser, por satélite y por pendiente) y se descuenta en todas las celdas.
+tmp = np.full((H, W), np.nan, np.float32); tmp[roi] = np.where(np.isfinite(zl), zl, zc)
+gy_, gx_ = np.gradient(C.gauss_nan(tmp, 2.0), cell); p2 = (np.hypot(gx_, gy_) * 100)[roi].astype(np.float32); del tmp, gy_, gx_
+BOR = np.array([0, 2, 4, 6, 9, 12, 16, 22, 30, 1e9]); INFO["corrimiento"] = {}
+for i, sn in ((1, "Sentinel"), (2, "Landsat")):
+    m = np.isfinite(zl) & np.isfinite(zc) & (fuente == i) & (an < 0.6) & (zl > nivel + 0.5) & (zl < float(np.interp(cap, vt, zt)) - 0.5) & np.isfinite(p2)
+    if m.sum() < 3000:
+        continue
+    cen, med = [], []
+    for a_, b_ in zip(BOR[:-1], BOR[1:]):
+        q = m & (p2 >= a_) & (p2 < b_)
+        if q.sum() >= 300:
+            cen.append(float(np.median(p2[q]))); med.append(float(np.clip(np.median(zc[q] - zl[q]), -1.5, 3.0)))
+    if len(cen) < 2:
+        continue
+    q = (fuente == i) & np.isfinite(zc) & np.isfinite(p2)
+    zc[q] -= np.interp(p2[q], cen, med).astype(np.float32)
+    INFO["corrimiento"][sn] = dict(pend=cen, m=med, celdas=int(m.sum()))
+    log(f"corrimiento de la orilla en {sn}, medido en {int(m.sum())} celdas con láser: " + ", ".join(f"{c:.0f} %: {d:+.2f} m" for c, d in zip(cen, med)))
 log("fuente de cada celda del agua del vuelo: " + ", ".join(f"{nom} {int((agua_v[roi] & (fuente == i)).sum() * cell * cell / 1e4)} ha" for i, nom in ((1, "Sentinel"), (2, "Landsat"), (3, "siempre mojada"), (0, "sin dato"))))
 def resumen(dz):
     return dict(n=int(dz.size), sesgo=float(dz.mean()), mediana=float(np.median(dz)), mae=float(np.abs(dz).mean()), p90=float(np.percentile(np.abs(dz), 90)))
@@ -165,6 +313,7 @@ if "s2" in R and "landsat" in R:          # los dos satélites sobre las mismas 
     INFO["landsat_vs_s2_celdas"] = resumen(dz); log("Landsat frente a Sentinel, bajo el agua del vuelo, " + txt(INFO["landsat_vs_s2_celdas"]))
 z_full = float(np.interp(cap, vt, zt)); z_min = float(np.interp(v_min, vt, zt))
 log(f"lleno ({cap:.0f} hm3) = {z_full:.2f} m; nivel más bajo visto ({v_min:.0f} hm3) = {z_min:.2f} m; siempre mojadas {siempre.sum() * cell * cell / 1e4:.0f} ha")
+np.savez(d0 + f"diag_p{PASADA}.npz", S=S_, vt=vt, zt=zt, z_w=z_w, cA=cA, **{"Q_" + t: Q[t] for t in Q})      # para comparar pasadas y con curvas oficiales
 # comprobación del satélite contra el láser, donde hay los dos y las orillas están cerca (hueco de menos de 0,6 m)
 for nom, m in (("por encima del agua del vuelo", np.isfinite(zl) & np.isfinite(zc) & (an < 0.6) & (zl < z_full - 0.3)),
                ("en la franja de 2 m sobre el agua del vuelo", np.isfinite(zl) & np.isfinite(zc) & (an < 0.6) & (zl > z_w + 0.15) & (zl < z_w + 2))):
@@ -178,6 +327,72 @@ for t in R:
     extra["vc_" + t] = R[t]["vc"]; extra["k_" + t] = R[t]["k"]; extra["n_" + t] = np.array(R[t]["n"]); extra["nn_" + t] = R[t]["nn"]; extra["an_" + t] = ancho[t].astype(np.float32)
     extra["f_" + t] = np.array(R[t]["f"])[R[t]["usadas"]]; extra["v0_" + t] = np.asarray(R[t]["vol0"])[R[t]["usadas"]]; extra["vs_" + t] = R[t]["vs"]
 extra["an"] = an
+# cota de llegada del embalse a los tramos de cola (el río corre por encima del embalse hasta que este llega): para el paso A
+if va_rio is not None:
+    extra["zrio"] = np.where(va_rio > 0, np.interp(va_rio, vt, zt), np.nan).astype(np.float32)
+    INFO["rio"] = dict(json.loads(str(np.load(d0 + "rio.npz")["info"])), ha_cola=float((va_rio > 0).sum() * cell * cell / 1e4))
+    INFO["laser_falso_ha"] = float(np.load(d0 + "laser_falso.npy").sum() * cell * cell / 1e4)
+    if os.path.exists(d0 + "fondo_info_p1.json"):                           # cuánto del láser falso salió por cada regla (lo anotó la primera pasada)
+        INFO["laser_falso_reglas"] = json.load(open(d0 + "fondo_info_p1.json")).get("laser_falso_reglas")
 np.savez(d0 + "fondo_sat.npz", vc=vc, zc=zc, fuente=fuente, vt=vt, zt=zt, vu=vu, zu=zu, zl=zl, siempre=siempre, zg=zg, Vg=V0 + Vrel, **extra)
 INFO.update(z_full=z_full, z_min=z_min, v_min=v_min, escenas={t: int(R[t]["n"]) for t in R}, fechas={t: [min(R[t]["f"]), max(R[t]["f"])] for t in R})
 json.dump(INFO, open(d0 + "fondo_info.json", "w"), indent=1)
+
+if PASADA == 1 and DOS:
+    # ---- lo que la curva deja ver: el río de las colas y el láser falso. Después, segunda pasada.
+    import rio_cola as RC
+    tb = "s2" if "s2" in R and len(R["s2"]["vol0"]) >= 40 else bajo
+    log(f"== río de las colas y láser falso, con las imágenes de {tb}")
+    A0, V0_, vs0, _ = matriz(tb)                                            # sin quitar el agua suelta: el río cuenta aunque no llegue unido
+    pot2 = np.zeros((H, W), bool); pot2[roi] = pot
+    px = (np.mean([p[0] for p in cfg["presa"]]) - e0) / cell; py = (n1 - np.mean([p[1] for p in cfg["presa"]])) / cell
+    ys_, xs_ = np.nonzero(pot2); j_ = int(np.argmin((xs_ - px) ** 2 + (ys_ - py) ** 2))
+    LARGO_T = 400.0
+    tr, padre, km = RC.tramos(pot2, (int(ys_[j_]), int(xs_[j_])), cell, LARGO_T)
+    af, tipo_t, inf_t = RC.llegada(tr[roi], len(padre), padre, km, A0, V0_, vs0, np.interp(vs0, vt, zt), z_full, log=log, cell=cell, largo=LARGO_T)
+    del A0, V0_
+    trv = tr[roi]; zr = np.where(trv >= 0, af[np.maximum(trv, 0)], np.nan)
+    va = np.where(np.isfinite(zr) & (zr > z_min + 1.0), np.interp(np.nan_to_num(zr, nan=z_min), zt, vt), 0.0).astype(np.float32)
+    med = tipo_t == 1
+    irio = dict(tramos=int(len(padre)), medidos=int(med.sum()), km=[float(km[med].min()), float(km[med].max())] if med.any() else None,
+                cotas=[float(np.nanmin(inf_t[med, 0])), float(np.nanmax(inf_t[med, 0]))] if med.any() else None)
+    if med.any():
+        log(f"   el embalse llega a los tramos de cola entre {irio['cotas'][0]:.1f} y {irio['cotas'][1]:.1f} m (de {irio['km'][0]:.1f} a {irio['km'][1]:.1f} km de la presa); "
+            f"celdas de cola: {(va > 0).sum() * cell * cell / 1e4:.0f} ha")
+    # láser falso: mojado en las imágenes con el embalse MARG metros por debajo de lo más bajo que hay alrededor (a un píxel), contando
+    # el agua del vuelo con su cota. El agua del río de las colas no cuenta (está por encima del embalse).
+    # Se mira de dos maneras, y vale cualquiera de las dos:
+    #  - en todas las imágenes con el embalse así de bajo (la celda está por debajo de casi todo lo que se ha visto);
+    #  - solo en las de la franja de BANDA metros que queda justo debajo (de MARG a MARG + BANDA metros por debajo de lo de alrededor).
+    #    Hace falta porque un fondo falso puede tener el de verdad a media altura: con el embalse por debajo del fondo de verdad la celda
+    #    sale seca, y con muchas imágenes así la primera cuenta no llega al 80 %. Pasa donde se juntan dos vuelos con el embalse a distinta
+    #    altura (el modelo trae una rampa de una lámina a la otra, de lado a lado del cauce) y en las orillas que un vuelo pilló bajo el
+    #    agua y el modelo rellenó tendiendo triángulos (brazo del Aliste, en Ricobayo: orillas dadas a 674-679 m que Sentinel y Landsat
+    #    ven mojadas, sin dudas, con el embalse a 667-673 m).
+    MARG = float(cfg.get("falso_margen", 2.0)); BANDA = float(cfg.get("falso_banda", 6.0)); rad = int(np.ceil((10 if tb == "s2" else 30) / cell))
+    zmin_ = nd.minimum_filter(np.where(agua_v, nivel_m, np.where(np.isfinite(zl_m), zl_m, 9999.)).astype(np.float32), 2 * rad + 1)[roi]
+    cand = np.isfinite(zl) & (zl < z_full + 1.0); ic = np.flatnonzero(cand); zc_ = zmin_[ic]; vac = va[ic]
+    n_ = np.zeros(len(ic), np.int32); w_ = np.zeros(len(ic), np.int32); zes = np.interp(R[tb]["vol0"], vt, zt)
+    nb_ = np.zeros(len(ic), np.int32); wb_ = np.zeros(len(ic), np.int32)
+    for i in range(len(zes)):
+        a_ = R[tb]["A"][i][ic]; rio_ = a_ & (vac > R[tb]["vol0"][i] * 1.02)
+        b_ = R[tb]["V"][i][ic] & (zc_ > zes[i] + MARG) & ~rio_
+        n_ += b_; w_ += b_ & a_
+        b_ &= zc_ <= zes[i] + MARG + BANDA
+        nb_ += b_; wb_ += b_ & a_
+    f1_ = (n_ >= 5) & (w_ >= 0.8 * n_); f2_ = (nb_ >= 5) & (wb_ >= 0.8 * nb_)
+    fal = np.zeros(n, bool); fal[ic] = f1_ | f2_
+    INFO["laser_falso_reglas"] = dict(todas_ha=float(f1_.sum() * cell * cell / 1e4), franja_ha=float((f2_ & ~f1_).sum() * cell * cell / 1e4), margen=MARG, banda=BANDA)
+    falso = np.zeros((H, W), bool); falso[roi] = fal
+    lab_, nl_ = nd.label(falso, np.ones((3, 3)))                            # una celda suelta, sin agua al lado, no dice nada
+    if nl_:
+        tam_ = np.bincount(lab_.ravel(), minlength=nl_ + 1); toca = np.unique(lab_[nd.binary_dilation(agua_v, np.ones((3, 3))) & falso])
+        vale_ = tam_ >= 2; vale_[toca] = True; vale_[0] = False; falso = vale_[lab_]
+    log(f"   láser falso (terreno en el relieve, agua en las imágenes con el embalse {MARG:.0f} m por debajo): {falso.sum() * cell * cell / 1e4:.1f} ha, "
+        f"de {cand.sum() * cell * cell / 1e4:.0f} ha de láser dentro del vaso ({INFO['laser_falso_reglas']['todas_ha']:.1f} ha por todas las imágenes "
+        f"y {INFO['laser_falso_reglas']['franja_ha']:.1f} más por las de la franja de {BANDA:.0f} m)")
+    json.dump(INFO, open(d0 + "fondo_info_p1.json", "w"), indent=1)
+    np.save(d0 + "laser_falso.npy", falso)
+    np.savez(d0 + "rio.npz", va=va, tr=tr.astype(np.int32), af=af, km=km, tipo=tipo_t, medido=inf_t, info=json.dumps(irio))
+    log("== segunda pasada"); sys.stdout.flush()
+    os.execv(sys.executable, [sys.executable, sys.argv[0], ide, "2"])

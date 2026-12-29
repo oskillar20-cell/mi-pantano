@@ -8,8 +8,9 @@ from scipy import ndimage as nd
 
 ide = sys.argv[1]; d0 = f"dat/{ide}/"; M = d0 + "m/"; os.makedirs(M, exist_ok=True)
 cfg = json.load(open(d0 + "marco.json")); e0, n1, W, H, cell = cfg["marco"]
-OFF = float(cfg.get("off", 0.0)); zFull = float(cfg.get("zfull_ign", cfg["nmn_oficial"] - OFF))
-z = np.load(d0 + f"z{cell}.npy"); av = np.load(d0 + "agua_vuelo.npy"); roi = np.load(d0 + "roi.npy"); muro = np.load(d0 + "muro.npy")
+OFF = float(cfg.get("off", 0.0)); zFull = C.z_lleno(d0, cfg)
+z = np.load(d0 + f"z{cell}.npy"); roi = np.load(d0 + "roi.npy"); muro = np.load(d0 + "muro.npy")
+av, nivel = C.agua_de(d0, cell)                      # agua del día del vuelo (con el láser falso que encontró fondo.py) y su cota en cada sitio
 F = np.load(d0 + "fondo_sat.npz"); INFO = json.load(open(d0 + "fondo_info.json"))
 z_min, v_min = INFO["z_min"], INFO["v_min"]
 def log(*a):
@@ -18,18 +19,31 @@ def a2(v, vacio=np.nan, tipo=np.float32):
     Z = np.full(roi.shape, vacio, tipo); Z[roi] = v; return Z
 
 t0 = time.time()
-# 1. cota del agua del día del vuelo en cada sitio
-if os.path.exists(M + "nivel.npy"):
-    nivel = np.load(M + "nivel.npy")
-else:
-    z5 = np.load(d0 + "c1_5.npy"); k = int(round(cell / 5)); vm = np.load(d0 + "vaso_max.npy")
-    a5, _ = AL.agua(z5, np.kron(vm, np.ones((k, k), bool)), log=log)
-    nivel = C.nivel_vuelo(z5, a5, k); np.save(M + "nivel.npy", nivel); del z5, a5
+# 1. tramos de cola: ahí el río corre por encima del embalse hasta que este llega (zrio, la cota de llegada que midió fondo.py). El cauce
+#    no queda más de RIO_BAJO metros por debajo de esa cota: la llegada se nota cuando el agua se sale del cauce, algo por encima del río
+RIO_BAJO = float(cfg.get("rio_bajo", 4.0))
+zrio = a2(F["zrio"]) if "zrio" in F else np.full(roi.shape, np.nan, np.float32)
+cola = np.isfinite(zrio) & (zrio - RIO_BAJO > z_min)
 # 2. satélite bajo el agua del vuelo
 fu = a2(F["fuente"], 0, np.uint8); zc = a2(F["zc"])
 S = np.where(av & ((fu == 1) | (fu == 2)), np.minimum(zc, nivel - 0.1), np.nan)
+# bajo un puente (y a 45 m a cada lado) el satélite ve el tablero, no el agua: ahí no hay dato, y se rellena con lo de los lados
+pu = np.load(d0 + "puentes.npy") if os.path.exists(d0 + "puentes.npy") else np.zeros_like(av)
+S[pu] = np.nan
 R = av & (fu == 3)                                   # nunca vista en seco
 hueco = av & ~R & ~np.isfinite(S)                    # sin dato de satélite (pocas celdas sueltas)
+# un hueco rodeado de agua nunca vista en seco es parte de ella: si se quedara como hueco, al no tener al lado ninguna celda con cota se
+# rellenaría más tarde con el valle provisional (en Almendra dejaba celdas sueltas 110 m por debajo de las de alrededor)
+lab_h, nh = nd.label(hueco, C.S8)
+if nh:
+    borde = nd.binary_dilation(hueco, C.S8) & ~hueco
+    lab_d = nd.grey_dilation(lab_h, footprint=np.ones((3, 3), bool))          # a qué hueco toca cada celda del borde
+    tot = np.bincount(lab_d[borde], minlength=nh + 1); nR = np.bincount(lab_d[borde & R], minlength=nh + 1)
+    pasa = nR > 0.5 * np.maximum(tot, 1); pasa[0] = False
+    mR = pasa[lab_h]; R |= mR; hueco &= ~mR
+    HUECOS_R = float(mR.sum() * cell * cell / 1e4)
+else:
+    HUECOS_R = 0.0
 # alisado muy ligero (no mejora ni empeora la cota, quita el escalonado de los niveles), con el láser de la orilla como apoyo
 ctx = np.where(av, S, z)
 ctx[R] = np.nan
@@ -37,14 +51,17 @@ g = C.gauss_nan(ctx, 0.7)
 S = np.where(np.isfinite(S), np.minimum(g, nivel - 0.1), np.nan)
 # 3. parte nunca vista en seco: componente de la presa -> valle; charcos sueltos -> cuenco
 px = (np.mean([p[0] for p in cfg["presa"]]) - e0) / cell; py = (n1 - np.mean([p[1] for p in cfg["presa"]])) / cell
-lab, n = nd.label(R, C.S8)
+lab, n = nd.label(R & ~cola, C.S8)                    # el río de las colas no es parte del valle hondo: va aparte
 if n:
-    ys, xs = np.nonzero(R); j = np.argmin((xs - px) ** 2 + (ys - py) ** 2); yp, xp = int(ys[j]), int(xs[j])
-    if np.hypot(xs[j] - px, ys[j] - py) * cell > 600:
+    # la mancha de la presa: la mayor de las que llegan a menos de 600 m de la presa (pegada al muro puede haber alguna suelta de pocas celdas)
+    ys, xs = np.nonzero(R); dd = np.hypot(xs - px, ys - py) * cell; cerca = np.unique(lab[ys, xs][dd <= 600])
+    if not cerca.size:
         raise SystemExit("la parte nunca vista en seco no llega a la presa: revisar")
-    Rp = lab == lab[yp, xp]
+    tam = np.bincount(lab.ravel(), minlength=n + 1); lp = int(cerca[np.argmax(tam[cerca])]); Rp = lab == lp
+    j = np.argmin(np.where(lab[ys, xs] == lp, dd, np.inf)); yp, xp = int(ys[j]), int(xs[j])
 else:
     Rp = np.zeros_like(R)
+Rc = R & cola; R = R & ~cola
 z_presa = float(cfg["cauce_oficial"]) - OFF
 T0 = np.where(av, S, z)
 T0 = C.rellena(T0, hueco)
@@ -69,6 +86,7 @@ if Rp.any():
     cam = np.where(Rp & np.isfinite(cam), cam, np.nan)
     T0[Rp] = z_presa + (z_min - 0.05 - z_presa) * (cam[Rp] / np.nanmax(cam)) ** 0.5
 T0[R & ~Rp] = C.cuenco_suelto(R & ~Rp, z_min, cell)[R & ~Rp]
+T0[Rc] = (zrio - RIO_BAJO)[Rc]                       # cauce del río en la cola, nunca visto en seco
 T0 = C.rellena(T0, np.ones_like(R))
 sem = np.zeros_like(R)
 if Rp.any():
@@ -78,6 +96,7 @@ else:
 T0m = np.where(muro, 9999., T0)
 padre, acum = rios.red(T0m, sem)
 A = dict(z_min=z_min, v_min=v_min, z_presa=z_presa, zFull=zFull, off=OFF, presa_celda=[xp, yp])
+A["huecos_en_agua_fija_ha"] = HUECOS_R
 T = T0.copy(); eje = np.zeros_like(R)
 if Rp.any():
     acum_min = 1.5e6 / (cell * cell)                 # cauces con más de 1,5 km2 de cuenca dentro del marco
@@ -88,12 +107,12 @@ if Rp.any():
     A["valle"]["vol_final"] = float((z_min - T[Rp]).sum() * cell * cell / 1e6)
 fuente = np.zeros((H, W), np.uint8)
 fuente[av & np.isfinite(S)] = 1
-fuente[R | hueco] = 2
+fuente[R | Rc | hueco] = 2
 # 3b. brazos estrechos (menos de 120 m de agua de orilla a orilla el día del vuelo): ahí el satélite da el fondo alto.
 #     Misma corrección que llevan los embalses ya publicados (generador/brazos.py): solo baja, y lo que cambia queda como estimado.
 sys.path.insert(0, cfg.get("generador", "/home/user/mi-pantano/generador"))
 import brazos
-zB, zE = float(cfg["zBase"]), 50
+zB, zE = float(cfg["zBase"]), int(cfg["zEsc"])
 agua0 = av & (fuente > 0)
 Zb = np.where(agua0 | (fuente == 0), T, np.nan).astype(np.float64)
 vb = np.clip(np.round((Zb - zB) * zE), 1, 4094).astype(int)
@@ -103,18 +122,47 @@ A["brazos"] = dict(ha_miradas=float(mirado.sum() * cell * cell / 1e4), ha=float(
                    baja_media=float((T[cambia] - nb[cambia]).mean()) if cambia.any() else 0.0, baja_max=float((T[cambia] - nb[cambia]).max()) if cambia.any() else 0.0)
 log("brazos estrechos:", A["brazos"])
 T[cambia] = nb[cambia]; fuente[cambia] = 2
-# 3c. coherencia con el río: lo que no es láser no puede quedar más de POZA metros por debajo de su desagüe hacia la presa.
-#     El satélite solo ve hasta dónde llega el agua del embalse; por debajo del desagüe no sabe nada (una poza del río, o la charca
-#     que retiene un dique, sigue con agua aunque el embalse baje), así que un hoyo más hondo que eso es falso. Queda como estimado.
+# 3b2. en los tramos de cola nada que no sea láser queda más de RIO_BAJO metros por debajo de la cota de llegada del embalse: lo que
+#      las imágenes dan más hondo ahí es el río (más ancho o más estrecho según el caudal), no el embalse
+m = cola & (fuente > 0) & (T < zrio - RIO_BAJO)
+A["cola"] = dict(ha=float(cola.sum() * cell * cell / 1e4), ha_cauce=float((Rc | m).sum() * cell * cell / 1e4), sube_hm3=float((zrio - RIO_BAJO - T)[m].sum() * cell * cell / 1e6),
+                 sube_max=float((zrio - RIO_BAJO - T)[m].max()) if m.any() else 0.0, rio_bajo=RIO_BAJO)
+log("río de las colas:", A["cola"])
+T[m] = (zrio - RIO_BAJO)[m]; fuente[m] = 2
+# 3c. coherencia con el río: lo estimado no puede quedar más de POZA metros por debajo de su desagüe hacia la presa. Una poza del río, o la
+#     charca que retiene un dique, sigue con agua aunque el embalse baje: las imágenes no la ven secarse nunca y su fondo sale de una
+#     suposición (un cuenco, el fondo de un brazo), así que un hoyo más hondo que eso es falso.
+#     Lo que las imágenes SÍ han visto secarse al bajar el embalse (fuente 1) no es una charca retenida: el agua de esa celda sigue al
+#     embalse hasta esa cota, luego su desagüe de verdad no está más alto, diga lo que diga el relieve. Los umbrales que el relieve pone en
+#     medio son falsos: rampas donde se juntan dos vuelos del láser con el embalse a distinta altura, cauces más estrechos que una celda
+#     (en el brazo del Aliste, en Ricobayo, aplanaban 130 ha de cauce hasta 17 m por encima de lo que dan las imágenes). Por eso:
+#      - a las celdas de satélite no se les aplica la regla;
+#      - el desagüe de una celda estimada tampoco está más alto que la celda de satélite más baja a la que llega sin salir de lo estimado
+#        (d2): si esa se secó con el embalse a esa cota, el agua de al lado también bajó hasta ahí.
 POZA = float(cfg.get("poza_max", 2.0))
 Tm = np.where(muro, 9999., T).astype(np.float64)
+if pu.any():                                         # un puente antiguo que el embalse tapa es fondo, pero el agua pasa por sus ojos: no hace de presa
+    ab = nd.minimum_filter(Tm, 7); Tm[pu & ~muro] = ab[pu & ~muro]
 padre2, _, orden2 = rios.red(Tm, sem, con_orden=True)
 des = rios.desague(Tm, padre2, orden2)
-hoyo = np.where(fuente > 0, des - T, 0.0)
+sat = (fuente == 1) & ~muro; estim = (fuente == 2) & ~muro
+# cota a la que cada celda de satélite deja salir el agua: la suya, o la media de las de satélite que la rodean si es más alta (una celda
+# suelta con la cota baja por ruido no abre un desagüe)
+ns_ = nd.uniform_filter(sat.astype(np.float32), 3); ms_ = nd.uniform_filter(np.where(sat, T, 0).astype(np.float32), 3) / np.maximum(ns_, 1e-6)
+sale = np.where(estim, T, np.where(sat, np.maximum(T, ms_), 9999.)).astype(np.float64)
+d2 = AL._desague(np.ascontiguousarray(sale), np.ascontiguousarray(estim))
+des_ef = np.where(estim, np.minimum(des, d2), T)
+hoyo = np.where(estim, des_ef - T, 0.0)
 m = hoyo > POZA
-A["pozas"] = dict(ha=float(m.sum() * cell * cell / 1e4), hm3=float((hoyo[m] - POZA).sum() * cell * cell / 1e6), max_m=float(hoyo.max()), tope=POZA)
-log("hoyos falsos (pozas del río y charcas vistas por el satélite):", A["pozas"])
-T[m] = (des[m] - POZA).astype(T.dtype); fuente[m] = 2
+antes = (fuente > 0) & (des - T > POZA)               # lo que allanaba la regla sin mirar las imágenes
+A["pozas"] = dict(ha=float(m.sum() * cell * cell / 1e4), hm3=float((hoyo[m] - POZA).sum() * cell * cell / 1e6), max_m=float(hoyo.max()), tope=POZA,
+                  ha_relieve=float(antes.sum() * cell * cell / 1e4), ha_satelite=float((antes & sat).sum() * cell * cell / 1e4),
+                  ha_desague_rebajado=float((estim & (d2 < des - 0.01) & (des - T > POZA)).sum() * cell * cell / 1e4),
+                  rebaja_max=float(np.where(estim & (des - T > POZA), des - des_ef, 0.0).max()))
+log("hoyos falsos (pozas del río y charcas que las imágenes no han visto secarse):", A["pozas"])
+np.save(M + "hoyo.npy", np.where(m, hoyo, 0).astype(np.float32))   # para revisar: cuánto se ha subido cada celda
+T[m] = (des_ef[m] - POZA).astype(T.dtype); fuente[m] = 2
+des = np.where(estim, des_ef, des)
 np.save(M + "desague.npy", des.astype(np.float32))
 # 4. vaso: unido al embalse, hasta 2 m por encima del lleno
 vaso = C.vaso(np.where(muro, 9999., T), (yp, xp), zFull + 2.0)

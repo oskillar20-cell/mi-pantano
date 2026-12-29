@@ -59,8 +59,21 @@ def escenas_s2(tesela, desde=2016):
     return sorted(sal)
 
 
-def escenas_landsat(bbox, nube=50):
-    """Escenas Landsat (colección 2, nivel 2) que tocan la caja: [(fecha, id, {banda: url}, plataforma)]."""
+def _dentro(pol, lon, lat):
+    """Qué puntos caen dentro del polígono (lista de [lon, lat]); cuenta de cruces, sin dependencias."""
+    x = np.asarray(lon, float); y = np.asarray(lat, float); d = np.zeros(x.shape, bool)
+    for (x0, y0), (x1, y1) in zip(pol[:-1], pol[1:]):
+        if y0 == y1:
+            continue
+        c = ((y0 > y) != (y1 > y)) & (x < (x1 - x0) * (y - y0) / (y1 - y0) + x0)
+        d ^= c
+    return d
+
+
+def escenas_landsat(bbox, nube=50, puntos=None, cubre=0.97):
+    """Escenas Landsat (colección 2, nivel 2) que tocan la caja: [(fecha, id, {banda: url}, plataforma)].
+    puntos=(lon, lat) del embalse: solo las escenas cuya huella los cubre casi todos (un embalse a caballo de dos pasadas sale partido
+    en las que lo pillan de refilón, y esas no sirven)."""
     sal, cuerpo = [], {"collections": ["landsat-c2-l2"], "bbox": list(bbox), "limit": 250, "query": {"eo:cloud_cover": {"lt": nube}}}
     url = PC + "/stac/v1/search"
     while True:
@@ -72,6 +85,10 @@ def escenas_landsat(bbox, nube=50):
                 time.sleep(3 * (i + 1))
         for f in j["features"]:
             a = f["assets"]
+            if puntos is not None and f.get("geometry"):
+                g = f["geometry"]; P = g["coordinates"][0] if g["type"] == "Polygon" else max((q[0] for q in g["coordinates"]), key=len)
+                if _dentro([tuple(q[:2]) for q in P], puntos[0], puntos[1]).mean() < cubre:
+                    continue
             if "nir08" in a and "swir16" in a and "green" in a:
                 sal.append((f["properties"]["datetime"][:10], f["id"], {k: a[k]["href"] for k in ("green", "nir08", "swir16", "qa_pixel", "lwir", "lwir11") if k in a}, f["properties"]["platform"]))
         nx = [l for l in j.get("links", []) if l["rel"] == "next"]

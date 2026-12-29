@@ -1,0 +1,1152 @@
+{
+ "tramos_pesca": [
+  {
+   "n": "Escenario deportivo-social «Puente de la Estrella»",
+   "codigo": "ZA-EDS-3",
+   "fuente": "capa pesca_cyl_tramos_v de la IDE de Castilla y León (WFS), leída el 28-12-2026",
+   "ancho": 100,
+   "linea": [
+    [
+     265875.2,
+     4620620.1
+    ],
+    [
+     265875.2,
+     4620623.7
+    ],
+    [
+     265877.6,
+     4620634.0
+    ],
+    [
+     265879.2,
+     4620644.1
+    ],
+    [
+     265877.2,
+     4620654.4
+    ],
+    [
+     265873.9,
+     4620664.7
+    ],
+    [
+     265871.9,
+     4620670.3
+    ],
+    [
+     265869.9,
+     4620675.6
+    ],
+    [
+     265867.2,
+     4620685.4
+    ],
+    [
+     265864.2,
+     4620695.0
+    ],
+    [
+     265858.2,
+     4620705.0
+    ],
+    [
+     265852.0,
+     4620715.1
+    ],
+    [
+     265847.2,
+     4620725.4
+    ],
+    [
+     265843.2,
+     4620736.4
+    ],
+    [
+     265841.2,
+     4620747.0
+    ],
+    [
+     265839.5,
+     4620757.7
+    ],
+    [
+     265838.5,
+     4620768.4
+    ],
+    [
+     265837.6,
+     4620779.1
+    ],
+    [
+     265836.2,
+     4620791.1
+    ],
+    [
+     265832.2,
+     4620800.7
+    ],
+    [
+     265823.0,
+     4620803.7
+    ],
+    [
+     265811.6,
+     4620804.0
+    ],
+    [
+     265800.3,
+     4620802.4
+    ],
+    [
+     265792.5,
+     4620802.7
+    ],
+    [
+     265793.5,
+     4620808.6
+    ],
+    [
+     265797.0,
+     4620816.1
+    ],
+    [
+     265804.2,
+     4620824.7
+    ],
+    [
+     265811.2,
+     4620833.7
+    ],
+    [
+     265814.5,
+     4620843.6
+    ],
+    [
+     265815.2,
+     4620854.7
+    ],
+    [
+     265812.5,
+     4620865.0
+    ],
+    [
+     265808.9,
+     4620875.7
+    ],
+    [
+     265807.2,
+     4620886.7
+    ],
+    [
+     265805.5,
+     4620897.7
+    ],
+    [
+     265803.5,
+     4620909.3
+    ],
+    [
+     265801.5,
+     4620920.6
+    ],
+    [
+     265799.9,
+     4620932.0
+    ],
+    [
+     265798.0,
+     4620943.4
+    ],
+    [
+     265794.6,
+     4620954.1
+    ],
+    [
+     265790.2,
+     4620964.7
+    ],
+    [
+     265780.9,
+     4620988.7
+    ],
+    [
+     265771.2,
+     4621012.3
+    ],
+    [
+     265770.2,
+     4621015.0
+    ],
+    [
+     265768.6,
+     4621025.1
+    ],
+    [
+     265768.3,
+     4621036.1
+    ],
+    [
+     265768.2,
+     4621047.1
+    ],
+    [
+     265766.2,
+     4621058.1
+    ],
+    [
+     265764.2,
+     4621068.7
+    ],
+    [
+     265762.9,
+     4621080.6
+    ],
+    [
+     265762.5,
+     4621092.6
+    ],
+    [
+     265764.9,
+     4621104.3
+    ],
+    [
+     265767.9,
+     4621115.7
+    ],
+    [
+     265769.9,
+     4621125.6
+    ],
+    [
+     265771.2,
+     4621136.0
+    ],
+    [
+     265769.5,
+     4621148.1
+    ],
+    [
+     265766.9,
+     4621160.1
+    ],
+    [
+     265765.5,
+     4621164.4
+    ],
+    [
+     265758.5,
+     4621172.0
+    ],
+    [
+     265749.9,
+     4621178.1
+    ],
+    [
+     265735.9,
+     4621183.7
+    ],
+    [
+     265721.0,
+     4621186.7
+    ],
+    [
+     265709.9,
+     4621187.1
+    ],
+    [
+     265698.5,
+     4621186.3
+    ],
+    [
+     265684.9,
+     4621185.1
+    ],
+    [
+     265671.2,
+     4621182.3
+    ],
+    [
+     265660.5,
+     4621179.3
+    ],
+    [
+     265650.2,
+     4621175.0
+    ],
+    [
+     265642.2,
+     4621168.7
+    ],
+    [
+     265634.2,
+     4621162.6
+    ],
+    [
+     265630.2,
+     4621161.3
+    ],
+    [
+     265626.5,
+     4621160.7
+    ],
+    [
+     265621.9,
+     4621169.4
+    ],
+    [
+     265621.5,
+     4621183.1
+    ],
+    [
+     265621.9,
+     4621193.4
+    ],
+    [
+     265623.5,
+     4621203.3
+    ],
+    [
+     265627.3,
+     4621215.1
+    ],
+    [
+     265632.5,
+     4621226.1
+    ],
+    [
+     265639.6,
+     4621237.1
+    ],
+    [
+     265646.5,
+     4621248.1
+    ],
+    [
+     265651.5,
+     4621260.7
+    ],
+    [
+     265654.9,
+     4621273.7
+    ],
+    [
+     265656.3,
+     4621284.1
+    ],
+    [
+     265655.2,
+     4621294.0
+    ],
+    [
+     265648.3,
+     4621304.4
+    ],
+    [
+     265638.5,
+     4621314.0
+    ],
+    [
+     265629.9,
+     4621324.1
+    ],
+    [
+     265620.9,
+     4621333.7
+    ],
+    [
+     265611.2,
+     4621340.7
+    ],
+    [
+     265601.9,
+     4621348.1
+    ],
+    [
+     265594.9,
+     4621355.0
+    ],
+    [
+     265588.2,
+     4621362.7
+    ],
+    [
+     265581.2,
+     4621372.7
+    ],
+    [
+     265573.5,
+     4621382.4
+    ],
+    [
+     265572.2,
+     4621383.3
+    ],
+    [
+     265563.2,
+     4621390.1
+    ],
+    [
+     265551.6,
+     4621396.1
+    ],
+    [
+     265541.2,
+     4621400.7
+    ],
+    [
+     265530.5,
+     4621404.7
+    ],
+    [
+     265520.2,
+     4621407.7
+    ],
+    [
+     265509.6,
+     4621410.7
+    ],
+    [
+     265495.5,
+     4621415.4
+    ],
+    [
+     265481.5,
+     4621420.6
+    ],
+    [
+     265469.2,
+     4621425.7
+    ],
+    [
+     265457.2,
+     4621431.1
+    ],
+    [
+     265445.9,
+     4621435.4
+    ],
+    [
+     265434.2,
+     4621439.6
+    ],
+    [
+     265421.5,
+     4621444.1
+    ],
+    [
+     265408.9,
+     4621447.7
+    ],
+    [
+     265398.5,
+     4621450.4
+    ],
+    [
+     265387.9,
+     4621452.7
+    ],
+    [
+     265377.5,
+     4621455.4
+    ],
+    [
+     265367.5,
+     4621458.1
+    ],
+    [
+     265355.2,
+     4621461.7
+    ],
+    [
+     265342.9,
+     4621465.1
+    ],
+    [
+     265330.5,
+     4621467.1
+    ],
+    [
+     265318.2,
+     4621468.3
+    ],
+    [
+     265306.2,
+     4621468.6
+    ],
+    [
+     265294.2,
+     4621468.7
+    ],
+    [
+     265282.2,
+     4621468.4
+    ],
+    [
+     265270.2,
+     4621467.7
+    ],
+    [
+     265256.9,
+     4621466.0
+    ],
+    [
+     265243.9,
+     4621463.3
+    ],
+    [
+     265229.9,
+     4621459.7
+    ],
+    [
+     265216.2,
+     4621456.0
+    ],
+    [
+     265201.9,
+     4621452.4
+    ],
+    [
+     265187.2,
+     4621449.1
+    ],
+    [
+     265173.5,
+     4621446.1
+    ],
+    [
+     265160.5,
+     4621442.1
+    ],
+    [
+     265148.5,
+     4621436.7
+    ],
+    [
+     265137.9,
+     4621429.4
+    ],
+    [
+     265132.5,
+     4621422.6
+    ],
+    [
+     265128.5,
+     4621415.1
+    ],
+    [
+     265127.5,
+     4621402.7
+    ],
+    [
+     265127.8,
+     4621397.0
+    ]
+   ]
+  }
+ ],
+ "pois_extra": [
+  {
+   "t": "edif",
+   "n": "Pueblo de La Pueblica (ruinas)",
+   "x": 862.2,
+   "y": 2147.6,
+   "d": "Aquí estaba La Pueblica, en la punta donde el Aliste se junta con el Esla. El embalse la cubrió; la empresa del salto hizo en 1932 un pueblo nuevo para sus vecinos, Pueblica de Campeán, y otros se fueron a Villanueva de los Corchos y a Carbajales de Alba (datos de la Wikipedia). Las paredes siguen ahí: en la foto aérea de 2017, con el embalse al 26 % (cota 657,5), asomaba la parte alta del pueblo, con los muros de las casas y una calleja entre paredes que baja por la península, y había más muros metidos en el agua; en la de 1997, con el agua unos 10 m más abajo, toda la punta estaba en seco. Según el boletín el embalse ha bajado de esa cota en 18 de los últimos 39 años. Con el embalse entre el 15 y el 30 % hay muros a ras de agua: mucho cuidado al navegar por la punta.",
+   "p": 30
+  },
+  {
+   "t": "cerca",
+   "n": "Cercado de piedra de La Pueblica",
+   "x": 858.6,
+   "y": 2144.5,
+   "d": "Cercado pequeño, rectangular, en la orilla oeste de la punta de La Pueblica. Se ve en la foto aérea de 2017, con el embalse al 26 %.",
+   "p": 10
+  },
+  {
+   "t": "edif",
+   "n": "Pueblo de San Pedro de la Nave (restos)",
+   "x": 850.0,
+   "y": 2232.5,
+   "d": "Aquí, en la orilla del Esla, estaban el pueblo de San Pedro de la Nave y su iglesia visigoda. La iglesia se desmontó piedra a piedra entre 1930 y 1932 y se rehízo en El Campillo, 1,7 km al este (datos de la Wikipedia); el pueblo quedó bajo el embalse. El plano antiguo del IGN (de antes del embalse) lo dibuja aquí, con su barca para cruzar el río. Es de lo más hondo que se llega a ver: en la foto aérea de 1997, con el embalse muy bajo, se distinguen restos en la misma orilla, y el satélite solo ha visto este suelo en seco con el agua hacia la cota 644 (otoño de 2017 y verano de 2021).",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Ermita de Santiago (según el plano antiguo)",
+   "x": 838.0,
+   "y": 2187.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) rotula una ermita de Santiago en esta orilla, donde el Aliste llegaba al Esla. No he encontrado restos en las fotos aéreas: la posición es la del plano, que puede irse unos 100 m.",
+   "p": 100
+  },
+  {
+   "t": "puente",
+   "n": "Pilas del puente de Castrotorafe",
+   "x": 1893.7,
+   "y": 1222.2,
+   "d": "Restos del puente medieval de Castrotorafe, que cruzaba el Esla al pie del castillo: una fila de pilas de piedra, cada 20 m más o menos, de orilla a orilla (unos 195 m). Las cuatro de la orilla oeste, que son las de esta marca, son las más altas: asoman en la foto aérea de 1956, y dos de ellas seguían asomando en la de 2023, con el embalse al 62 %; en las de 2011, 2014 y 2020, con el agua entre 2,5 y 5 m más arriba, ya no se ven. En la foto aérea de 2017, con el embalse al 26 %, están en seco y se cuentan otras seis en el cauce. Con el embalse por encima del 66 % quedan justo bajo la superficie: mucho cuidado al navegar entre el castillo y la orilla de enfrente. La Wikipedia dice que del puente solo quedan los pilares.",
+   "p": 15,
+   "za": 675.0,
+   "zam": 1.2
+  },
+  {
+   "t": "roca",
+   "n": "Escalón de peñas junto a las pilas de Castrotorafe",
+   "x": 1900.7,
+   "y": 1224.0,
+   "d": "Escalón en diagonal, de unos 150 m, justo aguas abajo de las pilas del puente. En la foto aérea de 2017, con el embalse al 26 %, el río saltaba por él con agua blanca, y en la de 1997 se ve como una línea clara. No sé si es el azud de una aceña o un banco de peñas.",
+   "p": 20
+  },
+  {
+   "t": "puente",
+   "n": "Puente viejo de la carretera de Zamora a Alcañices (según el plano antiguo)",
+   "x": 851.5,
+   "y": 2556.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) dibuja aquí el puente de la carretera de Zamora a Alcañices, con la «Casa del Puente» al lado, unos 500 m aguas arriba del puente de ahora. Queda en lo más hondo del embalse, que nunca ha bajado tanto como para enseñarlo: no sé si sigue en pie. La posición es la del plano, llevada al cauce, y puede irse más de 100 m. La cota es la del fondo, no la del tablero.",
+   "p": 120,
+   "al_cauce": true
+  },
+  {
+   "t": "puente",
+   "n": "Paso de la barca de San Pedro de la Nave",
+   "x": 827.0,
+   "y": 2233.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) rotula aquí la barca con la que se cruzaba el Esla entre San Pedro de la Nave y Villaflor. No queda nada construido a la vista: es el sitio del paso, llevado al cauce.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "puente",
+   "n": "Paso de la barca de San Vicente",
+   "x": 1492.0,
+   "y": 1565.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) rotula aquí la «Barca de San Vicente», con unas casas en la orilla oeste. No queda nada construido a la vista: es el sitio del paso, llevado al cauce.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "puente",
+   "n": "Paso de la barca de Misleo",
+   "x": 1748.0,
+   "y": 968.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) rotula aquí la «Barca Misleo», con la «Casa de la Barca de Misleo (en ruinas)» en la orilla oeste y los «Portales de la Barca de Misleo» en la este. No queda nada construido a la vista: es el sitio del paso, llevado al cauce.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "puente",
+   "n": "Paso de la barca (paraje La Barca)",
+   "x": 1908.0,
+   "y": 617.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) rotula aquí una barca para cruzar el Esla, y el paraje se sigue llamando La Barca en el Nomenclátor del IGN. No queda nada construido a la vista: es el sitio del paso, llevado al cauce.",
+   "p": 100,
+   "al_cauce": true,
+   "siempre": true
+  },
+  {
+   "t": "puente",
+   "n": "Azud del Salto de Santa Eulalia",
+   "x": 1951.0,
+   "y": 485.5,
+   "d": "Azud moderno de hormigón que cruza el Esla de orilla a orilla (unos 255 m), con la toma en el estribo este. No estaba en la foto aérea de 1997 y sí en la de 2017. Su coronación anda por la cota 681: con el embalse por debajo de ese nivel corta el paso a cualquier embarcación y el agua salta por encima; según el boletín eso pasa nueve semanas de cada diez. Aguas arriba retiene una poza que no baja de esa cota aunque baje el embalse: el mapa no lo tiene en cuenta y enseña en seco lo que en realidad sigue con agua. Nombre según OpenStreetMap.",
+   "p": 10,
+   "za": 681.0,
+   "zam": 0.4,
+   "sec": "el embalse no llega; retiene agua del río"
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas de una aceña (paraje La Aceña)",
+   "x": 1957.4,
+   "y": 438.2,
+   "d": "Edificio de una aceña del Esla, en mitad del río, al final de su azud. Sale en el plano antiguo del IGN (de antes del embalse) y en las fotos aéreas de 1956 y 1997; en la de 2017 asomaban del agua dos esquinas de sus paredes. Está en la poza del azud de Santa Eulalia, 700 m aguas abajo, que mantiene el agua hacia la cota 681: queda siempre a ras de agua o poco menos. Cuidado al navegar.",
+   "p": 10,
+   "za": 681.5,
+   "zam": 0.7
+  },
+  {
+   "t": "edif",
+   "n": "Azud de la aceña (paraje La Aceña)",
+   "x": 1952.0,
+   "y": 430.5,
+   "d": "Azud antiguo de piedra, en diagonal, de unos 290 m, que llevaba el agua a la aceña. Se ve entero en la foto aérea de 1997; ahora lo cubre la poza del azud de Santa Eulalia.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas de una aceña (junto a Los Frailes)",
+   "x": 1958.8,
+   "y": 493.5,
+   "d": "Ruina de otra aceña, en la orilla este, justo aguas abajo del azud de Santa Eulalia. Sale en el plano antiguo del IGN (de antes del embalse) y, con su azud viejo en diagonal, en las fotos de 1956 y 1997; en la foto aérea de 2017, con el embalse al 26 %, estaba en seco.",
+   "p": 10
+  },
+  {
+   "t": "edif",
+   "n": "Presa Pisón (azud antiguo)",
+   "x": 2005.0,
+   "y": 287.0,
+   "d": "Azud antiguo aguas abajo del puente Quintos. El plano antiguo del IGN (de antes del embalse) dibuja aquí una «Presa» de orilla a orilla con el «Pisón» en la orilla este, y el Nomenclátor del IGN conserva el nombre de «Presa Pisón». En la foto aérea de 1997 se adivina una banda clara que cruza el río. Posición del plano, que puede irse unos 60 m.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de Misleo (ruinas)",
+   "x": 1746.4,
+   "y": 1030.6,
+   "d": "Edificio de la aceña, con las paredes en pie, en la orilla, al final de su azud. El plano antiguo del IGN (de antes del embalse) ya la da «en ruinas», igual que la «Casa del Molinero» de al lado. Se ve en las fotos aéreas de 1956, 1997 y 2017; en esta última, con el embalse al 26 %, estaba en seco.",
+   "p": 10
+  },
+  {
+   "t": "edif",
+   "n": "Azud de la Aceña de Misleo",
+   "x": 1746.1,
+   "y": 1025.5,
+   "d": "Azud de piedra de la aceña, de norte a sur, de unos 130 m. En la foto aérea de 2017, con el embalse al 26 %, el río saltaba por él. Aguas abajo sigue una pedrera en diagonal de otros 200 m.",
+   "p": 10
+  },
+  {
+   "t": "edif",
+   "n": "Aceña aguas abajo de Castrotorafe (ruinas)",
+   "x": 1892.4,
+   "y": 1294.5,
+   "d": "Ruinas de una aceña, con las paredes en pie, al final de su azud. El plano antiguo del IGN (de antes del embalse) dibuja aquí una aceña con sus presas. Se ve en las fotos aéreas de 1997 y 2017; en esta última, con el embalse al 26 %, estaba en seco.",
+   "p": 10
+  },
+  {
+   "t": "edif",
+   "n": "Azud de la aceña aguas abajo de Castrotorafe",
+   "x": 1891.3,
+   "y": 1289.8,
+   "d": "Azud de piedra en dos tramos, de unos 170 m en total: un muro de norte a sur y, tras un portillo por donde pasa el río, otro tramo curvo hasta la aceña. Se ve en las fotos aéreas de 1997 y 2017.",
+   "p": 10
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de Villachica (ruinas)",
+   "x": 1867.0,
+   "y": 1364.2,
+   "d": "Dos ruinas pequeñas al final del azud. El plano antiguo del IGN (de antes del embalse) rotula al lado la «Casa de la Aceña de Villachica». Se ven en las fotos aéreas de 1997 y 2017; en esta última, con el embalse al 26 %, estaban en seco.",
+   "p": 10
+  },
+  {
+   "t": "edif",
+   "n": "Azud de la Aceña de Villachica",
+   "x": 1863.5,
+   "y": 1357.5,
+   "d": "Azud de piedra en curva, de unos 150 m, entre la orilla oeste y la aceña. Se ve entero en las fotos aéreas de 1997 y 2017.",
+   "p": 10
+  },
+  {
+   "t": "edif",
+   "n": "Aceña del Marco (según el plano antiguo)",
+   "x": 1560.0,
+   "y": 1472.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) rotula aquí la «Aceña del Marco», con sus edificios, y los caminos que bajaban a ella. No se distingue en las fotos aéreas: la posición es la del plano, que puede irse unos 100 m, llevada al cauce.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Casa de Malpaso (según el plano antiguo)",
+   "x": 1502.0,
+   "y": 1489.5,
+   "d": "El plano antiguo del IGN (de antes del embalse) rotula aquí la «Casa de Malpaso». En la foto aérea de 1997, con el embalse muy bajo, se ven unas formas claras alineadas en este sitio, que pueden ser sus restos; en las demás fotos está bajo el agua.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de los Labriegos (según el plano antiguo)",
+   "x": 1350.0,
+   "y": 1730.0,
+   "d": "Junto al viaducto del ferrocarril. El plano antiguo del IGN (de antes del embalse) dibuja aquí la «Casa del Molinero», una «Presa» que cruza el río y el «Camino de la Aceña de los Labriegos», que baja hasta este sitio. No se distingue en las fotos aéreas: la posición es la del plano, que puede irse unos 100 m, llevada al cauce.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Casas de una aceña (según el plano antiguo)",
+   "x": 1552.0,
+   "y": 1789.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) dibuja aquí las casas de una aceña, en la orilla este del Esla; el nombre no se lee. No se distingue en las fotos aéreas: la posición es la del plano, que puede irse unos 100 m, llevada al cauce.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Aceña del Cuevano (según el plano antiguo)",
+   "x": 1180.0,
+   "y": 1881.5,
+   "d": "El plano antiguo del IGN (de antes del embalse) rotula aquí la «Aceña del Cuevano», frente a Manzanal del Barco. El sitio coincide con la punta que hace la orilla, que en las fotos de 1997 y 2017 queda en seco; no distingo restos. A unos 180 m al suroeste están las dos peñas del Cuevano, que no sé si son restos de esta aceña.",
+   "p": 60
+  },
+  {
+   "t": "roca",
+   "n": "Peña del Cuevano (la del noroeste)",
+   "x": 1173.7,
+   "y": 1891.4,
+   "d": "Una de las dos puntas de un islote de unos 60 m que hay en mitad del embalse, a 35 m una de otra. No sé si son peñas o restos de una obra: el plano antiguo del IGN (de antes del embalse) dibuja la Aceña del Cuevano a unos 180 m. En la foto aérea de 2017, con el embalse al 26 % (agua en la cota 657,5), las dos asomaban del agua; en la de 1997, con el embalse más bajo, el islote salía entero y las dos daban sombras largas. Quedan a ras de agua con el embalse hacia el 27 %, y por encima de ese nivel, justo debajo de la superficie: mucho cuidado al navegar.",
+   "p": 8,
+   "za": 658.0,
+   "zam": 1.0
+  },
+  {
+   "t": "roca",
+   "n": "Peña del Cuevano (la del sureste)",
+   "x": 1175.9,
+   "y": 1893.4,
+   "d": "Una de las dos puntas de un islote de unos 60 m que hay en mitad del embalse, a 35 m una de otra. No sé si son peñas o restos de una obra: el plano antiguo del IGN (de antes del embalse) dibuja la Aceña del Cuevano a unos 180 m. En la foto aérea de 2017, con el embalse al 26 % (agua en la cota 657,5), las dos asomaban del agua; en la de 1997, con el embalse más bajo, el islote salía entero y las dos daban sombras largas. Quedan a ras de agua con el embalse hacia el 27 %, y por encima de ese nivel, justo debajo de la superficie: mucho cuidado al navegar.",
+   "p": 8,
+   "za": 658.0,
+   "zam": 1.0
+  },
+  {
+   "t": "edif",
+   "n": "Aceña junto a la isla del Pisón (según el plano antiguo)",
+   "x": 1150.0,
+   "y": 1927.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) dibuja aquí una aceña, en la orilla oeste, frente a la «Isla del Pisón» que hacía el río. No se distingue en las fotos aéreas: la posición es la del plano, que puede irse unos 100 m, llevada al cauce.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Aceña del Médico (según el plano antiguo)",
+   "x": 1130.0,
+   "y": 2128.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) rotula aquí la «Aceña del Médico», con dos edificios y una casa, en la orilla norte del Esla frente a Almendra. No se distingue en las fotos aéreas: la posición es la del plano, que puede irse unos 100 m, llevada al cauce.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de Almendra, orilla norte (según el plano antiguo)",
+   "x": 1183.0,
+   "y": 2120.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) dibuja aquí una aceña con su edificio, frente al pueblo de Almendra. No se distingue en las fotos aéreas: la posición es la del plano, que puede irse unos 100 m, llevada al cauce.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de Almendra, orilla sur (según el plano antiguo)",
+   "x": 1152.0,
+   "y": 2141.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) dibuja aquí otra aceña, en la orilla del lado de Almendra. No se distingue en las fotos aéreas: la posición es la del plano, que puede irse unos 100 m, llevada al cauce.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Molino junto a la presa (según el plano antiguo)",
+   "x": 841.5,
+   "y": 2475.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) dibuja aquí un molino en la orilla oeste del Esla, ya en la garganta de la presa. Queda en lo más hondo del embalse. No se distingue en las fotos aéreas: la posición es la del plano, que puede irse unos 100 m, llevada al cauce.",
+   "p": 120,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Aceña junto a la presa (según el plano antiguo)",
+   "x": 852.5,
+   "y": 2482.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) dibuja aquí una aceña en la orilla este del Esla, enfrente del molino. Queda en lo más hondo del embalse. No se distingue en las fotos aéreas: la posición es la del plano, que puede irse unos 100 m, llevada al cauce.",
+   "p": 120,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Aceña del Lugar Viejo (según el plano antiguo)",
+   "x": 862.5,
+   "y": 2543.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) dibuja aquí una aceña, en la orilla este, frente a los parajes de «Manzanal» y «Lugar Viejo» y un poco aguas arriba del puente viejo. Queda en lo más hondo del embalse. No se distingue en las fotos aéreas: la posición es la del plano, que puede irse unos 100 m, llevada al cauce.",
+   "p": 120,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Molino del Castillo de Alba (según el plano antiguo)",
+   "x": 430.0,
+   "y": 1590.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) rotula aquí un molino del Aliste, el de El Castillo de Alba. No se distingue en las fotos aéreas: la posición es la del plano, que puede irse unos 100 m, llevada al cauce.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Molino del Aliste (según el plano antiguo)",
+   "x": 549.0,
+   "y": 1681.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) dibuja aquí un molino del Aliste. No se distingue en las fotos aéreas: la posición es la del plano, que puede irse unos 100 m, llevada al cauce.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Molino del Aliste (restos junto al cauce)",
+   "x": 571.5,
+   "y": 1707.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) dibuja aquí un molino del Aliste, y en la foto aérea de 1997, con el embalse muy bajo, se ve una construcción pequeña pegada al cauce. Al lado cruzaba el río un camino antiguo, que todavía se sigue a los dos lados en la foto de 2017.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Molino del Aliste (según el plano antiguo)",
+   "x": 632.0,
+   "y": 1759.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) dibuja aquí un molino del Aliste, con sus edificios, en el paraje de Valmayor. No se distingue en las fotos aéreas: la posición es la del plano, que puede irse unos 100 m, llevada al cauce.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Molino de San Lorenzo (según el plano antiguo)",
+   "x": 683.0,
+   "y": 1872.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) rotula aquí el «Molino de San Lorenzo», en la vega del mismo nombre, con una casa y un palomar cerca. En la foto aérea de 1997, con el embalse muy bajo, se ven en el llano las paredes de las fincas; el molino no lo distingo. Posición del plano, que puede irse unos 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Molino del Aliste (según el plano antiguo)",
+   "x": 708.0,
+   "y": 1911.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) dibuja aquí un molino del Aliste con su edificio. En la foto aérea de 1997, con el embalse muy bajo, hay una muesca oscura en el borde de la orilla que puede ser su resto. Posición del plano, que puede irse unos 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Aceña del Aliste (según el plano antiguo)",
+   "x": 755.0,
+   "y": 1940.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) dibuja aquí una aceña del Aliste. En la foto aérea de 1997, con el embalse muy bajo, se ve un recinto rectangular en la orilla oeste, a unos 100 m. No se distingue en las fotos aéreas: la posición es la del plano, que puede irse unos 100 m, llevada al cauce.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Molino y presa del Aliste (según el plano antiguo)",
+   "x": 801.0,
+   "y": 2028.0,
+   "d": "El plano antiguo del IGN (de antes del embalse) dibuja aquí un molino con su «Presa», el último del Aliste antes de La Pueblica. No se distingue en las fotos aéreas: la posición es la del plano, que puede irse unos 100 m, llevada al cauce.",
+   "p": 100,
+   "al_cauce": true
+  }
+ ],
+ "pois_cambia": [
+  {
+   "t": "puente",
+   "x": 1797.1,
+   "y": 1305.0,
+   "n": "Puente viejo de la Estrella (1869)",
+   "p": 10,
+   "za": 674.0,
+   "zam": 0.6,
+   "d": "Puente de piedra de la carretera vieja, de unos 245 m, entre Perilla de Castro y San Cebrián de Castro. Según el Archivo Histórico Provincial de Zamora se inauguró en 1869, dio servicio hasta 1928 y quedó sumergido en 1933; el puente de ahora, 1,2 km aguas arriba, es de ese año. Sigue en pie y entero: se ve en seco en las fotos aéreas de 1997 y de 2017 (embalse al 26 %), y bajo el agua, como una línea clara, en la de 2023. La cota del tablero la he medido con 140 imágenes de satélite de 2017 a 2026: el puente destaca sobre el agua con el embalse por debajo de la cota 674 y deja de verse por encima. Según el boletín queda al aire o a ras de agua seis semanas de cada diez; por encima de ese nivel está justo bajo la superficie, y ahí es un peligro para el barco."
+  },
+  {
+   "t": "puente",
+   "x": 1824.4,
+   "y": 1382.1,
+   "n": "Puente de la Estrella",
+   "d": "Puente de la carretera, en servicio. Según el Archivo Histórico Provincial de Zamora se inauguró en 1933 para sustituir al puente viejo, que quedó bajo el embalse 1,2 km aguas abajo. La cota es la del fondo, no la del tablero."
+  },
+  {
+   "t": "puente",
+   "x": 1333.9,
+   "y": 1748.8,
+   "n": "Viaducto Martín Gil (ferrocarril de Zamora a A Coruña)",
+   "d": "Viaducto del ferrocarril, en servicio. Según la Wikipedia mide 480,91 m, con un arco de hormigón de 192,4 m de luz que fue el mayor del mundo hasta 1953, y lleva la vía a 110 m sobre el fondo del embalse; se inauguró en 1942 y el primer tren oficial pasó en 1952. La cota es la del fondo, no la del tablero."
+  },
+  {
+   "t": "puente",
+   "x": 2012.4,
+   "y": 327.9,
+   "n": "Puente Quintos",
+   "d": "Puente de piedra de la carretera, en servicio. Según el Archivo Histórico Provincial de Zamora se proyectó en 1919 y se acabó en 1924. La cota es la del fondo, no la del tablero."
+  },
+  {
+   "t": "puente",
+   "x": 1158.1,
+   "y": 1951.2,
+   "n": "Puente antiguo de Manzanal del Barco",
+   "d": "Puente antiguo de la carretera sobre el embalse. Sigue en pie, al lado del puente nuevo. Nombre según OpenStreetMap. La cota es la del fondo, no la del tablero."
+  },
+  {
+   "t": "puente",
+   "x": 1158.5,
+   "y": 1954.1,
+   "n": "Puente nuevo de Manzanal del Barco",
+   "d": "Puente de la carretera, en servicio. Según Structurae mide 479 m, con un vano central de 190 m, y se terminó en 2007. La cota es la del fondo, no la del tablero."
+  },
+  {
+   "t": "puente",
+   "x": 857.8,
+   "y": 2589.5,
+   "n": "Puente de Ricobayo (N‑122)",
+   "d": "Puente de arco de la N‑122, unos 950 m aguas arriba de la presa. Según la Wikipedia en inglés mide 219 m y pasa a 23 m sobre el embalse lleno. La cota es la del fondo, no la del tablero."
+  }
+ ],
+ "lineas_extra": [
+  {
+   "n": "Carretera vieja del puente de la Estrella (orilla norte)",
+   "pts": [
+    [
+     1821,
+     1270
+    ],
+    [
+     1815,
+     1278
+    ],
+    [
+     1810,
+     1283
+    ],
+    [
+     1806,
+     1288
+    ],
+    [
+     1803,
+     1293
+    ],
+    [
+     1801,
+     1298
+    ],
+    [
+     1799.8,
+     1300.4
+    ]
+   ]
+  },
+  {
+   "n": "Carretera vieja del puente de la Estrella (orilla sur)",
+   "pts": [
+    [
+     1791.7,
+     1314.7
+    ],
+    [
+     1791.2,
+     1318
+    ],
+    [
+     1791.7,
+     1323
+    ],
+    [
+     1792.6,
+     1329
+    ],
+    [
+     1793.6,
+     1334
+    ],
+    [
+     1794.6,
+     1339
+    ]
+   ]
+  },
+  {
+   "n": "Puente de Castrotorafe (línea de las pilas)",
+   "pts": [
+    [
+     1891.7,
+     1222.7
+    ],
+    [
+     1895.7,
+     1222.0
+    ],
+    [
+     1899.5,
+     1221.3
+    ],
+    [
+     1904.6,
+     1221.0
+    ]
+   ]
+  },
+  {
+   "n": "Calleja entre paredes de La Pueblica",
+   "pts": [
+    [
+     863.9,
+     2134.3
+    ],
+    [
+     863.6,
+     2136.5
+    ],
+    [
+     863.3,
+     2138.2
+    ],
+    [
+     862.7,
+     2140.3
+    ],
+    [
+     862.25,
+     2141.6
+    ],
+    [
+     862.2,
+     2143.0
+    ],
+    [
+     862.5,
+     2144.3
+    ],
+    [
+     863.4,
+     2145.0
+    ],
+    [
+     864.6,
+     2145.5
+    ]
+   ]
+  },
+  {
+   "n": "Pared de piedra de La Pueblica",
+   "pts": [
+    [
+     862.3,
+     2141.5
+    ],
+    [
+     863.5,
+     2142.3
+    ],
+    [
+     865.2,
+     2143.4
+    ]
+   ]
+  },
+  {
+   "n": "Camino antiguo que cruzaba el Aliste",
+   "pts": [
+    [
+     560.0,
+     1709.0
+    ],
+    [
+     566.0,
+     1709.5
+    ],
+    [
+     571.5,
+     1709.7
+    ],
+    [
+     577.5,
+     1710.0
+    ]
+   ]
+  }
+ ]
+}

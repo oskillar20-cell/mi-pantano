@@ -51,11 +51,13 @@ with sync_playwright() as p:
         if q.startswith('z:'):
             fx, fy, kk = q[2:].split(','); lista.append((f'{k:02d}z', f'vista.k={kk}*DPR; vista.tx=cv.width/2-{fx}*vista.k; vista.ty=cv.height/2-{fy}*vista.k; pedir()'))
         elif q.startswith('js:'): lista.append((f'{k:02d}js', q[3:]))
+        elif q.startswith('val:'): lista.append((f'{k:02d}val', 'VAL' + q[4:]))
         else: lista.append((f'{k:02d}{q}', P[q]))
     for nom, cod in lista:
         n = len(errs)
         try:
-            if cod: ev('()=>{' + cod + '}')
+            if cod and cod.startswith('VAL'): print('   =', str(ev(cod[3:]))[:3000])
+            elif cod: ev('()=>{' + cod + '}')
         except Exception as e: print('MAL', nom, str(e)[:200])
         pg.wait_for_timeout(1800)
         av = ''
