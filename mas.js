@@ -60,7 +60,9 @@ async function copia(txt){ try{ await navigator.clipboard.writeText(txt); return
 
 // ---------- la hoja del cuaderno
 let raiz=null, pag="menu", foco0=null, borra=null, edita=null, alta=null;
-const titulo={menu:"Cuaderno",lic:"Licencias y permisos",pap:"Papelera",niv:"Niveles",inf:"Avisar de un fallo"};
+const titulo={menu:"Cuaderno",lic:"Licencias y permisos",pap:"Papelera",niv:"Niveles",inf:"Avisar de un fallo"}; if(window.EXTRA) Object.assign(titulo,EXTRA.tit);
+// las páginas de extra.js: [clave, nombre, qué es]
+const EXF=[["tem","Mi temporada","Peces, salidas, pieza mayor y objetivo del año, con imagen para compartir"],["tod","Embalses de España","El nivel de los 375 del boletín; sigue los tuyos"],["com","Lista de la compra","Lo que se te acaba, para la tienda"],["nud","Nudos paso a paso","Diez nudos, con cuándo usar cada uno"],["bat","Batería del motor","Cuántas horas y kilómetros te da"],["cop","Copia de todo","Puntos, fotos, salidas, listas y ajustes en un archivo"]];
 function monta(){ if(raiz) return raiz; raiz=document.createElement("div"); raiz.id="cuad"; raiz.className="cu"; raiz.hidden=true; raiz.setAttribute("role","dialog"); raiz.setAttribute("aria-modal","true"); raiz.setAttribute("aria-labelledby","cuT");
   raiz.innerHTML='<div class="cu-c"><header class="cu-cab"><button class="cu-ic" data-m="atras" aria-label="Volver al cuaderno" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2 id="cuT" tabindex="-1">Cuaderno</h2><button class="cu-ic" data-m="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="cu-b" id="cuB"></div></div>';
   document.body.appendChild(raiz);
@@ -79,12 +81,13 @@ async function resumen(){ const A=licAvisos(), L=lics(); let n=0; try{ if(window
     niv:{c:"",t:fs.length?"Cómo están tus embalses. Último dato: "+(fs[0]===fs[fs.length-1]?"del "+d(fs[0]):"del "+d(fs[0])+" al "+d(fs[fs.length-1])):"Cómo están tus embalses"} }; }
 async function pinta(){ const b=raiz.querySelector("#cuB"), p=pag;
   if(p==="menu"){ const r=await resumen(); if(pag!==p) return;
-    b.innerHTML='<div class="cu-g">'+fila("lic","Licencias y permisos",esc(r.lic.t),r.lic.c)+fila("pap","Papelera",esc(r.pap.t))+fila("niv","Niveles",esc(r.niv.t))+'</div>'
+    b.innerHTML='<div class="cu-g">'+fila("lic","Licencias y permisos",esc(r.lic.t),r.lic.c)+fila("pap","Papelera",esc(r.pap.t))+fila("niv","Niveles",esc(r.niv.t))+'</div>'+(window.EXTRA?'<div class="cu-g">'+EXF.map(f=>fila(f[0],f[1],f[2])).join("")+'</div>':"")
       +'<div class="cu-g">'+(window.INICIO||!window.__recorrido?"":'<button class="cu-f" data-m="recorrido"><span><b>Recorrido guiado</b><small>Lo principal del mapa, paso a paso</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>')+fila("inf","Avisar de un fallo","Copia un informe de la app y del móvil para mandarlo")+'</div>'
       +'<p class="cu-n">Todo esto se guarda solo en este móvil.</p>'; }
   else if(p==="lic") b.innerHTML=pagLic();
   else if(p==="pap"){ const h=await pagPap(); if(pag!==p) return; b.innerHTML=h; }
   else if(p==="niv") b.innerHTML=pagNiv();
+  else if(window.EXTRA&&EXTRA.pag[p]) b.innerHTML=EXTRA.pag[p]();
   else if(p==="inf"){ b.innerHTML='<p class="cu-p">Si algo no va bien, copia este informe y mándalo por WhatsApp a quien lleva la app. Dice qué versión tienes, qué móvil es, qué hay descargado y los últimos fallos.</p><pre class="cu-pre" id="cuInf">Preparando el informe…</pre><p class="cu-bt"><button class="cu-b1" data-m="copiar" disabled>Copiar el informe</button>'+(navigator.share?' <button class="cu-b2" data-m="compartir" disabled>Compartir</button>':"")+'</p><p class="cu-n" id="cuInfE" role="status"></p>';
     const t=await informe(); if(pag!==p) return; const pre=raiz.querySelector("#cuInf"); if(pre){ pre.textContent=t; raiz.querySelectorAll("[data-m=copiar],[data-m=compartir]").forEach(x=>x.disabled=false); } } }
 
@@ -105,7 +108,7 @@ function pagLic(){ const L=lics().sort((a,b)=>a.f.localeCompare(b.f)), en=EMBS.f
     +'<p class="cu-n">La app no comprueba nada con la administración: solo te recuerda la fecha que tú pongas. Qué licencia hace falta en cada embalse sale de sus normas.</p>';
   return h; }
 
-const TIPO={captura:"Captura",piedra:"Piedra o estructura",peligro:"Peligro para el barco",acceso:"Acceso o rampa",otro:"Sitio guardado"};
+const TIPO={captura:"Captura",piedra:"Piedra o estructura",peligro:"Peligro para el barco",acceso:"Acceso o rampa",madera:"Madera o árbol",ruinas:"Ruinas o muro",cauce:"Cauce o reguero",caida:"Caída o escalón",hierba:"Hierba o vegetación",poza:"Poza",boya:"Boya o baliza",actividad:"Peces a la vista",otro:"Sitio guardado"};
 function titPunto(d){ if(!d) return "Punto"; if(d.tipo==="captura") return (d.especie||"Captura")+(typeof d.peso==="number"&&d.peso>0?" de "+(d.pesoEst===d.peso?"unos ":"")+num(d.peso,2).replace(/,?0+$/,"")+" kg":""); return ((TIPO[d.tipo]||"Sitio guardado")+(d.nota?": "+d.nota:"")).slice(0,70); }
 async function pagPap(){ const P=window.__papelera; if(!P) return '<p class="cu-p">Este navegador no deja guardar la papelera.</p>'; const L=await P.lista(), dias=P.dias||30;
   if(!L.length) return '<p class="cu-p">La papelera está vacía.</p><p class="cu-n">Cuando borres una captura o un punto, se queda aquí '+dias+' días por si fue sin querer. También lo que borre otra persona del grupo.</p>';
@@ -130,8 +133,8 @@ function pagNiv(){ const cat=lee("mp_cat",null), m=new Date().getMonth(), MES=["
       +'<p class="cu-n">Dato del '+esc(String(hy.f).replace(/-/g,"/"))+'</p></div>'; }).join("");
   return h+'<p class="cu-n">'+(banda?"En cada barra, la franja gris es lo habitual en "+MES+" (entre los años secos y los llenos) y la raya, lo normal. ":"")+'La curva es el último año. Son los datos semanales del boletín hidrológico: no cambian solos, se renuevan cuando sale una versión nueva de la app.</p>'; }
 
-function cambia(ev){ const t=ev.target; if(!alta) return; if(t.id==="cuN") alta.n=t.value.trim(); else if(t.id==="cuF") alta.f=t.value; }
-async function pulsa(ev){ if(ev.target===raiz){ cerrar(); return; } const b=ev.target.closest("button"); if(!b) return; const m=b.dataset.m, id=b.dataset.id;
+function cambia(ev){ const t=ev.target; if(window.EXTRA&&t.dataset&&t.dataset.ex) EXTRA.cambia(t,raiz); if(!alta) return; if(t.id==="cuN") alta.n=t.value.trim(); else if(t.id==="cuF") alta.f=t.value; }
+async function pulsa(ev){ if(ev.target===raiz){ cerrar(); return; } const b=ev.target.closest("button"); if(!b) return; const m=b.dataset.m, id=b.dataset.id; if(b.dataset.ex){ if(window.EXTRA) EXTRA.clic(b,raiz,pinta); return; }
   if(b.dataset.ir){ ir(b.dataset.ir); return; }
   if(b.dataset.tipo&&alta){ cambia({target:raiz.querySelector("#cuN")||{}}); cambia({target:raiz.querySelector("#cuF")||{}}); if(alta.t!==b.dataset.tipo){ alta.t=b.dataset.tipo; alta.z=[]; } pinta(); return; }
   if(b.dataset.z&&alta){ const k=b.dataset.z, i=alta.z.indexOf(k); if(alta.t==="nav") alta.z=i>=0?[]:[k]; else if(i>=0) alta.z.splice(i,1); else alta.z.push(k); raiz.querySelectorAll("[data-z]").forEach(x=>x.setAttribute("aria-pressed",alta.z.indexOf(x.dataset.z)>=0)); return; }
@@ -179,5 +182,5 @@ function recorrido(pasos,fin){ if(rec) rec.cerrar(); const R=document.createElem
   window.addEventListener("resize",coloca); window.addEventListener("keydown",tecla,true);
   rec={cerrar:()=>cerrar(false)}; ve(0); return rec; }
 
-window.MAS={ abrir, cerrar, licAvisos, licDe, lics, resumen, nota, informe, recorrido, ZP, ZN };
+window.MAS={ EXF, abrir, cerrar, licAvisos, licDe, lics, resumen, nota, informe, recorrido, ZP, ZN };
 })();
