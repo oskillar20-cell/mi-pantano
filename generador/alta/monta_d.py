@@ -359,6 +359,10 @@ if "datos" in pasos:
              fuentes=fu, niv=niv, caucesE=1, presaR=F.get("presaR", 200), margen="1 a 2 m",
              est=dict(cauce=round(float(A["z_presa"]), 2), pct=round(pe_), hondo=r1(A["z_min"] - A["z_fondo"]), vol=r1(A["v_min"])),
              foto=foto, margenLas="medio metro", vuelos=vuelos, hipso=hipso, brazos=dict(ha=r1(A["brazos"]["ha_miradas"]), est=r1(A["brazos"]["ha"])))
+    if F.get("presaQ"):                                                   # qué se prohíbe dentro del círculo de la presa, si no es navegar
+        D["presaQ"] = F["presaQ"]
+    if F.get("antes") is not None:                                        # qué se ve al vaciar por debajo del nivel de la foto reciente: [foto, cota, nivel de la foto reciente]
+        D["antes"] = F["antes"]                                           # (se decide mirando p/antes_hojas.py; sin el campo, la app pone el relieve del fondo)
     for k in ("resaltes", "veg", "estr"):                                 # lo que añaden otros pasos (monta_e) no se pisa
         if os.path.exists(o0 + "datos.json"):
             ant = json.load(open(o0 + "datos.json"))

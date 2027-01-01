@@ -29,6 +29,14 @@ y se comprueba pintándolo sobre la foto (`p/ver_extras.py`). Lo leído y de dó
 `cota_foto.py <id> <foto>` dice a qué cota estaba el agua en una foto; `p/puente_s2.py` saca la cota de la parte alta de una obra
 (campo `za` de la marca: la app dice cuándo asoma). `p/fichas_duero.py` escribe las fichas de los embalses del Duero.
 
+Vaciar hasta 0: en la app la barra del agua baja hasta 0 y, por debajo del nivel que tenía el embalse en la foto reciente (`foto.cota` de
+datos.json), se ve la foto de antes de la presa. Qué foto vale lo dice el campo `antes` de ficha.json, que `monta_d.py` pasa a datos.json:
+`["f1956"]` si el vuelo de 1956 es de antes de la presa; `["f1956", cota]` si pilló el embalse llenándose (vale por encima de esa cota y por
+debajo va el relieve); `[null]`, o sin campo, si no hay foto en seco (solo relieve). Se decide mirando la foto con las curvas encima:
+`p/antes_nivel.py f1956 out/e/<id>` mide el nivel del agua de la foto y `p/antes_hojas.py f1956 /tmp/antes/h out/e/<id>` la pinta para comprobarlo
+a la vista (la medida sola falla a veces). Los 101 embalses publicados antes del 01-01-2027 no llevan el campo: van en la tabla `ANTES` de
+index.html, que sale de `p/antes_tabla.py`. La curva de datos.json puede acabar donde acaba lo medido: la app la sigue hasta 0 con la forma del fondo.
+
 Escala de cotas: fondo.png guarda la cota en 4094 escalones desde `zBase`, de 1/`zEsc` m cada uno. `prepara.py` pone `zEsc` 50 (2 cm)
 y lo baja en presas de más de unos 75 m para que quepa hasta 5 m por encima del lleno; `monta_b.py` se para si no cabe.
 
