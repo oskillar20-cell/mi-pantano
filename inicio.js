@@ -12,12 +12,12 @@ function urlTes(d,base,key){ const R=d&&d.tiles&&d.tiles[base]; if(!R||!R.wms) r
 function fotosDe(d){ const L=[], T=d.tiles||{}, bs=Object.keys(T).filter(b=>T[b].wms&&T[b].off).sort((a,b)=>(a==="f2021"?0:1)-(b==="f2021"?0:1)); for(const b of bs) for(const k of T[b].tiles) L.push(urlTes(d,b,k)); return L; }
 
 // ---------- descarga de un embalse: primero el mapa (archivos propios), luego las fotos de detalle del IGN
-const marcha=new Map(); let pinta=()=>{}, luz=null;
+const marcha=new Map(); let pinta=()=>{}, luz=null; const cuenta=(id,J,fin)=>{ try{ window.dispatchEvent(new CustomEvent("mp-baja",{detail:{id,J,fin:!!fin}})); }catch(e){} };   // el mapa abierto y la ficha de España siguen así la descarga
 const conLuz=async()=>{ try{ if(marcha.size&&!luz&&navigator.wakeLock) luz=await navigator.wakeLock.request("screen"); else if(!marcha.size&&luz){ luz.release(); luz=null; } }catch(e){ luz=null; } };
 let ALT3=null; async function listaAlt(){ if(ALT3) return ALT3; try{ const r=await fetch("alt/lista.json?_="+Date.now(),{cache:"no-store"}); ALT3=r.ok?await r.json():{}; }catch(e){ ALT3={}; } return ALT3; }
 async function manifiesto(emb){ const r=await fetch(emb.base+"archivos.json?_="+Date.now(),{cache:"no-store"}); if(!r.ok) throw new Error("lista"); return r.json(); }
 async function estadoDe(C,emb){ try{ const r=await C.match(abs(emb.base+"_estado.json")); if(r) return await r.json(); }catch(e){} return {}; }
-async function bajar(emb){ const id=emb.id; if(marcha.has(id)||!hay) return; const J={fase:"lista",parar:false}; marcha.set(id,J); conLuz(); const di=o=>{ Object.assign(J,o); pinta(id); };
+async function bajar(emb){ const id=emb.id; if(marcha.has(id)||!hay) return; const J={fase:"lista",parar:false}; marcha.set(id,J); conLuz(); const di=o=>{ Object.assign(J,o); pinta(id); cuenta(id,J); };
   try{ di({});
     try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
     const man=await manifiesto(emb), C=await caches.open(nomC(id)), K0=abs(emb.base+"_estado.json"), est=await estadoDe(C,emb);
@@ -52,7 +52,7 @@ async function bajar(emb){ const id=emb.id; if(marcha.has(id)||!hay) return; con
     await Promise.all([dos(),dos(),dos(),dos(),dos()]); await guarda(); marca();
     di(J.lleno?{fase:"error",txt:"No queda sitio en el móvil para el detalle fino. El mapa ya está guardado y se puede abrir.",fn,ff,ft}:{fase:J.parar?"parado":(ff?"faltan":"fin"),fn,ff,ft});
   }catch(e){ J.exc=String(e&&e.message||e).slice(0,90); di({fase:"error",txt:"No se ha podido descargar. Comprueba la conexión y vuelve a pulsar."}); }
-  finally{ marcha.delete(id); conLuz(); J.fin=Date.now(); ult.set(id,J); pinta(id);
+  finally{ marcha.delete(id); conLuz(); J.fin=Date.now(); ult.set(id,J); pinta(id); cuenta(id,J,true);
     try{ if(window.MAS&&(J.fase==="error"||J.fase==="faltan")) MAS.nota("Descarga de "+emb.nombre,J.fase==="faltan"?"han faltado "+J.ff+" de "+J.ft+" archivos del detalle fino":(J.txt||"")+(J.exc?" ["+J.exc+"]":"")+(J.lleno?" [sin sitio]":"")+(navigator.onLine?"":" [sin red]")); }catch(e){} } }
 const ult=new Map();   // cómo acabó la última descarga de cada embalse en esta sesión
 async function borrar(id){ try{ await caches.delete(nomC(id)); }catch(e){} quita("mp_dl_"+id); ult.delete(id); pinta(); }
@@ -61,7 +61,7 @@ async function repasa(){ if(!hay) return; for(const e of EMBS){ if(info(e.id)){ 
 // cuánto pesa una actualización: lo que cambia entre lo guardado y la lista nueva
 async function peso(emb){ try{ const man=await manifiesto(emb), est=await estadoDe(await caches.open(nomC(emb.id)),emb); let b=0; man.archivos.forEach((p,i)=>{ if(est[p]!==((man.h||[])[i]||man.v)) b+=(man.t||[])[i]||0; }); (man.extra||[]).forEach((p,i)=>{ if(est[p]!==((man.he||[])[i]||man.v)) b+=(man.te||[])[i]||0; }); return b/1e6; }catch(e){ return null; } }
 
-window.MP={ hay, info, urlTes, bajar, borrar, nomC };
+window.MP={ hay, info, urlTes, bajar, borrar, nomC, marcha:id=>marcha.get(id) };
 if("serviceWorker" in navigator){ try{ navigator.serviceWorker.register("sw.js").catch(()=>{}); }catch(e){} }
 if(!window.INICIO) return;
 
@@ -71,9 +71,9 @@ const CU=window.CUENCAS||{}; if(cuenca&&!EMBS.some(e=>e.ch===cuenca)) cuenca="";
 const norm=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const raiz=document.createElement("main"); raiz.id="inicio"; raiz.className="ini";
 raiz.innerHTML='<header class="ini-cab"><img src="icono-192.png" alt="" width="52" height="52"><div><h1>Hondo</h1><p>El fondo de tus embalses, al nivel de hoy</p></div></header>'
-  +'<p class="ini-txt">'+(hay?"Elige un embalse. La primera vez hay que descargarlo; después se abre al momento y funciona sin cobertura.":"Elige un embalse. Este navegador no deja guardar mapas, así que se abrirán tirando de internet.")+'</p>'
-  +'<label class="ini-bus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="iniQ" type="search" placeholder="Embalse, provincia o cuenca" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar por embalse, provincia o cuenca"></label><div id="iniTp" class="ini-tp" role="group" aria-label="Ver embalses o ríos" hidden></div><div id="iniCu" class="ini-cu" role="group" aria-label="Filtrar por cuenca hidrográfica"></div>'
-  +'<div id="iniAv" class="ini-av" hidden></div><button id="iniLic" class="ini-lic" hidden></button><div id="iniL"></div><div id="iniR" hidden></div><div id="iniMas"></div>'
+  +'<p class="ini-txt">'+(hay?"Con conexión se abre cualquiera sin descargarlo. Descarga solo los que vayas a usar donde no hay cobertura.":"Elige un embalse. Este navegador no deja guardar mapas, así que se abrirán tirando de internet.")+'</p>'
+  +'<label class="ini-bus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><input id="iniQ" type="search" placeholder="Embalse, provincia o cuenca" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar por embalse, provincia o cuenca"></label><div id="iniTp" class="ini-tp" role="group" aria-label="Ver la lista, el mapa o los ríos"></div><div id="iniCu" class="ini-cu" role="group" aria-label="Filtrar por cuenca hidrográfica"></div>'
+  +'<div id="iniAv" class="ini-av" hidden></div><button id="iniLic" class="ini-lic" hidden></button><div id="iniE" class="esp" hidden></div><div id="iniL"></div><div id="iniR" hidden></div><div id="iniMas"></div>'
   +'<footer class="ini-pie"><p>Tus capturas y tus marcas se guardan aparte: no se pierden al quitar o actualizar un embalse.</p><p id="iniNiv"></p><p id="iniEsp"></p><p>Versión '+esc(APPV.replace(/^(\d\d)(\d\d)(\w?)$/,"$1‑$2 $3").trim())+'</p></footer>';
 document.body.appendChild(raiz);
 const L=raiz.querySelector("#iniL"), av=raiz.querySelector("#iniAv");
@@ -92,7 +92,9 @@ function listaRios(){ const q=norm(filtro.trim()), ve=RIOS.tramos.filter(t=>(!cu
   let h="", ant=null; for(const t of ve){ const g=t.ch+"|"+t.rio; if(g!==ant){ ant=g; h+='<h2>'+esc(nomRio(t))+(CU[t.ch]&&!cuenca?' <span>· cuenca del '+esc(CU[t.ch].n)+'</span>':'')+'</h2>'; } h+=tarjetaRio(t); }
   if(!ve.length) h='<p class="ini-nada">'+(q?"No hay ningún tramo de río con ese nombre"+(cuenca?" en la cuenca del "+CU[cuenca].n:"")+".":"Aún no hay tramos de río de esa cuenca.")+'</p>';
   R.innerHTML=h+'<p class="rio-av">'+esc(RIOS.aviso||"")+'</p>'; }
-function pintaTp(){ if(!RIOS){ Tp.hidden=true; return; } Tp.hidden=false; Tp.innerHTML='<button data-tp="emb" aria-pressed="'+(tipo!=="rio")+'">Embalses <span>'+EMBS.length+'</span></button><button data-tp="rio" aria-pressed="'+(tipo==="rio")+'">Ríos <span>'+RIOS.tramos.length+'</span></button>'; }
+function pintaTp(){ const b=(k,n,c)=>'<button data-tp="'+k+'" aria-pressed="'+(tipo===k)+'">'+n+(c?' <span>'+c+'</span>':'')+'</button>'; Tp.innerHTML=b("emb","Embalses",EMBS.length)+(window.ESP?b("esp","Mapa"):"")+(RIOS?b("rio","Ríos",RIOS.tramos.length):""); }
+// ---- España entera con todos los embalses (espana.js): los filtros de arriba valen también aquí
+let VISOR=null; const cajaE=raiz.querySelector("#iniE"); function mapaE(ve){ const l=ve.length<EMBS.length?ve.map(e=>e.id):null; if(!VISOR){ cajaE.hidden=false; VISOR=ESP.visor(cajaE,{lineas:()=>RIOS&&RIOS.tramos.map(linea).filter(p=>p.length>1)}); } VISOR.filtra(l); const c=l?l.join():""; if(c!==mapaE.c){ if(l&&l.length&&mapaE.c!==undefined) VISOR.encaja(l); mapaE.c=c; } }
 function cierraRio(){ if(hoja){ hoja.remove(); hoja=null; document.documentElement.classList.remove("rio-ab"); } }
 function dSeg(y,a,b,k){ const ax=(a[1]-y[1])*k,ay=a[0]-y[0],bx=(b[1]-y[1])*k,by=b[0]-y[0],dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/l)):0; return Math.hypot(ax+t*dx,ay+t*dy)*111.32; }
 function dondeEstoy(t){ const el=hoja&&hoja.querySelector("#rioGps"); if(!el) return; if(!navigator.geolocation){ el.textContent="Este navegador no da la posición."; return; } el.textContent="Buscando tu posición…";
@@ -115,7 +117,7 @@ function abreRio(id){ const t=RIOS&&RIOS.tramos.find(x=>x.id===id); if(!t) retur
   hoja.addEventListener("click",ev=>{ if(ev.target.closest("[data-x]")){ let st=null; try{ st=history.state; }catch(e){} if(st&&st.rio) history.back(); else cierraRio(); } else if(ev.target.closest("[data-gps]")) dondeEstoy(t); });
   hoja.tabIndex=-1; try{ hoja.focus({preventScroll:true}); }catch(e){} }
 window.addEventListener("popstate",()=>cierraRio());
-Tp.addEventListener("click",ev=>{ const b=ev.target.closest("[data-tp]"); if(!b||!RIOS) return; tipo=b.dataset.tp; pon("mp_tipo",tipo); if(cuenca&&!(tipo==="rio"?RIOS.tramos:EMBS).some(e=>e.ch===cuenca)){ cuenca=""; pon("mp_cuenca",""); } lista(); });
+Tp.addEventListener("click",ev=>{ const b=ev.target.closest("[data-tp]"); if(!b) return; tipo=b.dataset.tp; pon("mp_tipo",tipo); if(cuenca&&!(tipo==="rio"?RIOS.tramos:EMBS).some(e=>e.ch===cuenca)){ cuenca=""; pon("mp_cuenca",""); } lista(); });
 R.addEventListener("click",ev=>{ const t=ev.target.closest("[data-rid]"); if(t&&ev.target.closest(".ini-f")) abreRio(t.dataset.rid); });
 fetch("rios.json").then(r=>r.ok?r.json():null).then(j=>{ if(j&&j.tramos&&j.tramos.length){ RIOS=j; lista(); } }).catch(()=>{});
 
@@ -133,14 +135,15 @@ function tarjeta(e){ const id=e.id, i=info(id), J=marcha.get(id), U=ult.get(id),
     else if(U&&U.fase==="error") pie='<p class="ini-est mal">'+esc(U.txt)+' <button class="ini-b min" data-a="bajar">Reintentar</button></p>';
     else if(i.ft&&i.fn<i.ft) pie='<p class="ini-est">Falta parte del detalle fino ('+(i.ft-i.fn)+' de '+i.ft+'): se baja al verlo o ahora. <button class="ini-b min" data-a="bajar">Bajarlo</button></p>';
     pie+='<p class="ini-est fin">'+(confirma===id?'<button class="ini-l rojo" data-a="borrar">Toca otra vez para quitarlo de este móvil</button>':'<button class="ini-l" data-a="quitar">Quitar de este móvil</button>')+'</p>'; }
-  else { boton='<button class="ini-b" data-a="bajar">Descargar</button>'; if(U&&U.fase==="error") pie='<p class="ini-est mal">'+esc(U.txt)+'</p>'; else if(U&&U.fase==="parado") pie='<p class="ini-est">Descarga parada. Al pulsar otra vez sigue por donde iba.</p>'; }
+  else { const red=navigator.onLine!==false; boton=red?'<button class="ini-b pri" data-a="abrir">Abrir</button>':'<span class="ini-sin">Sin conexión</span>'; if(red&&!(U&&(U.fase==="error"||U.fase==="parado"))) pie='<p class="ini-est fin"><button class="ini-l" data-a="bajar">Descargar para usarlo sin cobertura</button></p>'; if(U&&U.fase==="error") pie='<p class="ini-est mal">'+esc(U.txt)+(red?' <button class="ini-b min" data-a="bajar">Reintentar</button>':'')+'</p>'; else if(U&&U.fase==="parado") pie='<p class="ini-est">Descarga parada. <button class="ini-b min" data-a="bajar">Seguir</button></p>'; }
   return '<article class="ini-t'+(i?" si":"")+(window.PIDE===id?" pide":"")+'" data-id="'+id+'"><div class="ini-f"><img class="ini-m" src="mini/'+id+'.jpg" alt="" width="64" height="64" loading="lazy"><div class="ini-n"><h3>'+esc(e.nombre)+'</h3><p>'+sub+'</p>'+(window.cuencaHtml?'<p class="ini-c">'+cuencaHtml(e)+'</p>':"")+nivel+'</div>'+boton+'</div>'+pie+'</article>'; }
-function lista(){ pintaTp(); const enR=!!(RIOS&&tipo==="rio"); L.hidden=enR; R.hidden=!enR; if(intro) intro.hidden=enR; { const iq=raiz.querySelector("#iniQ"); if(iq) iq.placeholder=enR?"Río, provincia o cuenca":"Embalse, provincia o cuenca"; } if(enR) listaRios();
+function lista(){ pintaTp(); const enR=!!(RIOS&&tipo==="rio"), enE=!!(window.ESP&&tipo==="esp"); L.hidden=enR||enE; R.hidden=!enR; cajaE.hidden=!enE; if(intro) intro.hidden=enR||enE; if(!enE&&window.ESP) ESP.cierraFicha(); { const iq=raiz.querySelector("#iniQ"); if(iq) iq.placeholder=enR?"Río, provincia o cuenca":"Embalse, provincia o cuenca"; } if(enR) listaRios();
   const q=norm(filtro.trim()), ve=EMBS.filter(e=>(!cuenca||e.ch===cuenca)&&(!q||norm(e.nombre+" "+e.donde+" "+(e.lugar||"")+(CU[e.ch]?" cuenca del "+CU[e.ch].n+" confederacion hidrografica":"")+" "+(e.nv||"")).indexOf(q)>=0)), a=ve.filter(e=>info(e.id)||marcha.has(e.id)).sort((x,y)=>((info(y.id)||{}).t||9e15)-((info(x.id)||{}).t||9e15)), b=ve.filter(e=>a.indexOf(e)<0).sort((x,y)=>x.nombre.localeCompare(y.nombre,"es"));
   const nn=EMBS.filter(e=>nueva(e.id)&&!marcha.has(e.id));
   let h=""; if(nn.length>1) h+='<p class="ini-todo">Hay novedades en '+nn.length+' embalses. <button class="ini-b min" data-a="todos">Actualizar todos</button></p>';
-  { const hb_=(lee("mp_barco",{})||{}).emb, H_=hb_?ve.filter(e=>e.id===hb_):[], a_=a.filter(e=>H_.indexOf(e)<0), b_=b.filter(e=>H_.indexOf(e)<0);       // el embalse habitual de «Tu barco», el primero
-    if(H_.length) h+='<h2>Tu embalse habitual</h2>'+H_.map(tarjeta).join(""); if(a_.length) h+='<h2>En este móvil</h2>'+a_.map(tarjeta).join(""); if(b_.length) h+='<h2>'+(hay?(a.length?"Para descargar":"Embalses"):"Embalses")+'</h2>'+b_.map(tarjeta).join(""); }
+  { const hb_=(lee("mp_barco",{})||{}).emb, H_=hb_?ve.filter(e=>e.id===hb_):[], a_=a.filter(e=>H_.indexOf(e)<0), rec=hay?lee("mp_rec",[]):[], c_=b.filter(e=>H_.indexOf(e)<0&&rec.indexOf(e.id)>=0).sort((x,y)=>rec.indexOf(x.id)-rec.indexOf(y.id)).slice(0,4), b_=b.filter(e=>H_.indexOf(e)<0&&c_.indexOf(e)<0);       // el embalse habitual de «Tu barco», el primero
+    if(H_.length) h+='<h2>Tu embalse habitual</h2>'+H_.map(tarjeta).join(""); if(a_.length) h+='<h2>En este móvil</h2>'+a_.map(tarjeta).join(""); if(c_.length) h+='<h2>Abiertos hace poco</h2>'+c_.map(tarjeta).join(""); if(b_.length) h+='<h2>'+(a.length||c_.length?"Todos los demás":"Embalses")+'</h2>'+b_.map(tarjeta).join(""); }
+  if(enE) mapaE(ve);
   if(!ve.length) h='<p class="ini-nada">'+(q?"No hay ningún embalse con ese nombre"+(cuenca?" en la cuenca del "+CU[cuenca].n:"")+".":"Aún no hay embalses de esa cuenca.")+'</p>'; L.innerHTML=h;
   { const el=raiz.querySelector("#iniCu"), n={}; (enR?RIOS.tramos:EMBS).forEach(e=>{ if(CU[e.ch]) n[e.ch]=(n[e.ch]||0)+1; }); const ks=Object.keys(n).sort((a,b)=>n[b]-n[a]||CU[a].n.localeCompare(CU[b].n,"es"));
     if(el) el.innerHTML=ks.length>1?'<button data-cu="" aria-pressed="'+(!cuenca)+'">Todas</button>'+ks.map(k=>'<button data-cu="'+k+'" aria-pressed="'+(cuenca===k)+'"><i style="background:'+CU[k].c+'"></i>'+CU[k].n+' <span>'+n[k]+'</span></button>').join(""):""; }
@@ -188,7 +191,8 @@ async function novedades(){ let j=null; try{ const ct=new AbortController(), t=s
       const recarga=()=>{ if(marcha.size){ setTimeout(recarga,1500); return; } location.reload(); }; aviso("Hay una versión nueva de la app. Se actualiza sola en un momento…"); setTimeout(recarga,900);
     }catch(e){} } }
 (async()=>{ lista(); cuaderno(); await repasa(); lista(); espacio();
-  if(window.PIDE){ const e=EMBS.find(x=>x.id===window.PIDE); if(e){ aviso("Para abrir "+e.nombre+" hay que descargarlo primero en este móvil."); const t=L.querySelector('[data-id="'+e.id+'"]'); if(t&&t.scrollIntoView) t.scrollIntoView({block:"center"}); } }
+  if(window.PIDE){ const e=EMBS.find(x=>x.id===window.PIDE); if(e){ aviso("Ahora no hay conexión y "+e.nombre+" no está descargado en este móvil. Con conexión se abre sin descargarlo."); const t=L.querySelector('[data-id="'+e.id+'"]'); if(t&&t.scrollIntoView) t.scrollIntoView({block:"center"}); } }
   novedades(); })();
+["online","offline"].forEach(n=>window.addEventListener(n,()=>pinta()));
 window.addEventListener("pageshow",e=>{ if(e.persisted){ repasa().then(()=>pinta()); } });
 })();
