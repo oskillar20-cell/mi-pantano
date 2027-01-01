@@ -241,11 +241,19 @@ if toca("agua", os.path.exists(d0 + "roi.npy") and "v_vuelo_aprox" in cfg):
     a5 = np.isfinite(nv5)
     z, av = AL.a_celda(z5, a5, k); av &= vm
     tot = sum(h for _, h in N); niv = None
-    for L, h in sorted(N, reverse=True):                       # el nivel más alto con agua de verdad (no una charca suelta)
-        if sum(hh for LL, hh in N if L - 0.3 <= LL <= L) >= 0.01 * tot:
+    for L, h in sorted(N, reverse=True):                       # el nivel más alto con agua de verdad: ni una charca suelta ni el río de la cola,
+        if sum(hh for LL, hh in N if L - 0.3 <= LL <= L) >= 0.05 * tot:      # que el modelo trae plano por encima del embalse (Mequinenza: 121 y 123 m con el embalse a 112)
             niv = L; break
     np.save(d0 + f"z{cell}.npy", z); np.save(d0 + "agua_vuelo.npy", av); np.save(d0 + "vaso_max.npy", vm); np.save(d0 + "muro.npy", muro)
-    np.save(d0 + "roi.npy", nd.binary_dilation(vm, iterations=3))
+    roi_n = nd.binary_dilation(vm, iterations=3)
+    if os.path.exists(d0 + "roi.npy") and os.path.isdir(d0 + "sat") and os.listdir(d0 + "sat"):
+        # las escenas de satélite ya procesadas van guardadas por las celdas de la zona de estudio: si el vaso se ha encogido (un dique
+        # interior añadido a presa_lineas), la zona se queda como estaba; si creciera, habría que volver a procesarlas
+        if (roi_n & ~np.load(d0 + "roi.npy")).any():
+            raise SystemExit("la zona de estudio crece y ya hay escenas de satélite procesadas: borrar dat/<id>/sat y repetir corre_sat.py")
+        log(f"   la zona de estudio se queda como estaba ({int(np.load(d0 + 'roi.npy').sum())} celdas; la del vaso de ahora serían {int(roi_n.sum())}): valen las escenas ya procesadas")
+    else:
+        np.save(d0 + "roi.npy", roi_n)
     np.save(d0 + "nivel.npy", C.nivel_vuelo(nv5, a5, k)); del nv5, a5
     np.save(d0 + "puentes.npy", (PU.cerca((H, W), Lp, 3) & vm) if Lp else np.zeros((H, W), bool))
     cfg["niveles_vuelo"] = [[round(L, 2), round(h, 1)] for L, h in N]; cfg["z_agua_vuelo"] = round(niv + 0.35, 2)

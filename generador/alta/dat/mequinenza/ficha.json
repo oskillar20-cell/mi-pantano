@@ -1,0 +1,96 @@
+{
+ "nombre": "Mequinenza",
+ "lugar": "Mequinenza (Zaragoza)",
+ "donde": "Zaragoza y Huesca",
+ "ca": [
+  "ara"
+ ],
+ "ch": "ebro",
+ "nv": "remo, vela y motor, con matrícula roja y limpieza obligatoria por el mejillón cebra; todo el embalse es coto deportivo «Mar de Aragón»",
+ "alt": 121,
+ "presaR": 400,
+ "presaQ": "no pescar desde barca",
+ "rio": "Ebro",
+ "boletin": "boletín hidrológico semanal del Ministerio",
+ "foto": {
+  "capa": "PNOA2006",
+  "anio": 2006,
+  "cota": 108.5,
+  "como": "a media altura"
+ },
+ "antes": [
+  "f1956"
+ ],
+ "notas_fotos": {
+  "f1956": "Vuelo americano de 1956 y 1957, de antes del embalse (las obras de la presa empezaron en 1957 y el embalse empezó a llenarse a finales de 1965, según la Wikipedia en inglés): se ve el valle del Ebro seco, con el río y sus meandros, los sotos, las huertas, los azudes y las torres de la ribera",
+  "f1997": "Vuelo OLISTAT de 1997 y 1998, en blanco y negro, con el embalse hacia el 82 %",
+  "mapa": "Mapa topográfico antiguo del IGN (primera edición a escala 1:50.000), de antes del embalse: el Ebro, la barca de paso, los azudes, los caminos y las torres y masías de la ribera, con sus nombres"
+ },
+ "nota_fondo": "En este embalse el reparto del fondo en altura (cuántas hectáreas hay a cada cota) es el de la tabla oficial de la Confederación, sacada de la batimetría de 2022: el mapa casa con ella a menos del 1,5 % de superficie en cualquier cota. Con esa batimetría la capacidad oficial pasó de 1.534 a 1.373 hm³ en octubre de 2023; los volúmenes del boletín anteriores a esa fecha están pasados a la tabla nueva para que un mismo volumen sea siempre la misma altura de agua. La isla de La Herradura (114 ha, frente a Caspe) y un soto de la cola venían en el relieve del IGN aplanados como si fueran agua; ninguna imagen los ha visto mojados, y aquí salen como tierra, con la altura del modelo Copernicus (de 30 m de detalle). En la cola, de Chiprana hacia arriba, el río va encajado entre sotos y las imágenes no distinguen bien el agua junto a la orilla: esa franja va estimada y rayada. El embalse acaba en el azud de Rueda, junto a Escatrón, y el dique de Caspe lo separa de la vega del Guadalope.",
+ "zonas": {
+  "boton": "Zonas sin navegar",
+  "leyenda": [],
+  "ficha": {}
+ },
+ "normas": {
+  "rev": "01-01-2027",
+  "motor": null,
+  "hoy": "remo, vela y motor, con matrícula roja y limpieza obligatoria por el mejillón cebra; todo el embalse es coto deportivo «Mar de Aragón»",
+  "bloques": [
+   {
+    "t": "Navegación: Confederación Hidrográfica del Ebro",
+    "f": "Instrucciones de la declaración responsable de navegación, anexo 2 (versión del 19‑3‑2026), y listado de estaciones de limpieza de la Confederación",
+    "url": "https://chebro.es/documents/20121/318550/Instrucciones_cumplimiento_declaracion_responsable_navegacion+19-03-2026.pdf/0f55c1cb-cfab-ea1a-1b5f-be79e0916dd0?t=1774005835451",
+    "p": [
+     "Mequinenza figura como navegable a remo, vela y motor. El anexo no le pone zonas cerradas, fechas ni tope de potencia propio.",
+     "EMBALSE AFECTADO por el mejillón cebra (tipo A): la matrícula va con fondo rojo.",
+     "Limpieza obligatoria en una estación oficial, con ticket: al entrar por primera vez; al salir para navegar en otra masa de agua de la cuenca (no antes de un año, y el ticket se adjunta a la declaración nueva), y al salir hacia otra cuenca y al volver. El ticket hay que enseñarlo a cualquier agente que lo pida. Si no hubiera ninguna estación en marcha junto al embalse, la navegación queda prohibida mientras tanto.",
+     "Estaciones de limpieza junto al embalse, según el listado de la Confederación (mirado en diciembre de 2026): Puerto deportivo «El Dique», en Caspe (616 279 831 y 629 587 208); Náutica Fontoba, en Caspe (976 630 100); Chiprana (976 637 228) y la estación de servicio de Sástago (976 178 073). Llama antes de ir: el listado cambia.",
+     "Navegación conjunta: la norma trata Mequinenza, Ribarroja y Flix como una sola masa de agua y deja navegar en los tres a remo, vela y motor. Hay que pedirlo así en la declaración.",
+     "Hace falta declaración responsable, presentada en la Confederación al menos 15 días hábiles antes de empezar. Dura un año como mínimo y, para un particular, cinco como máximo, y no vale fuera de las fechas del seguro.",
+     "NAVEGACIÓN CONFINADA: en cada declaración se elige una sola masa de agua, y en ese plazo la embarcación no puede usarse en otros embalses ni ríos de la cuenca (salvo competiciones y pruebas, con limpieza antes y después).",
+     "No se navega de noche, entre la puesta y la salida del sol. Los motores de dos tiempos de carburación están prohibidos en toda la cuenca y el tope general es de 150 CV. Motos de agua, en general no: solo con autorización y zona balizada.",
+     "Seguro de responsabilidad civil para las embarcaciones de motor y las de vela de más de 4 m, y título náutico cuando la embarcación lo pida.",
+     "PATO (float tube) sin motor, tabla de paddle surf y barca de pedales: la Confederación los trata como artefactos de baño. No necesitan declaración responsable, pero solo pueden usarse donde el baño no esté prohibido. De pescar desde ellos esa norma no dice nada: lo regula Aragón (más abajo). Como el embalse tiene mejillón cebra, limpia y seca el pato y todo lo que se moje antes de llevarlo a otras aguas.",
+     "A la presa, los aliviaderos, las tomas y los desagües hay que guardar «las distancias de seguridad». La norma de navegación no da una cifra para este embalse: el círculo rojo del mapa (400 m) es el de la norma de pesca del coto, que no deja pescar desde embarcación ahí."
+    ]
+   },
+   {
+    "t": "Pesca: Aragón y coto deportivo «Mar de Aragón»",
+    "f": "Plan General de Pesca de Aragón 2026 (Orden MAT/1888/2025, BOA del 12‑1‑2026) y su anexo de cotos deportivos, folletos de 2026 del Gobierno de Aragón y folleto del coto de la Federación Aragonesa de Pesca y Casting",
+    "url": "https://www.aragon.es/documents/d/guest/cuenca-del-rio-ebro-2026",
+    "p": [
+     "TODO EL EMBALSE ES COTO DEPORTIVO «Mar de Aragón»: va del puente de Escatrón (carretera A‑222) a la presa de Mequinenza. Además de la licencia hace falta el permiso del coto, que se saca en la web o en la app de la Federación Aragonesa de Pesca y Casting (fapyc.es) y en establecimientos de Mequinenza, Caspe, Chiprana, Sástago, Escatrón, Fayón y La Pobla de Massaluca. La orden fija 2.000 permisos.",
+     "Precios que da el folleto del coto (es de mayo de 2022: compruébalos al sacarlo): 8 € el día, 40 € la semana y 160 € el año; para federados ribereños, 4, 20 y 50 €.",
+     "Licencia: la de Aragón o la interautonómica.",
+     "Se pesca todo el año, de una hora antes de salir el sol a una hora después de ponerse. En los folletos de 2026 no he encontrado ninguna autorización de pesca nocturna para este embalse: si quieres hacer noche a carpfishing, pregúntalo antes en la Federación (976 730 827).",
+     "Siluro, lucioperca, black bass, perca europea, carpa, rutilo y alburno: sin cupo ni talla, y en este embalse Aragón autoriza devolverlos al agua (captura y suelta voluntaria). Ningún pez de estas especies se puede llevar vivo.",
+     "Barbo, gobio, piscardo y tenca: siempre captura y suelta.",
+     "Dos cañas por pescador como máximo, con un aparejo cada una y dos anzuelos por aparejo.",
+     "CURRICÁN: el folleto del coto lo prohíbe, y la norma general de Aragón solo lo deja en los cotos que lo tengan autorizado en su plan técnico. Si pescas arrastrando el señuelo desde la barca, pregunta antes en la Federación.",
+     "Cebos: prohibido el pez vivo o muerto (o sus trozos) y cualquier especie exótica. Cebar el agua solo se permite en entrenamientos y campeonatos de federados.",
+     "DESDE BARCA se puede pescar en todo el embalse menos a menos de 400 m de la presa, por seguridad: es el círculo rojo del mapa. Hace falta la declaración responsable de la Confederación. Entre embarcaciones, y con los pescadores de orilla, más de 50 m.",
+     "PATO: Aragón dice que cuenta como embarcación solo si lo dice la norma de navegación de la cuenca; en el Ebro es un artefacto de baño, así que puedes pescar desde él donde estén permitidos el baño y la pesca. Por prudencia, respeta también los 400 m de la presa.",
+     "En la orilla: 10 m entre pescadores, y 25 m si es carpfishing. Las cañas, a menos de 10 m de ti.",
+     "A menos de 50 m aguas abajo de una presa no se pesca (norma general de Aragón).",
+     "Mejillón cebra: hay que desinfectar las artes y todo lo que toque el agua antes de usarlo en otras aguas, y están prohibidas las botas con suela de fieltro.",
+     "Aguas abajo de la presa empieza otro coto (Mequinenza‑Fayón, ya en el embalse de Ribarroja), con su propio permiso.",
+     "Es lo que he leído en la norma y en los folletos; no lo he contrastado con los agentes ni con la guardería."
+    ]
+   },
+   {
+    "t": "Lo que se sabe del sitio",
+    "f": "Estudio censal de peces del embalse de Mequinenza (Confederación Hidrográfica del Ebro, 2008), ficha de la presa en iAgua, mapa antiguo y fotos aéreas del IGN",
+    "url": "https://ftpoph.chebro.es/documents/20121/62336/Estudio_censal_peces_Mequinenza_2008.pdf/3c047b01-3996-98ab-6b55-dc0a7928cb03",
+    "p": [
+     "QUÉ PECES HAY: la Confederación lo sondeó en octubre de 2008 con ecosonda, redes y pesca eléctrica, con el embalse hacia el 75 %. Salieron rutilo, alburno, lucioperca, perca, carpa, escardino, black bass, siluro, perca sol y pez fraile, además de un solo barbo de Graells.",
+     "En número mandaban el rutilo (51 %) y el alburno (32 %), con la lucioperca en el 13 %. En peso, la lucioperca era casi la mitad (47 %), seguida del rutilo (37 %) y la carpa (10 %). El siluro casi no entra en las redes: el propio informe dice que está contado de menos.",
+     "DÓNDE ESTABA EL PESCADO: la mayor concentración, entre 6 y 11 m de agua. Por debajo de 21 m había muy pocos peces, pero grandes. Había más cuanto más cerca de la cola, sobre todo de Caspe hacia arriba, y los siluros se juntaban en las bocas de las ensenadas, donde se unen con el tronco del embalse.",
+     "El informe calcula unas 850 toneladas de pescado (140 kg por hectárea) y califica el embalse de eutrófico, o sea, de aguas cargadas de nutrientes. Es un dato de 2008: desde entonces la pesca puede haber cambiado.",
+     "La presa es de gravedad, de 79 m de altura y 461 m de largo, y se usa para producir electricidad y para riego (datos de iAgua).",
+     "BAJO EL AGUA quedó la ribera del Ebro entre Escatrón y la presa, con las huertas de Chiprana y de Caspe. En el mapa van marcados el azud antiguo de aguas arriba de Chiprana, con su casilla de la esclusa, el tinte y fábrica de luz de Chiprana, el Palacio de Chacón, la ermita de San Bartolomé, el paso de la barca y unos 170 edificios más (casas, torres y mases) que dibuja el mapa antiguo del IGN, agrupados por caseríos. Cada marca dice si el edificio se ve en la foto aérea de 1956; las posiciones del mapa pueden irse hasta 100 m. Lo que se reconoce en fotos recientes lleva su posición de la foto: las ruinas de la Torre de Baños, junto a Chiprana, con las paredes en pie dentro del agua, y los restos del Palacio de Chacón y de una granja de dos naves, que quedan en seco con el embalse hacia la mitad."
+    ]
+   }
+  ]
+ }
+}

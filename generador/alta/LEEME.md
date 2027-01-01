@@ -26,6 +26,11 @@ la cota de cada orilla y la de la barra de nivel de la app son las oficiales.
 Lo que quedó bajo el agua (pueblos, puentes, molinos, caminos) se escribe a mano en `dat/<id>/extras.py`, que genera `extras.json`
 (lo lee `monta_c.py`). Se saca de los mapas antiguos del IGN (`p/teselas.py`), se busca en las fotos de cada vuelo (`p/cand_fotos.py`)
 y se comprueba pintándolo sobre la foto (`p/ver_extras.py`). Lo leído y de dónde sale queda en `dat/<id>/extra_notas.md`.
+En un embalse con mucha huerta sumergida (Mequinenza) `p/mtn_rojo.py <id>` saca los edificios (cuadrados rojos) del mapa 1:50.000 antiguo que caen
+dentro del lleno y `p/mtn_hoja.py <id> <inicio> <cuántos>` hace hojas con el mapa y la foto de 1956 de cada uno. El mapa se va entre 30 y 100 m:
+van uno a uno, con la posición de la foto, solo las obras que se reconocen; el resto, agrupado por caseríos con un margen de 100 m.
+Los rótulos hay que leerlos en recortes grandes del mapa (`p/zona.py <id> x0,y0,x1,y1 2 sal.jpg mtn`), no en las hojas. Mirar también las fotos
+recientes con el embalse bajo y con el embalse lleno: lo que sigue en pie (muros dentro del agua) es lo que más importa.
 `cota_foto.py <id> <foto>` dice a qué cota estaba el agua en una foto; `p/puente_s2.py` saca la cota de la parte alta de una obra
 (campo `za` de la marca: la app dice cuándo asoma). `p/fichas_duero.py` escribe las fichas de los embalses del Duero.
 
@@ -33,9 +38,25 @@ Vaciar hasta 0: en la app la barra del agua baja hasta 0 y, por debajo del nivel
 datos.json), se ve la foto de antes de la presa. Qué foto vale lo dice el campo `antes` de ficha.json, que `monta_d.py` pasa a datos.json:
 `["f1956"]` si el vuelo de 1956 es de antes de la presa; `["f1956", cota]` si pilló el embalse llenándose (vale por encima de esa cota y por
 debajo va el relieve); `[null]`, o sin campo, si no hay foto en seco (solo relieve). Se decide mirando la foto con las curvas encima:
-`p/antes_nivel.py f1956 out/e/<id>` mide el nivel del agua de la foto y `p/antes_hojas.py f1956 /tmp/antes/h out/e/<id>` la pinta para comprobarlo
+`p/antes_nivel.py f1956 /home/user/alta/out/<id>` mide el nivel del agua de la foto y `p/antes_hojas.py f1956 /tmp/antes/h /home/user/alta/out/<id>` la pinta para comprobarlo
 a la vista (la medida sola falla a veces). Los 101 embalses publicados antes del 01-01-2027 no llevan el campo: van en la tabla `ANTES` de
 index.html, que sale de `p/antes_tabla.py`. La curva de datos.json puede acabar donde acaba lo medido: la app la sigue hasta 0 con la forma del fondo.
+
+Con tabla oficial de superficies (`superficie_ha` en `curva_oficial`; si no, se deriva de los volúmenes), `monta_a.py` reparte en altura la orilla de satélite
+como dice la tabla (paso 4b): la celda que ocupa el puesto n de más honda a más somera toma la cota bajo la cual la tabla, descontado lo que no se toca,
+da n celdas. Hace falta porque las celdas de 15 m a medio mojar cuentan como tierra y bajo los árboles el satélite no ve el agua: la orilla sale alta.
+Topes por celda: el agua del vuelo láser menos 10 cm por arriba y, en las colas, el cauce por abajo; lo que acaba a más de 1 m de lo que decían las imágenes
+queda como estimado (rayado). Se quita con `"orilla_oficial": false` en marco.json. El resultado va en `a.json` (`orilla_oficial`) y se comprueba con la
+hipsometría de `monta_d.py` (`dmax` es la diferencia máxima de superficie con la curva, en %).
+
+Tierra aplanada: a veces el relieve del IGN trae como agua (plano, a la cota del lleno) una isla o un soto que ninguna imagen ha visto mojados.
+`lib/tierra_plana.py` los busca en `monta_a.py` y les pone la altura del modelo Copernicus de 30 m (`lib/copdem.py`); salen como tierra y se cuentan en el registro.
+
+Cambio de tabla oficial a mitad de serie (Mequinenza, 01-10-2023): la ficha del embalse en `bd/curvas_oficiales.json` lleva `antes` (fecha `hasta` y el
+`polinomio` de la curva anterior) y `lib/esc.py` pasa los volúmenes del boletín anteriores a cota con la curva antigua y de ahí a volumen con la nueva.
+
+ficha.json: además de lo dicho, `presaR` (radio en metros del círculo de la presa; 200 por defecto) y `presaQ` (qué está prohibido dentro, si no es navegar:
+por ejemplo «no pescar desde barca»).
 
 Escala de cotas: fondo.png guarda la cota en 4094 escalones desde `zBase`, de 1/`zEsc` m cada uno. `prepara.py` pone `zEsc` 50 (2 cm)
 y lo baja en presas de más de unos 75 m para que quepa hasta 5 m por encima del lleno; `monta_b.py` se para si no cabe.

@@ -26,6 +26,11 @@ zrio = a2(F["zrio"]) if "zrio" in F else np.full(roi.shape, np.nan, np.float32)
 cola = np.isfinite(zrio) & (zrio - RIO_BAJO > z_min)
 # 2. satélite bajo el agua del vuelo
 fu = a2(F["fuente"], 0, np.uint8); zc = a2(F["zc"])
+# 2a. tierra que el relieve trae aplanada como si fuera agua (una isla que ninguna imagen ha visto mojada): no es agua del vuelo
+import tierra_plana
+TP = tierra_plana.busca(d0, cfg, av, nivel, F, roi, zc, z, log) if cfg.get("tierra_plana", True) else None
+tpn = TP["nucleo"] if TP else np.zeros_like(av); tpa = TP["anillo"] if TP else np.zeros_like(av); tp = tpn | tpa
+av = av & ~tp
 S = np.where(av & ((fu == 1) | (fu == 2)), np.minimum(zc, nivel - 0.1), np.nan)
 # bajo un puente (y a 45 m a cada lado) el satélite ve el tablero, no el agua: ahí no hay dato, y se rellena con lo de los lados
 pu = np.load(d0 + "puentes.npy") if os.path.exists(d0 + "puentes.npy") else np.zeros_like(av)
@@ -46,8 +51,10 @@ else:
     HUECOS_R = 0.0
 # alisado muy ligero (no mejora ni empeora la cota, quita el escalonado de los niveles), con el láser de la orilla como apoyo
 ctx = np.where(av, S, z)
+if TP:
+    ctx[tp] = TP["z"][tp]
 ctx[R] = np.nan
-g = C.gauss_nan(ctx, 0.7)
+g = C.gauss_nan(ctx, 0.7); g_orilla = g                 # sin el tope del agua del vuelo: el orden de las celdas para el paso 4b
 S = np.where(np.isfinite(S), np.minimum(g, nivel - 0.1), np.nan)
 # 3. parte nunca vista en seco: componente de la presa -> valle; charcos sueltos -> cuenco
 px = (np.mean([p[0] for p in cfg["presa"]]) - e0) / cell; py = (n1 - np.mean([p[1] for p in cfg["presa"]])) / cell
@@ -64,6 +71,8 @@ else:
 Rc = R & cola; R = R & ~cola
 z_presa = float(cfg["cauce_oficial"]) - OFF
 T0 = np.where(av, S, z)
+if TP:
+    T0[tp] = TP["z"][tp]
 T0 = C.rellena(T0, hueco)
 est = np.zeros_like(R)
 if Rp.any():
@@ -97,17 +106,42 @@ T0m = np.where(muro, 9999., T0)
 padre, acum = rios.red(T0m, sem)
 A = dict(z_min=z_min, v_min=v_min, z_presa=z_presa, zFull=zFull, off=OFF, presa_celda=[xp, yp])
 A["huecos_en_agua_fija_ha"] = HUECOS_R
+if TP:
+    A["tierra_plana"] = TP["info"]
 T = T0.copy(); eje = np.zeros_like(R)
 if Rp.any():
     acum_min = 1.5e6 / (cell * cell)                 # cauces con más de 1,5 km2 de cuenca dentro del marco
     Zv, eje, iv = C.valle(Rp, Rp & (acum >= acum_min), padre, z_min, z_presa, yp * W + xp, cell, v_min, log=log)
     T[Rp] = Zv[Rp]; A["valle"] = iv
+    # Con una tabla oficial detallada por debajo de lo medido (Mequinenza: la batimetría de 2022, metro a metro), el valle estimado se
+    # reparte en altura como dice la tabla: la celda que está en el tanto por ciento más hondo del valle toma la cota por debajo de la cual
+    # la tabla da ese tanto por ciento de la superficie. El dibujo no cambia (lo más hondo sigue en el cauce); cambian las honduras, que
+    # así suman a cada cota las hectáreas oficiales.
+    OFh = cfg.get("curva_oficial")
+    if OFh:
+        po_ = np.array(sorted(OFh["puntos"]), float); po_[:, 0] += float(OFh.get("dato", 0.0))
+        if int((po_[:, 0] < z_min - 0.5).sum()) >= 8:
+            from scipy.interpolate import PchipInterpolator
+            zg_ = np.linspace(po_[0, 0], z_min, 600)
+            if OFh.get("superficie_ha") and len(OFh["superficie_ha"]) == len(po_):
+                Ag_ = np.interp(zg_, po_[:, 0], np.asarray(OFh["superficie_ha"], float))
+            else:
+                Ag_ = np.maximum(PchipInterpolator(po_[:, 0], po_[:, 1]).derivative()(zg_), 0.0)
+            Ag_ = np.maximum.accumulate(Ag_) + np.linspace(0, 1e-6, len(zg_)); q_ = Ag_ / Ag_[-1]
+            zv_ = T[Rp].astype(np.float64); o_ = np.argsort(zv_, kind="stable"); r_ = np.empty(len(zv_)); r_[o_] = (np.arange(len(zv_)) + 0.5) / len(zv_)
+            zn_ = np.interp(r_, q_, zg_); dif_ = zn_ - zv_
+            T[Rp] = zn_.astype(np.float32)
+            A["valle"]["hipso_oficial"] = dict(puntos=int((po_[:, 0] < z_min - 0.5).sum()), cambio_medio=float(np.abs(dif_).mean()), cambio_max=float(np.abs(dif_).max()),
+                                               fondo=float(zn_.min()), ha_oficial=float(Ag_[-1]) if OFh.get("superficie_ha") else None)
+            log(f"valle repartido en altura como la tabla oficial ({A['valle']['hipso_oficial']['puntos']} puntos por debajo de {z_min:.1f} m): las cotas cambian {np.abs(dif_).mean():.2f} m de media "
+                f"y {np.abs(dif_).max():.1f} m como mucho; lo más hondo queda a {zn_.min():.1f} m")
     if eje56:
         A["cauce56"] = A56
     A["valle"]["vol_final"] = float((z_min - T[Rp]).sum() * cell * cell / 1e6)
 fuente = np.zeros((H, W), np.uint8)
 fuente[av & np.isfinite(S)] = 1
 fuente[R | Rc | hueco] = 2
+fuente[tpa] = 1; fuente[tpn] = 2                     # tierra aplanada: la orilla sale del satélite y el resto, del modelo Copernicus (estimado)
 # 3b. brazos estrechos (menos de 120 m de agua de orilla a orilla el día del vuelo): ahí el satélite da el fondo alto.
 #     Misma corrección que llevan los embalses ya publicados (generador/brazos.py): solo baja, y lo que cambia queda como estimado.
 sys.path.insert(0, cfg.get("generador", "/home/user/mi-pantano/generador"))
@@ -166,6 +200,52 @@ des = np.where(estim, des_ef, des)
 np.save(M + "desague.npy", des.astype(np.float32))
 # 4. vaso: unido al embalse, hasta 2 m por encima del lleno
 vaso = C.vaso(np.where(muro, 9999., T), (yp, xp), zFull + 2.0)
+# 4b. Con una tabla oficial de superficies que baja por debajo del agua del vuelo (Mequinenza), la orilla de satélite se reparte en altura
+#     como dice la tabla. Las imágenes dan el orden en que se secan las celdas al bajar el embalse, y ese orden se respeta; pero la cota que
+#     sale de ellas queda alta (una celda de 15 m a medio mojar cuenta como tierra, y bajo los árboles de la orilla el satélite no ve el
+#     agua: en Mequinenza, 0,7 m de media y la mitad de la cola pegada al agua del vuelo). Por eso la celda que ocupa el puesto n, de más
+#     honda a más somera, toma la cota por debajo de la cual la tabla oficial, descontado lo que ya es láser o estimado, da n celdas.
+#     Topes: por arriba, el agua del día del vuelo menos 10 cm; por abajo, en las colas, el cauce del río (lo que toca ese suelo es cauce).
+#     Las celdas que las imágenes daban por encima del agua del vuelo y acaban a más de 1 m por debajo quedan como estimadas: de ellas
+#     solo se sabe que estaban mojadas ese día.
+OFh = cfg.get("curva_oficial")
+if OFh and cfg.get("orilla_oficial", True):
+    po_ = np.array(sorted(OFh["puntos"]), float); po_[:, 0] += float(OFh.get("dato", 0.0))
+    P = vaso & av & (fuente == 1) & ~muro
+    hc_ = cell * cell / 1e4
+    if P.sum() * hc_ > 50 and int(((po_[:, 0] > z_min) & (po_[:, 0] < float(nivel[P].max()))).sum()) >= 8:
+        zg_ = np.arange(z_min - 0.5, float(nivel[P].max()) - 0.1 + 1e-6, 0.01)
+        if OFh.get("superficie_ha") and len(OFh["superficie_ha"]) == len(po_):
+            Ao_ = np.interp(zg_, po_[:, 0], np.asarray(OFh["superficie_ha"], float))
+        else:
+            from scipy.interpolate import PchipInterpolator
+            Ao_ = np.maximum(PchipInterpolator(po_[:, 0], po_[:, 1]).derivative()(zg_), 0.0) * 100.0
+        clave_ = g_orilla[P].astype(np.float64); tope_ = (nivel[P] - 0.1).astype(np.float64)
+        cp_ = cola[P]; suelo_ = np.full(len(clave_), z_min - 0.5); suelo_[cp_] = np.maximum(suelo_[cp_], (zrio - RIO_BAJO)[P][cp_].astype(np.float64))
+        suelo_ = np.minimum(suelo_, tope_)
+        zv_ = T[P].astype(np.float64); zn_ = zv_.copy(); libre_ = np.ones(len(zv_), bool); Tf_ = T[vaso & ~P].astype(np.float64)
+        for vuelta_ in range(6):
+            fijo_ = np.sort(np.concatenate([Tf_, zn_[~libre_]]))
+            obj_ = Ao_ / hc_ - np.searchsorted(fijo_, zg_)        # celdas libres que tiene que haber por debajo de cada cota
+            # lo que le falta al valle estimado para llegar a la superficie oficial en z_min se reparte en los primeros metros de orilla
+            f0_ = max(float(np.interp(z_min, zg_, obj_)), 0.0)
+            obj_ = np.maximum.accumulate(np.clip(obj_ - f0_ * np.clip((z_min + 1.5 - zg_) / 2.0, 0, 1), 0, None)) + np.linspace(0, 1e-6, len(zg_))
+            i_ = np.nonzero(libre_)[0]; o_ = i_[np.argsort(clave_[i_], kind="stable")]
+            zn_[o_] = np.interp(np.arange(len(o_)) + 0.5, obj_, zg_)
+            mal_ = libre_ & ((zn_ > tope_) | (zn_ < suelo_))
+            zn_ = np.clip(zn_, suelo_, tope_)
+            if not mal_.any():
+                break
+            libre_ &= ~mal_
+        dif_ = zn_ - zv_
+        T[P] = zn_.astype(T.dtype)
+        e1_ = (clave_ >= tope_) & (tope_ - zn_ > 1.0); e2_ = cp_ & (zn_ <= suelo_ + 1e-6) & (dif_ < -0.005)
+        m = np.zeros_like(P); m[P] = e1_ | e2_; fuente[m] = 2
+        A["orilla_oficial"] = dict(ha=float(P.sum() * hc_), vueltas=vuelta_ + 1, cambio_medio=float(dif_.mean()), cambio_mediana=float(np.median(dif_)),
+                                   cambio_p5=float(np.percentile(dif_, 5)), cambio_p95=float(np.percentile(dif_, 95)), baja_max=float(-dif_.min()), sube_max=float(dif_.max()),
+                                   ha_en_tope=float((zn_ >= tope_ - 1e-6).sum() * hc_), ha_en_suelo=float(e2_.sum() * hc_), ha_estimadas=float(e1_.sum() * hc_),
+                                   falta_en_z_min_ha=float(f0_ * hc_), hm3=float(-dif_.sum() * cell * cell / 1e6))
+        log("orilla de satélite repartida en altura como la tabla oficial:", A["orilla_oficial"])
 T = T.astype(np.float32)
 np.save(M + "T.npy", T); np.save(M + "fuente.npy", np.where(vaso, fuente, 0).astype(np.uint8)); np.save(M + "vaso.npy", vaso); np.save(M + "eje.npy", eje)
 np.save(M + "padre0.npy", padre); np.save(M + "acum0.npy", acum.astype(np.float32))
