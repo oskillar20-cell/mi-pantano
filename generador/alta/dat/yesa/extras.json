@@ -1,0 +1,136 @@
+{
+ "pois_extra": [
+  {
+   "t": "edif",
+   "n": "Baños de Tiermas: poza termal y ruinas del balneario",
+   "x": 697.5,
+   "y": 204.7,
+   "d": "Aquí estaba el balneario de Tiermas, de aguas sulfurosas: en la foto del vuelo americano (1956‑57), de antes de llenarse el embalse, se ve entero, un edificio grande con patio junto a la carretera vieja. El manantial sigue brotando bajo el embalse, a unos 40 grados según las crónicas, y cuando el agua baja queda al aire una poza donde la gente se baña. En la foto aérea de 2021, hecha con el embalse al 36 % (cota 470), la poza se ve justo en la orilla, con el agua lamiéndola: un rectángulo de unos 10 m, blanquecino. Su borde queda, por tanto, hacia la cota 469,5, y el suelo de alrededor, según el mapa, hacia la 468: empieza a asomar con el embalse hacia el 35 % y queda en seco hacia el 31 %, que es lo que dicen las crónicas (que se puede usar con el embalse por debajo del 29 %). Pasa casi todos los años, de final de verano a entrado el otoño. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 15 de diciembre de 2026; desde 1988 ha pasado en 32 años distintos, una de cada 6 semanas. De lo demás del balneario no distingo nada en pie en esa foto; aun así, con el agua a esa cota es un bajo de obra: entra despacio. Se llega desde la N‑240, que pasa por encima y tiene sitio para dejar el coche, bajando a pie. No he encontrado ninguna norma que regule el baño en la poza. Fondo medido con las orillas de las imágenes de satélite (margen de unos 2 m).",
+   "p": 10,
+   "za": 469.5,
+   "zam": 1.0
+  },
+  {
+   "t": "edif",
+   "n": "Los Baños: caserío del balneario (solares)",
+   "x": 716.0,
+   "y": 219.0,
+   "d": "Al sureste del balneario, a los dos lados de la carretera vieja, estaba el caserío de los Baños de Tiermas: en la foto del vuelo americano (1956‑57), de antes de llenarse el embalse, se cuentan varias decenas de construcciones, y el mapa 1:50.000 de antes del embalse lo dibuja igual, con su puente sobre el Aragón. El suelo va de la cota 459 a la 485: las casas de arriba asoman en cuanto el embalse baja del 82 % y las de abajo no salen hasta el 15 %. En la foto aérea de 2021, hecha con el embalse al 36 % (cota 470), la parte alta está en seco y no se ve nada en pie: solares y bancales lavados. Del puente viejo sobre el Aragón, al sur del caserío, no se ve el tablero en las imágenes de satélite de octubre de 2022 y de 2026, con el embalse al 12 %: el río cruza por su sitio. Fondo medido con las orillas de las imágenes de satélite (margen de unos 2 m).",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Casas de Eso: caserío en ruinas (muros a ras de agua)",
+   "x": 661.5,
+   "y": 343.0,
+   "d": "Caserío de la orilla sur, frente a los baños; el mapa 1:50.000 de antes del embalse lo rotula «Casas de Eso (Caserío)». En la foto del vuelo americano (1956‑57), de antes de llenarse el embalse, es una docena de casas y corrales con sus eras. Quedan los muros: en la foto aérea de 2021, hecha con el embalse al 36 % (cota 470), la orilla pasaba por medio del caserío y se ven las plantas de al menos seis edificios, con sus habitaciones, unos en seco y otros dentro del agua, a ras de superficie. El suelo está entre las cotas 467 y 474, así que el caserío empieza a asomar con el embalse hacia el 48 % y queda entero en seco por debajo del 29 %. Entre esos niveles es un bajo de piedra, peligroso para la barca y buen sitio de pesca. No sé cuánto levantan los muros: en la foto parecen bajos. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 22 de diciembre de 2026; desde 1988 ha pasado en 39 años distintos, una de cada 3 semanas. Fondo medido con las orillas de las imágenes de satélite (margen de unos 2 m). Posición tomada de la foto de 2021.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Casas y corrales de la carretera vieja (oeste de Tiermas)",
+   "x": 566.0,
+   "y": 207.5,
+   "d": "Unos 1.300 m al oeste de los baños, el mapa 1:50.000 de antes del embalse dibuja una quincena de construcciones sueltas a los dos lados de un arroyo, y la foto del vuelo americano (1956‑57), de antes de llenarse el embalse, enseña varias: una casa grande con corrales pegada a la carretera vieja y otras más arriba, entre huertos. Suelo entre las cotas 452 y 476: las de arriba asoman por debajo del 51 % y las de abajo, solo con el embalse hacia el 13 %. En la foto aérea de 2021, hecha con el embalse al 36 % (cota 470), todo esto estaba bajo el agua, salvo un islote que asomaba 150 m al norte. No sé qué queda en pie: no tengo ninguna foto con el embalse tan bajo. Es una hondura estimada, con un margen de varios metros, porque este fondo no se ha podido medir (va rayado en el mapa).",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Casa de la carretera vieja, junto a un arroyo",
+   "x": 451.0,
+   "y": 259.0,
+   "d": "En la foto del vuelo americano (1956‑57), de antes de llenarse el embalse, se ve una casa con corral pegada a la carretera vieja de Pamplona a Jaca, donde esta cruzaba un arroyo; el mapa 1:50.000 de antes del embalse dibuja aquí dos edificios. Suelo hacia la cota 464: solo sale con el embalse por debajo del 24 %. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 24 de noviembre de 2026; desde 1988 ha pasado en 22 años distintos, una de cada 11 semanas. No sé qué queda en pie: no tengo ninguna foto con el embalse tan bajo. Fondo medido con las orillas de las imágenes de satélite (margen de unos 2 m).",
+   "p": 40
+  }
+ ],
+ "pois_cambia": [
+  {
+   "t": "puente",
+   "x": 302.1,
+   "y": 166.8,
+   "d": "Puente de la carretera, en servicio, sobre un entrante del embalse. La cota es la del fondo bajo el puente, no la del tablero."
+  },
+  {
+   "t": "puente",
+   "x": 316.0,
+   "y": 167.1,
+   "d": "Puente de la carretera, en servicio, sobre un entrante del embalse. La cota es la del fondo bajo el puente, no la del tablero."
+  },
+  {
+   "t": "puente",
+   "x": 381.4,
+   "y": 194.4,
+   "d": "Puente de la carretera, en servicio, sobre un entrante del embalse. La cota es la del fondo bajo el puente, no la del tablero."
+  },
+  {
+   "t": "puente",
+   "x": 486.3,
+   "y": 193.9,
+   "d": "Puente de la carretera, en servicio, sobre un entrante del embalse. La cota es la del fondo bajo el puente, no la del tablero."
+  },
+  {
+   "t": "puente",
+   "x": 568.0,
+   "y": 151.8,
+   "d": "Puente de la carretera, en servicio, sobre un entrante del embalse. La cota es la del fondo bajo el puente, no la del tablero."
+  },
+  {
+   "t": "puente",
+   "x": 171.4,
+   "y": 97.0,
+   "d": "Puente de la carretera, en servicio, sobre un entrante del embalse. La cota es la del fondo bajo el puente, no la del tablero."
+  },
+  {
+   "t": "puente",
+   "x": 230.4,
+   "y": 146.3,
+   "d": "Puente de la carretera, en servicio, sobre un entrante del embalse. La cota es la del fondo bajo el puente, no la del tablero."
+  },
+  {
+   "t": "puente",
+   "x": 699.0,
+   "y": 180.2,
+   "d": "Puente de la carretera, en servicio, sobre un entrante del embalse. La cota es la del fondo bajo el puente, no la del tablero."
+  },
+  {
+   "t": "puente",
+   "x": 847.1,
+   "y": 242.1,
+   "d": "Puente de la carretera, en servicio, sobre un entrante del embalse. La cota es la del fondo bajo el puente, no la del tablero."
+  },
+  {
+   "t": "puente",
+   "x": 1121.8,
+   "y": 196.3,
+   "d": "Puente de la carretera, en servicio, sobre un entrante del embalse. La cota es la del fondo bajo el puente, no la del tablero."
+  },
+  {
+   "t": "puente",
+   "x": 1319.3,
+   "y": 176.9,
+   "d": "Puente de la carretera, en servicio, sobre un entrante del embalse. La cota es la del fondo bajo el puente, no la del tablero."
+  },
+  {
+   "t": "edif",
+   "x": 396.0,
+   "y": 215.2,
+   "n": "Embarcadero y fondeadero de la orilla norte",
+   "d": "Punta con camino desde la carretera, explanada para aparcar y bajada hasta el agua. En las fotos aéreas de 2021 (embalse al 36 %) y de 2024 (hacia el 60 %) hay una docena de barcas fondeadas al este de la punta. OpenStreetMap lo marca como embarcadero; no he encontrado quién lo lleva ni si es de uso público."
+  },
+  {
+   "t": "edif",
+   "x": 282.4,
+   "y": 174.9,
+   "n": "Rampa de botadura (parte navarra)",
+   "d": "Rampa de hormigón de unos 30 m que baja hasta el agua, con camino desde la carretera y sitio para aparcar. En la foto aérea de 2021, con el embalse al 36 %, la rampa llegaba justo hasta la orilla; por debajo de ese nivel se queda corta. Está en la parte navarra del embalse, a unos 2 km de la presa. OpenStreetMap la marca como embarcadero; no he encontrado quién la lleva ni si es de uso público."
+  }
+ ],
+ "zonas_mascara": [
+  {
+   "n": "Navarra (Yesa): licencia y normas de pesca de Navarra",
+   "npy": "navarra.npy",
+   "tipo": 2,
+   "suave": 95
+  }
+ ]
+}

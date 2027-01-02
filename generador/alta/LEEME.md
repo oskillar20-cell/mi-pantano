@@ -240,6 +240,25 @@ y notas de prensa en chebro.es, folletos de pesca por cuenca en aragon.es y fich
 encontrados: altura de la torre, tabla de cota y volumen, estaciones de limpieza junto al embalse, año de terminación de la presa ni el
 plan de pesca de Aragón de 2027.
 
+Yesa (02/01 l): sin tabla oficial y con el láser al 90 %; el mapa guarda el volumen del boletín con menos de un 2 % de diferencia a
+cualquier nivel. (1) `p/cota_color.py <id> [umbral] capa…`: la cota de varias fotos de una vez por color (agua = b − r > 12), con las
+hectáreas de agua, la cota que mejor separa, el acierto y el tanto por ciento. Avisa cuando la cota sale en el tope de lo medido. Falla
+con agua verde (aquí PNOA2006, un mosaico: daba el 13 % y el boletín de ese año no baja del 32 %), con huecos sin datos (PNOA2012) y
+con dominante azul (PNOA2015): comparar siempre con el boletín del año antes de creerse una cota. La foto base es la más baja que pasa
+esa prueba (PNOA2021, al 36 %, con el 95 % de acierto). (2) Imágenes por debajo del suelo de lo medido: había seis, pero la limpieza de
+`fondo.py` ya avisaba de que las dos más bajas de Sentinel‑2 (octubre de 2022) daban por seco casi mil hectáreas que otras ven con
+agua, y no hay foto aérea tan baja para comprobarlas: aquí NO se usa `piso_rango`. (3) Una poza (la de los baños de Tiermas) no sale
+en el relieve: su cota se saca de la foto en la que el agua la toca (`za` = cota del agua de esa foto, con 1 m de margen). (4) Dos
+comunidades: la raya entre Navarra y Aragón va por medio del embalse en los 2 km de la presa (la mitad norte es de Yesa). La máscara
+sale de `vec/divisions_division_area.parquet` (región ES-NC) y se comprobó punto a punto con el WMS de unidades administrativas del IGN
+(`https://www.ign.es/wms-inspire/unidades-administrativas`, GetFeatureInfo en EPSG:25830). Mirar SIEMPRE qué lado del agua es de cada
+comunidad antes de escribir «los primeros kilómetros son de…». Con la mancha pequeña, `suave` alto (95) para que se vea. En la ficha,
+`caN` (nota por comunidad en la lista de papeles) y `ca` con la clave nueva `nav`, que hay que dar de alta en `ZP` de `mas.js`.
+(5) Una marca a menos de 2 m del lleno se descarta aunque sea una casa real (La Rambla). Pesca de Navarra: Orden Foral 87E/2025 (BON
+n.º 72 de 2025, vale hasta 2029) y la resolución anual de condiciones; el embalse de Yesa es Región Ciprinícola y las exóticas se
+sacrifican (en Aragón, black bass, alburno y carpa se pueden soltar aquí). Hay un recrecimiento en obras (nivel previsto, cota 511):
+si se pone en carga hay que rehacer el embalse entero.
+
 Normas del Júcar: la resolución de navegación y su anexo I están en chj.es (se leen con WebFetch); `arreglos/jucar_navegacion_2026.py` pone
 al día los embalses ya publicados cuando cambia. El impreso de declaración responsable dice en qué zona de mejillón cebra está cada embalse.
 

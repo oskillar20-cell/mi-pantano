@@ -14,7 +14,7 @@ ha_s = f"{HA:,}".replace(",", "."); ha_clm_s = f"{HA - HA_MU:,}".replace(",", ".
 
 NAV = "con declaración y embarcación confinada por el mejillón cebra; se entra y se sale solo por El Cañar, con limpieza obligatoria"
 F = dict(
-    nombre="Cenajo", lugar="Hellín (Albacete) y Moratalla (Murcia)", donde="Albacete y Murcia", ca=["clm", "mur"], ch="segura", nv=NAV, alt=433, presaR=0, rio="Segura",
+    nombre="Cenajo", lugar="Hellín (Albacete) y Moratalla (Murcia)", donde="Albacete y Murcia", ca=["clm", "mur"], caN=dict(mur="solo para la orilla de Moratalla, junto a la presa, lo morado del mapa"), ch="segura", nv=NAV, alt=433, presaR=0, rio="Segura",
     boletin="boletín hidrológico semanal del Ministerio",
     foto=dict(capa="PNOA2006", anio=2006, cota=396.5, como="muy bajo"),
     antes=["f1956"],

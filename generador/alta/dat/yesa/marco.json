@@ -1,0 +1,82 @@
+{
+ "clave": [
+  "Ebro",
+  "Yesa"
+ ],
+ "cap": 447,
+ "nmn_oficial": 488.61,
+ "cauce_oficial": 427.9,
+ "presa_ll": [
+  42.6107,
+  -1.1835
+ ],
+ "presa": [
+  [
+   649036,
+   4719925
+  ],
+  [
+   649006,
+   4719550
+  ]
+ ],
+ "presa_osm": {
+  "n": "Recrecimiento de la presa de Yesa",
+  "largo": 446,
+  "dist": 335
+ },
+ "presa_afinada": true,
+ "marco": [
+  648180,
+  4721580,
+  1650,
+  600,
+  10
+ ],
+ "ha_basto": 2220,
+ "cobertura": "Elevacion25830_2",
+ "pasadas": {
+  "Elevacion25830_5": {
+   "cubre": 1.0,
+   "ha_vaso": 22.875,
+   "ha_plano": 0.0,
+   "nivel": null,
+   "ha_seco": 22.875
+  },
+  "Elevacion25830_2": {
+   "cubre": 1.0,
+   "ha_vaso": 23.375,
+   "ha_plano": 0.0,
+   "nivel": null,
+   "ha_seco": 23.375
+  }
+ },
+ "presa_a_mano": "coronación de la presa de 1959 (490 m) leída en el relieve de 5 m; OpenStreetMap daba el recrecimiento, aguas abajo",
+ "niveles_vuelo": [
+  [
+   460.0,
+   5.4
+  ],
+  [
+   486.4,
+   1883.5
+  ]
+ ],
+ "z_agua_vuelo": 486.75,
+ "v_vuelo_aprox": 408.2,
+ "aplanado": false,
+ "hilos": 3,
+ "zBase": 423,
+ "zEsc": 50,
+ "z3": 410,
+ "T_curvas": 2000,
+ "banda": 5,
+ "pf": 5,
+ "teselas_s2": [
+  "30TXN"
+ ],
+ "v_corte": 421.6,
+ "zfull_ign": 488.61,
+ "lleno_por": "El nivel máximo normal oficial, 488,61 m, tomado tal cual: la coronación de la presa de 1959 sale en el relieve del IGN entre 489,9 y 490,3 m (oficial, 490), y las ocho imágenes que dejan la orilla sobre el láser casan con ese lleno a 6 cm.",
+ "rio": "Río Aragón"
+}
