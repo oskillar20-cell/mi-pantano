@@ -51,6 +51,16 @@ es_rio = {}
 for c in cursos: es_rio[c["n"]] = es_rio.get(c["n"], False) or c["rio"]
 nom, nombres = CA.nombres_osm(red, cursos, lleno, log=log)
 nom, nombres = CA.nombres_ngbe(red, nom, nombres, rios_ngbe, log=log)
+# El río del embalse: OpenStreetMap corta a veces su línea en la cola (Cenajo: el Segura acababa a 14 km de la presa, el cauce del embalse salía
+# sin nombre y el «río de la presa» era un arroyo de la orilla). Con "rio" en marco.json, lo que hay aguas abajo del último tramo con ese nombre,
+# hasta la presa, lleva ese nombre.
+RIO = cfg.get("rio")
+if RIO:
+    if RIO not in nombres: raise SystemExit(f"marco.json: «rio» es «{RIO}», que no está entre los cauces con nombre ({', '.join(nombres)})")
+    k_ = nombres.index(RIO); cel_ = np.flatnonzero(nom == k_); q0_ = int(cel_[np.argmax(np.asarray(red.km2).ravel()[cel_])]); n_ = 0
+    for q in red.baja(q0_):
+        if nom[q] != k_: nom[q] = k_; n_ += 1
+    log(f"río del embalse: «{RIO}» llevado aguas abajo, hasta la presa, por {n_} celdas más")
 i_presa = yp * W + xp
 principal = nombres[nom[i_presa]] if nom[i_presa] >= 0 else None
 if principal is None:                                    # el nombre del cauce mayor que llega a la presa

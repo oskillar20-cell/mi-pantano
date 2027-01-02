@@ -49,6 +49,26 @@ if nh:
     HUECOS_R = float(mR.sum() * cell * cell / 1e4)
 else:
     HUECOS_R = 0.0
+# Angosturas: lo nunca visto en seco puede quedar partido por una o dos celdas donde el río es más estrecho que el punto del satélite (10 o
+# 30 m), que ahí ve orilla. Los trozos separados por menos de 2·UNE celdas son la misma agua: las celdas de en medio pasan a ser también
+# «nunca vistas en seco» (Cenajo: 123 ha en cuatro trozos separados por huecos de una y dos celdas; el valle solo cogía el de la presa,
+# 20 ha, y el mapa guardaba 4 de los 13 hm3 que hay por debajo del nivel más bajo medido). "une_estrechos": 0 en marco.json lo quita.
+UNE = int(cfg.get("une_estrechos", 2)); PUENTES_R = 0.0
+if UNE > 0 and R.any():
+    lab_r, nr = nd.label(R, C.S8)
+    if nr > 1:
+        E_ = np.ones((2 * UNE + 1, 2 * UNE + 1), bool)
+        cand = nd.binary_closing(np.pad(R, 2 * UNE), E_)[2 * UNE:-2 * UNE, 2 * UNE:-2 * UNE] & ~R & av
+        lab_n, nn = nd.label(cand, C.S8); une = np.zeros_like(R)
+        for sl_, k_ in zip(nd.find_objects(lab_n), range(1, nn + 1)):
+            sl_ = tuple(slice(max(0, s_.start - 1), s_.stop + 1) for s_ in sl_)
+            m_ = lab_n[sl_] == k_
+            toca = np.unique(lab_r[sl_][nd.binary_dilation(m_, C.S8) & R[sl_]])
+            if toca.size >= 2:                           # solo lo que une dos trozos distintos: una muesca de la orilla no cuenta
+                une[sl_] |= m_
+        if une.any():
+            R |= une; hueco &= ~une; S[une] = np.nan; PUENTES_R = float(une.sum() * cell * cell / 1e4)
+            log(f"angosturas: {int(une.sum())} celdas unen trozos de lo nunca visto en seco ({nr} trozos antes, {nd.label(R, C.S8)[1]} ahora)")
 # alisado muy ligero (no mejora ni empeora la cota, quita el escalonado de los niveles), con el láser de la orilla como apoyo
 ctx = np.where(av, S, z)
 if TP:
@@ -109,6 +129,7 @@ T0m = np.where(muro, 9999., T0)
 padre, acum = rios.red(T0m, sem)
 A = dict(z_min=z_min, v_min=v_min, z_presa=z_presa, zFull=zFull, off=OFF, presa_celda=[xp, yp])
 A["huecos_en_agua_fija_ha"] = HUECOS_R
+A["angosturas_unidas_ha"] = PUENTES_R
 if TP:
     A["tierra_plana"] = TP["info"]
 T = T0.copy(); eje = np.zeros_like(R)

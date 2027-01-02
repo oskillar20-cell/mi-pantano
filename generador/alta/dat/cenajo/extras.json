@@ -1,0 +1,118 @@
+{
+ "pois_extra": [
+  {
+   "t": "edif",
+   "n": "Alcantarilla: el caserío, bajo el agua",
+   "x": 990.0,
+   "y": 429.0,
+   "d": "Aquí estaba Alcantarilla, lo más grande de todo lo que tapó el embalse. El mapa 1:50.000 de antes del embalse lo rotula en negrita y dibuja casas, una ermita, un molino, una acequia y el camino de Hellín. En la foto del vuelo americano (1956‑57), anterior al embalse, se ve entero: una docena de naves y edificios alargados con patios, en unos 350 por 220 m; el mayor tiene un patio o era de unos 90 por 60 m, y alrededor hay casas sueltas, eras y huertas. Por el tamaño parece una finca grande o una instalación con almacenes, no una aldea de casas pequeñas, pero no he encontrado ninguna fuente que diga qué era ni qué fue de su gente: no lo sé. Lo que queda se ve en las fotos aéreas de 2018 y 2024, con el embalse al 17 % (cota 400): el caserío entero en seco, con los cimientos de las naves, varias hileras largas de cuartos pequeños y, unos 50 m al noroeste de este punto, un edificio suelto de unos 15 por 10 m con las paredes todavía levantadas; cae justo donde el mapa antiguo dibuja la ermita. Con el embalse lleno quedan encima unos 15 m de agua. Sale en seco cuando el embalse baja de la cota 419, hacia el 53 %. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 22 de diciembre de 2026. Fondo medido con láser (unos 30 cm de margen). Posición tomada de las fotos.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Molino de la Alcantarilla",
+   "x": 992.0,
+   "y": 409.5,
+   "d": "El mapa 1:50.000 de antes del embalse rotula aquí el «Molino de la Alcantarilla», sobre la acequia que regaba la vega. En la foto del vuelo americano (1956‑57), anterior al embalse, se ve un grupo de edificios con su cerca pegado a la acequia (una fila de árboles que baja del noroeste) y, unos 60 m al oeste, otra casa con su era. Está unos 200 m al norte de las naves del caserío. En las fotos aéreas de 2018 y 2024, con el embalse al 17 % (cota 400), el molino seguía bajo el agua; de la casa de al lado se ven en seco los cimientos, en la punta de tierra que queda al oeste. Con el embalse lleno quedan encima unos 40 m de agua. Sale en seco cuando el embalse baja de la cota 394, hacia el 10 %. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 6 de marzo de 2018. Fondo medido con las orillas de las imágenes de satélite (margen de unos 2 m). Posición tomada de la foto de 1956‑57. No sé qué queda del molino.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Casa de la Alcantarilla",
+   "x": 957.5,
+   "y": 388.5,
+   "d": "Cortijo con su era, unos 500 m al noroeste del caserío de Alcantarilla. El mapa 1:50.000 de antes del embalse lo rotula «C.ª de la Alcantarilla». En la foto del vuelo americano (1956‑57), anterior al embalse, se ven los edificios, de unos 50 por 50 m en total, y la era unos 50 m al oeste. En las fotos aéreas de 2018 y 2024, con el embalse al 17 % (cota 400), el sitio está en seco y apenas se adivinan unas líneas de cimientos. Con el embalse lleno quedan encima unos 17 m de agua. Sale en seco cuando el embalse baja de la cota 416, hacia el 47 %. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 10 de marzo de 2026. Fondo medido con láser (unos 30 cm de margen). Posición tomada de la foto de 1956‑57.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Casa del Vado",
+   "x": 948.5,
+   "y": 330.0,
+   "d": "Cortijada de la orilla derecha. El mapa 1:50.000 de antes del embalse la rotula «Casa del Vado», junto al camino que cruzaba el Segura por un vado unos 500 m río abajo. En la foto del vuelo americano (1956‑57), anterior al embalse, se ve una fila de edificios de unos 60 m de largo con tres eras al oeste. En las fotos aéreas de 2018 y 2024, con el embalse al 17 % (cota 400), el sitio está en seco y no distingo restos. Con el embalse lleno quedan encima unos 17 m de agua. Sale en seco cuando el embalse baja de la cota 416, hacia el 47 %. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 10 de marzo de 2026. Fondo medido con láser (unos 30 cm de margen). Posición tomada de la foto de 1956‑57.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Presa de la Alcantarilla (azud de riego, según el mapa antiguo)",
+   "x": 963.0,
+   "y": 281.0,
+   "d": "El mapa 1:50.000 de antes del embalse dibuja por aquí una presa de riego (un azud) que cruzaba el Segura, con el rótulo «Presa de la Alcantarilla». Por el nombre y por el sitio, de ella debía de salir la acequia que regaba la vega y movía el molino de Alcantarilla, 1,3 km río abajo. En la foto del vuelo americano (1956‑57), anterior al embalse, el río pasa por aquí entre huertas, pero el muro no se distingue, y en las fotos de ahora el sitio está siempre bajo el agua. Con el embalse lleno quedan encima unos 39 m de agua. Sale en seco cuando el embalse baja de la cota 395, hacia el 11 %. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 29 de octubre de 2024. Fondo medido con las orillas de las imágenes de satélite (margen de unos 2 m). El sitio es aproximado: el mapa antiguo se va aquí más de 100 m respecto a la foto, así que el punto va en el río de la foto frente a donde lo dibuja el mapa; puede irse unos 100 m. No sé qué queda.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Presa 2.ª de la Alcantarilla (azud de riego)",
+   "x": 800.0,
+   "y": 203.0,
+   "d": "Otro azud del Segura, unos 2 km río arriba del anterior. El mapa 1:50.000 de antes del embalse lo rotula «Presa 2.ª de la Alcantarilla». En la foto del vuelo americano (1956‑57), anterior al embalse, se ve como una raya clara de unos 60 m que cruza el río. En las fotos de 2006, 2018 y 2024, con el embalse entre el 12 y el 18 %, por aquí vuelve a correr el río y no distingo el muro: no sé si sigue entero. Con el embalse lleno quedan encima unos 32 m de agua. Sale en seco cuando el embalse baja de la cota 401, hacia el 18 %. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 16 de diciembre de 2025. Fondo medido con las orillas de las imágenes de satélite (margen de unos 2 m). Posición tomada de la foto de 1956‑57.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Cortijos de Aguacaliente (ruinas)",
+   "x": 867.5,
+   "y": 167.0,
+   "d": "Tres cortijos de la orilla izquierda, junto al camino de Hellín. El mapa 1:50.000 de antes del embalse los rotula «Cortijos de Aguacaliente». En la foto del vuelo americano (1956‑57), anterior al embalse, se ven los tres, cada uno con su era: este, otro unos 60 m al norte y otro unos 200 m al nordeste. En las fotos aéreas de 2018 y 2024, con el embalse al 17 % (cota 400), se ven en seco los recintos de paredes de los dos primeros, de unos 25 por 20 m y 30 por 25 m. Son de lo menos hondo: este queda a 15 m con el embalse lleno y sale en seco por debajo de la cota 418 (hacia el 51 %); el del norte, a 14 m, y el del nordeste, a 9 m, que sale por debajo de la 425 (hacia el 70 %). Fondo medido con láser (unos 30 cm de margen). Posición tomada de las fotos.",
+   "p": 15
+  },
+  {
+   "t": "puente",
+   "n": "Puente de la Alcantarilla (carretera vieja de Hellín)",
+   "x": 1126.0,
+   "y": 510.5,
+   "d": "El mapa 1:50.000 de antes del embalse dibuja aquí el «Puente de la Alcantarilla», por donde la carretera de Hellín cruzaba el Segura, con la «Casa del Puente» al lado. En la foto del vuelo americano (1956‑57), anterior al embalse, el río deja la vega por una angostura de roca de unos 20 m de ancho, y la carretera llega a ella por las dos orillas; el puente en sí no se distingue con seguridad. El fondo de alrededor está entre las cotas 386 y 393: con el embalse lleno hay encima de 40 a 47 m de agua. No sé si sigue en pie ni a qué altura queda el tablero: ninguna foto aérea lo enseña (la que tiene el embalse más bajo en este punto, la de 2006, tiene el agua en la cota 396 y lo tapa). Si baja mucho el embalse, cuidado al pasar por esta angostura. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 6 de marzo de 2018. El sitio es el de la angostura de la foto; puede irse unos 40 m.",
+   "p": 40,
+   "siempre": true
+  },
+  {
+   "t": "edif",
+   "n": "Casa del Puente (restos)",
+   "x": 1118.5,
+   "y": 520.3,
+   "d": "Casa de campo en el cerro que hay al suroeste del puente de la Alcantarilla. El mapa 1:50.000 de antes del embalse la rotula «Casa del Puente». En la foto del vuelo americano (1956‑57), anterior al embalse, se ve la casa, con caminos que salen hacia todos lados, y una era grande unos 50 m al este. En la foto de 2006, con el embalse al 12 % (cota 396), el cerro estaba en seco y en el sitio de la casa se ve un grupo de restos oscuros, de unos 25 m; no distingo paredes. Con el embalse lleno quedan encima unos 36 m de agua. Sale en seco cuando el embalse baja de la cota 397, hacia el 13 %. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 28 de octubre de 2025. Fondo medido con las orillas de las imágenes de satélite (margen de unos 2 m). Posición tomada de la foto de 2006.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Presa de la Casa del Río (azud de riego, según el mapa antiguo)",
+   "x": 1155.0,
+   "y": 575.0,
+   "d": "El mapa 1:50.000 de antes del embalse dibuja aquí otro azud, con el rótulo «Presa de la Casa del Río», en una curva muy cerrada del Segura. De él salía la acequia que regaba la vega de las Casas del Río, 2,5 km río abajo. En la foto del vuelo americano (1956‑57), anterior al embalse, el río hace aquí la curva y tiene una playa grande de grava, pero el muro no se distingue con seguridad. Con el embalse lleno quedan encima unos 50 m de agua. Sale en seco cuando el embalse baja de la cota 383, hacia el 3,5 %. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 4 de noviembre de 2003. Fondo medido con las orillas de las imágenes de satélite (margen de unos 2 m). El sitio es el del mapa, llevado al río de la foto; puede irse unos 50 m. No sé qué queda en pie.",
+   "p": 50
+  },
+  {
+   "t": "edif",
+   "n": "Salinas del Salero (restos)",
+   "x": 1427.0,
+   "y": 527.0,
+   "d": "Unas salinas de interior, en la cabecera de una cala de la orilla izquierda. El mapa 1:50.000 de antes del embalse rotula aquí la «Casa del Salero», un «Almacén», la «Fábrica de Sal» y, barranco abajo, los «Secaderos de Sal». En la foto del vuelo americano (1956‑57), anterior al embalse, se ven edificios en este punto y más abajo, en la ladera; las balsas de secar no las distingo con seguridad. En la foto de 2006, con el embalse al 12 % (cota 396), asoma aquí, al borde del agua, un recinto de paredes de unos 30 por 20 m; lo demás seguía tapado (el fondo de la cala baja hasta la cota 391). Con el embalse lleno quedan encima unos 38 m de agua. Sale en seco cuando el embalse baja de la cota 396, hacia el 12 %. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 14 de octubre de 2025. Fondo medido con las orillas de las imágenes de satélite (margen de unos 2 m). Posición tomada de la foto de 2006.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Casas del Río",
+   "x": 1389.0,
+   "y": 607.5,
+   "d": "Cortijada grande en medio de la vega, en la orilla derecha. El mapa 1:50.000 de antes del embalse la rotula «Casas del Río» y dibuja al lado un «Molino harinero» y un «Vado». En la foto del vuelo americano (1956‑57), anterior al embalse, se ve un grupo de edificios de unos 80 por 80 m, con una nave larga, y unos 100 m al este, junto a un arroyo, más edificios (por el sitio, el molino). Alrededor, toda la vega estaba en cultivo, con huertos y una acequia por el sur. Es de lo más hondo que se conoce por nombre. Con el embalse lleno quedan encima unos 48 m de agua. Sale en seco cuando el embalse baja de la cota 385, hacia el 4,1 %. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 11 de noviembre de 2003. Fondo medido con las orillas de las imágenes de satélite (margen de unos 2 m). Posición tomada de la foto. No sé qué queda en pie.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Bajada de El Cañar: acceso al agua y estación de limpieza",
+   "x": 960.0,
+   "y": 722.0,
+   "d": "Por esta rambla baja al embalse el camino de El Cañar (Socovos). Desde julio de 2022, por el mejillón cebra, la Confederación del Segura tiene el Cenajo «en régimen de confinamiento»: solo se puede entrar y salir del agua por el acceso que hay «junto a la aldea de El Cañar», y al salir hay que limpiar la barca, el pato o la piragua en la estación oficial, la del Camping y Casas Rurales «El Cañar», unos 550 m al oeste‑suroeste de este punto (UTM 597.573; 4.246.335). En los documentos de la Confederación que he leído no vienen las coordenadas del acceso: este es el brazo del embalse más cercano a la aldea y por él bajan las rodadas hasta el agua en las fotos aéreas, pero no he podido confirmar que sea el punto oficial. Con el embalse bajo el agua queda lejos de aquí: a unos 400 m con el 75 %, a 1,2 km con el 50 % y a 1,5 km con el 25 %. No he encontrado las instrucciones de navegación de 2024 en adelante, y desde 2024 hay mejillones adultos en el embalse: pregunta a la Confederación antes de venir con embarcación.",
+   "p": 50,
+   "siempre": true
+  }
+ ],
+ "zonas_mascara": [
+  {
+   "n": "Región de Murcia (Moratalla): licencia y normas de pesca de Murcia",
+   "npy": "murcia.npy",
+   "tipo": 2,
+   "suave": 45
+  }
+ ]
+}

@@ -319,6 +319,12 @@ if "datos" in pasos:
     else:
         txt_cota = ("De este embalse no tengo la curva oficial de cota y volumen, así que la cota de cada orilla sale del propio mapa: por encima del agua del día del vuelo, de la curva del láser; "
                     "por debajo, de sumar nivel a nivel la superficie de agua que se ve en las imágenes. ")
+        coh_ = FI.get("coherencia") or {}
+        if coh_.get("z_min_antes") is not None:                             # fondo.py rehízo la curva de debajo del agua del vuelo con la superficie de las celdas (Cenajo)
+            txt_cota += (f"Esa suma se queda corta, porque las orillas de las imágenes encierran algo menos de agua de la que hay (con ella, el fondo del mapa guardaba un "
+                         f"{es(abs(coh_['razon'] - 1) * 100, 0)} % {'más' if coh_['razon'] > 1 else 'menos'} de agua que el boletín entre el nivel más bajo y el del día del vuelo): "
+                         f"la curva de esa parte está rehecha con la superficie del propio fondo hasta que los dos cuadran, y el nivel más bajo queda {es(abs(coh_['z_min'] - coh_['z_min_antes']), 1)} m "
+                         f"más {'arriba' if coh_['z_min'] > coh_['z_min_antes'] else 'abajo'} que sin ese ajuste. ")
         pu_ = float((FI.get("zV") or {}).get("pend_usada") or 1.0)
         if abs(pu_ - 1) >= 0.03:                                            # el boletín no crece como el relieve: se dice, porque explica la diferencia de volumen
             zp_ = [q_[1] for q_ in FI["zV"].get("pares", []) if q_[1] >= FI["zV"]["z_w"] + 0.2]

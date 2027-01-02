@@ -443,6 +443,44 @@ elif cfg.get("empalme", True) and z_of is None and m0_.sum() >= 2000 and abs(flo
         log(f"empalme con el láser: en los 6 m de encima del agua del vuelo el satélite queda {np.median((zc - zl)[m0_]):+.2f} m ({int(m0_.sum())} celdas); por pendiente, "
             + ", ".join(f"{c_:.0f} %: {d_:+.2f} m" for c_, d_ in zip(cen, med)) + f"; se descuenta debajo del agua del vuelo, apagándolo con la profundidad ({q.sum() * cell * cell / 1e4:.0f} ha, {-dz_.mean():+.2f} m de media)")
 del m0_
+# Coherencia de la curva con las celdas. Por debajo del agua del vuelo la curva sale de sumar dz = dV / superficie con la superficie que
+# miden las imágenes, y esa superficie se queda corta por lo mismo que se corrige arriba en las celdas (el corrimiento de la orilla: una
+# celda en ladera sale mojada más tarde de lo que le toca). Con la superficie corta la curva baja de más, y las celdas, que toman de ella
+# su cota, quedan hondas de más: el mapa guarda entonces, entre el nivel más bajo y el agua del vuelo, más agua que la que dice el boletín
+# (Cenajo: un 7 % más, y el nivel más bajo salía casi 2 m hondo de más). Donde hay curva oficial, las celdas ya corregidas casan con ella
+# (agua del mapa entre agua de la curva oficial en ese tramo: Mequinenza 1,003, Almendra 1,009, Ricobayo 0,974, Alcántara 0,957), así que
+# mandan las celdas: la curva de debajo del agua del vuelo se rehace para que, a cada cota, el agua que cabe entre ella y el agua del vuelo
+# sea la del boletín. Solo si se aparta más de un 3 % (lo que se apartan las celdas de las curvas oficiales) y no hay otra medida mejor
+# (curva oficial, escenas con la cota sabida por debajo del agua del vuelo, vaso aplanado o atado al lleno).
+# "curva_coherente": false en marco.json lo quita.
+COH = None
+if z_of is None and aj is None and not ATADO and not cfg.get("aplanado") and cfg.get("curva_coherente", True):
+    av_ = agua_v[roi]; a_ = cell * cell / 1e6; i0_ = int(np.searchsorted(vt, V0))
+    ds_ = (zc - np.interp(vc, vt, zt)).astype(np.float64)                 # lo que se ha corregido cada celda (corrimiento y empalme)
+    def rehace_(zt_):
+        e_ = np.interp(vc, vt, zt_) + ds_
+        e_ = np.sort(np.where(np.isfinite(e_), np.minimum(e_, z_w), -1e9)[av_])                 # sin dato o siempre mojada: por debajo de todo
+        zz_ = np.linspace(zt_[0] - 25.0, z_w, 6000)
+        A_ = np.searchsorted(e_, zz_, side="right") * a_                                        # hm3 por metro a cada cota
+        W_ = np.concatenate([[0], np.cumsum((A_[1:] + A_[:-1]) / 2 * np.diff(zz_))]); W_ = W_[-1] - W_       # agua entre cada cota y z_w
+        n_ = zt_.copy(); n_[:i0_] = np.interp(V0 - vt[:i0_], W_[::-1], zz_[::-1])
+        return n_, float(np.interp(zt_[0], zz_, W_) / max(V0 - vt[0], 1e-9))
+    _, raz_ = rehace_(zt)
+    if i0_ > 5 and abs(raz_ - 1) > 0.03:
+        zt0_ = zt.copy(); zn_ = zt.copy()
+        for it_ in range(80):
+            zn2_, _ = rehace_(zn_); d_ = float(np.abs(zn2_ - zn_).max()); zn_ = zn2_
+            if d_ < 0.005:
+                break
+        _, raz2_ = rehace_(zn_)
+        zt = zn_; zc = (np.interp(vc, vt, zt) + ds_).astype(np.float32); zc[~np.isfinite(vc)] = np.nan
+        COH = dict(razon=raz_, razon_final=raz2_, z_min_antes=float(zt0_[0]), z_min=float(zt[0]), vueltas=it_ + 1, ultimo_cambio=d_,
+                   sube_max=float((zt - zt0_).max()), baja_max=float((zt0_ - zt).max()))
+        log(f"curva y celdas: entre el nivel más bajo y el agua del vuelo las celdas guardaban {raz_:.3f} veces el agua del boletín; la curva se rehace "
+            f"con la superficie de las celdas ({it_ + 1} vueltas): el nivel más bajo ({vt[0]:.0f} hm3) pasa de {zt0_[0]:.2f} a {zt[0]:.2f} m; ahora guardan {raz2_:.3f}")
+    else:
+        log(f"curva y celdas: entre el nivel más bajo y el agua del vuelo las celdas guardan {raz_:.3f} veces el agua del boletín (no se toca)")
+    INFO["coherencia"] = COH or dict(razon=raz_)
 log("fuente de cada celda del agua del vuelo: " + ", ".join(f"{nom} {int((agua_v[roi] & (fuente == i)).sum() * cell * cell / 1e4)} ha" for i, nom in ((1, "Sentinel"), (2, "Landsat"), (3, "siempre mojada"), (0, "sin dato"))))
 def resumen(dz):
     return dict(n=int(dz.size), sesgo=float(dz.mean()), mediana=float(np.median(dz)), mae=float(np.abs(dz).mean()), p90=float(np.percentile(np.abs(dz), 90)))

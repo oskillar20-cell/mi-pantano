@@ -196,6 +196,28 @@ mide con `p/ver_extras.py <id> caja m_px salida.jpg mtn,AMS_1956-1957`): no apli
 estimado con la orilla de esa foto, porque el valle en caja pinta demasiado honda la franja pegada a lo medido (hasta 10 m hacia Anguas
 y más de 15 junto a la presa).
 
+Cenajo (02/01 j): sin tabla oficial y con el láser al 30 %. Tres cosas nuevas en los programas. (1) `monta_a.py` une las angosturas: lo
+nunca visto en seco puede quedar partido por una o dos celdas donde el río es más estrecho que el punto del satélite, y el valle estimado
+solo cogía el trozo de la presa (el mapa guardaba 4 de los 13 hm³ de debajo del nivel más bajo); `"une_estrechos": 0` lo quita. (2)
+`fondo.py` comprueba que la curva de debajo del agua del vuelo sea coherente con las celdas: hecha con la superficie de las imágenes baja
+de más (aquí el mapa guardaba un 7 % más de agua que el boletín y el nivel más bajo salía 2,5 m hondo); si la razón se aparta más de un
+3 % y no hay medida mejor (curva oficial, vaso aplanado o atado al lleno), la rehace con la superficie de las celdas y lo deja en
+`fondo_info.json` (`coherencia`); `monta_d.py` lo cuenta en la nota del fondo. `"curva_coherente": false` lo quita. PENDIENTE: volver a
+pasar con esto el Ebro (razón 1,049) y Alarcón (1,043). (3) `"rio": "Río Segura"` en marco.json: OpenStreetMap corta a veces la línea del
+río en la cola, el cauce del embalse sale sin nombre y el «río de la presa» resulta ser un arroyo de la orilla; con esa clave `monta_c.py`
+lleva el nombre aguas abajo hasta la presa.
+Marcas: una marca fuera del vaso se descarta siempre, ni `siempre` la salva (esa clave solo salva la regla de «a menos de 2 m del
+lleno»): lo que está fuera (la estación de limpieza de El Cañar) se cuenta en el texto de una marca que sí cae dentro. En embalses que
+bajan a menudo, comparar SIEMPRE cada sitio con las fotos de embalse bajo antes de escribir «no sé qué queda»: `p/anios.py <id> x y
+radio_m m_px salida.jpg capa1 capa2…` pone el mismo sitio en varios vuelos, en fila, y `p/sitio56.py <id> caja salida.jpg` la foto de
+1956 y el mapa antiguo lado a lado. Aquí el mapa antiguo se iba más de 100 m en un azud y daba dos cortijos donde la foto enseña tres.
+Para repartir el embalse entre municipios y comunidades: `vec/divisions_division_area.parquet` (subtype `locality` o `region`), no la
+memoria; la máscara de la comunidad con norma propia va en `zonas_mascara` (tipo 2) y la escribe el propio `extras.py`.
+Fuentes del Segura: la ficha de la presa y los avisos de navegación por el mejillón cebra están en chsegura.es (se leen con WebFetch);
+borm.es y cazaypesca.carm.es devuelven una comprobación antibot y NO se leen, así que la orden de pesca vigente de Murcia queda sin
+confirmar y va dicho en la ficha. No encontradas: las instrucciones de navegación del Cenajo de 2024 en adelante ni la tabla de cota y
+volumen.
+
 Normas del Júcar: la resolución de navegación y su anexo I están en chj.es (se leen con WebFetch); `arreglos/jucar_navegacion_2026.py` pone
 al día los embalses ya publicados cuando cambia. El impreso de declaración responsable dice en qué zona de mejillón cebra está cada embalse.
 
