@@ -218,6 +218,28 @@ borm.es y cazaypesca.carm.es devuelven una comprobación antibot y NO se leen, a
 confirmar y va dicho en la ficha. No encontradas: las instrucciones de navegación del Cenajo de 2024 en adelante ni la tabla de cota y
 volumen.
 
+Mediano (02/01 k): sin tabla oficial y con el láser al 94 %. (1) Imágenes más bajas que el suelo de lo medido: `monta_d.py` las lista
+(«imágenes por debajo del nivel mínimo usado»). Aquí eran cuatro de Landsat, de 2002 y 2005; se compararon con la foto aérea de 2006
+(agua = b − r > 12 sobre `vistas/pnoa2006.jpg`), casaban, y con `"piso_rango": 1` en marco.json el suelo baja del quinto nivel al segundo:
+80 ha más medidas y 15 hm³ menos de valle estimado. Mirarlo SIEMPRE que esa lista no salga vacía. (2) Cota de una foto cuando
+`cota_foto.py` da «sin orilla clara» (agua turbia clara): por color, con ese mismo umbral, y la cota que mejor separa mojado de seco en
+las celdas medidas. Ojo: no puede dar menos que el suelo de lo medido (con el primer montaje salía justo `z_min`: era el tope, no una
+medida), y no vale con dominante azul (PNOA2015). La cota de `foto.cota` es la que casa con la orilla de la foto, aunque el boletín de
+esas semanas dé algo menos: la usa la app para saber dónde la foto enseña agua. (3) `p/punto_s2.py <id> x y salida.json`: señal de un
+punto (una torre) en el infrarrojo de Sentinel‑2 frente al agua de alrededor, imagen a imagen. Sirvió para probar que la torre de la
+iglesia asoma a cualquier nivel (78 de 79 imágenes con agua alrededor, hasta con el 99 %) y para medir la cumbrera de la nave (la señal
+se dobla por debajo de una cota). (4) Puentes viejos hundidos que OpenStreetMap dibuja: `p/puente_s2.py` da a qué nivel deja de verse
+el tablero; un terraplén de carretera que sobresale del relieve del mapa se mide igual y va con `pois_cambia` y `za`. El «puente» que
+OpenStreetMap pone junto a una presa en curva puede ser el paso de la coronación sobre el aliviadero: mirarlo en la foto antes de darle
+nombre. (5) Los porcentajes de los textos salen de la curva de la app (`fondo_sat.npz` alargada como en `monta_d.py`), no de sumar
+celdas (aquí el mapa guarda un 3 % menos que la capacidad oficial, casi todo en el valle estimado), y la celda de una marca se toma con
+`int()`, como `monta_c.py`: con `round()` en una cuesta salen cotas distintas de las que enseña la app. (6) `monta_d.py`: la frase de las
+colas va en singular con un solo tramo o con los dos extremos iguales.
+Fuentes del Ebro: instrucciones de la declaración responsable de navegación (anexo 2, con el tipo de cada embalse por el mejillón cebra)
+y notas de prensa en chebro.es, folletos de pesca por cuenca en aragon.es y fichas de presas en iagua.es (todo con WebFetch). No
+encontrados: altura de la torre, tabla de cota y volumen, estaciones de limpieza junto al embalse, año de terminación de la presa ni el
+plan de pesca de Aragón de 2027.
+
 Normas del Júcar: la resolución de navegación y su anexo I están en chj.es (se leen con WebFetch); `arreglos/jucar_navegacion_2026.py` pone
 al día los embalses ya publicados cuando cambia. El impreso de declaración responsable dice en qué zona de mejillón cebra está cada embalse.
 

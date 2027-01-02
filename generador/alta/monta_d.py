@@ -336,8 +336,13 @@ if "datos" in pasos:
     lf = float(FI.get("laser_falso_ha") or 0)
     txt_falso = (f"En {es(lf, 0)} ha el relieve del IGN daba tierra donde las imágenes ven agua con el embalse varios metros más bajo (rellenos del modelo junto al agua del día del vuelo y en las costuras entre vuelos): ahí manda el satélite. " if lf >= 1 else "")
     RI = FI.get("rio") or {}
-    txt_cola = (f"En las colas donde se ha podido medir ({RI['medidos']} tramos de río o de arroyo, a entre {es(RI['km'][0], 0)} y {es(RI['km'][1], 0)} km de la presa) el agua corre por encima del embalse hasta que este llega: el agua del río no se cuenta como embalse, y el cauce queda a la cota "
-                f"a la que las imágenes ven llegar el embalse a cada tramo (de {es(RI['cotas'][0] + off, 0)} a {es(RI['cotas'][1] + off, 0)} m), no más abajo. " if RI.get("medidos") else "")
+    if RI.get("medidos"):                                                  # con un solo tramo, o con los dos extremos iguales al redondear, la frase va en singular y sin rango
+        n_ = int(RI["medidos"]); k0, k1 = es(RI["km"][0], 0), es(RI["km"][1], 0); c0, c1 = es(RI["cotas"][0] + off, 0), es(RI["cotas"][1] + off, 0)
+        txt_cola = (f"En las colas donde se ha podido medir ({n_} {'tramo' if n_ == 1 else 'tramos'} de río o de arroyo, a {'unos ' + k0 if k0 == k1 else 'entre ' + k0 + ' y ' + k1} km de la presa) "
+                    "el agua corre por encima del embalse hasta que este llega: el agua del río no se cuenta como embalse, y el cauce queda a la cota "
+                    f"a la que las imágenes ven llegar el embalse a {'ese tramo' if n_ == 1 else 'cada tramo'} ({'unos ' + c0 if c0 == c1 else 'de ' + c0 + ' a ' + c1} m), no más abajo. ")
+    else:
+        txt_cola = ""
     fu = {}
     SC = FI.get("sat_vs_copernicus") or {}; CR = FI.get("corrimiento") or {}; LI = FI.get("limpieza") or {}
     if q:

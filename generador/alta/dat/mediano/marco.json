@@ -1,0 +1,87 @@
+{
+ "clave": [
+  "Ebro",
+  "Mediano"
+ ],
+ "cap": 435,
+ "nmn_oficial": 527.9,
+ "cauce_oficial": 455.5,
+ "presa_ll": [
+  42.3156,
+  0.2169
+ ],
+ "presa": [
+  [
+   764561,
+   4689367
+  ],
+  [
+   764788,
+   4689661
+  ]
+ ],
+ "presa_osm": {
+  "n": "Presa de Mediano",
+  "largo": 371,
+  "dist": 363
+ },
+ "marco": [
+  756960,
+  4702140,
+  950,
+  1400,
+  10
+ ],
+ "ha_basto": 1821,
+ "cobertura": "Elevacion25830_2",
+ "pasadas": {
+  "Elevacion25830_5": {
+   "cubre": 1.0,
+   "ha_vaso": 1831.5,
+   "ha_plano": 1492.875,
+   "nivel": 525.4000244140625,
+   "ha_seco": 338.625
+  },
+  "Elevacion25830_2": {
+   "cubre": 1.0,
+   "ha_vaso": 1829.0,
+   "ha_plano": 1420.6875,
+   "nivel": 525.4000244140625,
+   "ha_seco": 408.3125
+  }
+ },
+ "tapones": [
+  [
+   757,
+   1283,
+   525.5
+  ]
+ ],
+ "niveles_vuelo": [
+  [
+   525.4,
+   1557.4
+  ]
+ ],
+ "z_agua_vuelo": 525.75,
+ "v_vuelo_aprox": 398.6,
+ "aplanado": false,
+ "hilos": 3,
+ "zBase": 451,
+ "zEsc": 49,
+ "z3": 440,
+ "T_curvas": 2000,
+ "banda": 5,
+ "pf": 5,
+ "teselas_s2": [
+  "30TYM",
+  "30TYN",
+  "31TBG"
+ ],
+ "v_corte": 411.7,
+ "zfull_ign": 527.2,
+ "lleno_por": "El nivel máximo normal oficial es la cota 527,9 y en el relieve del IGN queda a 527,2 m: las cotas oficiales van unos 70 cm por encima de las alturas del IGN. Sale de comparar con el relieve de radar Copernicus, que pilló el embalse bajo: la cota del agua de 400 imágenes, medida sobre él, queda 0,7 m por debajo de la que les tocaría con el lleno a 527,9 m, lo mismo en llano que en ladera y con los dos satélites. La superficie oficial a lleno (1.714 ha) la tiene el relieve a 527,25 m. La coronación de la presa no sale en el relieve del IGN, así que no se ha podido comprobar con ella; margen, unos 30 cm.",
+ "off": 0.7,
+ "piso_rango": 1,
+ "piso_rango_por": "Las cuatro imágenes de Landsat con el embalse más bajo (2002 y 2005) se han comprobado contra la foto aérea de 2006, hecha con el embalse al 12 %"
+}

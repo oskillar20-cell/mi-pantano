@@ -1,0 +1,93 @@
+{
+ "pois_extra": [
+  {
+   "t": "edif",
+   "n": "Torre de la iglesia de Mediano (asoma siempre)",
+   "x": 709.1,
+   "y": 1192.4,
+   "d": "Ojo: las cifras de arriba son las del suelo al pie de la torre. La torre en sí asoma del agua a cualquier nivel del embalse, también cuando está lleno. Es de piedra, de unos 6 m de lado, y es lo único que se ve siempre de todo lo que tapó el embalse. La he buscado en las imágenes del satélite Sentinel‑2 de 2016 a 2026: en las 79 que la tienen rodeada de agua sale en 78 como un punto brillante, siempre en el mismo sitio (la otra está negra en toda la zona), y entre ellas están las 17 con el embalse por encima del 87 %; la más alta es del 20 de mayo de 2020, con el 99 %, a 20 cm del lleno. No he encontrado su altura en ninguna fuente fiable: el suelo de su pie está hacia la cota 504 y el remate queda por encima de la 527,9 del embalse lleno, así que mide más de 20 m; cuánto sobresale con el embalse lleno, no lo sé. Con el embalse lleno la rodean unos 24 m de agua y se llega a ella en barca; a su pie se llega andando cuando el embalse baja de la cota 504, hacia el 31 %. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 17 de noviembre de 2026; desde 1988 ha pasado en 32 años distintos, una de cada 5 semanas. Pegada a su lado noroeste está la nave de la iglesia, que sí se hunde (tiene su marca): con el agua entre las cotas 511 y 514 su tejado queda a ras de la superficie, así que arrímate a la torre por el sur o por el este. Según la Wikipedia en español es la iglesia de la Asunción, del siglo XVI (lleva la fecha 1589 en el dintel de la sacristía), y tiene la entrada tapiada; un periódico (esdiario, mayo de 2026) la llama de San Esteban. Posición tomada de la foto aérea de 2021 (al 25 %), con la iglesia en seco.",
+   "p": 10,
+   "siempre": true
+  },
+  {
+   "t": "edif",
+   "n": "Nave de la iglesia de Mediano (tejado a ras de agua hacia la cota 512)",
+   "x": 707.7,
+   "y": 1191.2,
+   "d": "La nave de la iglesia, pegada a la torre por su lado noroeste: unos 25 m de largo por 10 de ancho, con el tejado entero. La torre asoma siempre, pero la nave pasa casi todo el año bajo el agua y su tejado es el peligro de este sitio. Lo he medido con las imágenes del satélite Sentinel‑2 de 2016 a 2026: con el embalse por debajo de la cota 511,7 el tejado destaca sobre el agua junto a la torre, y por encima de la 512,5 ya solo se ve la torre; la cumbrera queda, por tanto, hacia la cota 512,5. Las fotos aéreas lo confirman: en la de 2012, con el agua en la cota 510, asoman el tejado entero y la torre; en la de 2018, con el agua hacia la 516, solo la torre; en las de 2006 (embalse entre el 12 y el 15 %) y 2021 (al 25 %), la iglesia está en seco, y en la de 2021 hay coches aparcados al lado. Unos 20 m al sur de la torre hay otra construcción pequeña en pie, de unos 4 m, que por el sitio puede ser el esconjuradero del siglo XVII que cita la Wikipedia; no lo he confirmado. Según el boletín, desde 1988 el agua ha estado a menos de un metro de la cumbrera, por arriba o por abajo, una de cada 18 semanas.",
+   "p": 10,
+   "za": 512.5,
+   "zam": 1.0,
+   "siempre": true
+  },
+  {
+   "t": "edif",
+   "n": "Mediano: el pueblo viejo (escombros)",
+   "x": 703.0,
+   "y": 1183.0,
+   "d": "Aquí estaba Mediano, el pueblo que da nombre al embalse. En la foto del vuelo americano (1956‑57), con la presa ya levantada y el valle todavía sin embalsar, se ve entero: decenas de casas apiñadas en una terraza sobre el Cinca, en unos 220 por 270 m, con la iglesia en la punta sureste. Hoy solo quedan en pie la iglesia y su torre (tienen sus marcas, unos 120 m al sureste de este punto) y el puente viejo de la entrada. De las casas quedan escombros: en las fotos aéreas de 2006 (embalse entre el 12 y el 15 %) y 2021 (al 25 %), con el solar en seco, se ven montones de piedra, la traza de la calle que lo cruzaba en diagonal y muros de huertos. Según la Wikipedia en español, el pueblo se destruyó en unas maniobras militares. Las fuentes no se ponen de acuerdo en cuándo llegó el agua: la Wikipedia en español dice que entró en el pueblo el 29 de abril de 1969, con vecinos todavía en sus casas; la Wikipedia en inglés, que quedó sumergido en 1960, y un periódico (esdiario, mayo de 2026), que el embalse se llenó entre 1969 y 1970. El suelo del pueblo va de la cota 503 a la 508: con el embalse lleno tiene encima de 20 a 25 m de agua. Empieza a asomar cuando el embalse baja de la cota 508, hacia el 39 %, y queda todo en seco por debajo de la 503, hacia el 28 %. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 10 de noviembre de 2026; desde 1988 ha pasado en 31 años distintos, una de cada 6 semanas. Fondo medido con las orillas de las imágenes de satélite (margen de unos 2 m).",
+   "p": 80
+  },
+  {
+   "t": "puente",
+   "n": "Puente viejo del barranco de Morillo (carretera vieja)",
+   "x": 388.0,
+   "y": 628.4,
+   "d": "Puente de la carretera vieja sobre el barranco de Morillo, de unos 30 m de largo. En la foto del vuelo americano (1956‑57), con la presa ya levantada y el valle todavía sin embalsar, se ve la carretera cruzando el barranco por él. En las fotos aéreas de 2006 (embalse entre el 12 y el 15 %) y 2021 (al 25 %) sigue en pie y entero, con el barranco corriendo por debajo. En las imágenes del satélite Sentinel‑2 de 2016 a 2026 se ve en seco o a ras de agua hasta la cota 505 o 506, y por encima de la 507 ya no; es un puente pequeño para el satélite, así que la cota del tablero lleva un margen de metro y medio. OpenStreetMap no lo trae. Posición tomada de las fotos.",
+   "p": 15,
+   "za": 505.5,
+   "zam": 1.5,
+   "siempre": true
+  },
+  {
+   "t": "edif",
+   "n": "Plampalacios: ruinas en la orilla",
+   "x": 567.8,
+   "y": 907.7,
+   "d": "Ruinas de Plampalacios, un pueblo pequeño en la punta de este cabo. En la foto del vuelo americano (1956‑57), con la presa ya levantada y el valle todavía sin embalsar, se ve un caserío apiñado de unos 170 por 100 m. Su solar quedó justo en la orilla del embalse lleno: la parte alta está hoy tapada por árboles, fuera del agua, y la parte baja, la del sur y el este, queda bajo el agua con el embalse alto. En la foto aérea de 2021 (al 25 %) se ven en la orilla seca una casa sin tejado con las paredes en pie (en este punto) y, unos 40 m al oeste, una hilera de cimientos. Con el embalse lleno este punto tiene unos 3 m de agua, y las paredes pueden quedar a ras de la superficie: no sé qué altura conservan, así que pasa despacio si te arrimas a esta punta con el embalse alto. Sale en seco cuando el embalse baja de la cota 525, hacia el 90 %. Según la Wikipedia (que no cita fuentes), Plampalacios fue municipio, se expropió por el embalse y conserva en ruinas la iglesia de San Bartolomé y la ermita de la Virgen del Llano; no lo he podido comprobar. Fondo medido con las orillas de las imágenes de satélite (margen de unos 2 m). Posición tomada de la foto de 2021.",
+   "p": 30,
+   "siempre": true
+  }
+ ],
+ "pois_cambia": [
+  {
+   "t": "puente",
+   "x": 704.5,
+   "y": 1196.4,
+   "n": "Puente viejo de la entrada de Mediano (barranco de San Clemente)",
+   "p": 15,
+   "za": 502.8,
+   "zam": 1.0,
+   "d": "Puente de la carretera vieja por el que se entraba al pueblo de Mediano desde el sur: recto, de unos 70 m de largo y 5 de ancho, sobre la boca del barranco de San Clemente, a unos 50 m de la iglesia. En la foto del vuelo americano (1956‑57), con la presa ya levantada y el valle todavía sin embalsar, ya está, con la carretera que seguía hacia la presa. Sigue en pie y entero: en las fotos aéreas de 2006 (embalse entre el 12 y el 15 %) y 2021 (al 25 %) se ve cruzando el agua que llena el barranco. La cota del tablero la he medido con las imágenes del satélite Sentinel‑2 de 2016 a 2026: el puente destaca sobre el agua con el embalse en la cota 502 y deja de verse por encima de la 504. Debajo, el barranco es un tajo hondo: en la foto de 2006 tenía agua con el embalse por debajo de la cota 493, y su fondo no se ha podido medir (el mapa lo pinta estimado, rayado)."
+  },
+  {
+   "t": "puente",
+   "x": 632.0,
+   "y": 1225.3,
+   "n": "Carretera vieja: terraplén y puente del barranco de San Clemente",
+   "p": 20,
+   "za": 516.2,
+   "zam": 0.7,
+   "d": "Paso de la carretera vieja sobre el barranco de San Clemente, unos 800 m al oeste del pueblo viejo: un terraplén recto con un puente corto en medio (OpenStreetMap lo dibuja de 53 m). En la foto del vuelo americano (1956‑57), con la presa ya levantada y el valle todavía sin embalsar, se ve la carretera, recta y blanca, cruzando el barranco. En las fotos aéreas de 2006 (embalse entre el 12 y el 15 %) y 2021 (al 25 %) el terraplén está en seco y entero, con una charca retenida en su lado oeste. Ojo, porque sobresale del fondo que pinta el mapa, que aquí va varios metros más bajo: lo he medido con las imágenes del satélite Sentinel‑2 de 2016 a 2026, y la carretera se ve como una raya sobre el agua, con agua a los dos lados, con el embalse entre las cotas 507 y 516, y deja de verse por encima de la 516,5. Con el embalse entre el 50 y el 60 % es una barra estrecha a ras de agua, de algo más de 100 m de largo, en el fondo de esta cala."
+  },
+  {
+   "t": "puente",
+   "x": 762.3,
+   "y": 1266.8,
+   "n": "Presa de Mediano: paso de la coronación sobre el aliviadero",
+   "d": "No es un puente hundido: es el paso de la coronación de la presa por encima de las compuertas del aliviadero, que OpenStreetMap dibuja como puente. Queda dentro de la franja de 200 m junto a la presa y sus desagües en la que la Confederación del Ebro prohíbe navegar y bañarse."
+  },
+  {
+   "t": "puente",
+   "x": 162.1,
+   "y": 150.4,
+   "d": "Puente de la carretera, en servicio, en la cola del embalse. La cota es la del fondo bajo el puente, no la del tablero."
+  },
+  {
+   "t": "puente",
+   "x": 144.3,
+   "y": 170.9,
+   "d": "Puente de la carretera, en servicio, en la cola del embalse. La cota es la del fondo bajo el puente, no la del tablero."
+  }
+ ]
+}
