@@ -295,7 +295,9 @@ if "datos" in pasos:
         vuelo = (f": el día del vuelo el embalse estaba hacia el {round(pw)} %, así que el láser vio en seco lo que queda entre ese nivel y lleno. Lo que ese día estaba bajo el agua")
     CO = FI.get("curva_oficial"); sg = FI.get("sesgo_cota_imagenes") or {}; nmn = float(cfg.get("nmn_oficial", zFull))
     TP = FI.get("tabla_propia") if (cfg.get("curva_oficial") or {}).get("propia") else None
-    if TP:
+    if TP and F.get("tabla_texto"):                       # tabla propia hecha de otra manera (Belesar: anclada en datos oficiales sueltos): el párrafo va entero en la ficha
+        txt_cota = F["tabla_texto"].rstrip() + " "
+    elif TP:
         # Embalse que el IGN trae aplanado a su nivel de lleno y sin tabla oficial publicada: la tabla de cota y volumen se hace aquí
         # (lib/tabla_propia.py) y se dice cómo y con qué se ha contrastado. F["tabla_contraste"] añade lo que se haya podido comparar por fuera.
         txt_cota = (f"De este embalse no he encontrado publicada la tabla oficial de cota y volumen, así que está hecha aquí: parte del lleno ({es(zFull, 1)} m y su contorno, "

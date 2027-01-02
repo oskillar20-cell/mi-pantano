@@ -242,8 +242,11 @@ if toca("agua", os.path.exists(d0 + "roi.npy") and "v_vuelo_aprox" in cfg):
     p5 = (PU.cerca(z5.shape, Lp, 5, escala=k) & np.kron(nd.binary_dilation(vm, iterations=1), np.ones((k, k), bool))) if Lp else None     # solo los del embalse
     nv5, N = AL.agua_nivel(z5, np.kron(vm, np.ones((k, k), bool)), log=log, puentes=p5, tope=nmn + 1.0)
     # manchas planas a la cota nominal del embalse metidas en un agua más baja: relleno del modelo, no agua a esa cota (lib/agua_laser.py)
-    rl5 = AL.relleno_nominal(z5, nv5, nmn, log=log)
-    mt5 = AL.motas_nominales(z5, nmn, np.kron(vm, np.ones((k, k), bool)), log=log)       # y las celdas sueltas a esa cota en lo que estaba en seco
+    # ("nominal_ign" en marco.json: la cota nominal que usa el modelo cuando no es la del lleno. Tranco de Beas: 638,5 m con el lleno
+    # oficial en 641,5; el vuelo pilló el embalse a 614 m y casi toda su lámina viene a 638,5, 24 m por encima de su propia orilla)
+    zn_ = float(cfg.get("nominal_ign", nmn))
+    rl5 = AL.relleno_nominal(z5, nv5, zn_, log=log)
+    mt5 = AL.motas_nominales(z5, zn_, np.kron(vm, np.ones((k, k), bool)), log=log)       # y las celdas sueltas a esa cota en lo que estaba en seco
     if rl5 is not None or mt5 is not None:
         if rl5 is not None:
             cfg["relleno_ha"] = round(float(rl5.sum() * 25 / 1e4), 1)
@@ -360,4 +363,7 @@ if toca("vistas", os.path.exists(d0 + "vistas/cubre.json")):
         except Exception as ex:
             log(f"   {nom}: ERROR {str(ex)[:160]}")
         json.dump(res, open(d0 + "vistas/cubre.json", "w"))
+# Embalse encajado ("luz": true en marco.json): normales del relieve, para aclarar las laderas en sombra al clasificar las imágenes (lib/luz.py)
+if cfg.get("luz") and (pasos is None or "luz" in pasos or "agua" in pasos or not os.path.exists(d0 + "luz.npz")):
+    import luz; log("normales del relieve para la corrección de sombras: " + luz.normales(d0, cfg))
 log("hecho")

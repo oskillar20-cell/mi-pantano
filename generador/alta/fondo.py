@@ -129,7 +129,7 @@ for tipo in ("s2", "landsat"):
     SUP.append(np.column_stack([vs, sup]))
     INFO["agua_suelta_ha"][tipo] = dict(media=float(q.mean()), max=float(q.max()))
     log(f"   agua no unida al embalse (no se cuenta): media {q.mean():.0f} ha por escena, máximo {q.max():.0f} ha; {round(time.time() - t)} s")
-    r = F.volumen_celda(A, V, vs, log=log)
+    r = F.volumen_celda(A, V, vs, log=log, peso_seca=float(cfg.get("peso_seca", 0.5)))     # "peso_seca": 1 en cañones (con "luz"): ver una celda seca vale lo mismo que verla mojada
     r.update(A=A, V=V, f=fs, n=len(r["usadas"]), vol0=vs)
     R[tipo] = r; log(f"   {round(time.time() - t)} s")
 
@@ -289,7 +289,8 @@ vc = np.full(n, np.nan, np.float32); fuente = np.zeros(n, np.uint8); an = np.ful
 if "landsat" in R:
     m = valido(R["landsat"]); vc[m] = R["landsat"]["vc"][m]; fuente[m] = 2; an[m] = ancho["landsat"][m]
 if "s2" in R:
-    m = valido(R["s2"]) & ((fuente == 0) | (ancho["s2"] <= np.maximum(0.6, 1.5 * an)))
+    # "s2_hueco" de marco.json (metros): en un cañón el píxel de 30 m de Landsat falla mucho más que un hueco de varios metros entre dos orillas de Sentinel
+    m = valido(R["s2"]) & ((fuente == 0) | (ancho["s2"] <= np.maximum(float(cfg.get("s2_hueco", 0.6)), 1.5 * an)))
     vc[m] = R["s2"]["vc"][m]; fuente[m] = 1; an[m] = ancho["s2"][m]
 if z_of is not None:
     # Con curva oficial la cota de cada volumen ya se sabe, así que no hace falta guardar niveles por debajo para armar la tabla: vale todo lo que

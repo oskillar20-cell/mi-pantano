@@ -1,0 +1,80 @@
+{
+ "pois_extra": [
+  {
+   "t": "edif",
+   "n": "Bujaraiza: la aldea, a ras del embalse lleno",
+   "x": 530.5,
+   "y": 1287.0,
+   "d": "Aquí estaba la parte baja de Bujaraiza, la aldea que se desalojó al hacer el embalse. El mapa 1:50.000 de antes de la presa la dibuja en esta ladera, con la cota 644 al lado, y en la foto aérea de 1956, con el embalse ya hecho, siguen en pie tres grupos de casas. Los he medido sobre el relieve láser: el de abajo, que es este punto, está a ras del nivel de lleno (cotas 640,5 a 643,7; el lleno es la 641,5) y los otros dos, unos 100 y 300 m al norte, quedan 6 y 11 m por encima. O sea, el agua no tapó las casas: con el embalse lleno les llegaba a la puerta. Lo que sí quedó debajo es el valle que tenían delante, hoy con hasta 44 m de agua. Según El Debate (27‑12‑2026), la aldea tenía unos 300 vecinos en 1940, algunos resistieron hasta 1950 y se les realojó en El Calonge (Palma del Río). En la foto de 2007 ya no queda ninguna casa en pie; solo se ve la ermita de San Miguel, unos 290 m al norte de este punto, fuera del agua. Posición tomada de la foto aérea de 1956.",
+   "p": 40,
+   "siempre": true
+  },
+  {
+   "t": "alto",
+   "n": "Collado de Almendros: con poca agua, la isla deja de serlo",
+   "x": 496.0,
+   "y": 1434.0,
+   "d": "Cabeza de la Viña, el monte de unas 560 hectáreas que hay al este, solo es isla con el embalse alto. El mapa 1:50.000 de antes de la presa enseña por qué: el Guadalquivir pasaba por el sur y el este del monte, y por este lado no había río sino un collado, el de Almendros, por el que cruzaba el Camino Real hacia Bujaraiza. El agua salta el collado cuando el embalse pasa de la cota 633,6, hacia el 74 %. Por debajo, este paso queda en seco, Cabeza de la Viña se une a esta orilla y ya no se le puede dar la vuelta en barca: el brazo de Bujaraiza, al norte, se queda como un fondo de saco de unos 3 km. Con el embalse lleno hay aquí 8 m de agua. Fondo medido con láser (unos 30 cm de margen). Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 22 de diciembre de 2026; desde 1997 ha estado por debajo 1148 semanas de 1564.",
+   "p": 30,
+   "siempre": true
+  },
+  {
+   "t": "alto",
+   "n": "Paso del castillo de Bujaraiza",
+   "x": 527.0,
+   "y": 1440.0,
+   "d": "El cerro del castillo es un islote de menos de una hectárea con el embalse lleno. Lo separa de la orilla este paso, que se seca cuando el agua baja de la cota 632,8, hacia el 71 %: entonces se llega andando. Con el embalse lleno hay aquí 9 m de agua. El mapa 1:50.000 de antes de la presa lo rotula «Castillo arruinado de Bujaraiza» y le pone la cota 647; las ruinas están arriba del cerro, siempre fuera del agua. Fondo medido con láser (unos 30 cm de margen).",
+   "p": 30,
+   "siempre": true
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo de Gilillo (hundido)",
+   "x": 583.0,
+   "y": 647.0,
+   "d": "El mapa 1:50.000 de antes de la presa dibuja aquí un cortijo junto al camino de Bujaraiza, a menos de 500 m de donde luego se hizo la presa, y lo rotula «Cortijo de Gilillo» (la letra del mapa no se lee del todo bien). Con el embalse lleno quedan encima unos 60 m de agua. No ha vuelto a quedar en seco desde que hay imágenes de satélite (1984): en el mínimo de septiembre de 1989, con el embalse al 7 % y el agua en la cota 593, seguía con unos 11 m encima. Es una hondura estimada, con un margen de varios metros, porque este fondo no se ha podido medir (va rayado en el mapa). No lo he podido comprobar en ninguna foto: en la de 1956 ya estaba bajo el agua. El sitio es el del mapa antiguo, que aquí puede irse unas decenas de metros, y no sé qué queda en pie.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Cortijos del Horcajo (hundidos)",
+   "x": 693.0,
+   "y": 722.0,
+   "d": "El mapa 1:50.000 de antes de la presa dibuja aquí dos casas en la orilla izquierda del Guadalquivir, junto a un camino, y las rotula «Cortijos del Horcajo». Con el embalse lleno quedan encima unos 56 m de agua. No ha vuelto a quedar en seco desde que hay imágenes de satélite (1984): en el mínimo de septiembre de 1989, con el embalse al 7 % y el agua en la cota 593, seguía con unos 7 m encima. Es una hondura estimada, con un margen de varios metros, porque este fondo no se ha podido medir (va rayado en el mapa). No lo he podido comprobar en ninguna foto: en la de 1956 ya estaba bajo el agua. El sitio es el del mapa antiguo, que aquí puede irse unas decenas de metros, y no sé qué queda en pie.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Venta de Horcajo (hundida)",
+   "x": 734.0,
+   "y": 697.0,
+   "d": "El mapa 1:50.000 de antes de la presa dibuja aquí la «Venta de Horcajo», en la orilla derecha del Guadalquivir, junto a un camino. Con el embalse lleno quedan encima unos 51 m de agua. No ha vuelto a quedar en seco desde que hay imágenes de satélite (1984): en el mínimo de septiembre de 1989, con el embalse al 7 % y el agua en la cota 593, seguía con unos 2 m encima. Es una hondura estimada, con un margen de varios metros, porque este fondo no se ha podido medir (va rayado en el mapa). No lo he podido comprobar en ninguna foto: en la de 1956 ya estaba bajo el agua. El sitio es el del mapa antiguo, que aquí puede irse unas decenas de metros, y no sé qué queda en pie.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Venta del Tío Pavo (hundida)",
+   "x": 745.0,
+   "y": 1031.0,
+   "d": "El mapa 1:50.000 de antes de la presa dibuja aquí la «Venta del Tío Pavo», a unos 300 m del Guadalquivir por su orilla derecha, donde salía un camino hacia el este. Con el embalse lleno quedan encima unos 53 m de agua. No ha vuelto a quedar en seco desde que hay imágenes de satélite (1984): en el mínimo de septiembre de 1989, con el embalse al 7 % y el agua en la cota 593, seguía con unos 5 m encima. Es una hondura estimada, con un margen de varios metros, porque este fondo no se ha podido medir (va rayado en el mapa). No lo he podido comprobar en ninguna foto: en la de 1956 ya estaba bajo el agua. El sitio es el del mapa antiguo, que aquí puede irse unas decenas de metros, y no sé qué queda en pie.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo de Juan Moreno (hundido)",
+   "x": 935.0,
+   "y": 494.0,
+   "d": "El mapa 1:50.000 de antes de la presa dibuja aquí un cortijo en el valle del río Hornos, junto al camino de Bujaraiza, y lo rotula «Cortijo de Juan Mor…» (el final del nombre queda tapado; leo Moreno). Con el embalse lleno quedan encima unos 34 m de agua. Sale en seco cuando el embalse baja de la cota 607, hacia el 20 %. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 29 de noviembre de 2022; desde 1997 ha estado por debajo 9 semanas de 1564. Fondo medido con las orillas de las imágenes de satélite (margen de 1 a 3 m). No lo he podido comprobar en ninguna foto: en la de 1956 ya estaba bajo el agua. El sitio es el del mapa antiguo, que aquí puede irse unas decenas de metros, y no sé qué queda en pie.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo del Charcón (hundido)",
+   "x": 1003.0,
+   "y": 331.0,
+   "d": "El mapa 1:50.000 de antes de la presa dibuja aquí dos edificios, el «Cortijo del Charcón» y una teinada (corral cubierto para el ganado), en el brazo de Hornos. Con el embalse lleno quedan encima unos 22 m de agua. Sale en seco cuando el embalse baja de la cota 619, hacia el 39 %. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 27 de enero de 2026; desde 1997 ha estado por debajo 478 semanas de 1564. Fondo medido con láser (unos 30 cm de margen). En la foto aérea de 1956 el agua llegaba justo hasta aquí, y en la de 2007, con el embalse al 24 %, el sitio está en seco y no se ve nada en pie. El sitio es el del mapa antiguo, que aquí puede irse unas decenas de metros.",
+   "p": 60
+  }
+ ],
+ "lineas_extra": []
+}

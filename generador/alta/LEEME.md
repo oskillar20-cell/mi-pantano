@@ -154,6 +154,24 @@ pdftotext. En los nombres de puentes, `monta_c.py` pone «sobre la» cuando el c
 
 Embalse en cañón (Las Portas): el satélite falla aquí 3,7 m de media contra el láser (orillas muy pendientes). En marco.json, `margen_sat` y `margen_sat_por` cambian el margen que dice la app y la frase de la nota de fuentes; `alisado_sat` (1.5 celdas; por defecto 0.7) alisa lo medido por satélite a medio punto de Landsat para quitar los escalones de 30 m, con lo nunca visto en seco como apoyo por abajo a la cota del nivel más bajo medido. El desfase de cotas salió de la coronación (explanadas de los estribos en el relieve de 5 m frente a la cota oficial): `off`, `zfull_ign` y `lleno_por`, la frase que dice de dónde sale el lleno. La curva se comprueba con las fotos aéreas: `GetFeatureInfo` de `wms-inspire/pnoa-ma`, capa `OI.MosaicElement`, da el mes del vuelo más reciente (aquí 2023-07), `cota_foto.py` la cota del agua en la foto y el boletín de ese mes el volumen. La capa `infoVuelos` de `wms/pnoa-historico` (INFO_FORMAT text/html) dice qué vuelos hay en un punto. `piso_rango` 1 porque las dos imágenes más bajas de Sentinel-2 (agosto de 2021) coinciden. La orden de pesca de Galicia da límites y tramos con coordenadas UTM del huso 29 (pasarlas al 30 con pyproj); la normativa del Miño-Sil está en PDF en www.miteco.gob.es (`normativa_ph_mino-sil_tcm30-552972.pdf`). Cuenca `minosil` y comunidad `gal` añadidas a la app.
 
+Relleno a una cota nominal que no es la del lleno (Tranco de Beas): el relieve del IGN traía casi todo el embalse aplanado a 638,5 m, con el
+lleno en 641,5 y el agua del día del vuelo a 614; `prepara.py` tomaba ese llano por el agua del vuelo y tiraba todo el láser de en medio.
+`"nominal_ign": 638.5` en marco.json le dice la cota del relleno (por defecto, la del lleno). Pista: el paso «agua» da un agua del vuelo
+mucho más alta que las orillas que se ven en el relieve. En este embalse el mapa antiguo es anterior a la presa (`antes: ["mapa"]`), la
+escala de cotas se ató con un par de cota y volumen de un informe del Ministerio (`off` +0,5) y el nivel al que una isla queda unida a
+tierra sale del relieve montado (componentes de tierra al ir bajando el agua; va explicado en `dat/tranco-de-beas/extras.py`). Comprobar
+siempre con la foto de 1956 y el láser si un pueblo «hundido» quedó de verdad bajo el agua: las casas de Bujaraiza están a ras del lleno o
+por encima. El embalse es agua truchera (anexo III de la orden de pesca de Andalucía): solo trucha sin muerte y, en ocho embalses, carpa
+(artículo 8.5); mirar ese anexo antes de escribir la ficha de un embalse de sierra.
+
+Embalse encajado con sombras (Belesar, en curso): `"luz": true` hace que `prepara.py` guarde las normales del relieve (`lib/luz.py`,
+`luz.npz`) y que `lib/mascaras.py` divida el infrarrojo por la luz que recibe cada ladera, quite las celdas en sombra cerrada y descarte
+las escenas con el sol por debajo de 25° (`luz_suelo`, `luz_sombra`, `luz_sol_min`). En `fondo.py`, `peso_seca` (0.5) y `s2_hueco` (0.6)
+se leen del marco. Tabla propia (`lib/tabla_propia.py`) cuando no hay niveles medidos sobre Copernicus: `tabla_ancla: [cota, hm3]` la
+hace pasar por un punto oficial y `tabla_sup_llena` (ha) le da la superficie oficial a embalse lleno; en ficha.json, `tabla_texto`
+sustituye al texto de la tabla propia en la nota de fuentes. Si el marco automático corta la cola (la lámina del IGN toca el borde),
+ampliar `marco` a mano y rehacer desde `prepara.py`.
+
 Normas del Júcar: la resolución de navegación y su anexo I están en chj.es (se leen con WebFetch); `arreglos/jucar_navegacion_2026.py` pone
 al día los embalses ya publicados cuando cambia. El impreso de declaración responsable dice en qué zona de mejillón cebra está cada embalse.
 

@@ -119,6 +119,13 @@ def tabla(d0, cfg, roi, av, ESC, area_img, cap, log=print):
     Devuelve dict(curva=<para marco.json>, info=<para fondo_info.json>)."""
     e0, n1, W, H, cell = cfg["marco"]; nmn = float(cfg["nmn_oficial"])
     A_full = _sup_llena(d0, cfg, av)                                   # km2 del contorno aplanado: la superficie a lleno
+    # "tabla_sup_llena" (ha) en marco.json: la superficie OFICIAL a lleno cuando no casa con el contorno del relieve. El boletín da el
+    # volumen que sale de la tabla del explotador, y es esa tabla la que hay que imitar para pasar de volumen a cota. En Belesar la ficha
+    # oficial da 1.909,65 ha y el contorno del IGN tiene 1.173: los tres datos oficiales que se conocen (655 hm3 y 1.909,65 ha a la cota
+    # 330, y 49 hm3 por debajo de la 270) casan entre sí, y con las superficies de verdad no cabrían 606 hm3 en esos 60 m.
+    A_cont = A_full
+    if cfg.get("tabla_sup_llena"):
+        A_full = float(cfg["tabla_sup_llena"]) / 100.0
     v_lo = min(float(np.min(ESC[t][2])) for t in ESC) * 0.99
     vg = np.linspace(v_lo, cap, 1201); ai = np.maximum(np.asarray(area_img(vg), float), 1e-3); Vb = 0.85 * cap
     # la superficie de las imágenes viene en escalones (ajuste monótono de pocas escenas): se alisa, sin dejar de crecer
@@ -131,7 +138,7 @@ def tabla(d0, cfg, roi, av, ESC, area_img, cap, log=print):
         dz = np.concatenate([[0.0], np.cumsum(np.diff(vg) * 2 / (a[1:] + a[:-1]))])       # subida desde v_lo
         return nmn - (dz[-1] - dz), a
 
-    info = dict(A_full_ha=A_full * 100, Vb=Vb, nmn=nmn); P = np.zeros((0, 2)); r = R_TIPICO; c = None
+    info = dict(A_full_ha=A_full * 100, A_contorno_ha=A_cont * 100, Vb=Vb, nmn=nmn); P = np.zeros((0, 2)); r = R_TIPICO; c = None
     try:
         cop = _copernicus(d0, cfg); base, iz = zona_medida(cop, av, cell, log); info.update(iz)
     except Exception as ex:
@@ -154,6 +161,15 @@ def tabla(d0, cfg, roi, av, ESC, area_img, cap, log=print):
         log(f"   tabla propia: {len(med)} niveles medidos sobre Copernicus entre {info['v_pares'][0]:.0f} y {info['v_pares'][1]:.0f} hm3; la superficie de las imágenes casa con ellos "
             f"multiplicada por {r:.3f}; desfase constante {c:+.2f} m (geoide de Copernicus y sesgo de la orilla), fallo medio {info['desv']:.2f} m"
             + (f"; los {len(alt)} niveles por encima del 85 % quedan {np.median(da):+.2f} m respecto a la tabla" if len(da) else ""))
+    elif cfg.get("tabla_ancla"):
+        # sin niveles sobre Copernicus, pero con un punto oficial suelto (Belesar: el nivel mínimo de explotación de la concesión, 270 m,
+        # y el volumen que queda por debajo, 655 - 606 de volumen útil = 49 hm3): r es el que hace pasar la tabla por él. En un cañón de
+        # 100 a 200 m de ancho las imágenes se dejan mucha más orilla que en un embalse abierto, y el 1,08 típico se queda corto.
+        za, va = [float(x) for x in cfg["tabla_ancla"][:2]]; rs = np.arange(0.90, 2.0001, 0.005)
+        err = [abs(float(np.interp(va, vg, curva(r_)[0])) - za) for r_ in rs]; r = float(rs[int(np.argmin(err))])
+        info.update(r=r, c=None, pares=int(len(med)), ancla=[za, va], ancla_err=float(min(err)), motivo=info.get("motivo", "pocos niveles medidos sobre Copernicus"))
+        log(f"   tabla propia: sin niveles medidos sobre Copernicus ({info['motivo']}); la superficie de las imágenes va multiplicada por {r:.3f} para que la tabla "
+            f"pase por el punto oficial de {va:.0f} hm3 a {za:.1f} m (queda a {min(err):.2f} m)")
     else:
         info.update(r=r, c=None, pares=int(len(med)), motivo=info.get("motivo", "pocos niveles medidos sobre Copernicus"))
         log(f"   tabla propia: sin niveles medidos sobre Copernicus ({info['motivo']}); superficie de las imágenes por {r:.2f}, lo típico")
@@ -163,7 +179,9 @@ def tabla(d0, cfg, roi, av, ESC, area_img, cap, log=print):
     vs[-1] = cap; ars[-1] = A_full * 100
     info["pares_lista"] = [[round(float(v), 1), round(float(z + (c or 0.0)), 2)] for v, z in P[np.argsort(P[:, 0])]] if len(P) else []
     curva_ = dict(puntos=[[round(float(z), 3), round(float(v), 2)] for z, v in zip(zs, vs)], superficie_ha=[round(float(a), 1) for a in ars], propia=True, dato=0.0,
-                  fuente="tabla propia: el nivel de lleno y su contorno (IGN), la superficie de agua de las imágenes de satélite y el relieve de radar Copernicus")
+                  fuente="tabla propia: el nivel de lleno y su " + ("superficie oficial" if cfg.get("tabla_sup_llena") else "contorno (IGN)")
+                         + ", la superficie de agua de las imágenes de satélite y "
+                         + (f"un punto oficial ({cfg['tabla_ancla'][1]:g} hm³ a la cota {cfg['tabla_ancla'][0]:g})" if info.get("ancla") else "el relieve de radar Copernicus"))
     log(f"   tabla propia: de {zs[0]:.2f} m ({vs[0]:.0f} hm3, {ars[0]:.0f} ha) a {zs[-1]:.2f} m ({vs[-1]:.0f} hm3, {ars[-1]:.0f} ha); " +
         ", ".join(f"{z:.0f} m: {v:.0f} hm3" for z, v in zip(zs, vs) if abs(z - round(z)) < 1e-6 and int(round(z)) % 4 == 0))
     return dict(curva=curva_, info=info)
