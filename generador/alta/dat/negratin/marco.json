@@ -1,0 +1,220 @@
+{
+ "clave": [
+  "Guadalquivir",
+  "Negratín"
+ ],
+ "cap": 571,
+ "nmn_oficial": 637.5,
+ "cauce_oficial": 575.5,
+ "presa_ll": [
+  37.5627,
+  -2.9528
+ ],
+ "presa": [
+  [
+   503977,
+   4157199
+  ],
+  [
+   504133,
+   4156784
+  ]
+ ],
+ "presa_osm": {
+  "n": "",
+  "largo": 443,
+  "dist": 216
+ },
+ "presa_lineas": [
+  [
+   [
+    508827,
+    4150667
+   ],
+   [
+    508798,
+    4150657
+   ]
+  ],
+  [
+   [
+    508813,
+    4150676
+   ],
+   [
+    508799,
+    4150670
+   ]
+  ],
+  [
+   [
+    508809,
+    4150694
+   ],
+   [
+    508785,
+    4150698
+   ]
+  ],
+  [
+   [
+    508806,
+    4150704
+   ],
+   [
+    508790,
+    4150706
+   ]
+  ],
+  [
+   [
+    503977,
+    4157199
+   ],
+   [
+    503964,
+    4157192
+   ],
+   [
+    503939,
+    4157143
+   ],
+   [
+    503951,
+    4157111
+   ],
+   [
+    503964,
+    4157078
+   ],
+   [
+    503980,
+    4157037
+   ],
+   [
+    503990,
+    4157023
+   ],
+   [
+    504008,
+    4156987
+   ],
+   [
+    504026,
+    4156948
+   ],
+   [
+    504047,
+    4156894
+   ],
+   [
+    504054,
+    4156876
+   ],
+   [
+    504072,
+    4156854
+   ],
+   [
+    504114,
+    4156806
+   ],
+   [
+    504115,
+    4156795
+   ],
+   [
+    504116,
+    4156782
+   ],
+   [
+    504133,
+    4156784
+   ],
+   [
+    504035,
+    4157039
+   ],
+   [
+    504021,
+    4157073
+   ],
+   [
+    504000,
+    4157129
+   ],
+   [
+    503981,
+    4157176
+   ],
+   [
+    503977,
+    4157189
+   ],
+   [
+    503977,
+    4157199
+   ]
+  ]
+ ],
+ "presa_afinada": true,
+ "marco": [
+  503100,
+  4166760,
+  1900,
+  1200,
+  10
+ ],
+ "ha_basto": 2431,
+ "cobertura": "Elevacion25830_5",
+ "pasadas": {
+  "Elevacion25830_5": {
+   "cubre": 1.0,
+   "ha_vaso": 2445.8125,
+   "ha_plano": 925.125,
+   "nivel": 632.5,
+   "ha_seco": 1520.6875
+  },
+  "Elevacion25830_2": {
+   "cubre": 1.0,
+   "ha_vaso": 2448.375,
+   "ha_plano": 928.5625,
+   "nivel": 632.5,
+   "ha_seco": 1519.8125
+  }
+ },
+ "niveles_vuelo": [
+  [
+   614.0,
+   62.3
+  ],
+  [
+   619.9,
+   1.0
+  ],
+  [
+   632.5,
+   977.5
+  ]
+ ],
+ "z_agua_vuelo": 632.85,
+ "v_vuelo_aprox": 470.1,
+ "aplanado": false,
+ "hilos": 3,
+ "zBase": 571,
+ "zEsc": 50,
+ "z3": 560,
+ "T_curvas": 2000,
+ "banda": 5,
+ "pf": 5,
+ "teselas_s2": [
+  "30SVG",
+  "30SWG"
+ ],
+ "v_corte": 487.2,
+ "off": -0.2,
+ "lleno_de_fondo": true,
+ "nota_off": "off -0,2: el SAIH daba el 31-12-2026 la cota 625,793 con 331,834 hm3 y la curva de imágenes y láser pone ese volumen a 625,99 m del IGN; la coronación (643 oficial) sale a 642,6-642,9 en el relieve (+0,2) y el cierre de la capacidad pediría -0,55: margen de unos 0,3 m",
+ "piso_franja": true,
+ "nota_piso": "piso_franja: la imagen más baja (Landsat 5 del 11-09-1995, 17 hm3) mirada y limpia; entre ella y el segundo nivel (37 hm3) hay 140 ha que se reparten entre las dos orillas y van rayadas"
+}

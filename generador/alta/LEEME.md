@@ -138,6 +138,20 @@ Los tipos de marca de `extras.json` tienen que ser los de `TIPOS` en index.html 
 zpesca): `monta_c.py` se para si no. Embalse en dos comunidades: la máscara de una de ellas sale de los límites de OpenStreetMap que baja
 `prepara.py` (`dat/ebro/extras.py`, función `cantabria`), va como `zonas_mascara` y la comunidad nueva se añade a `ZP` en mas.js.
 
+Embalse que el láser pilló cerca de su máximo histórico (Negratín): `fondo.py` mide el corrimiento y el empalme del satélite con el láser solo
+hasta el quinto nivel más alto que han visto las imágenes (`z_escena_alta` en fondo_info.json). Por encima de ese nivel las celdas «mojadas»
+son fallos de las máscaras: daban un falso «satélite 2 m bajo» y el empalme subía hasta 2,5 m el fondo de justo debajo del agua del vuelo.
+Si la franja que se puede medir tiene menos de 2 m, el empalme no se hace (`empalme_sin_franja`). `"piso_franja": true` en marco.json sirve
+cuando la imagen más baja se ha mirado y está limpia: lo que solo ella vio seco (141 ha aquí) se reparte entre su orilla y la del segundo
+nivel según la distancia a cada una, y `monta_a.py` lo deja como estimado (rayado), porque se sabe entre qué dos cotas está y no la de cada
+punto. Obra hundida que no sale en el láser ni se distingue en las fotos: `p/puente_s2.py <id> x0,y0,x1,y1 salida.json` compara, en cada
+imagen de Sentinel-2, el infrarrojo sobre la línea de la obra con el de dos paralelas a 40 m y enseña entre qué niveles asoma (puente viejo
+de Zújar a Pozo Alcón: lo alto hacia 610,2 m del IGN). Las posiciones del mapa antiguo se van aquí hasta 125 m y no siempre hacia el mismo
+lado: cada marca dice si su sitio es el de la foto de 1956 o el del mapa. Las capas de `wms/pnoa-historico` de 2008, 2019 y 2022 van en
+mayúsculas (`PNOA2022`; en minúsculas el servidor da error). La normativa del plan del Guadalquivir (artículos 13 y 59 y apéndice 16, con
+la tabla de navegación embalse a embalse) está en PDF en www.miteco.gob.es (`normativa_ph_guadalquivir_tcm30-552976.pdf`) y se lee con
+pdftotext. En los nombres de puentes, `monta_c.py` pone «sobre la» cuando el cauce es rambla, rivera, garganta, cañada y parecidos.
+
 Normas del Júcar: la resolución de navegación y su anexo I están en chj.es (se leen con WebFetch); `arreglos/jucar_navegacion_2026.py` pone
 al día los embalses ya publicados cuando cambia. El impreso de declaración responsable dice en qué zona de mejillón cebra está cada embalse.
 

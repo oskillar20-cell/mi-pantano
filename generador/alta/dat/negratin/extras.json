@@ -1,0 +1,548 @@
+{
+ "pois_extra": [
+  {
+   "t": "puente",
+   "n": "Puente viejo de la carretera de Zújar a Pozo Alcón",
+   "x": 1121.0,
+   "y": 709.0,
+   "d": "La carretera vieja cruzaba aquí el río, algo más de medio kilómetro por debajo de donde se juntan el Guadalentín y el río que llega del este por los Baños (el Guardal de la orden de pesca, que el plan hidrológico llama ya Guadiana Menor). En la foto aérea de 1956 el puente se ve entero, de unos 90 m, sobre un cauce de gravas; el mapa 1:50.000 de antes del embalse lo dibuja unos 125 m más al suroeste. No he encontrado quién cuente si se voló o se dejó. Lo que sé sale de las imágenes de satélite: con el agua por debajo de la cota 610,2 aparece una línea seca justo sobre el trazado del puente mientras a 40 m a cada lado sigue habiendo agua, y el fondo de alrededor no se seca hasta la cota 608,3. O sea, que queda algo en pie (tablero, pilas o el terraplén) que levanta unos 2 m del fondo, con lo más alto hacia la cota 610,0 y medio metro de margen. OJO AL NAVEGAR: con el embalse entre el 22 y el 25 % queda a ras de agua o con menos de metro y medio encima, y no se ve. Según el boletín, la última semana con el agua por debajo del 25 % fue la del 2 de diciembre de 2025; desde 1997 ha estado por debajo 80 semanas de 1564. Con el embalse lleno tiene unos 28 m de agua encima.",
+   "p": 6,
+   "za": 610.0,
+   "zam": 0.5,
+   "siempre": true
+  },
+  {
+   "t": "edif",
+   "n": "Baños de Zújar antiguos y su poza termal",
+   "x": 1320.0,
+   "y": 559.5,
+   "d": "El balneario viejo de Zújar estaba aquí, en la orilla del río, al pie del Jabalcón: en la foto aérea de 1956 se ve el conjunto, una docena de edificios a los dos lados de la carretera, con un jardín de calles en cruz hacia el río. Un plano de la Fundación Arquia lo da por anegado en 1985; el balneario de ahora está en la ladera, justo encima. El manantial sigue brotando abajo: en las fotos aéreas de 2019 y 2022, con el embalse al 35 y al 27 %, en el sitio del balneario hay una poza de agua turquesa de unos 45 m, con un camino que baja hasta ella desde la orilla, y no se ve ningún muro en pie (esta cola es donde el río deja su lodo). El borde de la poza está hacia la cota 617,6 según el láser: con el embalse por encima del 37 % queda tapada, y por debajo asoma. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 3 de febrero de 2026; desde 1997 ha estado por debajo 307 semanas de 1564. Con el embalse lleno tiene unos 20 m de agua encima. Megaconstrucciones habla de unas termas romanas que salen a la luz cuando baja el agua, a unos 18 m de profundidad: casa con esta cota, pero en las fotos yo solo distingo la poza.",
+   "p": 7,
+   "za": 617.5999999999999,
+   "zam": 0.6,
+   "siempre": true
+  },
+  {
+   "t": "edif",
+   "n": "Casas del cruce de carreteras (kilómetro 15)",
+   "x": 1116.0,
+   "y": 733.0,
+   "d": "Al sur del puente viejo la carretera de Pozo Alcón se unía a la de Baza a los Baños de Zújar, junto al mojón del kilómetro 15 que rotula el mapa 1:50.000 de antes del embalse. En la foto aérea de 1956 hay dos grupos de casas junto al cruce, a unos 80 m uno de otro. El suelo está hacia la cota 614: se tapa con el embalse por encima del 30 % y con él lleno quedan unos 24 m de agua encima. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 3 de febrero de 2026; desde 1997 ha estado por debajo 192 semanas de 1564. Era una casa de labor de mampostería y tapial: lo normal es que queden los cimientos y un montón de piedra, no muros en pie. No lo he visto. Posición tomada de la foto aérea de 1956.",
+   "p": 22,
+   "za": 614.246044921875,
+   "zam": 1.5
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo Marul",
+   "x": 295.0,
+   "y": 939.0,
+   "d": "En la foto aérea de 1956 se ve la casa, con su sombra, y una alberca o una mancha de árboles unos 60 m al sur. El suelo está hacia la cota 611: se tapa con el embalse por encima del 24 % y con él lleno quedan unos 27 m de agua encima. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 19 de marzo de 2024; desde 1997 ha estado por debajo 67 semanas de 1564. Era una casa de labor de mampostería y tapial: lo normal es que queden los cimientos y un montón de piedra, no muros en pie. No lo he visto. Posición tomada de la foto aérea de 1956.",
+   "p": 24,
+   "za": 611.0742309570312,
+   "zam": 1.5
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo Seco",
+   "x": 335.0,
+   "y": 835.0,
+   "d": "En la foto aérea de 1956 se ven la casa y, pegada, la era redonda. El suelo está hacia la cota 606: se tapa con el embalse por encima del 16 % y con él lleno quedan unos 32 m de agua encima. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 6 de febrero de 1996; desde 1997 no ha vuelto a pasar. Era una casa de labor de mampostería y tapial: lo normal es que queden los cimientos y un montón de piedra, no muros en pie. No lo he visto. Posición tomada de la foto aérea de 1956.",
+   "p": 24,
+   "za": 606.0620239257812,
+   "zam": 1.5
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo de la Gala",
+   "x": 534.5,
+   "y": 848.5,
+   "d": "En la foto aérea de 1956 hay una casa clara en el recodo del río; la doy por el cortijo que rotula el mapa, que lo pone unos 60 m más al sur. El suelo está hacia la cota 600: se tapa con el embalse por encima del 8 % y con él lleno quedan unos 38 m de agua encima. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 26 de diciembre de 1995; desde 1997 no ha vuelto a pasar. Era una casa de labor de mampostería y tapial: lo normal es que queden los cimientos y un montón de piedra, no muros en pie. No lo he visto. Posición tomada de la foto aérea de 1956.",
+   "p": 24,
+   "za": 599.6701782226562,
+   "zam": 1.5
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo del Barco",
+   "x": 788.0,
+   "y": 808.0,
+   "d": "En la foto aérea de 1956 se ve bien: un edificio de unos 30 m con corral, y su era unos 70 m al este. El suelo está hacia la cota 603: se tapa con el embalse por encima del 11 % y con él lleno quedan unos 35 m de agua encima. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 16 de enero de 1996; desde 1997 no ha vuelto a pasar. Era una casa de labor de mampostería y tapial: lo normal es que queden los cimientos y un montón de piedra, no muros en pie. No lo he visto. Posición tomada de la foto aérea de 1956.",
+   "p": 23,
+   "za": 602.8618896484375,
+   "zam": 1.5
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo de la Cifra",
+   "x": 862.5,
+   "y": 710.5,
+   "d": "En la foto aérea de 1956 es un edificio con tejado oscuro al borde de la vega; el mapa lo pone unos 115 m más al sur. En la foto aérea de 2022, con el embalse en la cota 612,8 (el 27 %), quedaba en seco y no se ven muros, solo matas. El suelo está hacia la cota 619: se tapa con el embalse por encima del 41 % y con él lleno quedan unos 19 m de agua encima. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 10 de febrero de 2026; desde 1997 ha estado por debajo 381 semanas de 1564. Era una casa de labor de mampostería y tapial: lo normal es que queden los cimientos y un montón de piedra, no muros en pie. No lo he visto. Posición tomada de la foto aérea de 1956.",
+   "p": 24,
+   "za": 619.144970703125,
+   "zam": 1.5
+  },
+  {
+   "t": "edif",
+   "n": "Casa Cueva",
+   "x": 984.0,
+   "y": 666.5,
+   "d": "Junto a la carretera vieja de Pozo Alcón. En la foto aérea de 1956 se ven dos o tres construcciones con árboles. En la foto aérea de 2022, con el embalse en la cota 612,8 (el 27 %), quedaba en seco y no se ve nada en pie. El suelo está hacia la cota 620: se tapa con el embalse por encima del 42 % y con él lleno quedan unos 18 m de agua encima. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 10 de febrero de 2026; desde 1997 ha estado por debajo 396 semanas de 1564. Era una casa de labor de mampostería y tapial: lo normal es que queden los cimientos y un montón de piedra, no muros en pie. No lo he visto. Posición tomada de la foto aérea de 1956.",
+   "p": 26,
+   "za": 619.5574462890625,
+   "zam": 1.5
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo sin nombre junto a la carretera vieja",
+   "x": 1012.0,
+   "y": 671.0,
+   "d": "En la foto aérea de 1956 es un cortijo grande, de varios edificios, unos 150 m al sur de la carretera de Pozo Alcón; el mapa antiguo lo dibuja sin rótulo. En la foto aérea de 2022, con el embalse en la cota 612,8 (el 27 %), quedaba justo en la orilla y se ve una mancha clara de escombros. El suelo está hacia la cota 615: se tapa con el embalse por encima del 31 % y con él lleno quedan unos 23 m de agua encima. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 3 de febrero de 2026; desde 1997 ha estado por debajo 204 semanas de 1564. Era una casa de labor de mampostería y tapial: lo normal es que queden los cimientos y un montón de piedra, no muros en pie. No lo he visto. Posición tomada de la foto aérea de 1956.",
+   "p": 25,
+   "za": 614.6102416992187,
+   "zam": 1.5
+  },
+  {
+   "t": "edif",
+   "n": "Casa de la Barca",
+   "x": 767.0,
+   "y": 760.0,
+   "d": "El mapa antiguo rotula aquí la Casa de la Barca, en la orilla derecha, y el Cortijo del Barco enfrente: por aquí se pasaba el Guadiana Menor en barca. En la foto aérea de 1956 se ve el camino que baja recto al río, entre dos filas de árboles, y una construcción pequeña junto al agua. Está en lo más hondo del embalse: hacia la cota 595, con unos 43 m de agua encima con el embalse lleno. Ese fondo no lo ha visto seco ninguna imagen desde septiembre de 1995 (17 hm³, el 3 %), así que la cota es estimada. Era una casa de labor de mampostería y tapial: lo normal es que queden los cimientos y un montón de piedra, no muros en pie. No lo he visto. Posición tomada de la foto aérea de 1956.",
+   "p": 26,
+   "za": 595.345654296875,
+   "zam": 3.0,
+   "siempre": true
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo Las Tiesas",
+   "x": 248.0,
+   "y": 946.0,
+   "d": "El suelo está hacia la cota 610: se tapa con el embalse por encima del 23 % y con él lleno quedan unos 28 m de agua encima. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 5 de marzo de 2024; desde 1997 ha estado por debajo 58 semanas de 1564. Era una casa de labor de mampostería y tapial: lo normal es que queden los cimientos y un montón de piedra, no muros en pie. No lo he visto. Posición del mapa antiguo, que en este embalse se va hasta unos 100 m: tómala como zona, no como punto.",
+   "p": 27,
+   "za": 610.2730834960937,
+   "zam": 2.5
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo del Contador",
+   "x": 422.0,
+   "y": 865.0,
+   "d": "En la foto aérea de 2022, con el embalse en la cota 612,8 (el 27 %), el sitio era una punta de tierra en seco y no se ve nada en pie. El suelo está hacia la cota 613: se tapa con el embalse por encima del 27 % y con él lleno quedan unos 25 m de agua encima. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 27 de enero de 2026; desde 1997 ha estado por debajo 140 semanas de 1564. Era una casa de labor de mampostería y tapial: lo normal es que queden los cimientos y un montón de piedra, no muros en pie. No lo he visto. Posición del mapa antiguo, que en este embalse se va hasta unos 100 m: tómala como zona, no como punto.",
+   "p": 27,
+   "za": 612.9373291015625,
+   "zam": 2.5
+  },
+  {
+   "t": "edif",
+   "n": "La Canaleja: cortijo",
+   "x": 602.0,
+   "y": 945.0,
+   "d": "El mapa dibuja una casa junto al rótulo del paraje. En la foto aérea de 2022, con el embalse en la cota 612,8 (el 27 %), quedaba en seco y no se ve nada en pie. El suelo está hacia la cota 624: se tapa con el embalse por encima del 53 % y con él lleno quedan unos 14 m de agua encima. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 17 de febrero de 2026; desde 1997 ha estado por debajo 714 semanas de 1564. Era una casa de labor de mampostería y tapial: lo normal es que queden los cimientos y un montón de piedra, no muros en pie. No lo he visto. Posición del mapa antiguo, que en este embalse se va hasta unos 100 m: tómala como zona, no como punto.",
+   "p": 28,
+   "za": 623.9532592773437,
+   "zam": 2.5
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo Cuesta Huerga",
+   "x": 334.0,
+   "y": 962.0,
+   "d": "Queda alto: en la foto aérea de 2022, con el embalse en la cota 612,8 (el 27 %), estaba en seco, entre pinos. El suelo está hacia la cota 630: se tapa con el embalse por encima del 71 % y con él lleno quedan unos 8 m de agua encima. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 22 de diciembre de 2026; desde 1997 ha estado por debajo 1224 semanas de 1564. Era una casa de labor de mampostería y tapial: lo normal es que queden los cimientos y un montón de piedra, no muros en pie. No lo he visto. Posición del mapa antiguo, que en este embalse se va hasta unos 100 m: tómala como zona, no como punto.",
+   "p": 29,
+   "za": 629.9317749023437,
+   "zam": 2.5
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo con eras",
+   "x": 672.0,
+   "y": 912.0,
+   "d": "El mapa solo pone «Cortijo». En la foto aérea de 1956 se ven dos eras redondas sobre el cerro. El suelo está hacia la cota 630: se tapa con el embalse por encima del 70 % y con él lleno quedan unos 8 m de agua encima. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 22 de diciembre de 2026; desde 1997 ha estado por debajo 1165 semanas de 1564. Era una casa de labor de mampostería y tapial: lo normal es que queden los cimientos y un montón de piedra, no muros en pie. No lo he visto. Posición del mapa antiguo, que en este embalse se va hasta unos 100 m: tómala como zona, no como punto.",
+   "p": 29,
+   "za": 629.5542114257812,
+   "zam": 2.5
+  },
+  {
+   "t": "edif",
+   "n": "Ermita de San Isidro y cortijo",
+   "x": 742.0,
+   "y": 867.0,
+   "d": "El mapa rotula juntos la ermita y un cortijo; en la foto aérea de 1956 se ven dos eras redondas, y no sé cuál de las construcciones era la ermita. El suelo está hacia la cota 627: se tapa con el embalse por encima del 62 % y con él lleno quedan unos 11 m de agua encima. Según el boletín, la última semana con el agua por debajo de ese nivel fue la del 22 de diciembre de 2026; desde 1997 ha estado por debajo 928 semanas de 1564. Era una casa de labor de mampostería y tapial: lo normal es que queden los cimientos y un montón de piedra, no muros en pie. No lo he visto. Posición del mapa antiguo, que en este embalse se va hasta unos 100 m: tómala como zona, no como punto.",
+   "p": 28,
+   "za": 627.2712524414062,
+   "zam": 2.5
+  }
+ ],
+ "lineas_extra": [
+  {
+   "n": "Puente viejo de la carretera de Pozo Alcón",
+   "pts": [
+    [
+     1117,
+     706.5
+    ],
+    [
+     1121,
+     709
+    ],
+    [
+     1125,
+     711.5
+    ]
+   ]
+  },
+  {
+   "n": "Carretera vieja de Baza a los Baños de Zújar",
+   "pts": [
+    [
+     1107.0,
+     739.0
+    ],
+    [
+     1110.1,
+     736.5
+    ],
+    [
+     1113.3,
+     734.0
+    ],
+    [
+     1116.4,
+     731.6
+    ],
+    [
+     1119.6,
+     729.1
+    ],
+    [
+     1122.7,
+     726.6
+    ],
+    [
+     1125.8,
+     724.1
+    ],
+    [
+     1128.9,
+     721.6
+    ],
+    [
+     1131.9,
+     718.9
+    ],
+    [
+     1134.9,
+     716.3
+    ],
+    [
+     1137.8,
+     713.5
+    ],
+    [
+     1140.6,
+     710.7
+    ],
+    [
+     1143.4,
+     707.9
+    ],
+    [
+     1146.3,
+     705.0
+    ],
+    [
+     1148.5,
+     701.7
+    ],
+    [
+     1150.7,
+     698.4
+    ],
+    [
+     1152.9,
+     695.0
+    ],
+    [
+     1155.4,
+     691.9
+    ],
+    [
+     1157.9,
+     688.8
+    ],
+    [
+     1160.5,
+     685.7
+    ],
+    [
+     1163.3,
+     682.9
+    ],
+    [
+     1166.1,
+     680.1
+    ],
+    [
+     1169.0,
+     677.2
+    ],
+    [
+     1171.8,
+     674.4
+    ],
+    [
+     1174.9,
+     671.8
+    ],
+    [
+     1177.9,
+     669.3
+    ],
+    [
+     1181.0,
+     666.7
+    ],
+    [
+     1184.0,
+     664.1
+    ],
+    [
+     1187.0,
+     661.4
+    ],
+    [
+     1188.8,
+     659.7
+    ]
+   ]
+  },
+  {
+   "n": "Carretera vieja de Baza a los Baños de Zújar",
+   "pts": [
+    [
+     1239.1,
+     638.2
+    ],
+    [
+     1241.6,
+     635.1
+    ],
+    [
+     1244.2,
+     632.0
+    ],
+    [
+     1246.8,
+     629.0
+    ],
+    [
+     1249.3,
+     625.9
+    ],
+    [
+     1251.8,
+     622.8
+    ],
+    [
+     1254.3,
+     619.6
+    ],
+    [
+     1256.7,
+     616.4
+    ],
+    [
+     1259.3,
+     613.4
+    ],
+    [
+     1262.4,
+     610.9
+    ],
+    [
+     1265.6,
+     608.4
+    ],
+    [
+     1268.6,
+     605.8
+    ],
+    [
+     1271.5,
+     603.1
+    ],
+    [
+     1274.5,
+     600.4
+    ],
+    [
+     1277.4,
+     597.7
+    ],
+    [
+     1280.4,
+     595.0
+    ],
+    [
+     1283.4,
+     592.4
+    ],
+    [
+     1286.6,
+     590.1
+    ],
+    [
+     1290.4,
+     589.0
+    ],
+    [
+     1294.3,
+     587.9
+    ],
+    [
+     1298.1,
+     586.8
+    ],
+    [
+     1301.6,
+     585.2
+    ],
+    [
+     1304.1,
+     582.1
+    ],
+    [
+     1306.6,
+     579.0
+    ],
+    [
+     1309.0,
+     575.7
+    ],
+    [
+     1311.2,
+     572.4
+    ],
+    [
+     1313.4,
+     569.1
+    ],
+    [
+     1315.7,
+     565.8
+    ],
+    [
+     1318.1,
+     562.6
+    ],
+    [
+     1319.6,
+     560.6
+    ]
+   ]
+  },
+  {
+   "n": "Carretera vieja de Zújar a Pozo Alcón",
+   "pts": [
+    [
+     1125.0,
+     711.5
+    ],
+    [
+     1126.3,
+     715.3
+    ],
+    [
+     1127.5,
+     719.1
+    ],
+    [
+     1128.5,
+     721.9
+    ]
+   ]
+  },
+  {
+   "n": "Carretera vieja de Zújar a Pozo Alcón",
+   "pts": [
+    [
+     1117.0,
+     706.5
+    ],
+    [
+     1113.1,
+     705.6
+    ],
+    [
+     1109.2,
+     704.8
+    ],
+    [
+     1106.2,
+     702.4
+    ],
+    [
+     1103.6,
+     699.4
+    ],
+    [
+     1101.0,
+     696.3
+    ],
+    [
+     1098.4,
+     693.3
+    ],
+    [
+     1095.8,
+     690.2
+    ],
+    [
+     1093.2,
+     687.2
+    ],
+    [
+     1091.5,
+     683.6
+    ],
+    [
+     1089.8,
+     679.9
+    ],
+    [
+     1088.2,
+     676.3
+    ],
+    [
+     1086.5,
+     672.7
+    ],
+    [
+     1084.9,
+     669.0
+    ],
+    [
+     1083.1,
+     665.5
+    ],
+    [
+     1081.0,
+     662.0
+    ],
+    [
+     1079.0,
+     658.6
+    ],
+    [
+     1076.9,
+     655.2
+    ],
+    [
+     1075.1,
+     652.2
+    ]
+   ]
+  }
+ ]
+}

@@ -172,6 +172,9 @@ if Rp.any():
 fuente = np.zeros((H, W), np.uint8)
 fuente[av & np.isfinite(S)] = 1
 fuente[R | Rc | hueco] = 2
+if "franja1" in F:                                   # lo que solo vio seco la imagen más baja (fondo.py, "piso_franja"): se sabe entre qué dos cotas está, no cuál
+    fr1 = a2(F["franja1"], False, bool) & av & (fuente == 1); fuente[fr1] = 2; A["franja1_ha"] = float(fr1.sum() * cell * cell / 1e4)
+    log(f"franja de la imagen más baja: {A['franja1_ha']:.0f} ha repartidas entre dos orillas; se dibujan como estimadas")
 fuente[tpa] = 1; fuente[tpn] = 2                     # tierra aplanada: la orilla sale del satélite y el resto, del modelo Copernicus (estimado)
 # 3b. brazos estrechos (menos de 120 m de agua de orilla a orilla el día del vuelo): ahí el satélite da el fondo alto.
 #     Misma corrección que llevan los embalses ya publicados (generador/brazos.py): solo baja, y lo que cambia queda como estimado.

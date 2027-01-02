@@ -268,6 +268,7 @@ for b in puentes:
 def min_ini(t):
     return t[:1].lower() + t[1:]
 RENOMBRA = cfg.get("renombra", {})
+FEMENINOS = {"rambla", "rivera", "ribera", "garganta", "cañada", "acequia", "reguera", "riera", "vaguada", "regata", "barranca", "torrentera", "cárcava", "quebrada"}   # cauces que piden «la»
 quitados = []
 for g in grupos:
     x, y = float(g["c"][0]), float(g["c"][1])
@@ -292,7 +293,7 @@ for g in grupos:
         n = "Puente"
     i = CA.cerca(red, x, y, 4, mayor=True)                 # sobre qué río o arroyo está
     if i >= 0 and nom[i] >= 0:
-        c = nombres[nom[i]]; n += " sobre el " + min_ini(c)
+        c = nombres[nom[i]]; n += (" sobre la " if c.split()[0].lower() in FEMENINOS else " sobre el ") + min_ini(c)
     pois.append(dict(t="puente", n=n, x=round(x, 1), y=round(y, 1), d="Puente según OpenStreetMap. La cota es la del fondo bajo el puente, no la del tablero.", p=20, z=z, st=st, f=f, _largo=round(g["largo"])))
 log("puentes que no se ponen (fuera del embalse o pasos cortos en la punta de un brazo):", quitados)
 for r in infra:

@@ -100,6 +100,7 @@ def solo_embalse(A, V, radio):
     return quita, sup
 
 R = {}; INFO["agua_suelta_ha"] = {}; SUP = []
+FRANJA1 = None
 for tipo in ("s2", "landsat"):
     if not os.path.exists(d0 + tipo + ".log"):
         continue
@@ -302,6 +303,20 @@ else:
     # Por debajo del quinto nivel más bajo no hay con qué comparar. "piso_rango" de marco.json lo cambia (0 = el más bajo, 1 = el segundo…) cuando las
     # imágenes más bajas se han mirado una a una y están limpias: en el embalse del Ebro, muy llano, del quinto nivel (109 hm3) al segundo (87) hay 450 ha.
     vsb = np.sort(R[bajo]["vs"]); v_piso = float(vsb[min(int(cfg.get("piso_rango", 4)), len(vsb) - 1)])
+    # "piso_franja": la imagen más baja se ha mirado y está limpia, pero es una sola (`valido` pide dos, y sus celdas quedaban sin dato). Lo que
+    # solo ella vio seco está entre su orilla y la del segundo nivel: se reparte entre las dos por distancia, el piso baja a ese nivel y las
+    # celdas se apuntan en `franja1` para que el montaje las dibuje como estimadas (se sabe entre qué dos cotas están, no cuál).
+    # Negratín: entre los 17 hm3 del 11-09-1995 y los 37 del siguiente nivel hay 140 ha.
+    if cfg.get("piso_franja") and len(vsb) >= 2:
+        rb_ = R[bajo]; f1_ = agua_v[roi] & (fuente == 0) & (rb_["k"] == 1) & (rb_["nn"] >= 8); p0_ = agua_v[roi] & (rb_["k"] == 0)
+        if f1_.any() and p0_.any():
+            m_f = np.zeros((H, W), bool); m_f[roi] = f1_; m_p = np.zeros((H, W), bool); m_p[roi] = p0_
+            d_in = nd.distance_transform_edt(~m_p); d_out = nd.distance_transform_edt(m_f | m_p)      # a la poza de la imagen más baja y a la orilla del segundo nivel
+            fr_ = (d_out / np.maximum(d_out + d_in, 1e-6))[roi][f1_]
+            vc[f1_] = (vsb[1] - fr_ * (vsb[1] - vsb[0])).astype(np.float32); fuente[f1_] = 2 if bajo == "landsat" else 1; an[f1_] = 9.0
+            FRANJA1 = f1_; v_piso = float(vsb[0]); del m_f, m_p, d_in, d_out
+            INFO["piso_franja"] = dict(ha=float(f1_.sum() * cell * cell / 1e4), v0=float(vsb[0]), v1=float(vsb[1]))
+            log(f"piso_franja: {INFO['piso_franja']['ha']:.0f} ha que solo la imagen más baja vio secas, repartidas entre {vsb[0]:.0f} y {vsb[1]:.0f} hm3; el piso baja a {vsb[0]:.0f} hm3")
     siempre = agua_v[roi] & ((R[bajo]["k"] == 0) | (np.nan_to_num(vc, nan=1e9) <= v_piso))
 vc[siempre] = np.nan; fuente[siempre] = 3
 if cfg.get("aplanado"):
@@ -336,6 +351,11 @@ zc = np.interp(vc, vt, zt).astype(np.float32); zc[~np.isfinite(vc)] = np.nan
 tmp = np.full((H, W), np.nan, np.float32); tmp[roi] = np.where(np.isfinite(zl), zl, zc)
 gy_, gx_ = np.gradient(C.gauss_nan(tmp, 2.0), cell); p2 = (np.hypot(gx_, gy_) * 100)[roi].astype(np.float32); del tmp, gy_, gx_
 BOR = np.array([0, 2, 4, 6, 9, 12, 16, 22, 30, 1e9]); INFO["corrimiento"] = {}
+# Por encima del nivel más alto que han visto las imágenes ninguna celda ha estado mojada de verdad: las que salen mojadas ahí son fallos
+# (sombras, lodo, píxeles de orilla) y su cota por satélite queda por fuerza debajo de la del láser. En el Negratín, volado casi en su máximo
+# (el agua del vuelo a 632,85 m y la escena más alta a 633,7), esa franja daba un falso «satélite 2 m bajo» y el empalme subía 2 m el fondo
+# de justo debajo del agua del vuelo. El corrimiento y el empalme se miden solo hasta el quinto nivel más alto visto.
+z_esc_alta = float(np.interp(np.sort(S_[:, 0])[-min(5, len(S_))], vt, zt)); INFO["z_escena_alta"] = z_esc_alta
 # En un vaso que el IGN trae aplanado no hay láser donde medirlo: se mide sobre el relieve de radar Copernicus, allí donde pilló el embalse
 # bajo y es terreno de verdad, una vez quitado su propio sesgo (lib/tabla_propia.terreno). Mismo papel que el láser, con más ruido.
 zref, nivel_r, TCOP = zl, nivel, None
@@ -345,7 +365,7 @@ if cfg.get("aplanado"):
     if TCOP is not None:
         zref = np.where(TCOP["medida"][roi], TCOP["copc"][roi], np.nan).astype(np.float32); nivel_r = -1e9; INFO["copernicus"] = TCOP["info"]
 for i, sn in ((1, "Sentinel"), (2, "Landsat")):
-    m = np.isfinite(zref) & np.isfinite(zc) & (fuente == i) & (an < 0.6) & (zref > nivel_r + 0.5) & (zref < float(np.interp(cap, vt, zt)) - 0.5) & np.isfinite(p2)
+    m = np.isfinite(zref) & np.isfinite(zc) & (fuente == i) & (an < 0.6) & (zref > nivel_r + 0.5) & (zref < min(float(np.interp(cap, vt, zt)) - 0.5, z_esc_alta - 0.3)) & np.isfinite(p2)
     if TCOP is not None:
         m &= vc < cap - 1e-3                                                   # las que ninguna imagen vio mojadas no miden nada
     if m.sum() < 3000:
@@ -381,8 +401,12 @@ if TCOP is not None:
 # de bajar el agua; más arriba casa). Lo que queda debajo del agua del vuelo linda con esa franja y se ha visto con las mismas imágenes:
 # se le descuenta lo medido en ella, por pendiente, apagándolo con la profundidad (a 8 m queda en un tercio) porque más abajo no hay con
 # qué medirlo. Solo si la franja se aparta 0,3 m o más (en Alarcón, Mequinenza, Ricobayo o La Serena no llega a 0,15 y no se toca nada).
-m0_ = np.isfinite(zl) & np.isfinite(zc) & (an < 0.6) & (zl > z_w + 0.15) & (zl < z_w + 6.0) & np.isfinite(p2) & (fuente > 0) & (fuente < 3)
-if cfg.get("empalme", True) and z_of is None and m0_.sum() >= 2000 and abs(float(np.median((zc - zl)[m0_]))) >= 0.3:
+tope_emp = min(z_w + 6.0, z_esc_alta - 0.3)
+m0_ = np.isfinite(zl) & np.isfinite(zc) & (an < 0.6) & (zl > z_w + 0.15) & (zl < tope_emp) & np.isfinite(p2) & (fuente > 0) & (fuente < 3)
+if tope_emp < z_w + 2.0:
+    log(f"empalme con el láser: no se mide (las imágenes solo llegan a {z_esc_alta:.2f} m y el agua del vuelo estaba a {z_w:.2f}: no hay franja con láser que hayan visto mojada)")
+    INFO["empalme_sin_franja"] = dict(z_escena_alta=z_esc_alta, z_w=z_w)
+elif cfg.get("empalme", True) and z_of is None and m0_.sum() >= 2000 and abs(float(np.median((zc - zl)[m0_]))) >= 0.3:
     cen, med = [], []
     for a_, b_ in zip(BOR[:-1], BOR[1:]):
         q = m0_ & (p2 >= a_) & (p2 < b_)
@@ -429,6 +453,8 @@ if va_rio is not None:
     INFO["laser_falso_ha"] = float(np.load(d0 + "laser_falso.npy").sum() * cell * cell / 1e4)
     if os.path.exists(d0 + "fondo_info_p1.json"):                           # cuánto del láser falso salió por cada regla (lo anotó la primera pasada)
         INFO["laser_falso_reglas"] = json.load(open(d0 + "fondo_info_p1.json")).get("laser_falso_reglas")
+if FRANJA1 is not None:
+    extra["franja1"] = FRANJA1
 np.savez(d0 + "fondo_sat.npz", vc=vc, zc=zc, fuente=fuente, vt=vt, zt=zt, vu=vu, zu=zu, zl=zl, siempre=siempre, zg=zg, Vg=V0 + PEND * Vrel, **extra)
 INFO.update(z_full=z_full, z_min=z_min, v_min=v_min, escenas={t: int(R[t]["n"]) for t in R}, fechas={t: [min(R[t]["f"]), max(R[t]["f"])] for t in R})
 json.dump(INFO, open(d0 + "fondo_info.json", "w"), indent=1)
