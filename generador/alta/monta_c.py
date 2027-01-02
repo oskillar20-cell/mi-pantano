@@ -329,6 +329,9 @@ for q in cfg.get("pois_cambia", []):                      # descripción propia 
     c = min((p for p in pois if p["t"] == q["t"]), key=lambda p: np.hypot(p["x"] - q["x"], p["y"] - q["y"]), default=None)
     if c is not None and np.hypot(c["x"] - q["x"], c["y"] - q["y"]) < 6:
         c.update({k: q[k] for k in ("n", "d", "p") if k in q}); c.update(_alta(q))
+        if "a" in q:                                      # la marca automática no cae en su sitio (p. ej. un puente hundido que OpenStreetMap dibuja corrido): se lleva a [x, y]
+            xa, ya = float(q["a"][0]), float(q["a"][1]); z, f, st = cota_de(xa, ya, 0)
+            if st != "fuera": c.update(x=round(xa, 1), y=round(ya, 1), z=z, st=st, f=f)
     else:
         log("   pois_cambia sin marca cerca:", q.get("n"))
 C["pois"] = pois
@@ -336,17 +339,37 @@ log(f"marcas: {dict(collections.Counter(q['t'] + '/' + q['st'] for q in pois))}"
 for q in pois: log("   ", q["t"], q["n"], q["x"], q["y"], q["z"], q["st"], q.get("_largo", ""))
 
 # ---------------------------------------------------------------- 4. zonas sin navegar (aguas arriba de los límites oficiales)
-zona = np.zeros((H, W), bool); Z = []
+# Cada límite pinta lo que queda aguas arriba de su punto. Con "hasta" (lista de puntos x, y) la zona acaba en ellos: es el tramo entre el
+# primero y esos. "tipo": 1 (rojo: prohibido todo el año; lo normal) o 3 (naranja: con fechas o condiciones, que se cuentan en la ficha).
+zona = np.zeros((H, W), bool); zona3 = np.zeros((H, W), bool); Z = []
 for q in cfg.get("limites_navegacion", []):
     x, y = (float(v) for v in mc.de_utm(q["x"], q["y"]))
-    i = cauce_cerca(x, y, 25)
+    i = cauce_cerca(x, y, q.get("radio", 25))
     if i < 0:
         log("   límite sin cauce cerca:", q["n"]); continue
     m = rios.aguas_arriba(red.padre, red.orden, np.array([i], np.int64)).reshape(H, W) & lleno
-    Z.append(dict(n=q["n"], ha=round(float(m.sum()) * cell * cell / 1e4, 1), celda=[int(i % W), int(i // W)], dist_m=round(float(np.hypot(i % W + .5 - x, i // W + .5 - y)) * cell)))
-    zona |= m
+    for h in q.get("hasta", []):
+        xh, yh = (float(v) for v in mc.de_utm(h["x"], h["y"])); j = cauce_cerca(xh, yh, h.get("radio", q.get("radio", 25)))
+        if j < 0:
+            log("   final de zona sin cauce cerca:", q["n"], h); continue
+        m &= ~rios.aguas_arriba(red.padre, red.orden, np.array([j], np.int64)).reshape(H, W)
+    tz = int(q.get("tipo", 1))
+    Z.append(dict(n=q["n"], tipo=tz, ha=round(float(m.sum()) * cell * cell / 1e4, 1), celda=[int(i % W), int(i // W)], dist_m=round(float(np.hypot(i % W + .5 - x, i // W + .5 - y)) * cell)))
+    if tz == 3: zona3 |= m
+    else: zona |= m
+# zonas dadas por un contorno (un espacio protegido, un plano oficial): "pol" son los vértices en UTM; vale el agua del embalse que cae dentro
+for q in cfg.get("zonas_poligono", []):
+    Pz = [tuple(float(v) for v in mc.de_utm(x, y)) for x, y in q["pol"]]
+    imz = Image.new("L", (W, H), 0); ImageDraw.Draw(imz).polygon(Pz, fill=1); m = np.asarray(imz, bool) & lleno
+    tz = int(q.get("tipo", 1)); Z.append(dict(n=q["n"], tipo=tz, ha=round(float(m.sum()) * cell * cell / 1e4, 1), contorno=len(Pz)))
+    if tz == 3: zona3 |= m
+    else: zona |= m
 zona = nd.binary_closing(zona, iterations=1) & lleno
-a = np.zeros((H // 2, W // 2, 4), np.uint8); a[zona[:H // 2 * 2, :W // 2 * 2].reshape(H // 2, 2, W // 2, 2).any((1, 3))] = (198, 40, 40, 150)
+zona3 = nd.binary_closing(zona3, iterations=1) & lleno & ~zona
+def _mitad(m):
+    return m[:H // 2 * 2, :W // 2 * 2].reshape(H // 2, 2, W // 2, 2).any((1, 3))
+a = np.zeros((H // 2, W // 2, 4), np.uint8); a[_mitad(zona)] = (198, 40, 40, 150)
+a[_mitad(zona3) & (a[..., 3] == 0)] = (240, 150, 30, 150)
 # tramos de pesca con norma propia (escenarios deportivos, vedados): la línea oficial va por la orilla; se pinta en morado la franja de agua
 # pegada a ella (ancho en metros, 100 si no se dice). En la app el morado es la zona de tipo 2
 TP = []

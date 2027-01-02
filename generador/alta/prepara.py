@@ -240,6 +240,18 @@ if toca("agua", os.path.exists(d0 + "roi.npy") and "v_vuelo_aprox" in cfg):
     nv5, N = AL.agua_nivel(z5, np.kron(vm, np.ones((k, k), bool)), log=log, puentes=p5, tope=nmn + 1.0); del p5
     a5 = np.isfinite(nv5)
     z, av = AL.a_celda(z5, a5, k); av &= vm
+    # Agua aplanada más de 3 m por encima del lleno: no es este embalse, sino otro de aguas arriba con su presa dentro del marco o el río
+    # de la cola (Alcántara: el embalse de Torrejón-Tiétar, a 222 m, y el Alagón junto a Coria; el satélite los ve siempre con agua y el
+    # mapa los daba por hondos). Se sacan del vaso, con su orilla, y el vaso se queda con el trozo que tiene el agua de este embalse.
+    nvc_ = C.nivel_vuelo(nv5, a5, k); otra = av & (nvc_ > nmn + 3.0)
+    if otra.any():
+        quita = nd.binary_dilation(otra, C.S8, iterations=3) & vm & ~nd.binary_dilation(av & ~otra, C.S8, iterations=1)
+        lab2, n2 = nd.label(vm & ~quita, C.S8); cnt2 = np.bincount(lab2[av & ~otra].ravel(), minlength=n2 + 1); cnt2[0] = 0
+        vm2 = lab2 == int(cnt2.argmax())
+        log(f"   agua de otro nivel (más de 3 m sobre el lleno): {otra.sum() * cell * cell / 1e4:.0f} ha; fuera del vaso {(vm & ~vm2).sum() * cell * cell / 1e4:.0f} ha "
+            f"y {(av & ~vm2).sum() * cell * cell / 1e4:.0f} ha de agua del vuelo")
+        vm = vm2; av &= vm
+    del nvc_
     tot = sum(h for _, h in N); niv = None
     for L, h in sorted(N, reverse=True):                       # el nivel más alto con agua de verdad: ni una charca suelta ni el río de la cola,
         if sum(hh for LL, hh in N if L - 0.3 <= LL <= L) >= 0.05 * tot:      # que el modelo trae plano por encima del embalse (Mequinenza: 121 y 123 m con el embalse a 112)

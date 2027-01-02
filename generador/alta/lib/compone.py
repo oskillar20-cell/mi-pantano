@@ -59,10 +59,12 @@ def eje_valle(R, T0, semilla, acum_min, cell):
     return padre, R & (acum >= acum_min), acum
 
 
-def valle(R, eje, padre, z_borde, z_presa, i_presa, cell, vol_hm3, log=print):
+def valle(R, eje, padre, z_borde, z_presa, i_presa, cell, vol_hm3, log=print, anclas=()):
     """Fondo estimado de R (bool): el eje baja en línea recta desde z_borde, donde entra cada cauce, hasta z_presa en la presa;
     a los lados sube hasta z_borde en la orilla de R. La forma del corte (exponente) se ajusta para cumplir vol_hm3.
-    padre: índice plano de la celda de aguas abajo (-1 si no hay); i_presa: índice plano de la celda del eje junto a la presa."""
+    padre: índice plano de la celda de aguas abajo (-1 si no hay); i_presa: índice plano de la celda del eje junto a la presa.
+    anclas: [(y, x, cota)] sitios del cauce con cota conocida (un mapa anterior a la presa, el pie de otra presa): el eje pasa por
+    esa cota en la celda del eje más cercana, y baja en línea recta de ancla en ancla en vez de hacerlo de la cola a la presa."""
     H, W = R.shape; n = H * W
     ej = np.where(eje.ravel())[0]
     if i_presa not in set(ej.tolist()):
@@ -84,11 +86,32 @@ def valle(R, eje, padre, z_borde, z_presa, i_presa, cell, vol_hm3, log=print):
     Lup = {}
     for i in reversed(orden):
         Lup[i] = max([Lup[h] + paso(h, i) for h in hijos.get(i, [])], default=0.0)
+    anc = {}
+    if len(anclas):
+        oa = np.array(orden); oy, ox = oa // W, oa % W
+        for ya_, xa_, za_ in anclas:
+            dd = np.hypot(oy - ya_, ox - xa_); j = int(np.argmin(dd))
+            if dd[j] > 40 or not (z_presa < za_ < z_borde):
+                log(f"   cota de cauce sin usar (a {dd[j] * cell:.0f} m del eje, cota {za_}):", (int(xa_), int(ya_))); continue
+            anc[int(oa[j])] = float(za_); log(f"   cota de cauce conocida: {za_:.1f} m en la celda ({int(ox[j])}, {int(oy[j])}), a {dd[j] * cell:.0f} m del punto dado")
+    # ancla más cercana aguas arriba de cada celda del eje (largo hasta ella y su cota)
+    La, Za = {}, {}
+    for i in reversed(orden):
+        if i in anc:
+            La[i], Za[i] = 0.0, anc[i]; continue
+        c_ = [(La[h] + paso(h, i), Za[h]) for h in hijos.get(i, []) if h in La]
+        if c_:
+            La[i], Za[i] = min(c_)
     ze = {int(i_presa): float(z_presa)}
     for i in orden:
         for h in hijos.get(i, []):
             ds = paso(h, i)
-            ze[h] = ze[i] + (z_borde - ze[i]) * ds / (Lup[h] + ds)
+            if h in anc:
+                ze[h] = max(anc[h], ze[i])
+            elif h in La and Za[h] > ze[i]:
+                ze[h] = ze[i] + (Za[h] - ze[i]) * ds / (La[h] + ds)
+            else:
+                ze[h] = ze[i] + (z_borde - ze[i]) * ds / (Lup[h] + ds)
     usados = np.array(list(ze.keys())); zeje = np.full(n, np.nan, np.float32); zeje[usados] = [ze[i] for i in usados]
     E = np.zeros(n, bool); E[usados] = True; E = E.reshape(H, W); zeje = zeje.reshape(H, W)
     d_eje, (iy, ix) = nd.distance_transform_edt(~E, return_indices=True)

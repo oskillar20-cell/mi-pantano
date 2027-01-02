@@ -85,7 +85,7 @@ if Rp.any():
     eje56 = None
     if cfg.get("cauce56", True):
         import cauce56
-        eje56, i56 = cauce56.eje(d0, Rp, (yp, xp), e0, n1, cell, log)
+        eje56, i56 = cauce56.eje(d0, Rp, (yp, xp), e0, n1, cell, log, modo=cfg.get("cauce56_modo", "oscuro"), pasa=cfg.get("cauce56_pasa"))
     if eje56:
         ey, ex = np.array(eje56).T; coste[ey, ex] = 1e-5
         e56 = np.zeros_like(R); e56[ey, ex] = True; np.save(M + "eje56.npy", e56); A56 = i56
@@ -111,7 +111,11 @@ if TP:
 T = T0.copy(); eje = np.zeros_like(R)
 if Rp.any():
     acum_min = 1.5e6 / (cell * cell)                 # cauces con más de 1,5 km2 de cuenca dentro del marco
-    Zv, eje, iv = C.valle(Rp, Rp & (acum >= acum_min), padre, z_min, z_presa, yp * W + xp, cell, v_min, log=log)
+    # cotas conocidas del cauce antiguo ("cotas_cauce": [{n, celda [x, y], z}] en marco.json): el perfil del eje pasa por ellas
+    anclas = [(q["celda"][1], q["celda"][0], float(q["z"]) - OFF) for q in cfg.get("cotas_cauce", [])]
+    Zv, eje, iv = C.valle(Rp, Rp & (acum >= acum_min), padre, z_min, z_presa, yp * W + xp, cell, v_min, log=log, anclas=anclas)
+    if anclas:
+        A_anclas = [dict(n=q["n"], z=float(q["z"])) for q in cfg["cotas_cauce"]]
     T[Rp] = Zv[Rp]; A["valle"] = iv
     # Con una tabla oficial detallada por debajo de lo medido (Mequinenza: la batimetría de 2022, metro a metro), el valle estimado se
     # reparte en altura como dice la tabla: la celda que está en el tanto por ciento más hondo del valle toma la cota por debajo de la cual
@@ -137,6 +141,8 @@ if Rp.any():
                 f"y {np.abs(dif_).max():.1f} m como mucho; lo más hondo queda a {zn_.min():.1f} m")
     if eje56:
         A["cauce56"] = A56
+    if anclas:
+        A["cotas_cauce"] = A_anclas
     A["valle"]["vol_final"] = float((z_min - T[Rp]).sum() * cell * cell / 1e6)
 fuente = np.zeros((H, W), np.uint8)
 fuente[av & np.isfinite(S)] = 1
@@ -208,8 +214,11 @@ vaso = C.vaso(np.where(muro, 9999., T), (yp, xp), zFull + 2.0)
 #     Topes: por arriba, el agua del día del vuelo menos 10 cm; por abajo, en las colas, el cauce del río (lo que toca ese suelo es cauce).
 #     Las celdas que las imágenes daban por encima del agua del vuelo y acaban a más de 1 m por debajo quedan como estimadas: de ellas
 #     solo se sabe que estaban mojadas ese día.
+#     Con una tabla propia (lib/tabla_propia.py: embalse aplanado, sin tabla oficial) no se hace: sus superficies salen de las mismas
+#     imágenes y por abajo son una extrapolación. En Alcántara el reparto hundía la orilla 4,5 m de más, medido contra el relieve de
+#     radar; ahí la orilla ya viene corregida con lo medido sobre ese relieve (fondo.py). Se puede forzar con "orilla_oficial": true.
 OFh = cfg.get("curva_oficial")
-if OFh and cfg.get("orilla_oficial", True):
+if OFh and cfg.get("orilla_oficial", not OFh.get("propia", False)):
     po_ = np.array(sorted(OFh["puntos"]), float); po_[:, 0] += float(OFh.get("dato", 0.0))
     P = vaso & av & (fuente == 1) & ~muro
     hc_ = cell * cell / 1e4

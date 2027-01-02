@@ -28,7 +28,21 @@ def log(*a):
 vmax = np.load(d0 + 'vaso_max.npy')[roi]                                   # el vaso (sin lo que queda aguas abajo de la presa)
 zl = np.where(agua_v[roi] | ~vmax, np.nan, zl_m[roi]).astype(np.float32)      # láser válido: dentro del vaso y fuera del agua del día del vuelo
 pot = agua_v[roi] | (vmax & (zl_m[roi] < float(cfg.get('nmn_oficial', 1e9)) + 1.5))          # celdas que pueden llegar a mojarse
+_MATS = {}
 def matriz(tipo):
+    """Las escenas de un satélite (agua y celdas vistas de cada una, volumen y fecha), ya limpias: fuera de cada imagen las zonas donde da
+    por seco lo que las imágenes con menos embalse ven mojado (lib/limpia.py). Se apaga con "limpia": false en marco.json."""
+    if not _MATS:
+        for t_ in ("s2", "landsat"):
+            if os.path.exists(d0 + t_ + ".log"):
+                _MATS[t_] = matriz_cruda(t_)
+        if cfg.get("limpia", True):
+            import limpia
+            INFO["limpieza"] = limpia.limpia(_MATS, roi, cap, cell, log)
+    A, V, vs, fs = _MATS[tipo]
+    return A.copy(), V.copy(), vs, fs
+
+def matriz_cruda(tipo):
     cache = d0 + f"mat_{tipo}.npz"
     if os.path.exists(cache) and os.path.getmtime(cache) > max(os.path.getmtime(d0 + tipo + ".log"), os.path.getmtime(d0 + "agua_vuelo.npy")):
         c = np.load(cache, allow_pickle=True); m = int(c["m"])
@@ -155,6 +169,14 @@ Vrel = np.concatenate([[0], np.cumsum((Ag[1:] + Ag[:-1]) / 2 * np.diff(zg))])   
 # Curva oficial de cota y volumen (plan hidrológico, normas de explotación, SAIH): si se conoce, es la que une el volumen del boletín con
 # la cota del agua, porque el boletín sale de ella. `dato` son los metros que hay que sumar a sus cotas para pasarlas a las del IGN (se
 # comprueba con la coronación de la presa en el relieve). Por encima de su último punto se sigue con la superficie del láser.
+# Embalse que el IGN trae aplanado a su nivel de lleno (dentro del vaso no hay láser) y sin tabla oficial: tabla propia de cota, superficie
+# y volumen (lib/tabla_propia.py). Se guarda en marco.json y de aquí en adelante se usa como se usa una oficial.
+if cfg.get("aplanado") and not (cfg.get("curva_oficial") and not cfg["curva_oficial"].get("propia")):
+    import tabla_propia
+    TPr = tabla_propia.tabla(d0, cfg, roi, np.load(d0 + "agua_vuelo.npy") & np.load(d0 + "vaso_max.npy"),
+                             {t: (R[t]["A"], R[t]["V"], np.asarray(R[t]["vol0"])) for t in R}, area_esc, cap, log)
+    cfg["curva_oficial"] = TPr["curva"]; INFO["tabla_propia"] = TPr["info"]
+    json.dump(cfg, open(d0 + "marco.json", "w"), ensure_ascii=False)
 OF = cfg.get("curva_oficial"); z_of = None
 if OF:
     from scipy.interpolate import PchipInterpolator
@@ -262,6 +284,13 @@ else:
     vsb = np.sort(R[bajo]["vs"]); v_piso = float(vsb[min(4, len(vsb) - 1)])                 # por debajo del quinto nivel más bajo no hay con qué comparar
     siempre = agua_v[roi] & ((R[bajo]["k"] == 0) | (np.nan_to_num(vc, nan=1e9) <= v_piso))
 vc[siempre] = np.nan; fuente[siempre] = 3
+if cfg.get("aplanado"):
+    # Dentro del contorno que el IGN aplanó todo queda por debajo del lleno. Una celda de ahí que las imágenes ven seca siempre, hasta con el
+    # embalse casi lleno, está entre el nivel más alto visto y el lleno: se le da el lleno (el paso A la deja 10 cm por debajo y reparte).
+    rb_ = R[base]; seca_ = agua_v[roi] & (fuente == 0) & (rb_["k"] >= rb_["n"] - 1) & (rb_["nn"] >= 8)
+    vc[seca_] = cap; fuente[seca_] = 1 if base == "s2" else 2; an[seca_] = 0.5
+    INFO["secas_siempre_ha"] = float(seca_.sum() * cell * cell / 1e4)
+    log(f"dentro del contorno aplanado, secas en todas las imágenes: {INFO['secas_siempre_ha']:.0f} ha (quedan entre el nivel más alto visto y el lleno)")
 v_min = v_piso
 vt = np.linspace(v_piso, cap, 3001)
 zt, area, c = F.tabla_z(vu, zu, np.where(agua_v[roi] | np.isfinite(zl), vc, np.nan), int(siempre.sum()), cell, vt, log=log, area_baja=lambda v: cA * area_esc(v))
@@ -287,21 +316,45 @@ zc = np.interp(vc, vt, zt).astype(np.float32); zc[~np.isfinite(vc)] = np.nan
 tmp = np.full((H, W), np.nan, np.float32); tmp[roi] = np.where(np.isfinite(zl), zl, zc)
 gy_, gx_ = np.gradient(C.gauss_nan(tmp, 2.0), cell); p2 = (np.hypot(gx_, gy_) * 100)[roi].astype(np.float32); del tmp, gy_, gx_
 BOR = np.array([0, 2, 4, 6, 9, 12, 16, 22, 30, 1e9]); INFO["corrimiento"] = {}
+# En un vaso que el IGN trae aplanado no hay láser donde medirlo: se mide sobre el relieve de radar Copernicus, allí donde pilló el embalse
+# bajo y es terreno de verdad, una vez quitado su propio sesgo (lib/tabla_propia.terreno). Mismo papel que el láser, con más ruido.
+zref, nivel_r, TCOP = zl, nivel, None
+if cfg.get("aplanado"):
+    import tabla_propia
+    TCOP = tabla_propia.terreno(d0, cfg, agua_v & np.load(d0 + "vaso_max.npy"), zl_m, float(np.interp(cap, vt, zt)), log)
+    if TCOP is not None:
+        zref = np.where(TCOP["medida"][roi], TCOP["copc"][roi], np.nan).astype(np.float32); nivel_r = -1e9; INFO["copernicus"] = TCOP["info"]
 for i, sn in ((1, "Sentinel"), (2, "Landsat")):
-    m = np.isfinite(zl) & np.isfinite(zc) & (fuente == i) & (an < 0.6) & (zl > nivel + 0.5) & (zl < float(np.interp(cap, vt, zt)) - 0.5) & np.isfinite(p2)
+    m = np.isfinite(zref) & np.isfinite(zc) & (fuente == i) & (an < 0.6) & (zref > nivel_r + 0.5) & (zref < float(np.interp(cap, vt, zt)) - 0.5) & np.isfinite(p2)
+    if TCOP is not None:
+        m &= vc < cap - 1e-3                                                   # las que ninguna imagen vio mojadas no miden nada
     if m.sum() < 3000:
         continue
     cen, med = [], []
     for a_, b_ in zip(BOR[:-1], BOR[1:]):
         q = m & (p2 >= a_) & (p2 < b_)
         if q.sum() >= 300:
-            cen.append(float(np.median(p2[q]))); med.append(float(np.clip(np.median(zc[q] - zl[q]), -1.5, 3.0)))
+            cen.append(float(np.median(p2[q]))); med.append(float(np.clip(np.median(zc[q] - zref[q]), -1.5, 3.0)))
     if len(cen) < 2:
         continue
     q = (fuente == i) & np.isfinite(zc) & np.isfinite(p2)
     zc[q] -= np.interp(p2[q], cen, med).astype(np.float32)
-    INFO["corrimiento"][sn] = dict(pend=cen, m=med, celdas=int(m.sum()))
-    log(f"corrimiento de la orilla en {sn}, medido en {int(m.sum())} celdas con láser: " + ", ".join(f"{c:.0f} %: {d:+.2f} m" for c, d in zip(cen, med)))
+    INFO["corrimiento"][sn] = dict(pend=cen, m=med, celdas=int(m.sum()), sobre="copernicus" if TCOP is not None else "laser")
+    log(f"corrimiento de la orilla en {sn}, medido en {int(m.sum())} celdas con {'relieve de radar' if TCOP is not None else 'láser'}: " + ", ".join(f"{c:.0f} %: {d:+.2f} m" for c, d in zip(cen, med)))
+if TCOP is not None:
+    # Lo que ninguna imagen ha visto mojado dentro del contorno aplanado (calas de menos de un píxel, agua bajo los árboles, la franja
+    # de la orilla): donde Copernicus es terreno, su altura (sin pasar del lleno); donde no, se queda en el lleno.
+    sec_ = agua_v[roi] & (fuente > 0) & (fuente < 3) & (vc >= cap - 1e-3)
+    con_ = sec_ & TCOP["valido"][roi] & (TCOP["pend"][roi] < 45)
+    zc[sec_] = float(np.interp(cap, vt, zt)); zc[con_] = np.minimum(TCOP["copc"][roi][con_], float(np.interp(cap, vt, zt)))
+    INFO["secas_con_radar_ha"] = float(con_.sum() * cell * cell / 1e4)
+    log(f"   nunca vistas mojadas: {sec_.sum() * cell * cell / 1e4:.0f} ha; con altura del relieve de radar {con_.sum() * cell * cell / 1e4:.0f} ha "
+        f"(mediana {float(np.median(zc[con_])) if con_.any() else float('nan'):.1f} m); el resto, en el lleno")
+    m = np.isfinite(zref) & np.isfinite(zc) & (fuente > 0) & (fuente < 3) & (vc < cap - 1e-3) & (an < 0.6)
+    if m.sum() > 500:
+        dz_ = zc[m] - zref[m]
+        INFO["sat_vs_copernicus"] = dict(n=int(m.sum()), mediana=float(np.median(dz_)), mae=float(np.abs(dz_).mean()), p90=float(np.percentile(np.abs(dz_), 90)))
+        log(f"satélite (ya corregido) contra el relieve de radar, {int(m.sum())} celdas: mediana {np.median(dz_):+.2f}, media del fallo {np.abs(dz_).mean():.2f}, p90 {np.percentile(np.abs(dz_), 90):.2f} m (el radar solo ya falla 1,3 m)")
 log("fuente de cada celda del agua del vuelo: " + ", ".join(f"{nom} {int((agua_v[roi] & (fuente == i)).sum() * cell * cell / 1e4)} ha" for i, nom in ((1, "Sentinel"), (2, "Landsat"), (3, "siempre mojada"), (0, "sin dato"))))
 def resumen(dz):
     return dict(n=int(dz.size), sesgo=float(dz.mean()), mediana=float(np.median(dz)), mae=float(np.abs(dz).mean()), p90=float(np.percentile(np.abs(dz), 90)))
@@ -349,8 +402,12 @@ if PASADA == 1 and DOS:
     ys_, xs_ = np.nonzero(pot2); j_ = int(np.argmin((xs_ - px) ** 2 + (ys_ - py) ** 2))
     LARGO_T = 400.0
     tr, padre, km = RC.tramos(pot2, (int(ys_[j_]), int(xs_[j_])), cell, LARGO_T)
-    af, tipo_t, inf_t = RC.llegada(tr[roi], len(padre), padre, km, A0, V0_, vs0, np.interp(vs0, vt, zt), z_full, log=log, cell=cell, largo=LARGO_T)
-    del A0, V0_
+    otros_ = []
+    for t_ in R:                                                            # el otro satélite también opina (lib/rio_cola.llegada)
+        if t_ != tb and len(R[t_]["vol0"]) >= 40:
+            A1, V1_, vs1, _ = matriz(t_); otros_.append((A1, V1_, vs1, np.interp(vs1, vt, zt)))
+    af, tipo_t, inf_t = RC.llegada(tr[roi], len(padre), padre, km, A0, V0_, vs0, np.interp(vs0, vt, zt), z_full, log=log, cell=cell, largo=LARGO_T, otros=otros_)
+    del A0, V0_, otros_
     trv = tr[roi]; zr = np.where(trv >= 0, af[np.maximum(trv, 0)], np.nan)
     va = np.where(np.isfinite(zr) & (zr > z_min + 1.0), np.interp(np.nan_to_num(zr, nan=z_min), zt, vt), 0.0).astype(np.float32)
     med = tipo_t == 1

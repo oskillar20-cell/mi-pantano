@@ -1,0 +1,123 @@
+{
+ "nombre": "Alcántara",
+ "lugar": "Alcántara (Cáceres)",
+ "donde": "Cáceres",
+ "ca": [
+  "ext"
+ ],
+ "ch": "tajo",
+ "nv": "remo, vela y motor; cuatro tramos cerrados del 15 de enero al 31 de julio (norma de 2017, por confirmar) y Monfragüe cerrado todo el año",
+ "alt": 218,
+ "presaR": 200,
+ "rio": "Tajo",
+ "boletin": "boletín hidrológico semanal del Ministerio",
+ "foto": {
+  "capa": "PNOA2022",
+  "anio": 2022,
+  "cota": 198.5,
+  "como": "a media altura"
+ },
+ "antes": [
+  "f1956"
+ ],
+ "notas_fotos": {
+  "f1956": "Vuelo americano de 1956 y 1957, de antes del embalse (la presa es de 1969): se ven los valles del Tajo, el Alagón y el Almonte sin embalsar, con los puentes viejos de Alconétar, las pilas del puente romano en su sitio, la torre de Floripes, las aceñas con sus azudes y los pasos de barca",
+  "f1975": "Vuelo Interministerial (de 1973 a 1986), en blanco y negro, con el embalse muy bajo, entre las cotas 195 y 198: es la foto que más fondo enseña en seco",
+  "f1981": "Vuelo Nacional (de 1981 a 1986), en blanco y negro, con el embalse entre las cotas 199 y 204",
+  "f1997": "Vuelo OLISTAT de 1997 y 1998, en blanco y negro, con el embalse entre las cotas 199 y 203",
+  "mapa": "Mapa topográfico antiguo del IGN (primera edición a escala 1:50.000), de antes del embalse: los ríos, los puentes viejos, la estación de Río Tajo, la ermita del Río, las aceñas, los molinos y las barcas de paso, con sus nombres"
+ },
+ "tabla_contraste": "Contraste por fuera: una noticia de prensa de febrero de 2025 daba el embalse a la cota 196 el 19 de enero y por encima de la 207 el 1 de febrero; con los volúmenes del boletín de esas semanas (1.465 y 2.223 hm³), la tabla de aquí da 196,9 y 207,5 m.",
+ "nota_fondo": "En este embalse lo rayado es mucho: casi la mitad del vaso y el 42 % del agua, porque desde 1988 las imágenes no lo han visto bajar de la cota 195. Ahí el cauce va por donde corría el Tajo en la foto de 1956 y su altura sale de dos datos: la presa (cota 101) y el río en Alconétar (el mapa antiguo rotula la cota 160 junto al puente viejo del tren); de uno a otro, y de Alconétar a la cola, donde empieza lo medido hacia la cota 195, baja en línea recta. Casa con el cauce al pie de las presas de Torrejón, que iAgua da a la cota 193. Las laderas son un reparto, no una medida: en Alconétar los estribos de los puentes viejos estaban hacia la cota 180 y el mapa da allí 165, así que junto a las orillas del río antiguo el fondo rayado puede quedar 15 m más hondo de lo real. El mapa guarda un 3,5 % menos de agua que la capacidad oficial y no lo he forzado: la tabla de cotas está hecha para casar con los volúmenes oficiales, las celdas casan con el radar en la mitad este y se quedan un 2 o 3 % cortas de superficie en el cañón del oeste, donde la orilla es larguísima y estrecha; además, la superficie oficial a embalse lleno (10.400 ha) es mayor que el contorno del IGN (9.706 ha). Del mapa se ha quitado el embalse de Torrejón‑Tiétar, que el relieve traía pegado a la cola. Para afinar harían falta la tabla oficial de cota y volumen (Iberdrola o el SAIH del Tajo) y las curvas de nivel del mapa antiguo, que están sin pasar.",
+ "zonas": {
+  "boton": "Zonas sin navegar",
+  "leyenda": [
+   [
+    "#c62828",
+    "Parque Nacional de Monfragüe: prohibido navegar y pescar"
+   ],
+   [
+    "#f0961e",
+    "Cerrado del 15 de enero al 31 de julio (norma de 2017, por confirmar)"
+   ]
+  ],
+  "ficha": {
+   "1": "<p><b>Parque Nacional de Monfragüe</b>: la ley del parque (Ley 1/2007, artículo 3.3) prohíbe navegar por sus aguas y pescar en ellas, todo el año. El contorno es el del parque en OpenStreetMap, simplificado; puede no coincidir al metro con el límite oficial.</p>",
+   "3": "<p><b>Tramo sin navegar del 15 de enero al 31 de julio</b>, según la versión de 2017 del anexo III de navegación de la Confederación del Tajo. La vigente, de 2026, no he podido leerla: confirma fechas y límites antes de entrar. El contorno lo he trazado yo a partir de los puentes y parajes que cita la norma; puede no coincidir al metro.</p>"
+  }
+ },
+ "normas": {
+  "rev": "02-01-2027",
+  "motor": null,
+  "hoy": "remo, vela y motor; cuatro tramos cerrados del 15 de enero al 31 de julio (norma de 2017, por confirmar) y Monfragüe cerrado todo el año",
+  "bloques": [
+   {
+    "t": "Navegación: Confederación Hidrográfica del Tajo",
+    "f": "Instrucciones de la declaración responsable de navegación, anexo III. Las zonas de este embalse salen de la versión de 2017 (copia en dondepescar.es); la vigente desde el 1‑1‑2026, que es la del enlace, no he podido leerla",
+    "url": "https://www.chtajo.es/documents/33827/691463/DR-ARU_NAVEGACION_INSTRUCCIONES_2.0.pdf",
+    "p": [
+     "Aviso: las zonas con fechas de este embalse salen de la versión de 2017 del anexo III (la cambió por última vez una resolución de 7‑6‑2017). La vigente es de 1‑1‑2026 y puede haber cambiado fechas o límites, como pasó en Valdeobispo, donde el cierre dejó de empezar el 15 de enero para empezar el 1 de marzo. Confírmalo en el enlace antes de navegar.",
+     "En la norma el embalse se llama Alcántara II. Permitidas las embarcaciones a motor y sin motor.",
+     "Tajo, de la presa hacia arriba: se navega entre la presa y la Dehesa de Entrambos Ríos. Desde ahí hasta la desembocadura del arroyo del Zahurdón, frente a Juanete, prohibido del 15 de enero al 31 de julio.",
+     "Vaso central, entre el Zahurdón, el puente de la N‑630 sobre el Tajo y el puente de la N‑630 sobre el Almonte: se navega todo el año.",
+     "Tajo aguas arriba del puente de la N‑630, hasta el Parque Nacional de Monfragüe: prohibido del 15 de enero al 31 de julio.",
+     "Almonte aguas arriba del puente de la N‑630: prohibido del 15 de enero al 31 de julio.",
+     "Alagón: se navega entre la presa y el puente de la EX‑372 (de Ceclavín a Zarza la Mayor). Aguas arriba del puente, hasta la desembocadura de los arroyos del Infierno y Calderón de la Iglesia, prohibido del 15 de enero al 31 de julio: es el tramo de los Canchos de Ramiro. De esos arroyos a la cola se puede.",
+     "Dentro del Parque Nacional de Monfragüe, prohibida la navegación deportiva y de recreo todo el año.",
+     "Prohibido navegar, fondear, amarrar o desembarcar a menos de 25 m de las islas.",
+     "A menos de 200 m de la presa y de las tomas de la central no se navega (círculo rojo del mapa); tampoco a menos de 100 m de derivaciones o desagües.",
+     "Hace falta declaración responsable presentada antes en la Confederación, y desinfectar la embarcación antes y después por el mejillón cebra. En el embalse hay helecho de agua (Azolla), que es invasor.",
+     "En el mapa, rojo es el Parque Nacional y naranja los cuatro tramos con fechas. La norma de 2017 daba los límites por puntos numerados de un plano que no va en el documento: los he situado por los puentes (N‑630 y EX‑372) y por los parajes y arroyos que nombra (Entrambos Ríos, Zahurdón, Infierno y Calderón de la Iglesia). El tramo naranja del Alagón incluye la boca del río Árrago, que la norma no nombra.",
+     "Hay barcos de pasajeros autorizados para 2026 en las rutas «Alcántara – Ceclavín – Canchos de Ramiro» y «Alcántara (Monfragüe)» (anuncios de la Confederación, BOE‑B‑2025‑43747 y BOE‑B‑2025‑43878)."
+    ]
+   },
+   {
+    "t": "Parque Nacional de Monfragüe",
+    "f": "Ley 1/2007, de 2 de marzo, de declaración del Parque Nacional de Monfragüe (BOE nº 54, de 3‑3‑2007), y Plan Rector de Uso y Gestión (Decreto 79/2025, DOE de 21‑07‑2025)",
+    "url": "https://boe.es/boe/dias/2007/03/03/pdfs/A09106-09116.pdf",
+    "p": [
+     "La cola del Tajo, desde el arroyo de las Viñas hasta el pie de las presas de Torrejón, está dentro del Parque Nacional: unas 330 ha del embalse, en rojo en el mapa.",
+     "La ley prohíbe dentro del parque «la navegación en el interior de las aguas del Parque Nacional» (artículo 3.3.d) y «la caza y la pesca con fines comerciales o deportivos» (artículo 3.3.c).",
+     "El Plan Rector de 2025 marca además una zona de uso restringido de 100 m alrededor de las presas de Torrejón (artículo 32.3).",
+     "El Puente del Cardenal, del siglo XV, queda dentro del parque: el embalse lo tapa cuando pasa más o menos de la cota 204 y lo deja en seco cuando baja."
+    ]
+   },
+   {
+    "t": "Pesca: Junta de Extremadura",
+    "f": "Orden de 7‑11‑2022 general de vedas, Cuadro de Tramos de 16‑02‑2024 (DOE nº 39) y Cuadro de Especies de 14‑01‑2025 (DOE nº 18)",
+    "url": "https://doe.juntaex.es/pdfs/doe/2024/390o/24060655.pdf",
+    "p": [
+     "Todo el embalse está en Extremadura (Cáceres): licencia de pesca extremeña.",
+     "Dentro del Parque Nacional de Monfragüe (zona roja del mapa) no se puede pescar.",
+     "Horario: desde una hora antes de amanecer hasta una hora después del ocaso (artículo 9.1).",
+     "Dos tramos del embalse tienen horario libre, es decir, se puede pescar también de noche (Cuadro de Tramos de 2024): el del Puente Romano de Alconétar, desde la cola del arroyo Guadancil hasta el final del acceso al escenario de pesca, paralelo a la carretera EX‑109 de Cañaveral a Portezuelo; y el de Miraltajo, desde el arroyo Arenero (km 519 de la N‑630) hasta 1 km al norte del Club Náutico Tajomar.",
+     "«Puente romano de Alconétar o La Carrascosa» es escenario de concursos de pesca desde embarcación (artículo 14.1.b): durante un concurso, los motores de combustión van apagados desde la señal de salida hasta el final.",
+     "Las embarcaciones de pesca tienen que desinfectarse (artículo 14.2).",
+     "Hasta tres cañas por persona, en 10 m de orilla como máximo y con tres señuelos por caña (artículo 8.1).",
+     "Las especies del catálogo de exóticas invasoras no se pueden devolver vivas al agua (artículo 5.2).",
+     "Black bass, lucio y demás exóticas: no he comprobado si el Cuadro de Especies nombra este embalse entre los que no tienen talla, cupo ni temporada; míralo antes de dar nada por hecho.",
+     "Carpa y carpín: sin talla, cupo ni temporada.",
+     "Barbos: talla mínima 18 cm y 6 por pescador y día. Bogas: 12 cm y 6. Tenca: 15 cm y 10. Sin muerte durante sus remontes de freza (artículo 7.2).",
+     "Calandino y pardilla: 6 cm y 15 al día. Cacho: 8 cm y 15.",
+     "En el Cuadro de Tramos de 2024 no he encontrado ningún tramo vedado ni sin muerte con el nombre del embalse ni de sus ríos (Tajo, Alagón, Almonte, Tamuja, Árrago). La resolución de 18‑03‑2026 (DOE nº 59) cambia modalidades y crea la licencia por declaración responsable; sus anexos no he podido leerlos: mira si toca estos tramos.",
+     "Es lo que he leído en la norma; no lo he contrastado con los agentes ni con la guardería."
+    ]
+   },
+   {
+    "t": "Lo que se sabe del sitio",
+    "f": "Ficha de la presa en iAgua, estudio de Norberto Díaz sobre las obras públicas de Alconétar (archivo de la Diputación de Cáceres, 2015), Wikipedia («Talaván»), mapa antiguo y fotos aéreas del IGN",
+    "url": "https://archivo.dip-caceres.es/wp-content/uploads/2024/01/05-082-002-ingenierxa.pdf",
+    "p": [
+     "Presa de José María de Oriol (Alcántara II), de contrafuertes, terminada en 1969: 130 m de altura y 570 m de coronación, a la cota 223; el cauce está a la 101. A embalse lleno (cota 218) son 3.162 hm³ y 10.400 ha según iAgua; el boletín del Ministerio cuenta 3.160 hm³. Es hidroeléctrica, de Iberdrola.",
+     "El embalse remansa el Tajo unos 90 km, hasta el pie de las presas de Torrejón, y se mete por el Alagón hasta cerca de Coria, por el Almonte y el Tamuja, por el Árrago, la rivera de Fresnedosa y el arroyo Guadancil.",
+     "Sube y baja mucho, porque se turbina: en las imágenes de satélite (desde 1988) lo más bajo que se le ve es la cota 195, con 1.342 hm³, el 42 %.",
+     "En verano, las colas y los recodos se cubren a veces de helecho de agua (Azolla) y de verdín; en las imágenes de satélite eso parece tierra, y ha habido que limpiar casi todas antes de medir con ellas.",
+     "Bajo el agua quedó la vega de Alconétar, con el puente viejo de la carretera (1928) y el del ferrocarril (1881), el sitio del puente romano (trasladado en 1970 junto a la N‑630, a 6 km), la estación de Río Tajo y el castillo. Aguas arriba, la ermita antigua del Río y el paso de las barcas de Talaván, y una docena de aceñas y molinos del Tajo y del Alagón con sus azudes.",
+     "Asoman con el embalse bajo: la torre de Floripes (castillo de Alconétar), unas ruinas en un islote al sur del puente viejo, los Puentes de Don Francisco (1554) en el Almonte y el Tamuja, y el Puente del Cardenal. El puente del Tamuja tiene el tablero entre las cotas 200 y 204: con el embalse a media altura queda a ras de agua.",
+     "Todo eso está en el mapa, en la capa de construcciones y caminos hundidos, cada cosa con su fuente y lo que se ve de ella en las fotos.",
+     "Falta el mapa de vegetación del fondo."
+    ]
+   }
+  ]
+ }
+}

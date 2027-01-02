@@ -1,0 +1,1852 @@
+{
+ "limites_navegacion": [
+  {
+   "n": "Tajo, de Entrambos Ríos al arroyo del Zahurdón",
+   "tipo": 3,
+   "x": 171640,
+   "y": 4407020,
+   "hasta": [
+    {
+     "x": 196100,
+     "y": 4405020
+    }
+   ],
+   "d": "Tramo del Tajo entre la Dehesa de Entrambos Ríos y la desembocadura del arroyo del Zahurdón (Garrovillas), con sus recodos: cerrado del 15 de enero al 31 de julio, según la versión de 2017 del anexo III de navegación de la Confederación del Tajo. La vigente, de 2026, no he podido leerla: confirma las fechas y los límites en ese anexo antes de entrar. Límite situado por mí con los parajes que nombra la norma."
+  },
+  {
+   "n": "Tajo, del puente de la N-630 a Monfragüe",
+   "tipo": 3,
+   "x": 204289,
+   "y": 4402054,
+   "d": "Tajo aguas arriba del puente de la N‑630 hasta el Parque Nacional de Monfragüe: cerrado del 15 de enero al 31 de julio, según la versión de 2017 del anexo III de navegación de la Confederación del Tajo. La vigente, de 2026, no he podido leerla: confirma las fechas y los límites en ese anexo antes de entrar. Límite situado por mí con los parajes que nombra la norma."
+  },
+  {
+   "n": "Almonte, aguas arriba del puente de la N-630",
+   "tipo": 3,
+   "x": 202786,
+   "y": 4399214,
+   "d": "Río Almonte aguas arriba del puente de la N‑630: cerrado del 15 de enero al 31 de julio, según la versión de 2017 del anexo III de navegación de la Confederación del Tajo. La vigente, de 2026, no he podido leerla: confirma las fechas y los límites en ese anexo antes de entrar. Límite situado por mí con los parajes que nombra la norma."
+  },
+  {
+   "n": "Alagón, del puente de la EX-372 a los arroyos del Infierno y Calderón de la Iglesia",
+   "tipo": 3,
+   "x": 173897,
+   "y": 4417226,
+   "hasta": [
+    {
+     "x": 186300,
+     "y": 4426720
+    }
+   ],
+   "d": "Alagón aguas arriba del puente de la EX‑372 (Ceclavín a Zarza la Mayor) hasta los arroyos del Infierno y Calderón de la Iglesia, con los Canchos de Ramiro: cerrado del 15 de enero al 31 de julio, según la versión de 2017 del anexo III de navegación de la Confederación del Tajo. La vigente, de 2026, no he podido leerla: confirma las fechas y los límites en ese anexo antes de entrar. Límite situado por mí con los parajes que nombra la norma."
+  }
+ ],
+ "zonas_poligono": [
+  {
+   "n": "Parque Nacional de Monfragüe",
+   "tipo": 1,
+   "pol": [
+    [
+     243443,
+     4418406
+    ],
+    [
+     242990,
+     4418279
+    ],
+    [
+     242955,
+     4418582
+    ],
+    [
+     243318,
+     4418877
+    ],
+    [
+     243254,
+     4419005
+    ],
+    [
+     243060,
+     4418858
+    ],
+    [
+     242338,
+     4418671
+    ],
+    [
+     241803,
+     4418770
+    ],
+    [
+     240973,
+     4418769
+    ],
+    [
+     240465,
+     4418702
+    ],
+    [
+     240192,
+     4418566
+    ],
+    [
+     239787,
+     4418553
+    ],
+    [
+     239525,
+     4418347
+    ],
+    [
+     239358,
+     4418030
+    ],
+    [
+     239210,
+     4418068
+    ],
+    [
+     239035,
+     4418008
+    ],
+    [
+     238409,
+     4418253
+    ],
+    [
+     237647,
+     4418357
+    ],
+    [
+     236851,
+     4418821
+    ],
+    [
+     236436,
+     4418875
+    ],
+    [
+     235955,
+     4418778
+    ],
+    [
+     235861,
+     4418921
+    ],
+    [
+     235540,
+     4419162
+    ],
+    [
+     235051,
+     4419189
+    ],
+    [
+     234725,
+     4418620
+    ],
+    [
+     234677,
+     4417932
+    ],
+    [
+     234359,
+     4416502
+    ],
+    [
+     234296,
+     4415529
+    ],
+    [
+     234146,
+     4414526
+    ],
+    [
+     234484,
+     4414027
+    ],
+    [
+     234532,
+     4413596
+    ],
+    [
+     234667,
+     4413505
+    ],
+    [
+     235984,
+     4413255
+    ],
+    [
+     236051,
+     4412909
+    ],
+    [
+     236185,
+     4412758
+    ],
+    [
+     236449,
+     4412676
+    ],
+    [
+     236558,
+     4412532
+    ],
+    [
+     236624,
+     4412239
+    ],
+    [
+     236713,
+     4412212
+    ],
+    [
+     236835,
+     4411845
+    ],
+    [
+     237391,
+     4411949
+    ],
+    [
+     237532,
+     4412156
+    ],
+    [
+     237654,
+     4412143
+    ],
+    [
+     237568,
+     4412201
+    ],
+    [
+     237653,
+     4412322
+    ],
+    [
+     238046,
+     4412597
+    ],
+    [
+     238226,
+     4412297
+    ],
+    [
+     238385,
+     4412322
+    ],
+    [
+     238466,
+     4412222
+    ],
+    [
+     238418,
+     4411957
+    ],
+    [
+     238490,
+     4411815
+    ],
+    [
+     238427,
+     4411763
+    ],
+    [
+     238528,
+     4411762
+    ],
+    [
+     238586,
+     4411870
+    ],
+    [
+     238502,
+     4411997
+    ],
+    [
+     238567,
+     4412233
+    ],
+    [
+     238491,
+     4412391
+    ],
+    [
+     238209,
+     4412499
+    ],
+    [
+     238243,
+     4412648
+    ],
+    [
+     238172,
+     4412735
+    ],
+    [
+     238201,
+     4412813
+    ],
+    [
+     238272,
+     4412819
+    ],
+    [
+     238602,
+     4412676
+    ],
+    [
+     238643,
+     4412733
+    ],
+    [
+     238722,
+     4412700
+    ],
+    [
+     238929,
+     4412478
+    ],
+    [
+     239155,
+     4412400
+    ],
+    [
+     239268,
+     4412480
+    ],
+    [
+     239596,
+     4412468
+    ],
+    [
+     239834,
+     4412333
+    ],
+    [
+     239966,
+     4412326
+    ],
+    [
+     240192,
+     4412129
+    ],
+    [
+     241258,
+     4411716
+    ],
+    [
+     241393,
+     4411715
+    ],
+    [
+     241598,
+     4411834
+    ],
+    [
+     242764,
+     4411480
+    ],
+    [
+     243243,
+     4411407
+    ],
+    [
+     243537,
+     4411265
+    ],
+    [
+     243787,
+     4411283
+    ],
+    [
+     244040,
+     4411081
+    ],
+    [
+     244563,
+     4410822
+    ],
+    [
+     245456,
+     4410625
+    ],
+    [
+     246033,
+     4410406
+    ],
+    [
+     246316,
+     4410114
+    ],
+    [
+     246530,
+     4409997
+    ],
+    [
+     246835,
+     4409985
+    ],
+    [
+     247094,
+     4409863
+    ],
+    [
+     247336,
+     4409511
+    ],
+    [
+     247626,
+     4409529
+    ],
+    [
+     247872,
+     4409697
+    ],
+    [
+     248041,
+     4409701
+    ],
+    [
+     248564,
+     4409377
+    ],
+    [
+     248982,
+     4409244
+    ],
+    [
+     249380,
+     4408956
+    ],
+    [
+     249754,
+     4408873
+    ],
+    [
+     250097,
+     4408656
+    ],
+    [
+     250455,
+     4408363
+    ],
+    [
+     250667,
+     4407991
+    ],
+    [
+     251513,
+     4407575
+    ],
+    [
+     252569,
+     4407157
+    ],
+    [
+     253579,
+     4406629
+    ],
+    [
+     253812,
+     4406352
+    ],
+    [
+     253972,
+     4405606
+    ],
+    [
+     254176,
+     4405464
+    ],
+    [
+     254600,
+     4405361
+    ],
+    [
+     254813,
+     4405139
+    ],
+    [
+     254862,
+     4404974
+    ],
+    [
+     254694,
+     4404584
+    ],
+    [
+     254637,
+     4404119
+    ],
+    [
+     254703,
+     4403589
+    ],
+    [
+     254831,
+     4403367
+    ],
+    [
+     255240,
+     4403310
+    ],
+    [
+     255396,
+     4403359
+    ],
+    [
+     255652,
+     4403577
+    ],
+    [
+     256106,
+     4403703
+    ],
+    [
+     256271,
+     4403367
+    ],
+    [
+     256282,
+     4403071
+    ],
+    [
+     256417,
+     4402922
+    ],
+    [
+     256546,
+     4402627
+    ],
+    [
+     256749,
+     4402594
+    ],
+    [
+     256777,
+     4402461
+    ],
+    [
+     256980,
+     4402391
+    ],
+    [
+     256962,
+     4402198
+    ],
+    [
+     257084,
+     4402172
+    ],
+    [
+     257103,
+     4402025
+    ],
+    [
+     257213,
+     4402034
+    ],
+    [
+     257807,
+     4401637
+    ],
+    [
+     257930,
+     4401716
+    ],
+    [
+     258064,
+     4401610
+    ],
+    [
+     258154,
+     4401645
+    ],
+    [
+     258305,
+     4401580
+    ],
+    [
+     258574,
+     4401442
+    ],
+    [
+     258669,
+     4401318
+    ],
+    [
+     258959,
+     4401271
+    ],
+    [
+     259104,
+     4401106
+    ],
+    [
+     259306,
+     4401069
+    ],
+    [
+     259426,
+     4400972
+    ],
+    [
+     259498,
+     4401042
+    ],
+    [
+     259973,
+     4400614
+    ],
+    [
+     260086,
+     4400606
+    ],
+    [
+     260750,
+     4400214
+    ],
+    [
+     261056,
+     4399891
+    ],
+    [
+     261771,
+     4399666
+    ],
+    [
+     262025,
+     4399521
+    ],
+    [
+     262154,
+     4399350
+    ],
+    [
+     262689,
+     4399183
+    ],
+    [
+     262910,
+     4399211
+    ],
+    [
+     263022,
+     4399438
+    ],
+    [
+     263360,
+     4399538
+    ],
+    [
+     263642,
+     4399735
+    ],
+    [
+     263730,
+     4399832
+    ],
+    [
+     263878,
+     4400268
+    ],
+    [
+     263784,
+     4400467
+    ],
+    [
+     262808,
+     4401724
+    ],
+    [
+     262539,
+     4401937
+    ],
+    [
+     262321,
+     4402014
+    ],
+    [
+     261518,
+     4402885
+    ],
+    [
+     261110,
+     4403449
+    ],
+    [
+     261029,
+     4403882
+    ],
+    [
+     260793,
+     4404340
+    ],
+    [
+     260301,
+     4404826
+    ],
+    [
+     261121,
+     4404776
+    ],
+    [
+     261807,
+     4404620
+    ],
+    [
+     261935,
+     4404721
+    ],
+    [
+     261874,
+     4405003
+    ],
+    [
+     261984,
+     4405000
+    ],
+    [
+     262272,
+     4404630
+    ],
+    [
+     262625,
+     4404564
+    ],
+    [
+     262908,
+     4404651
+    ],
+    [
+     263094,
+     4404515
+    ],
+    [
+     263213,
+     4404661
+    ],
+    [
+     263180,
+     4404723
+    ],
+    [
+     262600,
+     4404866
+    ],
+    [
+     262346,
+     4405079
+    ],
+    [
+     262341,
+     4405244
+    ],
+    [
+     262421,
+     4405387
+    ],
+    [
+     262608,
+     4405471
+    ],
+    [
+     263035,
+     4405518
+    ],
+    [
+     263062,
+     4405598
+    ],
+    [
+     262731,
+     4406059
+    ],
+    [
+     262731,
+     4406524
+    ],
+    [
+     262101,
+     4406704
+    ],
+    [
+     261509,
+     4407138
+    ],
+    [
+     261257,
+     4407081
+    ],
+    [
+     261001,
+     4407199
+    ],
+    [
+     260217,
+     4407690
+    ],
+    [
+     260035,
+     4407870
+    ],
+    [
+     259608,
+     4408010
+    ],
+    [
+     259433,
+     4408210
+    ],
+    [
+     259106,
+     4408391
+    ],
+    [
+     258879,
+     4408665
+    ],
+    [
+     258745,
+     4408723
+    ],
+    [
+     258261,
+     4409179
+    ],
+    [
+     257778,
+     4409406
+    ],
+    [
+     257416,
+     4409427
+    ],
+    [
+     257170,
+     4409610
+    ],
+    [
+     257081,
+     4409757
+    ],
+    [
+     256890,
+     4409846
+    ],
+    [
+     256265,
+     4409979
+    ],
+    [
+     256190,
+     4410051
+    ],
+    [
+     255937,
+     4409908
+    ],
+    [
+     255766,
+     4409943
+    ],
+    [
+     255563,
+     4409766
+    ],
+    [
+     255439,
+     4409776
+    ],
+    [
+     255461,
+     4409875
+    ],
+    [
+     255406,
+     4409943
+    ],
+    [
+     254986,
+     4410173
+    ],
+    [
+     254904,
+     4410145
+    ],
+    [
+     254670,
+     4409778
+    ],
+    [
+     254457,
+     4409764
+    ],
+    [
+     254082,
+     4409964
+    ],
+    [
+     253808,
+     4409757
+    ],
+    [
+     253494,
+     4410027
+    ],
+    [
+     253558,
+     4410418
+    ],
+    [
+     253153,
+     4410596
+    ],
+    [
+     252947,
+     4410476
+    ],
+    [
+     252705,
+     4410502
+    ],
+    [
+     252234,
+     4411119
+    ],
+    [
+     251825,
+     4411329
+    ],
+    [
+     251713,
+     4411552
+    ],
+    [
+     251517,
+     4411716
+    ],
+    [
+     251717,
+     4411796
+    ],
+    [
+     251821,
+     4411633
+    ],
+    [
+     251808,
+     4411819
+    ],
+    [
+     252132,
+     4411944
+    ],
+    [
+     252276,
+     4412484
+    ],
+    [
+     252544,
+     4412512
+    ],
+    [
+     252658,
+     4413032
+    ],
+    [
+     252593,
+     4413282
+    ],
+    [
+     252636,
+     4413763
+    ],
+    [
+     252074,
+     4414046
+    ],
+    [
+     250866,
+     4414802
+    ],
+    [
+     248631,
+     4415628
+    ],
+    [
+     248175,
+     4416050
+    ],
+    [
+     248114,
+     4416334
+    ],
+    [
+     247558,
+     4416669
+    ],
+    [
+     247291,
+     4417092
+    ],
+    [
+     246718,
+     4417128
+    ],
+    [
+     246074,
+     4417042
+    ],
+    [
+     245513,
+     4417213
+    ],
+    [
+     244530,
+     4417797
+    ],
+    [
+     244202,
+     4417914
+    ],
+    [
+     243983,
+     4418212
+    ],
+    [
+     243443,
+     4418406
+    ]
+   ]
+  }
+ ],
+ "pois_extra": [
+  {
+   "t": "edif",
+   "n": "Torre de Floripes (castillo de Alconétar)",
+   "x": 1841.6,
+   "y": 1574.6,
+   "d": "Torre del castillo de Alconétar, que guardaba el paso del Tajo junto a la desembocadura del Almonte. Quedó dentro del embalse, sobre un risco: en la foto aérea de 2022, con el embalse a la cota 198,5 (el 50 %), asomaba la torre sobre un islote de roca de unos 50 m; con el embalse alto solo sobresale la parte de arriba o queda tapada. El castillo es Bien de Interés Cultural y está en la Lista Roja del Patrimonio. El resto del recinto, más bajo, solo se descubre en años muy secos. Cuidado al arrimarse: roca y muros a ras de agua. La cota que da el mapa aquí es estimada y no vale para la torre.",
+   "p": 15,
+   "siempre": true
+  },
+  {
+   "t": "edif",
+   "n": "Recinto del castillo de Alconétar (restos)",
+   "x": 1836.3,
+   "y": 1573.5,
+   "d": "En la foto aérea de 1956 se ve aquí, unos 100 m al oeste de la torre de Floripes, un recinto con un edificio de planta en retícula, junto a la confluencia del Tajo y el Almonte. En la foto aérea de 2022, con el embalse a la cota 198,5 (el 50 %), estaba bajo el agua.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas de un edificio (islote con el embalse bajo)",
+   "x": 1808.7,
+   "y": 1592.3,
+   "d": "Ruinas de un edificio de unos 30 por 20 m, sin tejado y con las paredes en pie. En la foto aérea de 2022, con el embalse a la cota 198,5 (el 50 %), quedaban en lo alto de un islote; con el embalse lleno, el agua llega a los muros. Cuidado al pasar por encima con el embalse alto.",
+   "p": 15,
+   "siempre": true
+  },
+  {
+   "t": "puente",
+   "n": "Puente romano de Alconétar: su sitio original",
+   "x": 1834.0,
+   "y": 1565.3,
+   "d": "Aquí estaba el puente romano de Alconétar, de la Vía de la Plata: en la foto aérea de 1956 se ven sus pilas dentro del río, a lo largo de unos 230 m. Antes de llenarse el embalse, en 1970, los arcos y pilas que quedaban se trasladaron piedra a piedra unos 6 km al norte, junto a la N‑630 (arroyo Guadancil), donde están hoy. Aquí quedaron los cimientos. La cota es la del fondo, no la del tablero.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Secaderos (mapa antiguo)",
+   "x": 1818.7,
+   "y": 1560.2,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula «Secaderos» en esta vega de la orilla norte; en la foto aérea de 1956 se ve un recinto grande con naves.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Edificio junto a la vía vieja",
+   "x": 1801.0,
+   "y": 1555.8,
+   "d": "En la foto aérea de 1956 se ve un edificio junto a la vía vieja del tren, en la orilla norte.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Apeadero y casas al sur del puente del tren",
+   "x": 1787.8,
+   "y": 1580.5,
+   "d": "En la foto aérea de 1956 hay aquí, donde el puente viejo del tren llegaba a la orilla sur, un edificio largo junto a la vía y varias casas más (el mapa antiguo del IGN (de antes del embalse) señala un apeadero). Estaban a la altura de las vías, hacia la cota 182: el fondo que da el mapa en este sitio es estimado y puede quedar bastante más hondo de lo real.",
+   "p": 80
+  },
+  {
+   "t": "edif",
+   "n": "Estación de Río Tajo (vía vieja)",
+   "x": 1823.0,
+   "y": 1515.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí la «Estación de Río Tajo», con una casilla, en el trazado viejo del ferrocarril de Madrid a Valencia de Alcántara. En la foto aérea de 1956 se ven los edificios de la estación a lo largo de la vía, en unos 250 m; en la foto aérea de 2022, con el embalse a la cota 198,5 (el 50 %), todo estaba bajo el agua.",
+   "p": 120
+  },
+  {
+   "t": "edif",
+   "n": "Molino (mapa antiguo)",
+   "x": 1772.3,
+   "y": 1571.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un «Molino», en la orilla sur del Tajo. En la foto aérea de 1956 no lo distingo. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Casas y huertas de la vega (mapa antiguo)",
+   "x": 1763.0,
+   "y": 1572.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí varias casas (unas nueve, en 400 m) entre huertas; en la foto aérea de 1956 se ven los bancales de las huertas, entre las cotas 170 y 190.",
+   "p": 200
+  },
+  {
+   "t": "edif",
+   "n": "Casa en la vega del Almonte",
+   "x": 1833.0,
+   "y": 1586.5,
+   "d": "En la foto aérea de 1956 se ve una casa en la vega, junto a la desembocadura del Almonte.",
+   "p": 40
+  },
+  {
+   "t": "puente",
+   "n": "Paso del Almonte en barca (mapa antiguo)",
+   "x": 1839.0,
+   "y": 1592.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula «Barca» en el camino que cruzaba aquí el Almonte, cerca de su desembocadura. No queda nada construido a la vista: es el sitio del paso, llevado al cauce antiguo.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "puente",
+   "n": "Puente viejo de la carretera sobre el Almonte",
+   "x": 1836.0,
+   "y": 1630.2,
+   "d": "Puente de la carretera vieja sobre el Almonte: en la foto aérea de 1956 se ve entero, de unos 130 m. Según el estudio de Norberto Díaz sobre las obras públicas de Alconétar (Diputación de Cáceres, 2015), era el de la carretera de Hinojal a la N‑630 y quedó bajo el embalse. En la foto aérea de 2022, con el embalse a la cota 198,5 (el 50 %), no se veía: por aquí hay más de 30 m de agua. La cota es la del fondo, no la del tablero.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Central eléctrica y molino del Alagón (mapa antiguo)",
+   "x": 492.5,
+   "y": 561.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí una «Central Eléctrica» y un molino («Molino de Vado Gal…», el rótulo queda cortado), con su presa en el Alagón. En la foto aérea de 1956 se ven el azud, en diagonal y con agua blanca, de unos 110 m, y los edificios en la orilla sur. En la foto aérea de 2022, con el embalse a la cota 198,5 (el 50 %), quedaban justo bajo el agua, junto a la orilla.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Presa y casa del molino (mapa antiguo)",
+   "x": 141.5,
+   "y": 1157.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí una «Presa» que cruza el Alagón, con un edificio en la orilla oeste, y rotula al lado la «Casa del Molino». En la foto aérea de 1956 no la distingo con seguridad. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de Villegas (mapa antiguo)",
+   "x": 326.5,
+   "y": 828.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí la «Aceña de Villegas», un molino de río, en la orilla del Alagón. En la foto aérea de 1956 no distingo el edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de Abdón (mapa antiguo)",
+   "x": 337.0,
+   "y": 823.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí la «Aceña de Abdón», en la orilla norte del Alagón. En la foto aérea de 1956 se ve una línea clara que entra en el río, que debe de ser su azud. Posición de la foto, que puede irse unos 60 m.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de la Orden",
+   "x": 403.3,
+   "y": 779.8,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí la «Aceña de la Orden», en la orilla este del Alagón, aguas arriba del puente de la EX‑372. En la foto aérea de 1956 se ve el edificio, al borde del agua. En la foto aérea de 2022, con el embalse a la cota 198,5 (el 50 %), quedaba bajo el agua, pegado a la orilla.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de Arenillas (mapa antiguo)",
+   "x": 978.2,
+   "y": 1212.7,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí la «Aceña de Arenillas», en la orilla norte del Tajo, frente a una isla. En la foto aérea de 1956 se ven los rápidos del río, pero no distingo el edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "puente",
+   "n": "Paso de la barca de Ventura (mapa antiguo)",
+   "x": 985.0,
+   "y": 1217.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí la «Barca de Ventura»: un paso del Tajo en barca, junto a la aceña de Arenillas. No queda nada construido a la vista: es el sitio del paso, llevado al cauce antiguo.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de los Herederos",
+   "x": 1580.5,
+   "y": 1391.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí la «Aceña de los Herederos», con la «Casa del Molino» al lado, en la orilla sur del Tajo. En la foto aérea de 1956 se ven el edificio, al borde del agua, y su azud, que sale hacia el nordeste.",
+   "p": 40
+  },
+  {
+   "t": "puente",
+   "n": "Paso de la barca con remos (mapa antiguo)",
+   "x": 1627.0,
+   "y": 1424.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí «Barca con remos»: un paso del Tajo en barca. En la foto aérea de 1956 se ve el camino que baja hasta el embarcadero de la orilla sur. No queda nada construido a la vista: es el sitio del paso, llevado al cauce antiguo.",
+   "p": 80,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de la Cascajera",
+   "x": 2253.7,
+   "y": 1391.8,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí la «Aceña de la Cascajera», en la orilla norte del Tajo. En la foto aérea de 1956 se ven el edificio, al borde del agua, y el arranque de su azud.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de Arriba",
+   "x": 2351.6,
+   "y": 1369.8,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí la «Aceña de Arriba», junto al paraje del Palomar de Breña. En la foto aérea de 1956 se ve su azud, que cruza el Tajo entero (unos 110 m), con la aceña en la punta sur.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de la Sociedad",
+   "x": 2587.5,
+   "y": 1369.2,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí la «Aceña de la Sociedad», en la orilla sur del Tajo, con una casa más arriba. En la foto aérea de 1956 se ve una construcción pequeña al borde del agua, junto a unos rápidos. Posición de la foto, que puede irse unos 60 m.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Ermita del Río, de Talaván (la antigua)",
+   "x": 2611.8,
+   "y": 1361.9,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí la «Ermita del Río», en la orilla norte del Tajo, junto al paso de la barca. Era la ermita de Nuestra Señora del Río, de Talaván, del siglo XV: quedó bajo el embalse y en 1971 se hizo la nueva, más arriba (Wikipedia, «Talaván»). En la foto aérea de 1956 se ve un edificio al borde del agua, al pie del camino que baja de la sierra; doy por bueno que es la ermita. En la foto aérea de 2022, con el embalse a la cota 198,5 (el 50 %), quedaba a unos 20 m de profundidad.",
+   "p": 60
+  },
+  {
+   "t": "puente",
+   "n": "Paso de las barcas de Talaván (mapa antiguo)",
+   "x": 2616.0,
+   "y": 1364.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula «Barca» aquí, junto a la ermita del Río: eran las barcas de Talaván, un paso antiguo del Tajo que sale hasta en el escudo del pueblo. En la foto aérea de 1956 se ven los caminos que bajan al río por las dos orillas. No queda nada construido a la vista: es el sitio del paso, llevado al cauce antiguo.",
+   "p": 100,
+   "al_cauce": true
+  },
+  {
+   "t": "puente",
+   "n": "Puente viejo de la carretera junto a Serradilla",
+   "x": 3314.0,
+   "y": 1131.0,
+   "d": "En la foto aérea de 1956 se ve aquí el puente de la carretera vieja sobre el Tajo, de unos 100 m, y el mapa antiguo del IGN (de antes del embalse) lo dibuja; el puente de ahora está 350 m aguas abajo. En las fotos de 2012 y de 2022, con el embalse hacia la cota 199, no se veía nada: o queda más hondo o no está. La cota es la del fondo, no la del tablero.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Molino de los Petos",
+   "x": 3535.7,
+   "y": 995.8,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí el «Molino de los Petos», con su presa en el Tajo. En la foto aérea de 1956 se ven el edificio, en la orilla norte, y el azud, que cruza el río. En la foto aérea de 2022, con el embalse a la cota 198,5 (el 50 %), no se veía nada.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Azud y molino aguas abajo de los Petos",
+   "x": 3512.0,
+   "y": 1012.3,
+   "d": "En la foto aérea de 1956 se ve aquí un azud en arco que cruza el Tajo, de unos 200 m, con un edificio en la punta de la orilla norte; el mapa antiguo del IGN (de antes del embalse) dibuja la presa y varias casas. En la foto aérea de 2022, con el embalse a la cota 198,5 (el 50 %), no se veía nada.",
+   "p": 60
+  },
+  {
+   "t": "puente",
+   "n": "Puente de Don Francisco sobre el Tamuja (asoma con el embalse bajo)",
+   "x": 2515.6,
+   "y": 2220.0,
+   "d": "Uno de los dos Puentes de Don Francisco, de 1554 (Wikipedia, «Talaván»), en la carretera vieja de Cáceres a Torrejón el Rubio; este cruzaba el Tamuja, de unos 120 m. Sigue en pie dentro del embalse: en las fotos aéreas de 2012 y de 2022, con el agua hacia la cota 199, estaba entero y en seco, y en las de 2019 (cota 204) y 2006 (207 a 210) no se veía. El tablero queda, por tanto, entre las cotas 200 y 204: con el embalse a media altura está a ras de agua o poco por debajo. Pasa despacio y por fuera de la línea. La cota es la del fondo, no la del tablero.",
+   "p": 15,
+   "siempre": true
+  },
+  {
+   "t": "puente",
+   "n": "Puente de Don Francisco sobre el Almonte (quedan los extremos)",
+   "x": 2503.6,
+   "y": 2232.0,
+   "d": "El otro de los Puentes de Don Francisco, de 1554, sobre el Almonte. En la foto aérea de 1956 se ve entero. Ahora se ven sus dos extremos, pegados a las orillas, en todas las fotos (también en la de 2006, con el embalse hacia la cota 207 a 210); el centro no se ve ni con el agua a la cota 199: o falta o queda más hondo. Cuidado al pasar entre los dos restos. La cota es la del fondo, no la del tablero.",
+   "p": 15,
+   "siempre": true
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 119.2,
+   "y": 1348.4,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 123.2,
+   "y": 1344.1,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 165.1,
+   "y": 1298.9,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 168.0,
+   "y": 1270.8,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 220.0,
+   "y": 1031.2,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 220.0,
+   "y": 1036.1,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 229.6,
+   "y": 1031.8,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 249.2,
+   "y": 1257.4,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 289.0,
+   "y": 947.6,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 298.7,
+   "y": 944.7,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 302.5,
+   "y": 903.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 321.3,
+   "y": 1223.4,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 383.8,
+   "y": 836.3,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 426.8,
+   "y": 703.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 441.3,
+   "y": 637.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1087.2,
+   "y": 1130.6,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1516.3,
+   "y": 128.4,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1630.7,
+   "y": 1414.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1647.1,
+   "y": 1717.8,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1684.6,
+   "y": 1442.1,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1709.9,
+   "y": 1698.2,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1734.7,
+   "y": 1664.1,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1734.9,
+   "y": 1661.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1736.6,
+   "y": 1616.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1764.5,
+   "y": 1603.9,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1769.6,
+   "y": 1605.4,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1777.0,
+   "y": 1652.3,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1800.2,
+   "y": 1365.7,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 2032.4,
+   "y": 1965.8,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 2194.3,
+   "y": 2137.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 2221.4,
+   "y": 2164.6,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 2227.9,
+   "y": 2161.3,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Molino (mapa antiguo)",
+   "x": 2238.9,
+   "y": 2162.2,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un molino en la orilla del Almonte («Molino de Ba…», el rótulo queda cortado). Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 2248.2,
+   "y": 2213.1,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Casa (mapa antiguo)",
+   "x": 2597.2,
+   "y": 1376.2,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí una «Casa», por encima de la aceña de la Sociedad. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 3481.7,
+   "y": 1056.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 3572.6,
+   "y": 1001.1,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 3576.3,
+   "y": 999.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 3577.4,
+   "y": 987.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 3590.1,
+   "y": 983.1,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 3615.7,
+   "y": 922.3,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 3626.6,
+   "y": 911.2,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 3794.1,
+   "y": 899.8,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  }
+ ],
+ "pois_cambia": [
+  {
+   "t": "puente",
+   "x": 1808.7,
+   "y": 1575.9,
+   "a": [
+    1808.6,
+    1570.5
+   ],
+   "n": "Puente viejo de la carretera (1928)",
+   "d": "Puente de la carretera vieja de Salamanca a Cáceres sobre el Tajo, abierto en 1928: 358 m de largo y el tablero a la cota 180, según el estudio de Norberto Díaz sobre las obras públicas de Alconétar (Diputación de Cáceres, 2015). En la foto aérea de 1956 se ve entero. Quedó bajo el embalse, con casi 40 m de agua encima cuando está lleno; no he encontrado si se desmontó antes. La línea dibujada es la de la foto de 1956. La cota es la del fondo, no la del tablero."
+  },
+  {
+   "t": "puente",
+   "x": 1792.4,
+   "y": 1575.7,
+   "a": [
+    1794.0,
+    1569.8
+   ],
+   "n": "Puente viejo del ferrocarril (1881)",
+   "d": "Puente metálico del ferrocarril de Madrid a Valencia de Alcántara sobre el Tajo, inaugurado en 1881 y atribuido al taller de Eiffel: 361 m de largo y las vías a la cota 182,7, según el estudio de Norberto Díaz sobre las obras públicas de Alconétar (Diputación de Cáceres, 2015). En la foto aérea de 1956 se ven sus pilas. Quedó bajo el embalse, con unos 35 m de agua encima cuando está lleno; no he encontrado si se desmontó antes. La línea dibujada es la de la foto de 1956. La cota es la del fondo, no la del tablero."
+  },
+  {
+   "t": "puente",
+   "x": 3755.4,
+   "y": 904.8,
+   "n": "Puente del Cardenal (asoma con el embalse bajo)",
+   "d": "Puente de piedra del siglo XV sobre el Tajo, dentro del Parque Nacional de Monfragüe (aquí no se puede navegar). El embalse lo tapa cuando está alto: en las fotos aéreas de 2012 y de 2022, con el agua hacia la cota 199, estaba entero y en seco; en la de 2019 (cota 204), el agua le pasaba por encima; en la de 2006 (207 a 210), no se veía. La cota es la del fondo, no la del tablero."
+  }
+ ],
+ "lineas_extra": [
+  {
+   "n": "Puente viejo de la carretera (1928), según la foto de 1956",
+   "pts": [
+    [
+     1808.35,
+     1561.0
+    ],
+    [
+     1808.9,
+     1580.0
+    ]
+   ]
+  },
+  {
+   "n": "Puente viejo del ferrocarril (1881), según la foto de 1956",
+   "pts": [
+    [
+     1796.2,
+     1561.0
+    ],
+    [
+     1791.9,
+     1578.5
+    ]
+   ]
+  },
+  {
+   "n": "Puente romano de Alconétar: pilas en su sitio original (foto de 1956)",
+   "pts": [
+    [
+     1830.3,
+     1560.6
+    ],
+    [
+     1837.4,
+     1570.0
+    ]
+   ]
+  },
+  {
+   "n": "Puente viejo de la carretera sobre el Almonte (foto de 1956)",
+   "pts": [
+    [
+     1833.3,
+     1632.0
+    ],
+    [
+     1838.7,
+     1628.3
+    ]
+   ]
+  },
+  {
+   "n": "Azud de la central eléctrica del Alagón (foto de 1956)",
+   "pts": [
+    [
+     488.5,
+     556.5
+    ],
+    [
+     492.5,
+     560.5
+    ]
+   ]
+  },
+  {
+   "n": "Azud de la aceña de los Herederos (foto de 1956)",
+   "pts": [
+    [
+     1580.5,
+     1391.0
+    ],
+    [
+     1584.0,
+     1388.5
+    ]
+   ]
+  },
+  {
+   "n": "Azud de la aceña de Arriba (foto de 1956)",
+   "pts": [
+    [
+     2352.8,
+     1364.5
+    ],
+    [
+     2351.6,
+     1369.8
+    ]
+   ]
+  },
+  {
+   "n": "Azud del molino de los Petos (foto de 1956)",
+   "pts": [
+    [
+     3535.7,
+     996.0
+    ],
+    [
+     3542.0,
+     995.5
+    ]
+   ]
+  },
+  {
+   "n": "Azud en arco aguas abajo de los Petos (foto de 1956)",
+   "pts": [
+    [
+     3513.0,
+     1012.7
+    ],
+    [
+     3516.0,
+     1011.6
+    ],
+    [
+     3519.5,
+     1011.2
+    ],
+    [
+     3522.5,
+     1012.3
+    ]
+   ]
+  },
+  {
+   "n": "Puente viejo de la carretera junto a Serradilla (foto de 1956)",
+   "pts": [
+    [
+     3312.3,
+     1129.3
+    ],
+    [
+     3315.7,
+     1132.8
+    ]
+   ]
+  },
+  {
+   "n": "Puente de Don Francisco sobre el Tamuja (foto de 2022)",
+   "pts": [
+    [
+     2513.8,
+     2217.0
+    ],
+    [
+     2515.5,
+     2219.5
+    ],
+    [
+     2516.5,
+     2223.3
+    ]
+   ]
+  },
+  {
+   "n": "Puente de Don Francisco sobre el Almonte (foto de 1956)",
+   "pts": [
+    [
+     2502.8,
+     2229.8
+    ],
+    [
+     2504.4,
+     2234.2
+    ]
+   ]
+  },
+  {
+   "n": "Puente del Cardenal (foto de 2022)",
+   "pts": [
+    [
+     3751.5,
+     901.2
+    ],
+    [
+     3756.5,
+     905.5
+    ]
+   ]
+  }
+ ]
+}

@@ -58,6 +58,22 @@ Cambio de tabla oficial a mitad de serie (Mequinenza, 01-10-2023): la ficha del 
 ficha.json: además de lo dicho, `presaR` (radio en metros del círculo de la presa; 200 por defecto) y `presaQ` (qué está prohibido dentro, si no es navegar:
 por ejemplo «no pescar desde barca»).
 
+Sin láser (Alcántara): cuando el relieve del IGN trae el embalse aplanado a su nivel de lleno (`"aplanado": true` en marco.json; lo pone `prepara.py`)
+no hay láser al que atar las orillas. Entonces el terreno de referencia es el radar Copernicus de 30 m (`lib/copdem.py`) y, si no hay tabla oficial de cota
+y volumen, `lib/tabla_propia.py` hace una (parte del lleno y su contorno, resta la superficie de agua de las imágenes y se contrasta con Copernicus); queda en
+`curva_oficial` con `"propia": true` y con ella el paso 4b se apaga. `lib/limpia.py` quita de cada imagen las zonas que dan por seco lo que con menos embalse
+está mojado (niebla, brillo del sol, helecho de agua), las colas se miden con los dos satélites (`lib/rio_cola.py`) y `prepara.py` saca del vaso el agua
+aplanada a más de 3 m sobre el lleno, que es de otro embalse pegado a la cola. En la parte honda sin medir, marco.json admite `"cauce56_modo": "liso"`
+(traza el río de 1956 por la lisura de la foto; va mejor que «lo más oscuro» cuando hay umbrías), `"cauce56_pasa": [[x, y], …]` (puntos por los que tiene
+que pasar, para que no ataje los meandros) y `"cotas_cauce": [{"n", "celda": [x, y], "z", "f"}]` (cotas conocidas del cauce antiguo, como la que rotula el
+mapa antiguo junto a un puente: el perfil baja en línea recta de una a otra). Las laderas de esa parte siguen siendo un reparto: en Alconétar quedan unos 15 m
+más hondas de lo real junto al río antiguo. Mejora pendiente: pasar las curvas de nivel del mapa antiguo.
+
+Zonas sin navegar: cada entrada de `limites_navegacion` (extras.json) pinta lo que queda aguas arriba de su punto; con `hasta` (lista de puntos) la zona
+acaba en ellos, y `tipo` dice el color (1 rojo, todo el año; 3 naranja, con fechas, que se cuentan en `zonas` de ficha.json). `zonas_poligono` pinta una
+zona por su contorno en UTM (un parque nacional). `pois_cambia` admite `a: [x, y]` para llevar a su sitio una marca automática mal situada.
+`p/mtn_rotulos.py` y `p/foto_recortes.py` hacen hojas de recortes del mapa antiguo y de las fotos de cualquier año alrededor de una lista de puntos.
+
 Escala de cotas: fondo.png guarda la cota en 4094 escalones desde `zBase`, de 1/`zEsc` m cada uno. `prepara.py` pone `zEsc` 50 (2 cm)
 y lo baja en presas de más de unos 75 m para que quepa hasta 5 m por encima del lleno; `monta_b.py` se para si no cabe.
 

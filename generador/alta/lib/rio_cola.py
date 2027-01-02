@@ -36,13 +36,9 @@ def tramos(pot, presa_yx, cell, largo=400.0):
     return tr, padre, (bt + 0.5) * largo / 1000.0
 
 
-def llegada(trv, nt, padre, km, A, V, vs, ze, zfull, log=print, cell=None, largo=400.0, ancho_rio=300.0):
-    """Cota del embalse con la que el embalse llega a cada tramo (nan donde está desde el nivel más bajo visto o no hay río).
-    trv: tramo de cada celda (vector del recorte, -1 fuera); A, V: agua y celdas vistas de cada imagen (sin quitar el agua suelta);
-    vs, ze: volumen y cota del embalse en cada imagen. Devuelve (cota de llegada de cada tramo; tipo: 0 no se sabe, 1 río con llegada
-    medida, 2 embalse desde el nivel más bajo; filas [llegada medida, celdas de agua con el embalse bajo, celdas del tramo]).
-    cell, largo: lado de la celda y largo de los tramos, para saber la anchura del agua; un agua más ancha que `ancho_rio` metros no es
-    un río: es el embalse, aunque no crezca al subir (cañón de paredes rectas)."""
+def _mide(trv, nt, A, V, vs, ze, cell=None, largo=400.0, ancho_rio=300.0):
+    """Lo que dicen las imágenes de UN satélite de cada tramo: (tipo: 0 no se sabe, 1 río con llegada medida, 2 embalse desde el nivel más
+    bajo; cota de llegada; celdas de agua con el embalse bajo; si el agua es demasiado ancha para ser un río)."""
     ok = trv >= 0; idx = trv[ok]; tam = np.bincount(idx, minlength=nt).astype(float)
     N = np.zeros((len(vs), nt), np.float32); C = np.zeros((len(vs), nt), np.float32)
     for i in range(len(vs)):
@@ -66,14 +62,18 @@ def llegada(trv, nt, padre, km, A, V, vs, ze, zfull, log=print, cell=None, largo
         if cell and B * cell * cell / largo > ancho_rio:                       # demasiado ancha para ser un río: es el embalse
             tipo[r] = 2; ancho[r] = True; continue
         th = 1.25 * B + 3
-        med = np.array([np.median(n[k:k + 5]) for k in range(len(n) - 4)])     # de cinco en cinco imágenes: una mala no cuenta
-        bajo = np.nonzero(med <= th)[0]
-        if not len(bajo):                                                      # más ancha que con el embalse bajo desde la primera
+        # Corte que mejor separa las imágenes «con la anchura del río» (por debajo) de las «más anchas» (por encima). Antes era «desde
+        # la última vez que vuelve a la anchura del río», y bastaban tres imágenes malas seguidas con el embalse alto (nubes o niebla sin
+        # marcar, verdín o plantas flotantes que tapan el agua: brazo del Alagón, en Alcántara) para dar la llegada a 215,7 m en un
+        # brazo que tiene embalse desde el nivel más bajo. Una imagen mala quita agua, no la pone: el corte aguanta las que sean.
+        w = n > th; ac = np.concatenate([[0], np.cumsum(w)])
+        pts = (np.arange(len(n) + 1) - ac) + (ac[-1] - ac)                     # estrechas por debajo del corte + anchas por encima
+        k0 = int(np.argmax(pts))
+        if k0 == 0:                                                            # más ancha que con el embalse bajo desde la primera
             tipo[r] = 2; continue
-        k0 = int(bajo[-1]) + 1                                                 # desde aquí ya no vuelve a la anchura del río
-        if k0 >= len(med) - 2:                                                 # no llega a ensancharse de forma sostenida: no se sabe
+        if k0 >= len(n) - 4:                                                   # no llega a ensancharse de forma sostenida: no se sabe
             continue
-        a0 = float(z[k0 + 2])
+        a0 = float(z[k0])
         if a0 - z[0] < 3.0:                                                    # se ensancha desde el nivel más bajo: ahí ya está el embalse
             tipo[r] = 2; continue
         # con el río, al llegar el embalse la superficie salta (se inunda la vega); un embalse hondo entre laderas crece poco a poco y no
@@ -81,6 +81,27 @@ def llegada(trv, nt, padre, km, A, V, vs, ze, zfull, log=print, cell=None, largo
         post = (z > a0 + 1.0) & (z <= a0 + 6.0)
         if post.sum() >= 3 and np.median(n[post]) >= 1.75 * B:
             tipo[r] = 1; a[r] = a0
+    return tipo, a, base, ancho, tam
+
+
+def llegada(trv, nt, padre, km, A, V, vs, ze, zfull, log=print, cell=None, largo=400.0, ancho_rio=300.0, otros=()):
+    """Cota del embalse con la que el embalse llega a cada tramo (nan donde está desde el nivel más bajo visto o no hay río).
+    trv: tramo de cada celda (vector del recorte, -1 fuera); A, V: agua y celdas vistas de cada imagen (sin quitar el agua suelta);
+    vs, ze: volumen y cota del embalse en cada imagen. Devuelve (cota de llegada de cada tramo; tipo: 0 no se sabe, 1 río con llegada
+    medida, 2 embalse desde el nivel más bajo; filas [llegada medida, celdas de agua con el embalse bajo, celdas del tramo]).
+    cell, largo: lado de la celda y largo de los tramos, para saber la anchura del agua; un agua más ancha que `ancho_rio` metros no es
+    un río: es el embalse, aunque no crezca al subir (cañón de paredes rectas).
+    otros: las imágenes de los demás satélites, como tuplas (A, V, vs, ze). Entre satélites manda el que ve el embalse antes: si uno ve
+    el tramo con embalse desde el nivel más bajo, lo está; si los dos miden una llegada, vale la más baja. Lo que falla en una imagen
+    (nubes, niebla, verdín) esconde agua que hay; no inventa agua donde no la hay."""
+    tipo, a, base, ancho, tam = _mide(trv, nt, A, V, vs, ze, cell, largo, ancho_rio)
+    for A2, V2, vs2, ze2 in otros:
+        t2, a2, b2, an2, _ = _mide(trv, nt, A2, V2, vs2, ze2, cell, largo, ancho_rio)
+        cambia = int(((tipo == 1) & (t2 == 2)).sum()); baja = int(((tipo == 1) & (t2 == 1) & (a2 < a - 1.0)).sum())
+        a = np.where((tipo == 1) & (t2 == 1), np.fmin(a, a2), np.where(t2 == 1, a2, a))
+        tipo = np.where((tipo == 2) | (t2 == 2), 2, np.maximum(tipo, t2)).astype(np.int8); a[tipo != 1] = np.nan
+        ancho |= an2; base = np.maximum(base, b2)
+        log(f"   otro satélite: {cambia} tramos que parecían río tienen embalse desde el nivel más bajo y en {baja} la llegada es más baja")
     # un tramo de río tiene río aguas arriba, y el embalse le llega antes que a los de más arriba: si aguas arriba hay embalse desde
     # el nivel más bajo, o llegadas bastante más bajas, la «llegada» era otra cosa y no se cuenta
     fr = _franja(padre); orden = np.argsort(-fr, kind="stable"); hijos = [[] for _ in range(nt)]
