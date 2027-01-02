@@ -139,6 +139,31 @@ if Rp.any():
                                                fondo=float(zn_.min()), ha_oficial=float(Ag_[-1]) if OFh.get("superficie_ha") else None)
             log(f"valle repartido en altura como la tabla oficial ({A['valle']['hipso_oficial']['puntos']} puntos por debajo de {z_min:.1f} m): las cotas cambian {np.abs(dif_).mean():.2f} m de media "
                 f"y {np.abs(dif_).max():.1f} m como mucho; lo más hondo queda a {zn_.min():.1f} m")
+    # Cotas del suelo del valle leídas en un mapa anterior a la presa ("cotas_mapa": [{n, celda [x, y], z}] en marco.json; "cotas_mapa_dif": lo que
+    # ese mapa queda por encima del relieve del IGN donde se han podido comparar; "cotas_mapa_radio": alcance en metros, 600). El fondo estimado se
+    # acerca a cada cota alrededor de su punto (peso gaussiano), sin subir del suelo de lo medido ni bajar del cauce de la presa. Los puntos que
+    # caen fuera de lo estimado no cambian nada: sirven de contraste y se apuntan. Embalse del Ebro: un valle casi llano que el eje recto dejaba
+    # 9 m más hondo de la cuenta en Quintanilla de Valdearroyo.
+    CM = cfg.get("cotas_mapa")
+    if CM:
+        dif_ = float(cfg.get("cotas_mapa_dif", 0.0)); Lr_ = float(cfg.get("cotas_mapa_radio", 600.0)) / cell
+        yy_, xx_ = np.mgrid[0:H, 0:W].astype(np.float32); num_ = np.zeros((H, W), np.float32); den_ = np.zeros((H, W), np.float32); I_ = []
+        for q in CM:
+            x_, y_ = int(q["celda"][0]), int(q["celda"][1]); zt_ = float(q["z"]) - dif_
+            v_ = T[max(0, y_ - 2):y_ + 3, max(0, x_ - 2):x_ + 3]; z0_ = float(np.nanmedian(v_)); dentro_ = bool(Rp[max(0, y_ - 2):y_ + 3, max(0, x_ - 2):x_ + 3].mean() > 0.5)
+            I_.append(dict(n=q["n"], z_mapa=float(q["z"]), z_ign=round(zt_, 2), antes=round(z0_, 2), estimado=dentro_))
+            if dentro_:
+                w_ = np.exp(-((xx_ - x_) ** 2 + (yy_ - y_) ** 2) / (Lr_ * Lr_)); num_ += w_ * (min(zt_, z_min - 0.1) - z0_); den_ += w_
+        corr_ = num_ / (den_ + 0.1)
+        T[Rp] = np.clip(T[Rp] + corr_[Rp], z_presa, z_min - 0.1)
+        for q_ in I_:
+            x_, y_ = [int(v) for v in next(c["celda"] for c in CM if c["n"] == q_["n"])]
+            q_["despues"] = round(float(np.nanmedian(T[max(0, y_ - 2):y_ + 3, max(0, x_ - 2):x_ + 3])), 2)
+        A["cotas_mapa"] = dict(dif=dif_, radio=Lr_ * cell, puntos=I_, cambio_medio=float(np.abs(corr_[Rp]).mean()), cambio_max=float(np.abs(corr_[Rp]).max()))
+        log(f"cotas del mapa antiguo: {sum(1 for q_ in I_ if q_['estimado'])} puntos dentro de lo estimado y {sum(1 for q_ in I_ if not q_['estimado'])} de contraste; el fondo estimado cambia "
+            f"{np.abs(corr_[Rp]).mean():.2f} m de media y {np.abs(corr_[Rp]).max():.1f} m como mucho")
+        for q_ in I_:
+            log(f"   {q_['n']}: mapa {q_['z_mapa']:.0f} (= {q_['z_ign']:.1f} del IGN); relieve antes {q_['antes']:.1f}, después {q_['despues']:.1f}" + ("" if q_["estimado"] else " (medido: contraste)"))
     if eje56:
         A["cauce56"] = A56
     if anclas:

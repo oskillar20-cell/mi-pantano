@@ -313,7 +313,9 @@ def _alta(q):
     d_ = dict(za=round(q["za"] - A.get("off", 0.0), 2), zam=q.get("zam", 0.5)) if "za" in q else {}
     if q.get("sec"): d_["sec"] = q["sec"]                 # qué decir cuando el embalse no llega a su pie, si «en seco» no es verdad (un azud que retiene agua del río)
     return d_
+TIPOS_APP = ("edif", "puente", "isla", "cerca", "arbol", "conf", "alto", "roca", "canto", "zpesca")   # los de TIPOS en index.html: con otro, la app falla al tocar la marca
 for q in cfg.get("pois_extra", []):                       # marcas puestas a mano, con su fuente en la descripción
+    if q["t"] not in TIPOS_APP: raise SystemExit(f"extras.json: la marca «{q['n']}» lleva el tipo «{q['t']}», que la app no conoce ({', '.join(TIPOS_APP)})")
     x, y = float(q["x"]), float(q["y"])
     if q.get("al_cauce"):                                 # un vado está en el río: se lleva al cauce antiguo más cercano dentro del margen
         i = cauce_cerca(x, y, max(4, q.get("p", 30) / cell))

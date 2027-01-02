@@ -299,7 +299,9 @@ if z_of is not None:
     log("piso con curva oficial: segundo nivel más bajo de cada sensor " + ", ".join(f"{t} {pisos[t]:.0f} hm3" for t in pisos) + f"; manda {bajo}")
 else:
     bajo = "landsat" if "landsat" in R and R["landsat"]["vs"].min() < R.get("s2", R["landsat"])["vs"].min() else base      # el sensor que llega más abajo
-    vsb = np.sort(R[bajo]["vs"]); v_piso = float(vsb[min(4, len(vsb) - 1)])                 # por debajo del quinto nivel más bajo no hay con qué comparar
+    # Por debajo del quinto nivel más bajo no hay con qué comparar. "piso_rango" de marco.json lo cambia (0 = el más bajo, 1 = el segundo…) cuando las
+    # imágenes más bajas se han mirado una a una y están limpias: en el embalse del Ebro, muy llano, del quinto nivel (109 hm3) al segundo (87) hay 450 ha.
+    vsb = np.sort(R[bajo]["vs"]); v_piso = float(vsb[min(int(cfg.get("piso_rango", 4)), len(vsb) - 1)])
     siempre = agua_v[roi] & ((R[bajo]["k"] == 0) | (np.nan_to_num(vc, nan=1e9) <= v_piso))
 vc[siempre] = np.nan; fuente[siempre] = 3
 if cfg.get("aplanado"):

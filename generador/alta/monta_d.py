@@ -380,7 +380,11 @@ if "datos" in pasos:
         + (f"El mapa sigue ahí el cauce del {F.get('rio', 'río')} tal como se ve en la foto aérea de 1956, de antes de la presa ({es(A['cauce56']['largo_km'], 1)} km de río), y le da al valle el agua que falta "
            f"({es(A['v_min'], 0)} hm³), con lo más hondo junto a la presa, a la cota {of(A['z_presa'])} m, la del cauce. " if "cauce56" in A else
            f"El mapa reparte ahí el agua que falta ({es(A['v_min'], 0)} hm³) por el eje del valle, con lo más hondo junto a la presa, a la cota {of(A['z_presa'])} m, la del cauce. ")
-        + "Así el volumen y la profundidad máxima de esa zona son los oficiales, pero el sitio exacto de cada hoyo o escalón ahí abajo es una estimación, y va rayada. "
+        + ((f"Aquí lo estimado va sujeto además a las cotas que rotula el mapa de antes del embalse ({sum(1 for q_ in A['cotas_mapa']['puntos'] if q_['estimado'])} puntos), y con ellas guarda "
+            f"{es(A['valle']['vol_final'], 0)} hm³ de esos {es(A['v_min'], 0)}: la profundidad máxima es la oficial, pero el volumen de esa zona queda corto. "
+            "El sitio exacto de cada hoyo o escalón ahí abajo es una estimación, y va rayada. ")
+           if A.get("cotas_mapa") and abs(A["valle"].get("vol_final", A["v_min"]) - A["v_min"]) > 0.08 * A["v_min"] else
+           "Así el volumen y la profundidad máxima de esa zona son los oficiales, pero el sitio exacto de cada hoyo o escalón ahí abajo es una estimación, y va rayada. ")
         + f"Los brazos y recodos que el día del vuelo tenían menos de 120 m de agua de orilla a orilla ({es(A['brazos']['ha'], 0)} ha corregidas) van estimados con la pendiente de su orilla: "
           "ahí el satélite no distingue bien la orilla y suele dar el fondo más alto de lo que está.")
     if F.get("nota_fondo"):                                                # aviso propio del embalse (un azud en la cola, una obra que cambia el agua…): va detrás, en el mismo párrafo

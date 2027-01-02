@@ -1,0 +1,241 @@
+{
+ "clave": [
+  "Ebro",
+  "Ebro"
+ ],
+ "cap": 541,
+ "nmn_oficial": 839.0,
+ "cauce_oficial": 814.0,
+ "presa_ll": [
+  42.9718,
+  -4.0506
+ ],
+ "presa": [
+  [
+   414289,
+   4757991
+  ],
+  [
+   414092,
+   4758061
+  ]
+ ],
+ "presa_osm": {
+  "n": "Presa del embalse del Ebro",
+  "largo": 209,
+  "dist": 216
+ },
+ "marco": [
+  407160,
+  4767660,
+  2450,
+  1100,
+  10
+ ],
+ "ha_basto": 7141,
+ "cobertura": "Elevacion25830_5",
+ "pasadas": {
+  "Elevacion25830_5": {
+   "cubre": 1.0,
+   "ha_vaso": 7149.375,
+   "ha_plano": 4480.625,
+   "nivel": 836.5999755859375,
+   "ha_seco": 2668.75
+  },
+  "Elevacion25830_2": {
+   "cubre": 1.0,
+   "ha_vaso": 7164.9375,
+   "ha_plano": 4501.625,
+   "nivel": 836.5999755859375,
+   "ha_seco": 2663.3125
+  }
+ },
+ "niveles_vuelo": [
+  [
+   833.8,
+   27.2
+  ],
+  [
+   833.9,
+   387.4
+  ],
+  [
+   834.0,
+   31.4
+  ],
+  [
+   834.1,
+   1.8
+  ],
+  [
+   835.9,
+   2.6
+  ],
+  [
+   836.0,
+   24.3
+  ],
+  [
+   836.1,
+   1.0
+  ],
+  [
+   836.4,
+   13.4
+  ],
+  [
+   836.6,
+   4419.8
+  ],
+  [
+   838.0,
+   3.1
+  ],
+  [
+   838.1,
+   20.1
+  ],
+  [
+   839.0,
+   1.1
+  ]
+ ],
+ "z_agua_vuelo": 836.95,
+ "v_vuelo_aprox": 409.7,
+ "aplanado": false,
+ "hilos": 3,
+ "zBase": 810,
+ "zEsc": 50,
+ "z3": 800,
+ "T_curvas": 2000,
+ "banda": 5,
+ "pf": 5,
+ "teselas_s2": [
+  "30TUN",
+  "30TVN"
+ ],
+ "v_corte": 425.9,
+ "off": -0.3,
+ "lleno_de_fondo": true,
+ "nota_cotas": "off: parte diario de la CHE del 02-06-2025 (cota 836,43 con 417,167 hm3; capacidad 540,597): con mi curva esos 417,2 hm3 son 836,77 del IGN (-0,34); el lleno de mi curva (541 hm3 = 838,76 IGN) cae con ese desfase en 838,4-838,5 oficial, y el parte semanal de la CHE trae 838,5 entre sus cotas N.M.N. (lectura sin confirmar). El inventario de presas e iAgua dan NMN 839, que no casa: desde 836,43 harían falta 2,57 m para 123 hm3 (4.800 ha) y el embalse tiene 6.200. Se toma -0,3 (lleno = 838,46).",
+ "piso_rango": 1,
+ "nota_piso": "Las cinco imágenes más bajas (Landsat de 1990-09-27 con 72 hm3, 1995-11-05 con 87, 1990-08-26 con 92, 1989-10-03 con 106 y 2002-09-29 con 109) están limpias y su superficie de agua va en orden (2.169, 2.450, 2.668, 2.944 y 2.814 ha): el suelo de lo medido baja al segundo nivel.",
+ "cotas_cauce": [
+  {
+   "n": "vega de Las Rozas",
+   "celda": [
+    830,
+    900
+   ],
+   "z": 821.7
+  },
+  {
+   "n": "vega junto a Quintanilla de Valdearroyo",
+   "celda": [
+    734,
+    826
+   ],
+   "z": 822.2
+  },
+  {
+   "n": "puente de la carretera de Las Rozas a Llano",
+   "celda": [
+    1119,
+    804
+   ],
+   "z": 822.7
+  },
+  {
+   "n": "vega entre Bimón y La Riva",
+   "celda": [
+    1494,
+    538
+   ],
+   "z": 823.2
+  },
+  {
+   "n": "llanura de La Virga",
+   "celda": [
+    1740,
+    447
+   ],
+   "z": 823.5
+  }
+ ],
+ "nota_cotas_cauce": "El mapa 1:50.000 de antes del embalse rotula el suelo del valle a 825-827 m en la llanura de La Virga (cinco puntos), 827 en Quintanilla de Valdearroyo y 830 en Medianedo y La Magdalena: un valle casi llano de 16 km, con el escalón hasta el cauce de la presa (814) al final. En los dos puntos llanos que caen en relieve medido (Medianedo y el sureste de La Virga) el mapa queda 0,5 m por encima del relieve del IGN (cotas_mapa_dif). Las cotas de cauce son las de la vega menos unos 3 m (río encajado): son una estimación mía. Con el eje bajando en línea recta desde la cola, el fondo estimado dejaba Quintanilla 9 m más hondo de lo que dice el mapa.",
+ "cotas_mapa_dif": 0.5,
+ "cotas_mapa": [
+  {
+   "n": "La Magdalena",
+   "celda": [
+    666,
+    793
+   ],
+   "z": 830
+  },
+  {
+   "n": "Medianedo",
+   "celda": [
+    683,
+    843
+   ],
+   "z": 830
+  },
+  {
+   "n": "Quintanilla de Valdearroyo",
+   "celda": [
+    745,
+    830
+   ],
+   "z": 827
+  },
+  {
+   "n": "La Virga, Las Coteras",
+   "celda": [
+    1746,
+    394
+   ],
+   "z": 825
+  },
+  {
+   "n": "La Virga, Henal",
+   "celda": [
+    1667,
+    496
+   ],
+   "z": 827
+  },
+  {
+   "n": "La Virga, junta de arroyos",
+   "celda": [
+    1928,
+    456
+   ],
+   "z": 827
+  },
+  {
+   "n": "La Virga, arroyo al sur",
+   "celda": [
+    1907,
+    497
+   ],
+   "z": 826
+  },
+  {
+   "n": "La Virga, arroyo de La Virga",
+   "celda": [
+    1782,
+    540
+   ],
+   "z": 826
+  },
+  {
+   "n": "La Virga, sureste",
+   "celda": [
+    1912,
+    587
+   ],
+   "z": 830
+  }
+ ]
+}

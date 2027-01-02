@@ -1,0 +1,206 @@
+{
+ "pois_extra": [
+  {
+   "t": "puente",
+   "n": "Puente de Noguerol: pilas sin demoler (lado de La Población)",
+   "x": 1511.0,
+   "y": 490.0,
+   "d": "Restos del puente de Noguerol, que unía Arija con La Población por encima de la vega: unos 850 m y 25 ojos según Marta Martínez Arnaiz (Boletín de la Institución Fernán González, 2000), que cuenta que se hundió por el centro y después se voló; el blog de iAgua de Roberto Ruiz Robles fecha el hundimiento a finales de septiembre de 1952, seis semanas después de inaugurarse el embalse. Las pilas no se demolieron: siguen en fila, de norte a sur, a lo largo de unos 780 m, con el fondo unos 10 m por debajo en el centro. En la foto aérea de 2023, con el embalse en la cota 831,0 (el 29 %), asoman unas veinte; en la de 2017 (el 42 %) y en la de 2020 (el 48 %) todavía asoman las más altas, y en la de 2007 (el 53 %) ya no se ve ninguna. De ahí saco que lo alto de las pilas más altas anda por la cota 833,7, con unos 70 cm de margen: no es una cota medida. OJO AL NAVEGAR entre Arija y La Población: con el embalse entre el 48 y el 64 % las pilas más altas quedan a ras de agua o con menos de metro y medio encima y no se ven (una de cada cuatro semanas desde 1997 según el boletín); por debajo del 48 % van asomando, y las más bajas siguen tapadas hasta cerca del 29 %. La Confederación lo da como riesgo de colisión bajo el agua («restos de pilas sin demoler»). El arranque del lado norte, sobre una punta de tierra unos 150 m más arriba, sigue asomando en la de 2014 (el 74 %).",
+   "p": 5,
+   "za": 833.7,
+   "zam": 0.7,
+   "siempre": true
+  },
+  {
+   "t": "puente",
+   "n": "Puente de Noguerol: pilas sin demoler (lado de Arija)",
+   "x": 1520.5,
+   "y": 548.0,
+   "d": "Tramo sur de la fila de pilas del puente de Noguerol (mira la marca del lado de La Población, 600 m al norte, para la historia y las fuentes). En la foto aérea de 2023, con el embalse en la cota 831,0 (el 29 %), y en la de 2017 (el 42 %) asoman ocho pilas entre este punto y la punta de arena de Arija; en la de 2020 (el 48 %) quedan cinco a la vista y en la de 2007 (el 53 %) ninguna. Lo alto de las más altas anda por la cota 833,7 (unos 70 cm de margen; no es una cota medida). OJO AL NAVEGAR: con el embalse entre el 48 y el 64 % quedan a ras de agua o con menos de metro y medio encima.",
+   "p": 6,
+   "za": 833.7,
+   "zam": 0.7,
+   "siempre": true
+  },
+  {
+   "t": "edif",
+   "n": "Espigón de Horna",
+   "x": 422.8,
+   "y": 887.0,
+   "d": "Dique recto de unos 150 m que sale de la orilla sur hacia el norte, en la cola del embalse, unos 450 m al sureste del puente de Horna. Se ve entero en la foto aérea de 2023, con el embalse en la cota 831,0 (el 29 %), y en la de 2020 (el 48 %), casi a ras de agua en la de 2010 (el 62 %) y tapado en la de 2014 (el 74 %): lo alto debe de andar por la cota 835,3, con unos 60 cm de margen. No es una cota medida, y el relieve del mapa no lo recoge (el láser lo pilló tapado). OJO AL NAVEGAR por la cola de Horna con el embalse entre el 62 y el 81 %: queda a ras de agua o con menos de metro y medio encima (una de cada tres semanas desde 1997). Con el embalse lleno tiene unos 3 m de agua. La Confederación lo da como riesgo de colisión bajo el agua («Espigón en Horna»).",
+   "p": 8,
+   "za": 835.3000000000001,
+   "zam": 0.6,
+   "siempre": true
+  },
+  {
+   "t": "alto",
+   "n": "Saliente de Arroyo: lomo sumergido",
+   "x": 745.0,
+   "y": 917.0,
+   "d": "Lomo de tierra que sale de Arroyo hacia el este, frente a la presa, a lo largo de unos 750 m. La cresta va hacia la cota 835,5 en los primeros 450 m y baja hasta la 829 en la punta; por el lado sur cae de golpe más de 10 m al cauce viejo que lleva a la presa. En la foto aérea de 2023, con el embalse en la cota 831,0 (el 29 %), está en seco de punta a punta. OJO AL NAVEGAR: con el embalse lleno solo le quedan unos 3 m de agua encima, y entre el 64 y el 83 % queda a ras de agua o con menos de metro y medio. Es lo que encaja con el «Saliente en Arroyo» que la Confederación da como riesgo de colisión bajo el agua; su aviso no trae coordenadas.",
+   "p": 9,
+   "siempre": true
+  },
+  {
+   "t": "alto",
+   "n": "Lomo al norte de Arroyo",
+   "x": 670.0,
+   "y": 891.0,
+   "d": "Otro lomo, más corto y más bajo, que sale del pueblo de Arroyo hacia el norte unos 250 m. La cresta va de la cota 833 a la 830: asoma con el embalse por debajo del 38 % (en la foto aérea de 2023, con el embalse en la cota 831,0 (el 29 %), es una barra de arena) y {ras(832.5)} queda a ras de agua.",
+   "p": 25
+  },
+  {
+   "t": "alto",
+   "n": "Poco fondo: rampa de Cabañas de Virtus y Corconte",
+   "x": 2120.0,
+   "y": 470.0,
+   "d": "En el este del embalse (la llanura de la Virga) el fondo sube muy despacio hacia Cabañas de Virtus y Corconte, unos 2 m por kilómetro, así que siempre hay una franja ancha con muy poca agua que se mueve con el nivel. Dentro del triángulo que forman Corconte, Cabañas de Virtus y Arija, con menos de 2 m de agua hay unas 150 ha con el embalse al 64 %, unas 220 al 48 % y unas 250 al 29 %. El centro del triángulo, en cambio, es de lo más hondo de esta parte (unos 14 m con el embalse lleno). La Confederación señala todo ese triángulo como zona de riesgo de colisión bajo el agua por el poco nivel. Mira la hondura del día en el mapa antes de entrar con motor. Ojo: en esta zona más de un tercio del fondo es estimado, no medido (sale rayado).",
+   "p": 14,
+   "siempre": true
+  },
+  {
+   "t": "edif",
+   "n": "Torre de la iglesia de Villanueva de las Rozas («la catedral de los peces»)",
+   "x": 957.0,
+   "y": 917.0,
+   "d": "Torre de la iglesia vieja de Villanueva de las Rozas, de finales del siglo XIX: es lo único que quedó en pie del templo al llenarse el embalse. Está en la orilla sur, con el pie hacia la cota 831,6: el agua la rodea con el embalse por encima del 34 %, y por eso se llega por una pasarela de madera. Se puede subir por su escalera de caracol (datos de la torre, de EscapadaRural). Desde el agua sirve de referencia: se ve siempre.",
+   "p": 12,
+   "siempre": true
+  },
+  {
+   "t": "edif",
+   "n": "Medianedo: solar del pueblo",
+   "x": 712.0,
+   "y": 845.0,
+   "d": "Medianedo, uno de los pueblos que el embalse tapó enteros (era de Las Rozas de Valdearroyo). El mapa 1:50.000 de antes del embalse pinta aquí siete cuadros de casas, con el suelo entre las cotas 826 y 829 (fondo medido con imágenes de satélite): solo sale con el embalse por debajo del 16 %. El agua no ha bajado tanto desde el otoño de 1995 (86 hm³, el 16 %), y no hay foto aérea que lo enseñe: no sé qué queda en pie. Con el embalse lleno tiene unos 10 m de agua encima. Posición del mapa antiguo, que puede irse unas decenas de metros.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "La Magdalena: solar del pueblo y su iglesia",
+   "x": 653.0,
+   "y": 783.0,
+   "d": "La Magdalena, otro de los pueblos tapados enteros. El mapa 1:50.000 de antes del embalse lo dibuja aquí, con su iglesia, junto al arroyo Proncio y la carretera de Orzales, y rotula la cota 830 a su lado (la 829 en la escala de ahora): saldría con el embalse por debajo del 19 %, más o menos. El fondo aquí es estimado y está ajustado a esa cota del mapa. El agua no ha bajado tanto desde el otoño de 1995 (86 hm³, el 16 %), y no hay foto aérea que lo enseñe: no sé qué queda en pie. Posición del mapa antiguo, que puede irse unas decenas de metros.",
+   "p": 21
+  },
+  {
+   "t": "edif",
+   "n": "Quintanilla de Valdearroyo: solar del pueblo",
+   "x": 753.0,
+   "y": 826.0,
+   "d": "Quintanilla (la de Valdearroyo), el más hondo de los pueblos tapados. El mapa 1:50.000 de antes del embalse pinta aquí tres cuadros de casas y rotula la cota 827 junto al río (la 826 de ahora): con el embalse lleno tiene unos 12 m de agua encima. El agua no ha bajado hasta aquí en ninguna de las 220 imágenes de satélite que he usado (de 1988 a 2026), así que la posición y la cota salen solo del mapa, y el fondo del mapa de hondura es estimado en esta zona. No sé qué queda en pie. Posición del mapa antiguo, que puede irse unas decenas de metros.",
+   "p": 22
+  },
+  {
+   "t": "edif",
+   "n": "Quintanilla de Bustamante: solar del pueblo",
+   "x": 1144.0,
+   "y": 546.0,
+   "d": "La otra Quintanilla, junto a Bustamante y La Costana, que las crónicas dan también por perdida. El mapa 1:50.000 de antes del embalse pinta el caserío aquí. El relieve da el suelo entre las cotas 836,6 y 838,4: el agua solo lo alcanza con el embalse por encima del 79 %. En la foto aérea de 2023, con el embalse en la cota 831,0 (el 29 %), está en seco: se ven los caminos viejos y una mancha de árboles donde estaban las casas; no distingo paredes.",
+   "p": 24,
+   "siempre": true
+  },
+  {
+   "t": "edif",
+   "n": "Llano viejo: solar del pueblo",
+   "x": 1181.0,
+   "y": 783.0,
+   "d": "El mapa 1:50.000 de antes del embalse pinta el pueblo de Llano aquí (diez cuadros de casas), unos 600 m al oeste del Llano de ahora, en lo que hoy es una lengua de arena que sale al bajar el agua. Suelo entre las cotas 828 y 834: empieza a salir con el embalse por debajo del 42 %. En la foto aérea de 2023, con el embalse en la cota 831,0 (el 29 %), la lengua está en seco y en el agua somera de su lado sur se transparentan líneas rectas de cimientos.",
+   "p": 23,
+   "siempre": true
+  },
+  {
+   "t": "edif",
+   "n": "Llano viejo: cimientos en el agua somera",
+   "x": 1175.0,
+   "y": 788.0,
+   "d": "Líneas rectas de cimientos que se transparentan al sur de la lengua de arena de Llano viejo en la foto aérea de 2023, con el embalse en la cota 831,0 (el 29 %). Suelo hacia la cota 830,6.",
+   "p": 45
+  },
+  {
+   "t": "edif",
+   "n": "Arija: restos en la playa",
+   "x": 1527.0,
+   "y": 726.0,
+   "d": "Un círculo de unos 30 m de diámetro y cimientos rectos a su lado, en seco en la foto aérea de 2023, con el embalse en la cota 831,0 (el 29 %). El mapa 1:50.000 de antes del embalse pinta casas en esta parte baja de Arija, que perdió calles, casas y dos puentes al llenarse el embalse (Martínez Arnaiz). No sé qué eran. Suelo hacia la cota 831,1: salen con el embalse por debajo del 31 %.",
+   "p": 40
+  },
+  {
+   "t": "puente",
+   "n": "Puente de la carretera vieja de Las Rozas a Llano",
+   "x": 1100.0,
+   "y": 810.0,
+   "d": "El mapa 1:50.000 de antes del embalse dibuja aquí el puente con el que la carretera vieja de Las Rozas a Llano cruzaba el río de la vega. Está en lo más hondo de esta parte (fondo estimado, hacia la cota 823; unos 15 m de agua con el embalse lleno) y no ha salido nunca en las fotos ni en las imágenes de satélite: no sé si sigue en pie. Posición del mapa antiguo, que puede irse unas decenas de metros.",
+   "p": 50
+  },
+  {
+   "t": "edif",
+   "n": "Parador de la carretera vieja",
+   "x": 1055.0,
+   "y": 843.0,
+   "d": "El mapa 1:50.000 de antes del embalse rotula aquí un «Parador» (una venta) al borde de la carretera vieja de Las Rozas a Llano. Fondo estimado, hacia la cota 823; no ha salido nunca en las fotos: no sé qué queda. Posición del mapa antiguo, que puede irse unas decenas de metros.",
+   "p": 55
+  }
+ ],
+ "lineas_extra": [
+  {
+   "n": "Puente de Noguerol: fila de pilas",
+   "pts": [
+    [
+     1509,
+     476
+    ],
+    [
+     1511,
+     490
+    ],
+    [
+     1513,
+     502
+    ],
+    [
+     1515.5,
+     518
+    ],
+    [
+     1518.5,
+     535.5
+    ],
+    [
+     1520.3,
+     546
+    ],
+    [
+     1522,
+     559
+    ]
+   ]
+  },
+  {
+   "n": "Espigón de Horna",
+   "pts": [
+    [
+     422.6,
+     885.5
+    ],
+    [
+     423.0,
+     893
+    ],
+    [
+     423.4,
+     901
+    ]
+   ]
+  }
+ ],
+ "zonas_mascara": [
+  {
+   "n": "Cantabria: prohibido pescar desde embarcación o flotador",
+   "npy": "cantabria.npy",
+   "tipo": 2,
+   "suave": 45
+  }
+ ]
+}

@@ -124,6 +124,20 @@ la foto de 2008 (embalse al 17 %) y la cota del tablero del puente viejo salió 
 Símbolos del mapa antiguo: en `mtn_rojo.json` los de 100 px o más son cuadros de edificio y los de menos de 62, trozos de carretera o puntos sueltos;
 sirve para separarlos por programa. `p/foto_recortes.py` admite un último argumento de metros por píxel para recortes con más detalle.
 
+Embalse llano con el mapa antiguo anterior a la presa (embalse del Ebro): tres cosas de marco.json. `"piso_rango": n` baja el suelo de lo medido
+por satélite del quinto nivel más bajo (lo normal, 4) al que se diga (1 = el segundo), cuando las imágenes más bajas se han mirado una a una y
+están limpias: en el Ebro eran 505 ha más medidas. `"cotas_cauce"` ancla la cota del eje del valle estimado (en cota oficial) y `"cotas_mapa"`
+(`[{n, celda, z}]`, con `"cotas_mapa_dif"`, lo que el mapa antiguo queda por encima del relieve del IGN, medido en puntos llanos con relieve
+medido, y `"cotas_mapa_radio"`, 600 m) sujeta el fondo estimado a las cotas que rotula el mapa: `monta_a.py` lo corrige con un peso gaussiano
+y apunta en el registro cada punto antes y después. Con eso el volumen bajo el suelo ya no cierra con el boletín, y `monta_d.py` lo dice en
+la nota del fondo. En ficha.json, `"antes": ["mapa"]` hace que al vaciar salga el mapa antiguo donde la foto reciente tiene agua (la app
+lo explica en `antNota`): solo vale si el mapa es anterior al embalse, y hay que comprobarlo hoja a hoja con `p/mtn_rotulos.py`.
+`p/anios.py <id> x y radio mpp salida.jpg capa1 capa2…` pone un mismo sitio en fotos de varios años, en fila: comparándolas con
+`cota_fotos.json` sale entre qué cotas está lo alto de una obra (pilas del puente de Noguerol, espigón de Horna) cuando el láser no la vio.
+Los tipos de marca de `extras.json` tienen que ser los de `TIPOS` en index.html (edif, puente, isla, cerca, arbol, conf, alto, roca, canto,
+zpesca): `monta_c.py` se para si no. Embalse en dos comunidades: la máscara de una de ellas sale de los límites de OpenStreetMap que baja
+`prepara.py` (`dat/ebro/extras.py`, función `cantabria`), va como `zonas_mascara` y la comunidad nueva se añade a `ZP` en mas.js.
+
 Normas del Júcar: la resolución de navegación y su anexo I están en chj.es (se leen con WebFetch); `arreglos/jucar_navegacion_2026.py` pone
 al día los embalses ya publicados cuando cambia. El impreso de declaración responsable dice en qué zona de mejillón cebra está cada embalse.
 
