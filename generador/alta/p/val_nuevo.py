@@ -47,20 +47,28 @@ for ide in args:
         mal.append(f"la curva empieza en {Zc[0]} m, por encima de zPozo ({D['zPozo']})")
     if Vc[0] > 0.07 * D["cap"]:
         mal.append(f"la curva empieza en el {Vc[0] / D['cap'] * 100:.1f} % y la barra de nivel de la app baja hasta el 7 %")
+    # Sin tabla oficial, la curva sigue a las imágenes. Si el volumen del boletín crece más despacio (o más deprisa) que el del relieve del láser
+    # (hipso.pend, lo mide fondo.py con las orillas que caen sobre el láser), el mapa guarda más (o menos) agua que la curva desde el volumen
+    # del día del vuelo (hipso.v0) hacia arriba: esa parte es esperada, está dicha en la ficha, y lo que se vigila es lo que se aparta de ella.
+    pend = float((D.get("hipso") or {}).get("pend") or 1.0); v0 = float((D.get("hipso") or {}).get("v0") or 0.0)
     fil = []; ant = -1; peor = 0
     for pct in (10, 20, 30, 40, 50, 60, 70, 80, 90, 100):
         vq = pct / 100 * D["cap"]
         if vq < Vc[0] * 0.999:
             continue
-        c = float(np.interp(vq, Vc, Zc)); s, vm = mapa(c); dif = (vm - vq) / D["cap"] * 100; peor = max(peor, abs(dif))
-        fil.append(f"{pct}%: {c:.1f} m, {s:.0f} ha, mapa {vm:.0f} hm3 ({dif:+.1f} % de la capacidad)")
+        esp = (1 / pend - 1) * max(0.0, vq - v0) / D["cap"] * 100
+        c = float(np.interp(vq, Vc, Zc)); s, vm = mapa(c); dif = (vm - vq) / D["cap"] * 100; peor = max(peor, abs(dif - esp))
+        fil.append(f"{pct}%: {c:.1f} m, {s:.0f} ha, mapa {vm:.0f} hm3 ({dif:+.1f} % de la capacidad" + (f"; esperado {esp:+.1f} por la pendiente del boletín" if abs(esp) >= 0.05 else "") + ")")
+        if pct == 100 and abs(esp) >= 1:
+            avi.append(f"a lleno el mapa guarda un {dif:+.1f} % respecto a la capacidad oficial; {esp:+.1f} % se espera porque el boletín crece {abs(1 - pend) * 100:.0f} % más {'despacio' if pend < 1 else 'deprisa'} que el relieve (dicho en la ficha)")
         if s <= ant * 1.005:
             mal.append(f"el agua no crece al pasar al {pct} % ({ant:.0f} → {s:.0f} ha)")
         ant = s
+    que = "del de la curva" if pend == 1 else "de lo esperado"
     if peor > 4:
-        mal.append(f"el volumen del mapa se aparta hasta un {peor:.1f} % de la capacidad del de la curva")
+        mal.append(f"el volumen del mapa se aparta hasta un {peor:.1f} % de la capacidad {que}")
     elif peor > 2:
-        avi.append(f"el volumen del mapa se aparta hasta un {peor:.1f} % de la capacidad del de la curva")
+        avi.append(f"el volumen del mapa se aparta hasta un {peor:.1f} % de la capacidad {que}")
     s100, _ = mapa(D["zFull"])
     for nom, q in (("presa", [dict(x=D["presa"][0], y=D["presa"][1], n="presa")]), ("marca", D.get("pois", [])), ("nombre", D.get("nombres", []))):
         fu = [o.get("n", "") for o in q if not (-50 <= o["x"] <= W + 50 and -50 <= o["y"] <= H + 50)]

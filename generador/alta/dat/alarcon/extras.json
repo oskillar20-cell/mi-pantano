@@ -1,0 +1,393 @@
+{
+ "pois_extra": [
+  {
+   "t": "edif",
+   "n": "Ruinas de Gascas (pueblo hundido)",
+   "x": 1620.0,
+   "y": 2866.5,
+   "d": "Pueblo de Gascas, que se despobló al llenarse el embalse, entre 1946 y 1950; su término pasó a Olmedilla de Alarcón. El mapa antiguo del IGN (de antes del embalse) lo dibuja aquí, con su cementerio al nordeste. Tenía unas 100 casas a mediados del siglo XIX (Madoz) y 104 casas y 440 habitantes en el censo de 1930 (Wikipedia). En la foto aérea de 2006, con el embalse en la cota 776,8 (el 8,5 %), se ve entero en una península: el trazado de las calles y los muros de las casas, sin tejados, en unos 400 m de largo por 150 de ancho. En la foto aérea de 1956, con el embalse ya a medio llenar (cota 788,8), ya estaba bajo el agua. Las ruinas están entre las cotas 776 y 786: empiezan a asomar cuando el embalse baja del 22 % más o menos y quedan del todo en seco hacia el 9 %; con el embalse lleno tienen de 20 a 30 m de agua encima. Son muros: cuidado al pasar por encima con el embalse muy bajo. Los antiguos vecinos y sus descendientes se juntan cada primer sábado de agosto (Wikipedia).",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Cementerio de Gascas (recinto)",
+   "x": 1643.7,
+   "y": 2848.2,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula «Cementerio» al nordeste de Gascas. En la foto aérea de 2006, con el embalse en la cota 776,8 (el 8,5 %), se ve aquí un recinto cuadrado de unos 25 m de lado, con las tapias marcadas, a unos 300 m de las últimas casas: por el sitio debe de ser el cementerio (es deducción mía, no lo he visto confirmado en otra fuente).",
+   "p": 20
+  },
+  {
+   "t": "puente",
+   "n": "Puente viejo de la carretera de Madrid a Valencia",
+   "x": 326.3,
+   "y": 1309.1,
+   "d": "Puente de la carretera general vieja de Madrid a Valencia sobre el Júcar; el mapa antiguo del IGN (de antes del embalse) marca a su lado el kilómetro 155. La carretera se llevó después por la coronación de la presa y esta quedó dentro del embalse. El puente sigue entero, con sus pretiles: unos 130 m de largo. En la foto aérea de 2018 (cota 790,6, el 33 %), estaba en seco y había coches parados encima; en la foto aérea de 2021 (cota 795,3, el 48 %), el agua llegaba justo al tablero y solo asomaban los pretiles. El láser del IGN da el tablero en la cota 795,3. Ojo al navegar por la cola con el embalse entre el 45 y el 55 %: el puente queda a ras de agua o a muy poca hondura, atravesado de orilla a orilla del cauce viejo, y el terraplén de la carretera sigue a los dos lados, algo más bajo.",
+   "p": 15,
+   "za": 795.8,
+   "zam": 0.6
+  },
+  {
+   "t": "puente",
+   "n": "Puente de los Pocillos y calzada de la carretera vieja",
+   "x": 1038.5,
+   "y": 1675.2,
+   "d": "Puente de la carretera general vieja de Madrid a Valencia sobre el río Gritos, que el mapa antiguo del IGN (de antes del embalse) rotula «P.te de los Pocillos» (kilómetro 164), con la calzada en terraplén que cruzaba la vega al pie de Valverde de Júcar. Siguen enteros: en la foto aérea de 2018 (cota 790,6, el 33 %), pasaba por encima un camino, y en la foto aérea de 2021 (cota 795,3, el 48 %), estaban ya bajo un palmo de agua. El láser del IGN da la calzada entre las cotas 794,6 y 795,1 en los 400 m del centro y hacia la 797,8 en otros 500 m, camino del sureste. Ojo con el embalse entre el 46 y el 63 %: la calzada cruza el brazo de Valverde de orilla a orilla a ras de agua o con menos de 2 m encima. En el mapa sale dibujada como camino.",
+   "p": 20,
+   "za": 794.9,
+   "zam": 0.5
+  },
+  {
+   "t": "edif",
+   "n": "La Caserna (mapa antiguo)",
+   "x": 368.5,
+   "y": 1321.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio grande al borde de la carretera vieja de Madrid a Valencia, con el rótulo «La Caserna». En la foto aérea de 1956, con el embalse ya a medio llenar (cota 788,8), se ven edificios a los dos lados de la carretera; en la foto aérea de 2006, con el embalse en la cota 776,8 (el 8,5 %), no distingo restos.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Fábrica de harinas de Valverde (restos)",
+   "x": 1012.5,
+   "y": 1631.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí la «F.ª de Harinas», a la salida de Valverde de Júcar por la carretera vieja. En la foto aérea de 1956, con el embalse ya a medio llenar (cota 788,8), es un conjunto grande de naves alrededor de un patio, de unos 150 por 70 m; en la foto aérea de 2006, con el embalse en la cota 776,8 (el 8,5 %), queda el solar con los muros marcados en el suelo. Con el embalse lleno tiene más de 7 m de agua encima.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Casas de Valverde junto a la carretera vieja (foto de 1956)",
+   "x": 1003.0,
+   "y": 1625.0,
+   "d": "En la foto aérea de 1956, con el embalse ya a medio llenar (cota 788,8), se ve aquí una hilera de casas de Valverde de Júcar, al borde de la carretera vieja y frente a la fábrica de harinas; el mapa antiguo del IGN (de antes del embalse) también las dibuja. En la foto aérea de 2006, con el embalse en la cota 776,8 (el 8,5 %), ya no están: queda el campo. Con el embalse lleno las cubren unos 5 m de agua.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Molino de Olivares (restos)",
+   "x": 318.0,
+   "y": 1164.3,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí el «Molino de Olivares», con su «Presa» en el río. El libro de la Confederación del Júcar sobre los regadíos del Alto Júcar lo cita en la margen derecha, con tres muelas. En la foto aérea de 1956, con el embalse ya a medio llenar (cota 788,8), se ven los edificios del molino; en la foto aérea de 2006, con el embalse en la cota 776,8 (el 8,5 %), la planta de uno de unos 30 por 25 m, con los muros marcados.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Azud del molino de Olivares",
+   "x": 326.0,
+   "y": 1167.5,
+   "d": "Azud del molino de Olivares, que el mapa antiguo del IGN (de antes del embalse) rotula «Presa». En la foto aérea de 2006, con el embalse en la cota 776,8 (el 8,5 %), seguía entero y reteniendo el río: una tabla de agua ancha por encima y un salto con espuma por debajo. Es un escalón de obra atravesado en el cauce: a tener en cuenta con el embalse por debajo del 35 %.",
+   "p": 15,
+   "sec": "retiene agua del río"
+  },
+  {
+   "t": "edif",
+   "n": "Molino del Marqués (paredes en pie)",
+   "x": 329.2,
+   "y": 1369.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí el «Molino del Marqués», en la orilla de un meandro del Júcar, con una línea eléctrica que sale de él. En la foto aérea de 2006, con el embalse en la cota 776,8 (el 8,5 %), se ve junto al río un edificio sin tejado de unos 20 por 15 m, partido en dos huecos; en la foto aérea de 1956, con el embalse ya a medio llenar (cota 788,8), sus paredes asomaban del agua. Cuidado al pasar por encima con el embalse por debajo del 30 %.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Molino del Licenciado (paredes en pie)",
+   "x": 524.2,
+   "y": 1722.7,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí el «M.º del Licenciado», con varios edificios junto al Júcar y una línea eléctrica que llega hasta él. En la foto aérea de 2006, con el embalse en la cota 776,8 (el 8,5 %), se ve entre la maleza del fondo seco un edificio sin tejado de unos 20 por 12 m, con las paredes en pie. Cuidado al pasar por encima con el embalse por debajo del 20 %.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Casas del molino del Licenciado (foto de 1956)",
+   "x": 519.0,
+   "y": 1730.0,
+   "d": "En la foto aérea de 1956, con el embalse ya a medio llenar (cota 788,8), se ve aquí, en la misma orilla, un grupo de edificios y corrales de unos 100 m, que el mapa antiguo del IGN (de antes del embalse) dibuja junto al molino del Licenciado. En la foto aérea de 2006, con el embalse en la cota 776,8 (el 8,5 %), solo se distingue el solar.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Casa junto al paso del río (mapa antiguo)",
+   "x": 541.0,
+   "y": 1715.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja un edificio donde el camino cruzaba el Júcar, frente al molino del Licenciado. En la foto aérea de 2006, con el embalse en la cota 776,8 (el 8,5 %), corría por aquí el río y lo cruzaba un camino; del edificio no distingo nada. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Molino de Talayuelas (ruinas)",
+   "x": 816.3,
+   "y": 1987.8,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí el «Molino de Talayuelas», donde la carretera vieja de Valverde cruzaba el Júcar (kilómetro 45 del mapa). En la foto aérea de 2006, con el embalse en la cota 776,8 (el 8,5 %), se ven las ruinas en la orilla del cauce: un montón de escombro con dos muros en pie que dan sombra y, unos 30 m al oeste, dos restos de obra alineados hacia el río, que por el sitio deben de ser del puente de la carretera (es deducción mía). Asoman cuando el embalse baja del 12 % más o menos.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Molino y Casa de las Monjas (mapa antiguo)",
+   "x": 1050.0,
+   "y": 2517.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí «M.º y Casa de las Monjas»: un edificio grande y otros menores junto al Júcar, con lo que parece el caz del molino aguas arriba. En la foto aérea de 1956, con el embalse ya a medio llenar (cota 788,8), ya estaba bajo el agua, y en la foto aérea de 2006, con el embalse en la cota 776,8 (el 8,5 %), tampoco llegó a verse. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Molinos de Gascas (mapa antiguo)",
+   "x": 1492.0,
+   "y": 2916.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí «Molinos» y dibuja varios edificios a los dos lados del Júcar, donde lo cruzaba un camino. De ellos sale en el mapa una línea eléctrica hacia Gascas, así que uno debía de ser fábrica de luz (es deducción mía; el libro de la Confederación del Júcar sobre los regadíos del Alto Júcar cuenta bajo el embalse al menos ocho molinos harineros, un batán y una fábrica de luz). Nunca se han visto en seco en las fotos: con el embalse lleno tienen cerca de 38 m de agua encima. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Molino de la Quebrada (mapa antiguo)",
+   "x": 1797.0,
+   "y": 3038.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula «Molino» en el paraje de la Quebrada y dibuja media docena de edificios a los dos lados del Júcar. Es de lo más hondo del embalse: cerca de 50 m de agua con el embalse lleno. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Molino Nuevo (mapa antiguo)",
+   "x": 1832.0,
+   "y": 3105.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí el «Molino nuevo»: un edificio grande sobre un brazo del Júcar, 2 km aguas arriba de la presa. Unos 40 m de agua con el embalse lleno. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio junto al Molino Nuevo (mapa antiguo)",
+   "x": 1843.0,
+   "y": 3125.6,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio, entre el «Molino nuevo» y el rótulo «Casas». Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Casas junto al Molino Nuevo (restos)",
+   "x": 1837.0,
+   "y": 3138.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula «Casas» al sur del Molino Nuevo. En la foto aérea de 2006, con el embalse en la cota 776,8 (el 8,5 %), se ve en seco la planta de un edificio de unos 40 por 30 m, con los muros marcados. Asoma cuando el embalse baja del 17 % más o menos.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Ermita de la Estrella (ruinas)",
+   "x": 1198.0,
+   "y": 2560.8,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí la «Ermita de la Estrella» y dibuja tres edificios. En la foto aérea de 1956, con el embalse ya a medio llenar (cota 788,8), quedaban en una punta, con los muros a la vista. En la foto aérea de 2006, con el embalse en la cota 776,8 (el 8,5 %), se ven en seco los muros de un edificio de unos 30 m y, 40 m al nordeste, un montón de escombro. Muros bajos a tener en cuenta con el embalse entre el 33 y el 42 %.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Corrales junto al camino de Gascas (restos)",
+   "x": 1269.5,
+   "y": 2741.0,
+   "d": "En la foto aérea de 1956, con el embalse ya a medio llenar (cota 788,8), asoma aquí del agua un recinto de tapias de unos 50 m, y en la foto aérea de 2006, con el embalse en la cota 776,8 (el 8,5 %), se ven en seco sus muros y los de otro recinto pegado a él. El mapa antiguo del IGN (de antes del embalse) dibuja por aquí varios edificios y corrales sin nombre, junto a un camino.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "2 edificios (mapa antiguo)",
+   "x": 353.5,
+   "y": 713.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí 2 edificios, repartidos en unos 30 m alrededor de este punto. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Casa del Habanero (mapa antiguo)",
+   "x": 346.0,
+   "y": 1098.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio, con el rótulo «C.ª del Habanero». Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 369.0,
+   "y": 1112.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "2 edificios (mapa antiguo)",
+   "x": 361.5,
+   "y": 1290.8,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí 2 edificios, repartidos en unos 90 m alrededor de este punto. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 366.6,
+   "y": 1272.6,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 457.0,
+   "y": 1530.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Casa de Villafranca (mapa antiguo)",
+   "x": 541.0,
+   "y": 1648.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio, con el rótulo «Casa de Villafranca». Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 592.0,
+   "y": 1634.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 681.0,
+   "y": 1941.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 746.0,
+   "y": 2057.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "2 edificios (mapa antiguo)",
+   "x": 768.0,
+   "y": 1947.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí 2 edificios, repartidos en unos 110 m alrededor de este punto. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 110
+  },
+  {
+   "t": "edif",
+   "n": "3 edificios (mapa antiguo)",
+   "x": 1028.0,
+   "y": 1568.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí 3 edificios, repartidos en unos 70 m alrededor de este punto. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1034.0,
+   "y": 1521.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1059.0,
+   "y": 1565.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. En la foto aérea de 1956, con el embalse ya a medio llenar (cota 788,8), se ven edificios cerca de este punto. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Caseta (mapa antiguo)",
+   "x": 1419.0,
+   "y": 2816.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio, con el rótulo «Caseta». Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Casa de la Fuente (mapa antiguo)",
+   "x": 1585.0,
+   "y": 2953.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio, con el rótulo «Casa de la Fuente». Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1869.0,
+   "y": 3160.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Tinada (corral de ganado) (mapa antiguo)",
+   "x": 1942.0,
+   "y": 3226.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio, con el rótulo «Tinada». Posición del mapa, que puede irse hasta 100 m.",
+   "p": 100
+  }
+ ],
+ "lineas_extra": [
+  {
+   "n": "Carretera vieja de Madrid a Valencia (terraplén y puente)",
+   "pts": [
+    [
+     296,
+     1296.3
+    ],
+    [
+     312,
+     1303
+    ],
+    [
+     320,
+     1306.5
+    ],
+    [
+     332.5,
+     1311.5
+    ],
+    [
+     350,
+     1318.5
+    ],
+    [
+     370,
+     1325.5
+    ],
+    [
+     385,
+     1331.2
+    ],
+    [
+     410,
+     1342
+    ]
+   ]
+  },
+  {
+   "n": "Carretera vieja de Valverde al molino de Talayuelas (traza de la foto de 2006)",
+   "pts": [
+    [
+     838.5,
+     1957
+    ],
+    [
+     835,
+     1962
+    ],
+    [
+     829,
+     1970
+    ],
+    [
+     823,
+     1980
+    ],
+    [
+     817.5,
+     1987.5
+    ]
+   ]
+  }
+ ]
+}

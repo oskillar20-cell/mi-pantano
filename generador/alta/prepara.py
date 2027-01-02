@@ -233,6 +233,9 @@ if toca("agua", os.path.exists(d0 + "roi.npy") and "v_vuelo_aprox" in cfg):
     vm = lab == l
     if vm[[0, -1], :].any() or vm[:, [0, -1]].any():
         log("   aviso: el vaso hasta 4 m por encima del lleno toca el borde del marco (colas de los ríos)")
+    if cfg.get("cauce_oficial") is not None:                   # pozos falsos del relieve dentro del vaso (más bajos que el cauce al pie de la presa)
+        if AL.quita_pozos(z5, np.kron(vm, np.ones((k, k), bool)), float(cfg["cauce_oficial"]), log=log):
+            np.save(d0 + "c1_5.npy", np.where(z5 >= 9000, np.nan, z5).astype(np.float32))
     # puentes de OpenStreetMap (paso vec): su tablero no es fondo, y en las imágenes de satélite tapa el agua
     import puentes as PU
     Lp = PU.lineas(d0 + "vec/", geo.Marco(e0, n1, W, H, cell))

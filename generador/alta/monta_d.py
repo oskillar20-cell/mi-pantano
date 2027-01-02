@@ -311,15 +311,24 @@ if "datos" in pasos:
     else:
         txt_cota = ("De este embalse no tengo la curva oficial de cota y volumen, así que la cota de cada orilla sale del propio mapa: por encima del agua del día del vuelo, de la curva del láser; "
                     "por debajo, de sumar nivel a nivel la superficie de agua que se ve en las imágenes. ")
+        pu_ = float((FI.get("zV") or {}).get("pend_usada") or 1.0)
+        if abs(pu_ - 1) >= 0.03:                                            # el boletín no crece como el relieve: se dice, porque explica la diferencia de volumen
+            zp_ = [q_[1] for q_ in FI["zV"].get("pares", []) if q_[1] >= FI["zV"]["z_w"] + 0.2]
+            txt_cota += (f"Donde hay láser y la orilla de {len(zp_)} imágenes cae encima (entre las cotas {es(min(zp_) + off, 0)} y {es(max(zp_) + off, 0)}), el volumen que da el boletín crece un "
+                         f"{es(abs(1 - pu_) * 100, 0)} % más {'despacio' if pu_ < 1 else 'deprisa'} que el que sale del relieve, lo mismo con un satélite que con el otro: la tabla de la presa, que es de donde sale el boletín, "
+                         f"da {'menos' if pu_ < 1 else 'más'} superficie que el láser (pasa en tablas hechas con los planos de cuando se construyó la presa). La curva de la app sigue a las imágenes, "
+                         f"para que la orilla de cada volumen quede donde se ve, y por eso el mapa guarda {'algo más' if pu_ < 1 else 'algo menos'} de agua que la capacidad oficial. ")
+            hipso["pend"] = round(pu_, 3); hipso["v0"] = round(float(FI["zV"]["V0"]), 1)   # lo usa p/val_nuevo.py: desde ese volumen el mapa se aparta de la curva lo que dice la pendiente
     lf = float(FI.get("laser_falso_ha") or 0)
     txt_falso = (f"En {es(lf, 0)} ha el relieve del IGN daba tierra donde las imágenes ven agua con el embalse varios metros más bajo (rellenos del modelo junto al agua del día del vuelo y en las costuras entre vuelos): ahí manda el satélite. " if lf >= 1 else "")
     RI = FI.get("rio") or {}
-    txt_cola = (f"En las colas (de {es(RI['km'][0], 0)} a {es(RI['km'][1], 0)} km de la presa) el río corre por encima del embalse hasta que este llega: el agua del río no se cuenta como embalse, y el cauce queda a la cota "
+    txt_cola = (f"En las colas donde se ha podido medir ({RI['medidos']} tramos de río o de arroyo, a entre {es(RI['km'][0], 0)} y {es(RI['km'][1], 0)} km de la presa) el agua corre por encima del embalse hasta que este llega: el agua del río no se cuenta como embalse, y el cauce queda a la cota "
                 f"a la que las imágenes ven llegar el embalse a cada tramo (de {es(RI['cotas'][0] + off, 0)} a {es(RI['cotas'][1] + off, 0)} m), no más abajo. " if RI.get("medidos") else "")
     fu = {}
     SC = FI.get("sat_vs_copernicus") or {}; CR = FI.get("corrimiento") or {}; LI = FI.get("limpieza") or {}
     if q:
-        txt_comp = f"Donde hay láser para comparar, lo sacado por satélite falla {es(q['mae'], 1)} m de media ({es(q['p90'], 1)} m en el peor 10 %) y queda {es(abs(q['sesgo']), 1)} m {'bajo' if q['sesgo'] < 0 else 'alto'}. "
+        txt_comp = (f"Donde hay láser para comparar, lo sacado por satélite falla {es(q['mae'], 1)} m de media ({es(q['p90'], 1)} m en el peor 10 %)"
+                    + (f" y queda {es(abs(q['sesgo']), 1)} m {'bajo' if q['sesgo'] < 0 else 'alto'}. " if abs(q['sesgo']) >= 0.05 else ", sin irse de media ni hacia arriba ni hacia abajo. "))
     elif SC:
         cr_ = [float(np.median(CR[k]["m"][1:4])) for k in ("Sentinel", "Landsat") if k in CR and CR[k].get("sobre") == "copernicus"]
         txt_comp = ((f"Las celdas a medio mojar cuentan como tierra, y eso deja la orilla de las imágenes más alta de lo que está: medido contra el radar, {es(cr_[0], 1)} m en Sentinel"

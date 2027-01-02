@@ -231,24 +231,41 @@ if len(aba) >= 20 and ha_bajo >= 200:
         d = z_w - aba[:, 1]; I = np.interp(V0, vg_, cum_) - np.interp(aba[:, 0], vg_, cum_); b = (d >= 1.5) & (I > 0)
         c = float(np.clip(np.median(I[b] / d[b]), 0.8, 1.25)) if b.sum() >= 10 else 1.0
         return c, float(np.median(np.abs(d - I / c)))
+PEND = 1.0                                                                # cuánto crece el volumen del boletín por cada hm3 del láser (1 salvo que se mida, más abajo)
 if z_of is not None:
     resid = arr[:, 0] - np.interp(arr[:, 1], zg, Vrel) if len(arr) else np.zeros(1); V0 = v_of(z_w); como = "de la curva oficial"
 elif len(arr) >= 8:
-    resid = arr[:, 0] - np.interp(arr[:, 1], zg, Vrel); V0 = float(np.median(resid)); como = f"con {len(arr)} escenas"
+    xr_ = np.interp(arr[:, 1], zg, Vrel); resid = arr[:, 0] - xr_; V0 = float(np.median(resid)); como = f"con {len(arr)} escenas"
+    # El boletín sale de la tabla oficial del embalse, que puede no crecer como el relieve (tablas hechas con la cartografía de cuando se
+    # hizo la presa: en Alarcón el volumen oficial crece un 6 % más despacio que el del láser, lo mismo con Sentinel que con Landsat, y su
+    # superficie oficial a lleno es un 7 % menor). Con bastantes escenas repartidas en altura se ajusta también esa pendiente: así la orilla
+    # de cada volumen queda donde la ven las imágenes, y el lleno, donde le toca. Se apaga con "pend_escenas": false en marco.json.
+    if cfg.get("pend_escenas", True) and len(arr) >= 30 and (xr_.max() - xr_.min()) >= 0.3 * (cap - V0):
+        mad_ = 1.4826 * float(np.median(np.abs(resid - np.median(resid)))); ok_ = np.abs(resid - np.median(resid)) < 3 * max(mad_, 1.0)
+        p_, a_ = np.polyfit(xr_[ok_], arr[ok_, 0], 1); ps_ = []
+        for t_ in Q:                                                     # cada satélite por su cuenta tiene que decir lo mismo
+            q_ = Q[t_][Q[t_][:, 1] >= z_w + 0.2]
+            if len(q_) >= 12:
+                ps_.append(float(np.polyfit(np.interp(q_[:, 1], zg, Vrel), q_[:, 0], 1)[0]))
+        if 0.85 <= p_ <= 1.15 and abs(p_ - 1) >= 0.03 and all((x_ - 1) * (p_ - 1) > 0 and abs(x_ - p_) < 0.04 for x_ in ps_):
+            PEND = float(p_); V0 = float(a_); resid = arr[:, 0] - PEND * xr_; como = f"con {len(arr)} escenas, que además dan la pendiente"
+            log(f"el volumen del boletín crece {PEND:.3f} veces lo que el del láser (por satélite: {', '.join(f'{x_:.3f}' for x_ in ps_)}): la curva lleva esa pendiente")
 elif aj is not None:                                                      # sin escenas por encima de z_w: se ata con las de debajo
     cand = np.arange(float(np.percentile(aba[:, 0], 90)), cap * 1.08, 2.0); err = [aj(v)[1] for v in cand]
     resid = np.zeros(1); V0 = float(cand[int(np.argmin(err))]); como = f"con las {len(aba)} escenas de debajo"
 else:
     raise SystemExit(f"solo {len(arr)} escenas con la orilla sobre el láser por encima de {z_w} m: no hay con qué atar la curva")
 if "zfull_ign" in cfg and z_of is None:                                  # si se sabe a qué altura del IGN queda el nivel de lleno oficial, la curva se ata ahí
-    V0a = cap - float(np.interp(cfg["zfull_ign"], zg, Vrel))
+    V0a = cap - PEND * float(np.interp(cfg["zfull_ign"], zg, Vrel))
     log(f"curva atada a lleno ({cap:.0f} hm3 a {cfg['zfull_ign']:.2f} m del IGN): el agua a {z_w:.2f} m queda en {V0a:.0f} hm3; con las escenas salía {V0:.0f} ({(V0a - V0) / Ag[0]:+.2f} m)")
     INFO["V0_escenas"] = V0; V0 = V0a
 pend = float(np.polyfit(np.interp(arr[:, 1], zg, Vrel), arr[:, 0], 1)[0]) if len(arr) >= 8 else None
 log(f"láser desde {z_w:.2f} m = {V0:.0f} hm3 ({como}); las escenas se apartan de la curva del láser {np.std(resid - np.median(resid)):.0f} hm3 de desvío típico "
     f"({np.std(resid - np.median(resid)) / (Ag.mean()):.2f} m)" + (f"; pendiente oficial/láser {pend:.3f}" if pend else ""))
 INFO["zV"] = dict(sensores={t: int(len(Q[t])) for t in Q}, n=int(len(Qt)), z_w=z_w, V0=V0, desv_hm3=float(np.std(resid - np.median(resid))), pend=pend)
-vu, zu = V0 + Vrel[::10], zg[::10]                                         # la curva medida pasa a ser la del láser
+INFO["zV"]["pares"] = [[round(float(a), 1), round(float(b), 2)] for a, b in Qt[:, :2]]      # volumen del boletín y cota de la orilla sobre el láser, escena a escena (para comprobar a mano)
+INFO["zV"]["pend_usada"] = PEND
+vu, zu = V0 + PEND * Vrel[::10], zg[::10]                                  # la curva medida pasa a ser la del láser (con la pendiente de las escenas, si se ha medido)
 if aj is not None:
     cA, des = aj(V0); INFO["zV"]["debajo"] = dict(n=int(len(aba)), ha=ha_bajo, c=cA, desv=des, z0=float(aba[:, 1].min()))
     log(f"hay {ha_bajo:.0f} ha de láser por debajo de {z_w:.2f} m (zonas voladas con el agua más baja) y {len(aba)} escenas con la orilla ahí, hasta {aba[:, 1].min():.1f} m: "
@@ -387,7 +404,7 @@ if va_rio is not None:
     INFO["laser_falso_ha"] = float(np.load(d0 + "laser_falso.npy").sum() * cell * cell / 1e4)
     if os.path.exists(d0 + "fondo_info_p1.json"):                           # cuánto del láser falso salió por cada regla (lo anotó la primera pasada)
         INFO["laser_falso_reglas"] = json.load(open(d0 + "fondo_info_p1.json")).get("laser_falso_reglas")
-np.savez(d0 + "fondo_sat.npz", vc=vc, zc=zc, fuente=fuente, vt=vt, zt=zt, vu=vu, zu=zu, zl=zl, siempre=siempre, zg=zg, Vg=V0 + Vrel, **extra)
+np.savez(d0 + "fondo_sat.npz", vc=vc, zc=zc, fuente=fuente, vt=vt, zt=zt, vu=vu, zu=zu, zl=zl, siempre=siempre, zg=zg, Vg=V0 + PEND * Vrel, **extra)
 INFO.update(z_full=z_full, z_min=z_min, v_min=v_min, escenas={t: int(R[t]["n"]) for t in R}, fechas={t: [min(R[t]["f"]), max(R[t]["f"])] for t in R})
 json.dump(INFO, open(d0 + "fondo_info.json", "w"), indent=1)
 

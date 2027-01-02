@@ -74,6 +74,27 @@ acaba en ellos, y `tipo` dice el color (1 rojo, todo el año; 3 naranja, con fec
 zona por su contorno en UTM (un parque nacional). `pois_cambia` admite `a: [x, y]` para llevar a su sitio una marca automática mal situada.
 `p/mtn_rotulos.py` y `p/foto_recortes.py` hacen hojas de recortes del mapa antiguo y de las fotos de cualquier año alrededor de una lista de puntos.
 
+Sin tabla oficial y con láser (Alarcón): `fondo.py` mide sobre el láser la orilla de cada imagen y compara cuánto crece el volumen del boletín
+con el que sale del relieve (`zV.pend` en fondo_info.json, por satélite en `pend_escenas`). Si no da 1 (en Alarcón 0,949 con 98 imágenes, igual
+con Sentinel que con Landsat), la tabla de la presa no casa con el láser: la curva sigue a las imágenes (`zV.pend_usada`), el lleno sale de
+llevarla hasta la capacidad oficial y el mapa guarda más o menos agua que esa capacidad. `monta_d.py` lo cuenta en la ficha y lo deja en
+`hipso.pend` y `hipso.v0` de datos.json; `p/val_nuevo.py` descuenta esa parte esperada y vigila lo demás. El desfase entre cotas oficiales y
+alturas del IGN (`off` en marco.json: cota oficial de lleno menos la del lleno en el relieve) se comprueba con la coronación de la presa
+(cota oficial frente a la altura del relieve en los estribos). `lib/agua_laser.py` (`quita_pozos`) quita del relieve los pozos falsos (hoyos
+sueltos de varios metros que no ve mojados ninguna imagen).
+
+Repaso de los cuadros rojos del mapa antiguo: `p/mtn_rojo.py` da por edificio todo lo rojo, y en un valle con carretera general y molinos con
+«fábrica de luz» (Alarcón) dos tercios eran trozos de carretera y puntos de líneas eléctricas en fila. `p/rojo_zonas.py <id> <carpeta>` junta
+los cuadros por zonas con su número y `p/rojo_caja.py <id> x0,y0,x1,y1 salida.jpg` recorta una; `p/mtn_vaso.py` hace teselas del mapa con la
+orilla del lleno encima. Cota de un puente o una calzada vieja: la del tablero en el láser de 5 m (el relieve suele conservar los terraplenes)
+y dos fotos de años distintos, una con la obra en seco y otra con el agua encima; va en `za` (cota oficial) y `zam` (margen) de la marca.
+Foto de fondo: `cota_foto.py <id>` mide el agua de cada vuelo; «otros niveles» en unos trozos suele ser el río de una cola o un brazo
+retenido, no otro día de vuelo (comprobarlo pintando la foto con las curvas). Si el vuelo de 1956 pilló el embalse más alto que la foto de
+fondo, `antes` va a `[null]`.
+
+Normas del Júcar: la resolución de navegación y su anexo I están en chj.es (se leen con WebFetch); `arreglos/jucar_navegacion_2026.py` pone
+al día los embalses ya publicados cuando cambia. El impreso de declaración responsable dice en qué zona de mejillón cebra está cada embalse.
+
 Escala de cotas: fondo.png guarda la cota en 4094 escalones desde `zBase`, de 1/`zEsc` m cada uno. `prepara.py` pone `zEsc` 50 (2 cm)
 y lo baja en presas de más de unos 75 m para que quepa hasta 5 m por encima del lleno; `monta_b.py` se para si no cabe.
 

@@ -139,3 +139,27 @@ def a_celda(z5, agua5, k):
     n = (~aa).sum((1, 3)); s = np.where(aa, 0, zz).sum((1, 3))
     z = np.where(n > 0, s / np.maximum(n, 1), zz.mean((1, 3))).astype(np.float32)
     return z, aa.mean((1, 3)) >= 1 / 3
+
+
+def quita_pozos(z5, vaso5, zc, log=print, res=5.0):
+    """Pozos falsos del relieve del IGN: dentro del vaso no puede haber nada más bajo que el cauce al pie de la presa (zc). Los grupos
+    pequeños (menos de media hectárea) de celdas a más de 8 m por debajo de zc son fallos del modelo (Alarcón: un hoyo de 400 m de hondo
+    y 50 m de ancho en mitad del agua del vuelo) y se rellenan, con sus paredes, con la mediana del anillo que los rodea. Los grupos
+    grandes no se tocan: avisan de que la cota del cauce puede estar mal. Cambia z5 y devuelve cuántos pozos ha rellenado."""
+    malo = vaso5 & (z5 < zc - 8.0) & (z5 < 9000)
+    if not malo.any():
+        return 0
+    S8 = np.ones((3, 3), bool); lab, n = nd.label(malo, S8); hechos = 0; tope = int(5000 / (res * res))
+    for i, sl in enumerate(nd.find_objects(lab), 1):
+        y0, y1 = max(0, sl[0].start - 12), min(z5.shape[0], sl[0].stop + 12); x0, x1 = max(0, sl[1].start - 12), min(z5.shape[1], sl[1].stop + 12)
+        g = lab[y0:y1, x0:x1] == i; nc = int(g.sum())
+        if nc > tope:
+            log(f"   aviso: {nc * res * res / 1e4:.2f} ha del vaso a más de 8 m por debajo del cauce ({zc}): no es un pozo suelto; revisar la cota del cauce"); continue
+        gd = nd.binary_dilation(g, S8, iterations=4); an = nd.binary_dilation(gd, S8, iterations=4) & ~gd; zz = z5[y0:y1, x0:x1]
+        bueno = an & (zz >= zc - 8.0) & (zz < 9000)
+        if bueno.sum() < 8:
+            continue
+        m = float(np.median(zz[bueno])); hondo = float(m - zz[g].min())
+        zz[gd & (zz < m)] = m; hechos += 1
+        log(f"   pozo falso del relieve: {nc} celdas de {res:g} m en ({(x0 + x1) // 2}, {(y0 + y1) // 2}), {hondo:.0f} m por debajo de lo que lo rodea ({m:.1f}); rellenado")
+    return hechos
