@@ -364,12 +364,28 @@ for q in cfg.get("zonas_poligono", []):
     tz = int(q.get("tipo", 1)); Z.append(dict(n=q["n"], tipo=tz, ha=round(float(m.sum()) * cell * cell / 1e4, 1), contorno=len(Pz)))
     if tz == 3: zona3 |= m
     else: zona |= m
+# zonas calculadas aparte (p. ej. el agua donde la norma de pesca no deja pescar, dat/iznajar/tramos_pesca.py): "npy" es una máscara del marco
+# guardada en dat/<id>/; "tipo" 1, 3 o 2 (morado: norma de pesca propia)
+# "suave": la mancha es tan grande (medio embalse) que a todo color taparía el fondo y el valle de antes de la presa: va en tono claro y con
+# una línea fuerte solo donde toca al agua que queda libre
+zona2 = np.zeros((H, W), bool); suave2 = np.zeros((H, W), bool); raya2 = np.zeros((H, W), bool)
+for q in cfg.get("zonas_mascara", []):
+    m = np.load(d0 + q["npy"]).astype(bool) & lleno
+    tz = int(q.get("tipo", 2)); Z.append(dict(n=q["n"], tipo=tz, ha=round(float(m.sum()) * cell * cell / 1e4, 1), mascara=q["npy"]))
+    if tz == 2 and q.get("suave"):
+        suave2 |= m; raya2 |= m & nd.binary_dilation(lleno & ~m, iterations=2)
+    elif tz == 3: zona3 |= m
+    elif tz == 2: zona2 |= m
+    else: zona |= m
 zona = nd.binary_closing(zona, iterations=1) & lleno
 zona3 = nd.binary_closing(zona3, iterations=1) & lleno & ~zona
 def _mitad(m):
     return m[:H // 2 * 2, :W // 2 * 2].reshape(H // 2, 2, W // 2, 2).any((1, 3))
 a = np.zeros((H // 2, W // 2, 4), np.uint8); a[_mitad(zona)] = (198, 40, 40, 150)
 a[_mitad(zona3) & (a[..., 3] == 0)] = (240, 150, 30, 150)
+a[_mitad(zona2) & (a[..., 3] == 0)] = (110, 70, 190, 150)
+a[_mitad(raya2) & (a[..., 3] == 0)] = (110, 70, 190, 225)
+a[_mitad(suave2) & (a[..., 3] == 0)] = (110, 70, 190, 85)
 # tramos de pesca con norma propia (escenarios deportivos, vedados): la línea oficial va por la orilla; se pinta en morado la franja de agua
 # pegada a ella (ancho en metros, 100 si no se dice). En la app el morado es la zona de tipo 2
 TP = []

@@ -44,7 +44,8 @@ def matriz(tipo):
 
 def matriz_cruda(tipo):
     cache = d0 + f"mat_{tipo}.npz"
-    if os.path.exists(cache) and os.path.getmtime(cache) > max(os.path.getmtime(d0 + tipo + ".log"), os.path.getmtime(d0 + "agua_vuelo.npy")):
+    f_ser = [f_ for f_ in ("bd/serie.pkl", "bd/curvas_oficiales.json") if os.path.exists(f_)]     # el volumen de cada escena sale de la serie del boletín
+    if os.path.exists(cache) and os.path.getmtime(cache) > max([os.path.getmtime(d0 + tipo + ".log"), os.path.getmtime(d0 + "agua_vuelo.npy")] + [os.path.getmtime(f_) for f_ in f_ser]):
         c = np.load(cache, allow_pickle=True); m = int(c["m"])
         return np.unpackbits(c["A"], axis=1)[:, :m].astype(bool), np.unpackbits(c["V"], axis=1)[:, :m].astype(bool), c["vs"], list(c["fs"])
     A, V, vs, fs = matriz0(tipo)
@@ -372,6 +373,28 @@ if TCOP is not None:
         dz_ = zc[m] - zref[m]
         INFO["sat_vs_copernicus"] = dict(n=int(m.sum()), mediana=float(np.median(dz_)), mae=float(np.abs(dz_).mean()), p90=float(np.percentile(np.abs(dz_), 90)))
         log(f"satélite (ya corregido) contra el relieve de radar, {int(m.sum())} celdas: mediana {np.median(dz_):+.2f}, media del fallo {np.abs(dz_).mean():.2f}, p90 {np.percentile(np.abs(dz_), 90):.2f} m (el radar solo ya falla 1,3 m)")
+# Empalme con el láser. El corrimiento de arriba es el de todo el tramo con láser; justo por encima del agua del vuelo puede ser otro, porque
+# por ahí pasan otras imágenes y otro terreno (Iznájar: en los 6 m de encima del agua del vuelo, la zona que dejaron al aire las sequías de
+# 2017 a 2025, el satélite queda 0,4-0,5 m bajo en laderas y más de 1 m en los llanos de lodo, que siguen oscuros y mojados semanas después
+# de bajar el agua; más arriba casa). Lo que queda debajo del agua del vuelo linda con esa franja y se ha visto con las mismas imágenes:
+# se le descuenta lo medido en ella, por pendiente, apagándolo con la profundidad (a 8 m queda en un tercio) porque más abajo no hay con
+# qué medirlo. Solo si la franja se aparta 0,3 m o más (en Alarcón, Mequinenza, Ricobayo o La Serena no llega a 0,15 y no se toca nada).
+m0_ = np.isfinite(zl) & np.isfinite(zc) & (an < 0.6) & (zl > z_w + 0.15) & (zl < z_w + 6.0) & np.isfinite(p2) & (fuente > 0) & (fuente < 3)
+if cfg.get("empalme", True) and z_of is None and m0_.sum() >= 2000 and abs(float(np.median((zc - zl)[m0_]))) >= 0.3:
+    cen, med = [], []
+    for a_, b_ in zip(BOR[:-1], BOR[1:]):
+        q = m0_ & (p2 >= a_) & (p2 < b_)
+        if q.sum() >= 200:
+            cen.append(float(np.median(p2[q]))); med.append(float(np.clip(np.median(zc[q] - zl[q]), -2.5, 2.5)))
+    if len(cen) >= 2:
+        ESC_EMP = 8.0
+        q = agua_v[roi] & np.isfinite(zc) & np.isfinite(p2) & (fuente > 0) & (fuente < 3)
+        dz_ = np.interp(p2[q], cen, med) * np.exp(-np.maximum(0.0, z_w - zc[q]) / ESC_EMP)
+        zc[q] -= dz_.astype(np.float32)
+        INFO["empalme"] = dict(pend=cen, m=med, celdas=int(m0_.sum()), mediana=float(np.median((zc - zl)[m0_])), escala=ESC_EMP, ha=float(q.sum() * cell * cell / 1e4), media=float(-dz_.mean()))
+        log(f"empalme con el láser: en los 6 m de encima del agua del vuelo el satélite queda {np.median((zc - zl)[m0_]):+.2f} m ({int(m0_.sum())} celdas); por pendiente, "
+            + ", ".join(f"{c_:.0f} %: {d_:+.2f} m" for c_, d_ in zip(cen, med)) + f"; se descuenta debajo del agua del vuelo, apagándolo con la profundidad ({q.sum() * cell * cell / 1e4:.0f} ha, {-dz_.mean():+.2f} m de media)")
+del m0_
 log("fuente de cada celda del agua del vuelo: " + ", ".join(f"{nom} {int((agua_v[roi] & (fuente == i)).sum() * cell * cell / 1e4)} ha" for i, nom in ((1, "Sentinel"), (2, "Landsat"), (3, "siempre mojada"), (0, "sin dato"))))
 def resumen(dz):
     return dict(n=int(dz.size), sesgo=float(dz.mean()), mediana=float(np.median(dz)), mae=float(np.abs(dz).mean()), p90=float(np.percentile(np.abs(dz), 90)))

@@ -1,0 +1,684 @@
+{
+ "pois_extra": [
+  {
+   "t": "edif",
+   "n": "Edificio grande con patio (foto de 1956)",
+   "x": 815.5,
+   "y": 638.5,
+   "d": "En la foto aérea de 1956, de antes de la presa, se ve aquí un edificio grande con patio, de unos 70 por 35 m, al pie de la carretera vieja y a unos 150 m del puente del Molinillo, junto al arroyo de Priego. En la foto aérea de 2022, con el embalse en la cota 377,1 (el 19 %), el sitio está en seco pero cubierto de matorral y no distingo los muros. El suelo está hacia la cota 393: queda en seco con el embalse por debajo del 40 %.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Casas de la calle que bajaba al Genil (foto de 1956)",
+   "x": 899.5,
+   "y": 775.0,
+   "d": "En la foto aérea de 1956, de antes de la presa, se ve una calle con casas a los dos lados que baja desde el pie del pueblo de Iznájar hasta el Genil, unos 360 m de largo; el mapa antiguo del IGN (de antes del embalse) dibuja aquí cinco edificios en fila. Las casas bajaban de la cota 407 a la 373. En las fotos de 2008 y 2022 ya no hay casas en pie: queda una construcción pequeña, que va con su marca. Por el sitio, al pie del pueblo y junto al puente del río, puede ser el barrio de El Puente, uno de los que la revista del Centro de Estudios Históricos de Granada cita entre los inundados: es deducción mía, no lo he visto confirmado.",
+   "p": 180
+  },
+  {
+   "t": "edif",
+   "n": "Construcción en pie (fotos de 2008 y 2022)",
+   "x": 900.9,
+   "y": 768.8,
+   "d": "Construcción de unos 11 por 5 m que sigue en pie en la calle que bajaba al Genil: se ve igual en la foto aérea de 2008, con el embalse en la cota 373,6 (el 15,5 %), y en la foto aérea de 2022, con el embalse en la cota 377,1 (el 19 %). El suelo está entre las cotas 381 y 387: empieza a asomar con el embalse hacia el 30 % y queda en seco por debajo del 24 %. No sé cuánto levanta: cuidado al pasar por encima con el embalse por debajo del 35 %.",
+   "p": 10
+  },
+  {
+   "t": "puente",
+   "n": "Puente del Genil al pie de Iznájar (foto de 1956)",
+   "x": 887.5,
+   "y": 794.7,
+   "d": "En la foto aérea de 1956, de antes de la presa, se ve aquí un puente recto de unos 40 m sobre el Genil, al final de la calle que bajaba del pueblo. No lo he visto en ninguna foto posterior: en la foto aérea de 2008, con el embalse en la cota 373,6 (el 15,5 %), el sitio seguía bajo el agua. El fondo está hoy hacia la cota 372, con los lodos que ha ido dejando el río; no sé si el puente sigue en pie ni a qué cota queda su tablero. La revista del Centro de Estudios Históricos de Granada cita tres puentes del Genil bajo el embalse (el de Hierro, el de la señora Emilia y el del Agua) sin situarlos: este puede ser uno de ellos.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Ventorrillo de la Laguna (ruinas)",
+   "x": 998.5,
+   "y": 798.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí el «Ventorrillo de la Laguna», en el kilómetro 19 de la carretera vieja de Loja, donde cruzaba el Genil. En la foto aérea de 1956, de antes de la presa, hay un edificio grande con patio y varias casas en el cruce. En la foto aérea de 2008, con el embalse en la cota 373,6 (el 15,5 %), se ven en seco los muros de un recinto de unos 35 por 12 m y otro muro suelto al lado. Están entre las cotas 376 y 380: asoman con el embalse por debajo del 22 % más o menos. El mapa dibuja las casas unos 150 m más al este de donde están.",
+   "p": 30
+  },
+  {
+   "t": "puente",
+   "n": "Puente de la carretera vieja de Loja (foto de 1956)",
+   "x": 996.8,
+   "y": 790.2,
+   "d": "En la foto aérea de 1956, de antes de la presa, la carretera vieja de Loja a Iznájar cruza aquí el Genil por un puente largo y recto, de unos 120 m. En la foto aérea de 2008, con el embalse en la cota 373,6 (el 15,5 %), solo se distingue un trozo del lado sureste: el resto o lo desmontaron o lo tapan los lodos. El fondo está hacia la cota 375.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Caserío de la carretera vieja de Rute (ruinas)",
+   "x": 483.5,
+   "y": 247.5,
+   "d": "Caserío del kilómetro 6 de la carretera vieja de Iznájar a Rute, junto al río de la Hoz. El mapa antiguo del IGN (de antes del embalse) dibuja aquí una fila de ocho edificios a lo largo de la carretera y dos símbolos de fábrica o molino junto al río. En la foto aérea de 1956, de antes de la presa, se ve el núcleo, con varios edificios apiñados en unos 70 por 70 m, un edificio con patio 100 m al sur y más casas 200 m al norte. En la foto aérea de 2022, con el embalse en la cota 377,1 (el 19 %), quedan ruinas a ras de agua en la punta; en la foto aérea de 2008, con el embalse en la cota 373,6 (el 15,5 %), se ven además restos de muros algo más al sur. Los restos están entre las cotas 372 y 383: asoman con el embalse por debajo del 25 % más o menos. Por el sitio (en la carretera vieja de Rute y con fábricas junto al río) creo que es la aldea de El Remolino, la más nombrada de las que inundó el embalse, que tenía fábrica de electricidad: el mapa antiguo no rotula su nombre y no lo he visto confirmado, es deducción mía.",
+   "p": 50
+  },
+  {
+   "t": "edif",
+   "n": "Edificio con patio (foto de 1956, restos en la de 2008)",
+   "x": 478.5,
+   "y": 258.5,
+   "d": "En la foto aérea de 1956, de antes de la presa, se ve aquí un edificio con patio de unos 30 m de lado, al sur del caserío del kilómetro 6 de la carretera vieja de Rute. En la foto aérea de 2008, con el embalse en la cota 373,6 (el 15,5 %), quedan restos de sus muros. Cotas 371 a 374: solo asoma con el embalse por debajo del 15 %.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Restos de muros (foto de 2008)",
+   "x": 484.8,
+   "y": 257.2,
+   "d": "En la foto aérea de 2008, con el embalse en la cota 373,6 (el 15,5 %), se ven aquí restos de muros del caserío del kilómetro 6 de la carretera vieja de Rute. Cota 380: en seco con el embalse por debajo del 22 %.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Casas junto a la carretera vieja de Rute (foto de 1956)",
+   "x": 487.5,
+   "y": 225.5,
+   "d": "En la foto aérea de 1956, de antes de la presa, se ve aquí un grupo de casas con corrales entre la carretera vieja de Rute y la vega del río de la Hoz, en unos 50 por 90 m. En la foto aérea de 2022, con el embalse en la cota 377,1 (el 19 %), el sitio está en seco y no distingo restos: o las derribaron o las tapan los lodos. Cotas 378 a 386.",
+   "p": 50
+  },
+  {
+   "t": "edif",
+   "n": "Casas al sur del kilómetro 6 (foto de 1956)",
+   "x": 484.5,
+   "y": 298.0,
+   "d": "En la foto aérea de 1956, de antes de la presa, se ven aquí varias casas junto a la carretera vieja de Rute; el mapa antiguo del IGN (de antes del embalse) dibuja cuatro edificios. Cotas 379 a 387.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Casilla de peones camineros (mapa antiguo)",
+   "x": 502.0,
+   "y": 340.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí la «Casilla de peones camineros» del kilómetro 7 de la carretera vieja de Rute. En la foto aérea de 2022, con el embalse en la cota 377,1 (el 19 %), el sitio está en seco y no distingo restos. Cotas 390 a 408. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "puente",
+   "n": "Puente de la carretera vieja de Rute (mapa antiguo)",
+   "x": 567.0,
+   "y": 377.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí, en el kilómetro 8, el paso de la carretera vieja de Rute sobre un arroyo, con tres edificios al lado; en la foto aérea de 1956, de antes de la presa, se ve la carretera cruzar el arroyo. El fondo está hacia la cota 354 y ninguna foto lo ha pillado en seco, así que no sé si queda algo del puente. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo grande o fábrica (ruinas)",
+   "x": 345.5,
+   "y": 342.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio y, a su lado, el símbolo de fábrica o molino. En la foto aérea de 1956, de antes de la presa, es un conjunto grande: una nave larga, corrales y una arboleda con otra casa, en unos 80 por 60 m. En la foto aérea de 2008, con el embalse en la cota 373,6 (el 15,5 %), se ven en seco los muros: un recinto de unos 13 por 12 m y varias tapias. Cotas 377 a 384: empieza a asomar con el embalse hacia el 27 % y queda del todo en seco hacia el 19 %.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo de El Pamplinar (foto de 1956)",
+   "x": 327.5,
+   "y": 414.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio junto al rótulo «El Pamplinar»; en la foto aérea de 1956, de antes de la presa, se ve la casa. El fondo está hacia la cota 365: solo asomaría con el embalse por debajo del 8 %, y desde 1996 no ha bajado del 12 %.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Ermita del Pamplinar (mapa antiguo y foto de 1956)",
+   "x": 440.5,
+   "y": 366.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí la «Ermita del Pamplinar» y dibuja dos edificios a los lados del rótulo, separados unos 170 m; en la foto aérea de 1956, de antes de la presa, se ve un edificio entre los dos. El fondo está entre las cotas 354 y 363: haría falta que el embalse bajara del 7 % para que asomara, y desde 1996 no ha bajado del 12 %.",
+   "p": 90
+  },
+  {
+   "t": "edif",
+   "n": "Casa del Membrillar (mapa antiguo)",
+   "x": 145.0,
+   "y": 436.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí la «Casa del Membrillar», a unos 550 m aguas arriba de donde luego se hizo la presa; en la foto aérea de 1956, de antes de la presa, se ve la casa. Es de lo más hondo del embalse: el fondo anda hacia la cota 337 (estimado) y con el embalse lleno tiene más de 80 m de agua encima.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo de la Rata (mapa antiguo)",
+   "x": 207.0,
+   "y": 394.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí tres edificios en unos 180 m, con un rótulo que leo «Cortijo de la Rata» (la última palabra no se lee bien); en la foto aérea de 1956, de antes de la presa, se ve al menos una casa. Fondo hacia la cota 354: con el embalse lleno tiene unos 67 m de agua encima. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Caserío de la boca del río de la Hoz (mapa antiguo)",
+   "x": 458.0,
+   "y": 432.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí nueve edificios repartidos en unos 400 m, donde el río de la Hoz llegaba al Genil, y un símbolo de fábrica o molino junto al río. El fondo está entre las cotas 343 y 354: es de lo más hondo del embalse, con unos 70 m de agua encima a embalse lleno, y ninguna foto lo ha pillado en seco. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 150
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas de un cortijo (foto de 2022)",
+   "x": 556.7,
+   "y": 613.7,
+   "d": "En la foto aérea de 2022, con el embalse en la cota 377,1 (el 19 %), se ve en seco, en una punta de la orilla sur, un recinto rectangular de unos 35 m de lado con los muros y las divisiones de dentro marcados en el suelo. El mapa antiguo del IGN (de antes del embalse) dibuja un edificio unos 60 m al oeste. Cotas 377 a 386: empieza a asomar con el embalse hacia el 29 % y queda en seco por debajo del 19 %.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo de Chaparral Bajo (ruinas)",
+   "x": 1169.0,
+   "y": 680.5,
+   "d": "Ruinas del cortijo de Chaparral Bajo, que cita con sus coordenadas el estudio «Patrimonio sumergido» de la revista Antiquitas (2022); el mapa antiguo del IGN (de antes del embalse) dibuja el edificio unos 80 m más al este. En la foto aérea de 2022, con el embalse en la cota 377,1 (el 19 %), se ven en seco los muros, en unos 40 por 30 m. Cotas 387 a 391: asoma con el embalse por debajo del 36 % más o menos.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo del Río (desaparecido)",
+   "x": 1261.0,
+   "y": 705.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí el «Cortijo del Río». Según el estudio «Patrimonio sumergido» de la revista Antiquitas (2022), que da sus coordenadas, su alberca quedó bajo los lodos. No lo distingo en las fotos. Cotas 384 a 396.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo de la Isla (era y solar)",
+   "x": 1467.5,
+   "y": 819.5,
+   "d": "Sitio del Cortijo de la Isla, que cita con sus coordenadas el estudio «Patrimonio sumergido» de la revista Antiquitas (2022). En la foto aérea de 2022, con el embalse en la cota 377,1 (el 19 %), se ven la era, un círculo de unos 25 m, y el solar blanquecino del cortijo. Está alto, entre las cotas 409 y 419: solo lo moja el embalse por encima del 70 %.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Molino de la Cerradura (mapa antiguo)",
+   "x": 1730.5,
+   "y": 690.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) rotula aquí el «Molino de la Cerradura», en la cola del Genil, y el estudio «Patrimonio sumergido» de la revista Antiquitas (2022) lo cita con sus coordenadas. Está en el borde del embalse lleno, entre las cotas 412 y 419: solo lo alcanza el agua por encima del 78 %. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 150
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 245.9,
+   "y": 353.4,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "2 edificios (mapa antiguo)",
+   "x": 261.3,
+   "y": 374.2,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí 2 edificios, repartidos en unos 130 m alrededor de este punto. Están junto al camino y al arroyo de los Marchantes. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 130
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 432.4,
+   "y": 565.6,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 448.5,
+   "y": 327.7,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 464.1,
+   "y": 209.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. En la foto aérea de 2022, con el embalse en la cota 377,1 (el 19 %), el sitio está en seco y no distingo restos. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 467.7,
+   "y": 281.2,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 470.2,
+   "y": 338.4,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "2 edificios (mapa antiguo)",
+   "x": 477.6,
+   "y": 193.7,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí 2 edificios, repartidos en unos 80 m alrededor de este punto. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 476.4,
+   "y": 352.1,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 477.6,
+   "y": 579.9,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 480.1,
+   "y": 369.7,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 483.6,
+   "y": 495.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 503.5,
+   "y": 366.1,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 524.2,
+   "y": 370.8,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "2 edificios (mapa antiguo)",
+   "x": 528.0,
+   "y": 350.4,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí 2 edificios, repartidos en unos 70 m alrededor de este punto. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 535.9,
+   "y": 434.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 584.2,
+   "y": 693.1,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 587.5,
+   "y": 587.6,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 593.4,
+   "y": 349.3,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 613.6,
+   "y": 420.8,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 618.4,
+   "y": 317.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "2 edificios (mapa antiguo)",
+   "x": 638.6,
+   "y": 309.8,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí 2 edificios, repartidos en unos 140 m alrededor de este punto. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 140
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 734.1,
+   "y": 719.1,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. En la foto aérea de 2022, con el embalse en la cota 377,1 (el 19 %), el sitio está en seco y no distingo restos. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "6 edificios (mapa antiguo)",
+   "x": 816.6,
+   "y": 992.1,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí 6 edificios, repartidos en unos 490 m alrededor de este punto. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 150
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 808.9,
+   "y": 797.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "3 edificios (mapa antiguo)",
+   "x": 847.2,
+   "y": 612.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí 3 edificios, repartidos en unos 120 m alrededor de este punto. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 120
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 854.3,
+   "y": 722.6,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 891.7,
+   "y": 922.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 896.9,
+   "y": 856.1,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 916.7,
+   "y": 868.3,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. En la foto aérea de 2022, con el embalse en la cota 377,1 (el 19 %), el sitio está en seco y no distingo restos. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "2 edificios (mapa antiguo)",
+   "x": 1013.2,
+   "y": 711.1,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí 2 edificios, repartidos en unos 60 m alrededor de este punto. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "2 edificios (mapa antiguo)",
+   "x": 1030.8,
+   "y": 746.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí 2 edificios, repartidos en unos 120 m alrededor de este punto. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 120
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1029.9,
+   "y": 723.5,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1316.7,
+   "y": 802.8,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. En la foto aérea de 2022, con el embalse en la cota 377,1 (el 19 %), el sitio está en seco y no distingo restos. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1445.1,
+   "y": 759.0,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "2 edificios (mapa antiguo)",
+   "x": 1612.5,
+   "y": 790.3,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí 2 edificios, repartidos en unos 60 m alrededor de este punto. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1689.2,
+   "y": 750.3,
+   "d": "El mapa antiguo del IGN (de antes del embalse) dibuja aquí un edificio. Posición del mapa, que aquí puede irse hasta 150 m.",
+   "p": 100
+  },
+  {
+   "t": "conf",
+   "n": "Pesca: tramo 1",
+   "x": 154.5,
+   "y": 335.5,
+   "d": "Tramo 1 de los siete donde la Orden de pesca de Andalucía (13‑01‑2023, anexo V.2) deja pescar en Iznájar: desde la rampa del embarcadero de la Confederación hasta la desembocadura del arroyo de Los Marchantes (su margen derecha). Son unos 3,3 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Fuera de los tramos (en morado en el mapa) no se puede pescar. El tramo lo he pasado yo al mapa con las coordenadas de la Orden: puede no coincidir al metro.",
+   "p": 30,
+   "siempre": true
+  },
+  {
+   "t": "conf",
+   "n": "Pesca: tramo 2",
+   "x": 517.5,
+   "y": 245.5,
+   "d": "Tramo 2 de los siete donde la Orden de pesca de Andalucía (13‑01‑2023, anexo V.2) deja pescar en Iznájar: desde la entrada del camino CP‑3 hasta la desembocadura del arroyo de la Celada (su margen derecha). Son unos 11,2 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Fuera de los tramos (en morado en el mapa) no se puede pescar. El tramo lo he pasado yo al mapa con las coordenadas de la Orden: puede no coincidir al metro.",
+   "p": 30,
+   "siempre": true
+  },
+  {
+   "t": "conf",
+   "n": "Pesca: tramo 3",
+   "x": 820.5,
+   "y": 655.5,
+   "d": "Tramo 3 de los siete donde la Orden de pesca de Andalucía (13‑01‑2023, anexo V.2) deja pescar en Iznájar: desde el principio de la playa de Valdearenas hasta el cerro de Las Sauzadillas. Son unos 14,3 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Fuera de los tramos (en morado en el mapa) no se puede pescar. El tramo lo he pasado yo al mapa con las coordenadas de la Orden: puede no coincidir al metro.",
+   "p": 30,
+   "siempre": true
+  },
+  {
+   "t": "conf",
+   "n": "Pesca: tramo 4",
+   "x": 1330.5,
+   "y": 759.5,
+   "d": "Tramo 4 de los siete donde la Orden de pesca de Andalucía (13‑01‑2023, anexo V.2) deja pescar en Iznájar: en Fuentes de Cesna (Granada), desde un punto que la Orden da solo por coordenadas hasta la desembocadura del arroyo del Molino (su margen derecha). Son unos 2,2 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Este tramo queda cerrado con el embalse por debajo del 65 %. Fuera de los tramos (en morado en el mapa) no se puede pescar. El tramo lo he pasado yo al mapa con las coordenadas de la Orden: puede no coincidir al metro.",
+   "p": 30,
+   "siempre": true
+  },
+  {
+   "t": "conf",
+   "n": "Pesca: tramo 5",
+   "x": 1591.5,
+   "y": 834.5,
+   "d": "Tramo 5 de los siete donde la Orden de pesca de Andalucía (13‑01‑2023, anexo V.2) deja pescar en Iznájar: en Zagra (Granada), desde la desembocadura del río Pesquera (su margen izquierda) hasta la del río Genil (su margen derecha). Son unos 1,1 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Este tramo queda cerrado con el embalse por debajo del 65 %. Fuera de los tramos (en morado en el mapa) no se puede pescar. El tramo lo he pasado yo al mapa con las coordenadas de la Orden: puede no coincidir al metro.",
+   "p": 30,
+   "siempre": true
+  },
+  {
+   "t": "conf",
+   "n": "Pesca: tramo 6",
+   "x": 1025.5,
+   "y": 826.5,
+   "d": "Tramo 6 de los siete donde la Orden de pesca de Andalucía (13‑01‑2023, anexo V.2) deja pescar en Iznájar: desde un punto que la Orden da solo por coordenadas hasta la entrada del arroyo de El Cerezo (su margen derecha). Son unos 5,5 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Fuera de los tramos (en morado en el mapa) no se puede pescar. El tramo lo he pasado yo al mapa con las coordenadas de la Orden: puede no coincidir al metro.",
+   "p": 30,
+   "siempre": true
+  },
+  {
+   "t": "conf",
+   "n": "Pesca: tramo 7",
+   "x": 263.5,
+   "y": 480.5,
+   "d": "Tramo 7 de los siete donde la Orden de pesca de Andalucía (13‑01‑2023, anexo V.2) deja pescar en Iznájar: desde el pico de la Cruz hasta el helipuerto del muro de la presa. Son unos 5,6 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Fuera de los tramos (en morado en el mapa) no se puede pescar. El tramo lo he pasado yo al mapa con las coordenadas de la Orden: puede no coincidir al metro.",
+   "p": 30,
+   "siempre": true
+  }
+ ],
+ "lineas_extra": [
+  {
+   "n": "Puente del Molinillo",
+   "pts": [
+    [
+     801.0,
+     641.5
+    ],
+    [
+     802.8,
+     649.5
+    ]
+   ]
+  },
+  {
+   "n": "Carretera vieja de Rute (traza de la foto de 1956)",
+   "pts": [
+    [
+     494.5,
+     200
+    ],
+    [
+     495.5,
+     207
+    ],
+    [
+     496.8,
+     215
+    ],
+    [
+     497.5,
+     222
+    ],
+    [
+     497.3,
+     230
+    ],
+    [
+     496.3,
+     236
+    ],
+    [
+     493.5,
+     239.5
+    ],
+    [
+     490,
+     242
+    ],
+    [
+     486.8,
+     245
+    ]
+   ]
+  },
+  {
+   "n": "Calle que bajaba al Genil (foto de 1956)",
+   "pts": [
+    [
+     899.5,
+     757
+    ],
+    [
+     899.5,
+     793
+    ]
+   ]
+  },
+  {
+   "n": "Puente del Genil al pie de Iznájar (foto de 1956)",
+   "pts": [
+    [
+     885.5,
+     795.5
+    ],
+    [
+     889.5,
+     794
+    ]
+   ]
+  },
+  {
+   "n": "Puente de la carretera vieja de Loja (foto de 1956)",
+   "pts": [
+    [
+     992.5,
+     786
+    ],
+    [
+     1001,
+     794.5
+    ]
+   ]
+  }
+ ],
+ "zonas_mascara": [
+  {
+   "n": "Sin pescar: fuera de los siete tramos de la Orden de pesca",
+   "npy": "sin_pesca.npy",
+   "tipo": 2,
+   "suave": true
+  }
+ ],
+ "pois_cambia": [
+  {
+   "t": "puente",
+   "x": 802.0,
+   "y": 647.0,
+   "a": [
+    801.9,
+    645.5
+   ],
+   "n": "Puente del Molinillo",
+   "p": 15,
+   "za": 410.3,
+   "zam": 0.5,
+   "d": "Puente de piedra de la carretera vieja de Iznájar a Rute sobre el arroyo de Priego, en el brazo que sube por el norte del pueblo; las guías de la zona le dan cinco arcos. Mide unos 80 m y sigue entero: en la foto aérea de 2022, con el embalse en la cota 377,1 (el 19 %), está en seco de punta a punta, con la carretera vieja a los dos lados. El láser del IGN da el tablero hacia la cota 410,3 y el fondo del arroyo hacia la 390, unos 20 m más abajo. Ojo al navegar por este brazo con el embalse entre el 69 y el 78 %: el puente queda a ras de agua o con menos de 2 m encima, atravesado de orilla a orilla. Por debajo del 73 % asoma, y por debajo del 35 % el arroyo se queda seco."
+  },
+  {
+   "t": "puente",
+   "x": 802.0,
+   "y": 631.2,
+   "n": "Puente pequeño de la carretera vieja de Rute",
+   "p": 15,
+   "za": 410.9,
+   "zam": 0.7,
+   "d": "Puente pequeño de la carretera vieja de Iznájar a Rute sobre un barranco, unos 140 m al norte del puente del Molinillo; se ve en la foto aérea de 2022, con el embalse en la cota 377,1 (el 19 %). El láser del IGN da la calzada de la carretera hacia la cota 411 a su lado, así que el tablero debe de andar por ahí (no lo he podido medir encima): queda a ras de agua con el embalse hacia el 75 %. El fondo del barranco está unos 11 m más abajo."
+  }
+ ]
+}

@@ -16,13 +16,20 @@ def al_dia(d, v, t, C):
     """El boletín da cada semana el volumen de la curva que estaba en vigor ese día. Para que toda la serie hable de lo mismo, los volúmenes
     de antes de un cambio de curva se pasan a cota con la curva antigua y de ahí a volumen con la de ahora: así un mismo volumen es siempre
     la misma altura de agua. Por encima del último punto de la tabla se sigue con su última superficie."""
-    pts = np.array(C["puntos"], float); pts = pts[np.argsort(pts[:, 0])]; zc, vc = pts[:, 0], pts[:, 1]
-    sup = float(C["superficie_ha"][-1]) / 100.0 if C.get("superficie_ha") else float((vc[-1] - vc[-2]) / (zc[-1] - zc[-2]))      # hm3 por metro
+    if C.get("puntos"):
+        pts = np.array(C["puntos"], float); pts = pts[np.argsort(pts[:, 0])]; zc, vc = pts[:, 0], pts[:, 1]
+        sup = float(C["superficie_ha"][-1]) / 100.0 if C.get("superficie_ha") else float((vc[-1] - vc[-2]) / (zc[-1] - zc[-2]))      # hm3 por metro
     def v_ahora(z):
         z = np.asarray(z, float); return np.where(z > zc[-1], vc[-1] + (z - zc[-1]) * sup, np.interp(z, zc, vc))
     v, t = v.copy(), t.copy(); desde = -10 ** 9
     for a in sorted(C["antes"], key=lambda a: a["hasta"]):
         lim = datetime.date.fromisoformat(a["hasta"]).toordinal(); m = (d > desde) & (d <= lim); desde = lim
+        if a.get("pares"):
+            # Sin ninguna de las dos curvas publicada (Iznájar: el boletín pasó de 981 a 920 hm3 de capacidad el 04-10-2022, con el mismo
+            # nivel de lleno): pares (volumen de antes, volumen de ahora) a igual cota del agua, medidos (el salto del boletín la semana
+            # del cambio, la cota del agua de las imágenes de las dos épocas sobre el láser y las dos capacidades).
+            pa = np.array(a["pares"], float); v[m] = np.interp(v[m], pa[:, 0], pa[:, 1]); t[m] = t[-1]
+            continue
         po = a["polinomio"]; zz = np.arange(float(po["cota0"]), zc[-1] + 6.0, 0.01); vo = sum(c * (zz - float(po["cota0"])) ** i for i, c in enumerate(po["coef"]))
         k = int(np.argmin(vo)); zz, vo = zz[k:], np.maximum.accumulate(vo[k:])            # el polinomio se tuerce en sus primeros metros: solo su parte creciente
         v[m] = v_ahora(np.interp(v[m], vo, zz)); t[m] = t[-1]                 # y su capacidad, la de ahora

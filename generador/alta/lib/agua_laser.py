@@ -126,6 +126,92 @@ def agua_nivel(z5, dentro5, banda=0.35, ha_min=1.0, log=print, puentes=None, top
     return NV, N
 
 
+def relleno_nominal(z5, NV, nmn, log=print, anillo=2):
+    """Láminas planas a la cota nominal del embalse (el lleno o algo más) que no pueden ser agua a esa cota, porque lo que las rodea queda
+    por debajo: son zonas de agua donde el láser no dio eco y que el modelo del IGN rellena con la cota nominal del embalse. En Iznájar,
+    290 ha a 422,0 m (un metro sobre el lleno) en manchas metidas dentro de la lámina de 381,6 m del día del vuelo: el 95 % de su borde
+    es esa lámina, y las imágenes de satélite las ven mojadas con el mismo volumen que ella (114-200 hm3; la orilla de láser de 383-386 m
+    no se moja hasta los 245-325). Una lámina de verdad tiene la orilla a su altura o por encima. A cada mancha se le pone en el relieve
+    la cota del agua de verdad que la toca o, si no toca ninguna (pozas del río en la cola), la de su orilla más baja; después hay que
+    volver a pasar agua_nivel. Cambia z5 y devuelve la máscara (None si no hay ninguna)."""
+    alta = np.isfinite(NV) & (NV >= nmn - 0.5)
+    if not alta.any():
+        return None
+    lab, n = nd.label(alta, structure=np.ones((3, 3))); idx = np.arange(1, n + 1)
+    L = np.asarray(nd.median(NV, lab, idx), float)                          # cota de cada mancha
+    dil = nd.grey_dilation(lab, size=2 * anillo + 1); ring = (dil > 0) & (lab == 0)
+    rid = dil[ring] - 1; zr = z5[ring]; nvr = NV[ring]; del dil, ring
+    o = np.argsort(rid, kind="stable"); rid, zr, nvr = rid[o], zr[o], nvr[o]; corte = np.searchsorted(rid, np.arange(n + 1))
+    nuevo = np.full(n + 1, np.nan, np.float32); ha_l = ha_p = 0.0; n_l = n_p = 0; cot = []
+    tam = np.asarray(nd.sum(alta, lab, idx)) * 25 / 1e4
+    for i in range(n):
+        a, b = corte[i], corte[i + 1]
+        if b - a < 8:
+            continue
+        z_, w_ = zr[a:b], nvr[a:b]
+        if (z_ < L[i] - 1.0).mean() < 0.5:                                  # la orilla está a su altura: puede ser agua de verdad a esa cota
+            continue
+        ag = np.isfinite(w_) & (w_ < L[i] - 3.0)
+        if ag.mean() >= 0.1:
+            nuevo[i + 1] = float(np.median(w_[ag])); ha_l += tam[i]; n_l += 1; cot.append(float(nuevo[i + 1]))
+        else:
+            nuevo[i + 1] = float(np.percentile(z_, 10)); ha_p += tam[i]; n_p += 1
+    m = np.isfinite(nuevo[lab])
+    if not m.any():
+        return None
+    z5[m] = nuevo[lab][m]
+    log(f"   relleno a la cota nominal del embalse ({float(np.median(L)):.1f} m) dentro de un agua más baja: {n_l} manchas, {ha_l:.1f} ha, pasan a la cota de la "
+        f"lámina que las toca ({min(cot) if cot else float('nan'):.1f} a {max(cot) if cot else float('nan'):.1f} m); {n_p} pozas sueltas de la cola, {ha_p:.1f} ha, a la de su orilla más baja")
+    return m
+
+
+def motas_nominales(z5, nmn, dentro5=None, log=print, anillo=2):
+    """Celdas sueltas y manchas pequeñas a la cota nominal del embalse en lo que estaba en seco el día del vuelo: charcos o sombras sin eco
+    del láser que el modelo del IGN rellena con esa cota y que agua_nivel no mira por pequeñas (menos de 1 ha). En Iznájar, 4.200 celdas
+    de 5 m a 422,0 m exactos repartidas en 1.900 manchas por la franja de 383 a 421 m (una, en el estribo del puente del Molinillo): en
+    el mapa serían agujas de hasta 30 m. La cota nominal se reconoce porque es, con mucho, el valor más repetido cerca del lleno. Las
+    manchas con la mayor parte de su borde más de 1 m por debajo se rellenan con la media de lo que las rodea, de fuera adentro.
+    Cambia z5 y devuelve la máscara de lo cambiado (None si no hay nada)."""
+    ok = (z5 < 9000) & np.isfinite(z5)
+    cand = ok & (z5 > nmn - 0.5) & (z5 < nmn + 1.5)
+    if dentro5 is not None:
+        cand &= dentro5
+    v = np.round(z5[cand].astype(np.float64), 2)
+    if v.size < 200:
+        return None
+    u, c = np.unique(v, return_counts=True); zn = float(u[np.argmax(c)])
+    if c.max() < 200 or c.max() < 10 * np.median(c):                       # ningún valor se repite de más: no hay relleno nominal
+        return None
+    m = ok & (np.abs(z5 - zn) < 0.006)
+    if dentro5 is not None:
+        m &= dentro5
+    lab, n = nd.label(m, structure=np.ones((3, 3)))
+    if not n:
+        return None
+    dil = nd.grey_dilation(lab, size=2 * anillo + 1); ring = (dil > 0) & (lab == 0) & ok
+    rid = dil[ring]; bajo = (z5[ring] < zn - 1.0).astype(np.float64); del dil, ring
+    tot = np.bincount(rid, minlength=n + 1).astype(np.float64); baj = np.bincount(rid, weights=bajo, minlength=n + 1)
+    mala = (tot >= 4) & (baj >= 0.5 * tot); mala[0] = False
+    q = mala[lab]
+    if not q.any():
+        return None
+    # relleno de fuera adentro: cada vuelta da a las celdas con algún vecino bueno la media de sus vecinos buenos
+    zz = np.where(q | ~ok, 0.0, z5).astype(np.float64); bien = (ok & ~q).astype(np.float64); falta = q.copy(); K = np.ones((3, 3))
+    for _ in range(200):
+        if not falta.any():
+            break
+        s = nd.convolve(zz, K, mode="constant"); w = nd.convolve(bien, K, mode="constant")
+        pon = falta & (w > 0)
+        if not pon.any():
+            break
+        zz[pon] = s[pon] / w[pon]; bien[pon] = 1.0; falta &= ~pon
+    hecho = q & ~falta
+    antes = z5[hecho].astype(np.float64); z5[hecho] = zz[hecho].astype(z5.dtype)
+    log(f"   motas a la cota nominal del embalse ({zn:.2f} m) en lo que estaba en seco: {int(mala.sum())} manchas, {hecho.sum() * 25 / 1e4:.1f} ha, "
+        f"rellenas con lo que las rodea (bajan {float(np.mean(antes - zz[hecho])):.1f} m de media y {float(np.max(antes - zz[hecho])):.1f} de máximo)")
+    return hecho
+
+
 def agua(z5, dentro5, banda=0.35, ha_min=1.0, log=print):
     """Como agua_nivel, pero devuelve (agua5 bool, niveles [(cota, ha)])."""
     NV, N = agua_nivel(z5, dentro5, banda, ha_min, log)

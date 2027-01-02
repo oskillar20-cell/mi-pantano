@@ -92,6 +92,25 @@ Foto de fondo: `cota_foto.py <id>` mide el agua de cada vuelo; «otros niveles»
 retenido, no otro día de vuelo (comprobarlo pintando la foto con las curvas). Si el vuelo de 1956 pilló el embalse más alto que la foto de
 fondo, `antes` va a `[null]`.
 
+Relieve con rellenos a la cota nominal (Iznájar): donde el láser no dio eco, el modelo del IGN pone la cota nominal del embalse (422,0 m, un metro
+sobre el lleno). `lib/agua_laser.py` lo arregla en `prepara.py`: `relleno_nominal` baja a la lámina del día del vuelo las manchas planas a esa cota
+metidas en ella (289 ha) y `motas_nominales` rellena con lo que las rodea las celdas sueltas a esa cota en lo que estaba en seco (agujas de hasta
+40 m). `lib/compone.py` `nivel_vuelo(..., ppal=)` deja las pozas del río de la cola solo para sus orillas. Cambio de capacidad sin ninguna de las dos
+tablas publicada (981 → 920 hm³ en octubre de 2022): `antes` de `bd/curvas_oficiales.json` admite `pares` (volumen de antes, volumen de ahora a igual
+cota del agua) y `lib/esc.py` pasa con ellos la serie vieja. `fondo.py` hace además un empalme con el láser: si en los 6 m de encima del agua del vuelo
+el satélite se aparta 0,3 m o más del láser, descuenta eso mismo por debajo, apagándolo con la profundidad (`"empalme": false` en marco.json lo quita;
+en Alarcón, Mequinenza, Ricobayo y La Serena no llega al umbral). Sin tabla oficial, `off` y `zfull_ign` se escriben a mano en marco.json y se
+comprueban con un dato del SAIH (cota y volumen del mismo día).
+
+Norma de pesca por tramos de orilla (Iznájar, anexo V.2 de la orden andaluza): `dat/iznajar/tramos_pesca.py` lleva cada extremo de tramo a la orilla
+del embalse lleno, une los dos por la orilla de tierra firme (las islas no cuentan) y da cada celda de agua al tramo cuya orilla tiene más cerca; lo
+que no es de ningún tramo va a `sin_pesca.npy`. `zonas_mascara` de extras.json (`{n, npy, tipo, suave}`) pinta en `monta_c.py` una máscara así; con
+`suave` va en tono claro y con línea fuerte solo donde toca al agua libre, para que una mancha de medio embalse no tape el fondo. Se pinta lo
+prohibido y no lo permitido porque la app baja de puesto en «Dónde empezar hoy» los sitios que caen en zona y avisa por GPS al entrar. La franja de
+150 m frente a cada tramo no se pinta (depende de la orilla del día): va dicha en la ficha.
+Símbolos del mapa antiguo: en `mtn_rojo.json` los de 100 px o más son cuadros de edificio y los de menos de 62, trozos de carretera o puntos sueltos;
+sirve para separarlos por programa. `p/foto_recortes.py` admite un último argumento de metros por píxel para recortes con más detalle.
+
 Normas del Júcar: la resolución de navegación y su anexo I están en chj.es (se leen con WebFetch); `arreglos/jucar_navegacion_2026.py` pone
 al día los embalses ya publicados cuando cambia. El impreso de declaración responsable dice en qué zona de mejillón cebra está cada embalse.
 

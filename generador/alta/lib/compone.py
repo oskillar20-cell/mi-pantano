@@ -27,16 +27,26 @@ def rellena(A, donde, vueltas=60):
     return A
 
 
-def nivel_vuelo(z5, agua5, k):
+def nivel_vuelo(z5, agua5, k, ppal=None, radio=5):
     """Cota del agua el día del vuelo en cada celda (hay embalses volados en varios días, con niveles distintos):
-    la del agua más cercana."""
+    la del agua más cercana.
+    ppal: nivel de la lámina del embalse. El agua que el modelo trae plana por encima de ella (más de 1,5 m) son pozas del río en la cola:
+    su cota solo vale para sus orillas (`radio` celdas). Más lejos manda la lámina del embalse más cercana; si no, todo el láser de la
+    cola que queda por debajo de la poza se daría por no visto (en Iznájar, pozas a 422 m con el embalse a 382)."""
     H, W = z5.shape[0] // k, z5.shape[1] // k
     zz = np.where(agua5, z5, np.nan)[:H * k, :W * k].reshape(H, k, W, k)
     with np.errstate(all="ignore"):
         n = np.nanmedian(zz.transpose(0, 2, 1, 3).reshape(H, W, k * k), 2)
     hay = np.isfinite(n)
-    _, (iy, ix) = nd.distance_transform_edt(~hay, return_indices=True)
-    return n[iy, ix].astype(np.float32)
+    d, (iy, ix) = nd.distance_transform_edt(~hay, return_indices=True)
+    out = n[iy, ix].astype(np.float32)
+    if ppal is not None:
+        emb = hay & (n <= ppal + 1.5)
+        if emb.any() and (hay & ~emb).any():
+            _, (jy, jx) = nd.distance_transform_edt(~emb, return_indices=True)
+            lejos = (d > radio) & (out > ppal + 1.5)
+            out[lejos] = n[jy, jx][lejos]
+    return out
 
 
 def nivel_de(d0, cell):

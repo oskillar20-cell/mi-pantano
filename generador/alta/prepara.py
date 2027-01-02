@@ -240,7 +240,20 @@ if toca("agua", os.path.exists(d0 + "roi.npy") and "v_vuelo_aprox" in cfg):
     import puentes as PU
     Lp = PU.lineas(d0 + "vec/", geo.Marco(e0, n1, W, H, cell))
     p5 = (PU.cerca(z5.shape, Lp, 5, escala=k) & np.kron(nd.binary_dilation(vm, iterations=1), np.ones((k, k), bool))) if Lp else None     # solo los del embalse
-    nv5, N = AL.agua_nivel(z5, np.kron(vm, np.ones((k, k), bool)), log=log, puentes=p5, tope=nmn + 1.0); del p5
+    nv5, N = AL.agua_nivel(z5, np.kron(vm, np.ones((k, k), bool)), log=log, puentes=p5, tope=nmn + 1.0)
+    # manchas planas a la cota nominal del embalse metidas en un agua más baja: relleno del modelo, no agua a esa cota (lib/agua_laser.py)
+    rl5 = AL.relleno_nominal(z5, nv5, nmn, log=log)
+    mt5 = AL.motas_nominales(z5, nmn, np.kron(vm, np.ones((k, k), bool)), log=log)       # y las celdas sueltas a esa cota en lo que estaba en seco
+    if rl5 is not None or mt5 is not None:
+        if rl5 is not None:
+            cfg["relleno_ha"] = round(float(rl5.sum() * 25 / 1e4), 1)
+        if mt5 is not None:
+            cfg["motas_ha"] = round(float(mt5.sum() * 25 / 1e4), 1)
+        del rl5, mt5
+        np.save(d0 + "c1_5.npy", np.where(z5 >= 9000, np.nan, z5).astype(np.float32))
+        log("   segunda vuelta del agua del vuelo, con el relleno ya corregido:")
+        nv5, N = AL.agua_nivel(z5, np.kron(vm, np.ones((k, k), bool)), log=log, puentes=p5, tope=nmn + 1.0)
+    del p5
     a5 = np.isfinite(nv5)
     z, av = AL.a_celda(z5, a5, k); av &= vm
     # Agua aplanada más de 3 m por encima del lleno: no es este embalse, sino otro de aguas arriba con su presa dentro del marco o el río
@@ -264,12 +277,15 @@ if toca("agua", os.path.exists(d0 + "roi.npy") and "v_vuelo_aprox" in cfg):
     if os.path.exists(d0 + "roi.npy") and os.path.isdir(d0 + "sat") and os.listdir(d0 + "sat"):
         # las escenas de satélite ya procesadas van guardadas por las celdas de la zona de estudio: si el vaso se ha encogido (un dique
         # interior añadido a presa_lineas), la zona se queda como estaba; si creciera, habría que volver a procesarlas
-        if (roi_n & ~np.load(d0 + "roi.npy")).any():
+        crece = int((roi_n & ~np.load(d0 + "roi.npy")).sum())
+        if crece > max(50, 0.001 * int(roi_n.sum())):
             raise SystemExit("la zona de estudio crece y ya hay escenas de satélite procesadas: borrar dat/<id>/sat y repetir corre_sat.py")
+        if crece:                                              # unas pocas celdas (un tablero de puente quitado del relieve): no merece repetir el satélite
+            log(f"   la zona de estudio crecería {crece} celdas: se deja como estaba")
         log(f"   la zona de estudio se queda como estaba ({int(np.load(d0 + 'roi.npy').sum())} celdas; la del vaso de ahora serían {int(roi_n.sum())}): valen las escenas ya procesadas")
     else:
         np.save(d0 + "roi.npy", roi_n)
-    np.save(d0 + "nivel.npy", C.nivel_vuelo(nv5, a5, k)); del nv5, a5
+    np.save(d0 + "nivel.npy", C.nivel_vuelo(nv5, a5, k, ppal=niv)); del nv5, a5
     np.save(d0 + "puentes.npy", (PU.cerca((H, W), Lp, 3) & vm) if Lp else np.zeros((H, W), bool))
     cfg["niveles_vuelo"] = [[round(L, 2), round(h, 1)] for L, h in N]; cfg["z_agua_vuelo"] = round(niv + 0.35, 2)
     # volumen aproximado con el agua a la cota del vuelo: capacidad menos lo que cabe entre esa cota y el lleno según el láser
@@ -282,7 +298,7 @@ if toca("agua", os.path.exists(d0 + "roi.npy") and "v_vuelo_aprox" in cfg):
                    ("zEsc", int(min(50, 4094 // (nmn + 5 - np.floor(float(cfg["cauce_oficial"]) - 4))))), ("z3", int(np.floor((float(cfg["cauce_oficial"]) - 12) / 10) * 10)),
                    ("T_curvas", 3000 if cell >= 15 else 2000), ("banda", 5), ("pf", 5)):
         cfg.setdefault(kk, vv)
-    log(f"vaso hasta {nmn + 4:.0f} m: {vm.sum() * cell * cell / 1e4:.0f} ha; agua del día del vuelo {av.sum() * cell * cell / 1e4:.0f} ha a {niv} m "
+    log(f"vaso hasta {nmn + 4:.0f} m: {vm.sum() * cell * cell / 1e4:.0f} ha; agua del día del vuelo {av.sum() * cell * cell / 1e4:.0f} ha a {niv:.2f} m "
         f"(se da por buena la cota láser desde {cfg['z_agua_vuelo']}); niveles {cfg['niveles_vuelo']}; volumen aproximado ese día {cfg['v_vuelo_aprox']} hm3")
     guarda(); del z5
 

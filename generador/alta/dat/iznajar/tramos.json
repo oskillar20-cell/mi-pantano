@@ -1,0 +1,195 @@
+{
+ "tramos": [
+  {
+   "k": 1,
+   "txt": "desde la rampa del embarcadero de la Confederación hasta la desembocadura del arroyo de Los Marchantes (su margen derecha)",
+   "cond": "",
+   "largo_m": 3294,
+   "mueve_m": [
+    106,
+    53
+   ],
+   "medio": [
+    154,
+    331
+   ],
+   "ini": [
+    117,
+    400
+   ],
+   "fin": [
+    240,
+    286
+   ],
+   "marca": [
+    154.5,
+    335.5
+   ],
+   "ha": 120.1
+  },
+  {
+   "k": 2,
+   "txt": "desde la entrada del camino CP‑3 hasta la desembocadura del arroyo de la Celada (su margen derecha)",
+   "cond": "",
+   "largo_m": 11165,
+   "mueve_m": [
+    114,
+    21
+   ],
+   "medio": [
+    517,
+    240
+   ],
+   "ini": [
+    425,
+    291
+   ],
+   "fin": [
+    603,
+    414
+   ],
+   "marca": [
+    517.5,
+    245.5
+   ],
+   "ha": 308.4
+  },
+  {
+   "k": 3,
+   "txt": "desde el principio de la playa de Valdearenas hasta el cerro de Las Sauzadillas",
+   "cond": "",
+   "largo_m": 14272,
+   "mueve_m": [
+    52,
+    50
+   ],
+   "medio": [
+    820,
+    659
+   ],
+   "ini": [
+    627,
+    582
+   ],
+   "fin": [
+    1034,
+    693
+   ],
+   "marca": [
+    820.5,
+    655.5
+   ],
+   "ha": 310.9
+  },
+  {
+   "k": 4,
+   "txt": "en Fuentes de Cesna (Granada), desde un punto que la Orden da solo por coordenadas hasta la desembocadura del arroyo del Molino (su margen derecha)",
+   "cond": "cerrado con el embalse por debajo del 65 %",
+   "largo_m": 2183,
+   "mueve_m": [
+    41,
+    125
+   ],
+   "medio": [
+    1332,
+    755
+   ],
+   "ini": [
+    1298,
+    695
+   ],
+   "fin": [
+    1399,
+    726
+   ],
+   "marca": [
+    1330.5,
+    759.5
+   ],
+   "ha": 58.4
+  },
+  {
+   "k": 5,
+   "txt": "en Zagra (Granada), desde la desembocadura del río Pesquera (su margen izquierda) hasta la del río Genil (su margen derecha)",
+   "cond": "cerrado con el embalse por debajo del 65 %",
+   "largo_m": 1066,
+   "mueve_m": [
+    46,
+    57
+   ],
+   "medio": [
+    1595,
+    837
+   ],
+   "ini": [
+    1619,
+    793
+   ],
+   "fin": [
+    1583,
+    879
+   ],
+   "marca": [
+    1591.5,
+    834.5
+   ],
+   "ha": 33.1
+  },
+  {
+   "k": 6,
+   "txt": "desde un punto que la Orden da solo por coordenadas hasta la entrada del arroyo de El Cerezo (su margen derecha)",
+   "cond": "",
+   "largo_m": 5535,
+   "mueve_m": [
+    136,
+    87
+   ],
+   "medio": [
+    1030,
+    826
+   ],
+   "ini": [
+    1208,
+    765
+   ],
+   "fin": [
+    868,
+    946
+   ],
+   "marca": [
+    1025.5,
+    826.5
+   ],
+   "ha": 174.0
+  },
+  {
+   "k": 7,
+   "txt": "desde el pico de la Cruz hasta el helipuerto del muro de la presa",
+   "cond": "",
+   "largo_m": 5586,
+   "mueve_m": [
+    70,
+    29
+   ],
+   "medio": [
+    263,
+    484
+   ],
+   "ini": [
+    454,
+    521
+   ],
+   "fin": [
+    121,
+    473
+   ],
+   "marca": [
+    263.5,
+    480.5
+   ],
+   "ha": 353.1
+  }
+ ],
+ "ha_lleno": 2485.1,
+ "ha_sin_pesca": 1123.6
+}
