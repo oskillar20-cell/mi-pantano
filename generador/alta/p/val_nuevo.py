@@ -65,10 +65,13 @@ for ide in args:
             mal.append(f"el agua no crece al pasar al {pct} % ({ant:.0f} → {s:.0f} ha)")
         ant = s
     que = "del de la curva" if pend == 1 else "de lo esperado"
-    if peor > 4:
+    # hipso.dicho: la orilla no se ha repartido como la tabla oficial, a sabiendas y con el porqué escrito en marco.json (orilla_oficial_por) y en la ficha:
+    # hasta un 8 % de la capacidad se avisa y no se da por fallo
+    dicho = (D.get("hipso") or {}).get("dicho")
+    if peor > (8 if dicho else 4):
         mal.append(f"el volumen del mapa se aparta hasta un {peor:.1f} % de la capacidad {que}")
     elif peor > 2:
-        avi.append(f"el volumen del mapa se aparta hasta un {peor:.1f} % de la capacidad {que}")
+        avi.append(f"el volumen del mapa se aparta hasta un {peor:.1f} % de la capacidad {que}" + (f"; sabido y dicho en la ficha: {dicho}" if dicho else ""))
     s100, _ = mapa(D["zFull"])
     for nom, q in (("presa", [dict(x=D["presa"][0], y=D["presa"][1], n="presa")]), ("marca", D.get("pois", [])), ("nombre", D.get("nombres", []))):
         fu = [o.get("n", "") for o in q if not (-50 <= o["x"] <= W + 50 and -50 <= o["y"] <= H + 50)]

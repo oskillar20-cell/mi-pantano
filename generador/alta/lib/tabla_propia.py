@@ -66,7 +66,7 @@ def zona_medida(cop, av, cell, log=print, pend_max=12.0):
     return base, info
 
 
-def terreno(d0, cfg, av, z_ign, z_full, log=print):
+def terreno(d0, cfg, av, z_ign, z_full, log=print, uniforme=False):
     """Copernicus como terreno de comparación dentro de un vaso aplanado (hace el papel que hace el láser en los demás embalses).
     Primero se le quita su propio sesgo, medido contra el láser del IGN en la tierra seca de alrededor, por clases de pendiente (es un
     modelo de superficie de 30 m: en llano queda algo bajo y en ladera fuerte, alto). Devuelve un diccionario con
@@ -76,7 +76,11 @@ def terreno(d0, cfg, av, z_ign, z_full, log=print):
       valido: celdas del vaso donde es terreno (fuera de las láminas de agua de cualquiera de sus pasadas, a más de 1,2 m por encima y a
               más de 40 m de ellas): para dar altura a lo que ninguna imagen ha visto mojado;
       pend:   pendiente de Copernicus (%);
-    o None si Copernicus no trae láminas de agua dentro del vaso (pilló el embalse lleno: no hay nada que comparar)."""
+    o None si Copernicus no trae láminas de agua dentro del vaso (pilló el embalse lleno: no hay nada que comparar).
+    uniforme=True: dentro del vaso se descuenta en todas las pendientes el sesgo del terreno llano de alrededor. En Mediano, con la corrección
+    por clases de pendiente, el desfase entre la curva y las cotas del agua medidas sobre el radar crecía con la pendiente (de +0,7 m en
+    llano a +2,1 m entre el 8 y el 12 %); con la del llano para todo sale +0,7 m en todas las clases. Lo que el radar sube con la pendiente
+    en la tierra seca es la vegetación de las laderas, y en la franja que el embalse deja al aire cada año no la hay."""
     e0, n1, W, H, cell = cfg["marco"]; cop = _copernicus(d0, cfg)
     gy, gx = np.gradient(nd.gaussian_filter(cop, 0.7), cell); pc = (np.hypot(gx, gy) * 100).astype(np.float32)
     medida, info = zona_medida(cop, av, cell, lambda *a: None, pend_max=1e9)
@@ -89,6 +93,8 @@ def terreno(d0, cfg, av, z_ign, z_full, log=print):
         m = tierra & (pc >= a) & (pc < b)
         s = float(np.median((cop - z_ign)[m])) if m.sum() >= 500 else 0.0
         corr[(pc >= a) & (pc < b)] = s; ses.append([a if a else 0, int(m.sum()), s])
+    if uniforme:
+        corr[:] = ses[0][2]
     copc = (cop - corr).astype(np.float32)
     rng = nd.maximum_filter(cop, 3) - nd.minimum_filter(cop, 3)
     lab, nl = nd.label((rng < 0.02) & av, np.ones((3, 3))); tam = np.bincount(lab.ravel(), minlength=nl + 1); tam[0] = 0
@@ -96,7 +102,7 @@ def terreno(d0, cfg, av, z_ign, z_full, log=print):
     valido = av & ~pl & (cop > nivc + 1.2) & (dd * cell > 40)
     log("   Copernicus contra el láser del IGN en la tierra seca de alrededor (Copernicus - IGN): " + ", ".join(f"{a:.0f} %: {s:+.2f} m" for a, _, s in ses)
         + f"; dentro del vaso es terreno de verdad en {valido.sum() * cell * cell / 1e4:.0f} ha ({medida.sum() * cell * cell / 1e4:.0f} ha sin dudas)")
-    return dict(copc=copc, medida=medida, valido=valido, pend=pc, info=dict(sesgo=ses, ha_valido=float(valido.sum() * cell * cell / 1e4), ha_medida=float(medida.sum() * cell * cell / 1e4)))
+    return dict(copc=copc, medida=medida, valido=valido, pend=pc, info=dict(sesgo=ses, uniforme=bool(uniforme), ha_valido=float(valido.sum() * cell * cell / 1e4), ha_medida=float(medida.sum() * cell * cell / 1e4)))
 
 
 def pares(zc, A, V, vol, minimo=(40, 80, 80)):
@@ -112,6 +118,44 @@ def pares(zc, A, V, vol, minimo=(40, 80, 80)):
         if vis[a_:b_].sum() >= minimo[0] and vis[:a_].sum() >= minimo[1] and vis[b_:].sum() >= minimo[2]:
             P.append((vol[i], z_))
     return np.array(P) if P else np.zeros((0, 2))
+
+
+def factor(d0, cfg, roi, av, z_ign, z_full, ESC, area_img, V0, z_w, sesgo, log=print):
+    """Embalse que el relieve del IGN trae relleno casi hasta el lleno y del que no hay tabla oficial (Mediano, Yesa): por debajo del relleno
+    la cota de cada volumen sale de sumar dz = dV / superficie de las imágenes, desde el relleno (z_w, V0) hacia abajo. Cuánto hay que
+    corregir esa superficie se mide con la cota del agua de las escenas sobre el relieve de radar Copernicus, allí donde pilló el embalse
+    bajo y es terreno de verdad (corregido antes contra el láser de la tierra seca de alrededor: `terreno`). Se ajusta la forma (cuánto
+    sube la curva entre niveles) con un desfase constante libre, que se devuelve aparte: si sale grande, el nivel de lleno o el relieve de
+    radar no están donde se cree. Devuelve (terreno, info); info lleva `c` solo si se ha podido medir."""
+    T = terreno(d0, cfg, av, z_ign, z_full, log, uniforme=True)
+    if T is None:
+        return None, dict(motivo="Copernicus no trae láminas de agua dentro del vaso (pilló el embalse lleno)")
+    zc = np.where(T["medida"] & (T["pend"] < 12.0), T["copc"], np.nan)[roi].astype(np.float32); P = []
+    for t in ESC:
+        p = pares(zc, *ESC[t])
+        if len(p):
+            p = p.copy(); p[:, 1] -= float(sesgo.get(t, 0.0)); P.append(p)
+    P = np.vstack(P) if P else np.zeros((0, 2))
+    P = P[(P[:, 0] < V0 - 1.0) & (P[:, 1] < z_w - 1.0)] if len(P) else P
+    if len(P) < 15 or np.ptp(P[:, 1]) < 5.0:
+        # sin niveles el radar tampoco vale de terreno de comparación: en Yesa solo deja 77 ha fiables, en la franja alta, con tamarices,
+        # y queda 2 m y medio por encima de una curva que la coronación de la presa y ocho escenas sobre el láser dan por buena
+        return None, dict(n=int(len(P)), motivo="pocos niveles medidos sobre Copernicus")
+    vg = np.linspace(max(1.0, float(P[:, 0].min()) - 5.0), V0, 1201); ai = np.maximum(np.asarray(area_img(vg), float), 1e-3)
+    I = np.concatenate([[0.0], np.cumsum(np.diff(vg) * 2 / (ai[1:] + ai[:-1]))]); I = I[-1] - I           # metros que se bajan desde z_w hasta cada volumen, con c = 1
+    Ip = np.interp(P[:, 0], vg, I); cs = np.arange(0.80, 1.4001, 0.005); err = []
+    for c_ in cs:
+        d_ = (z_w - Ip / c_) - P[:, 1]; err.append(float(np.mean(np.abs(d_ - np.median(d_)))))
+    c = float(cs[int(np.argmin(err))]); d_ = (z_w - Ip / c) - P[:, 1]; des = float(np.median(d_))
+    # con el desfase fijado en cero (cotas absolutas de Copernicus ya corregidas): el c que deja la mediana en cero, para comparar
+    c_abs = float(np.clip(np.median(Ip / np.maximum(z_w - P[:, 1], 0.5)), 0.5, 2.0))
+    info = dict(c=c, c_abs=c_abs, n=int(len(P)), desfase=des, desv=float(np.mean(np.abs(d_ - des))), z_pares=[float(P[:, 1].min()), float(P[:, 1].max())],
+                v_pares=[float(P[:, 0].min()), float(P[:, 0].max())], err_c={f"{a:.2f}": round(b, 3) for a, b in zip(cs[::4], err[::4])},
+                pares_lista=[[round(float(v), 1), round(float(z), 2)] for v, z in P[np.argsort(P[:, 0])]])
+    log(f"   relieve de radar: {len(P)} niveles medidos entre {P[:, 0].min():.0f} y {P[:, 0].max():.0f} hm3 ({P[:, 1].min():.1f} a {P[:, 1].max():.1f} m); la superficie de las imágenes casa con "
+        f"ellos multiplicada por {c:.3f} (fallo medio {info['desv']:.2f} m), con la curva {des:+.2f} m respecto a sus cotas (si pasa de medio metro, "
+        f"el nivel de lleno no está en el relieve donde dice zfull_ign); sin dejar desfase saldría {c_abs:.3f}")
+    return T, info
 
 
 def tabla(d0, cfg, roi, av, ESC, area_img, cap, log=print):

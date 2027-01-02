@@ -172,6 +172,30 @@ hace pasar por un punto oficial y `tabla_sup_llena` (ha) le da la superficie ofi
 sustituye al texto de la tabla propia en la nota de fuentes. Si el marco automático corta la cola (la lámina del IGN toca el borde),
 ampliar `marco` a mano y rehacer desde `prepara.py`.
 
+Relieve del IGN relleno casi hasta el lleno y sin tabla oficial (Mediano y Yesa, en curso): `zfull_ign` fija el lleno, `"ata_lleno": true`
+hace que `fondo.py` ate la curva al lleno aunque haya unas pocas escenas en la franja de arriba, `p/nivel_alto.py` mide la cota del agua de
+las escenas más altas sobre la franja de láser que queda entre el relleno y el lleno (sirve para atar `off` cuando se conoce la cota oficial
+de algún día) y `lib/tabla_propia.py` descuenta en todas las pendientes el sesgo del terreno llano (`terreno(..., uniforme=True)`).
+`orilla_puntos_min` (marco.json; 8 por defecto) dice cuántos puntos de la tabla oficial tienen que caer entre el suelo de lo medido y el
+agua del vuelo para repartir la orilla por la tabla.
+
+Santa Teresa (02/01 i): el láser la pilló casi llena y va con la tabla oficial del plan del Duero (`curva_oficial`), pero SIN repartir la
+orilla por la tabla: `"orilla_oficial": false` con `orilla_oficial_por` (el porqué, en una frase), que pasa a `hipso.dicho` del paquete y
+deja en aviso, hasta el 8 %, la diferencia de volumen en `p/val_nuevo.py`. Antes de repartir, comprobar si las orillas de las imágenes ya
+casan con la cota oficial sobre el relieve de radar: aquí casaban a 20 cm y el reparto las hundía 1,7 m. Si el valle estimado no llega al
+volumen oficial ni con el suelo más ancho que admite el ajuste, `monta_d.py` lo dice en la nota del fondo. Pesca de Castilla y León: las
+capas WFS de la IDE de la Junta (`idecyl.jcyl.es/geoserver/pesca/wfs`: `pesca_cyl_tramos_v`, `pesca_cyl_espec_v_bbass`,
+`pesca_cyl_espec_v_carpa`, `pesca_cyl_aguas_trucha`…; se leen con WebFetch) dan los tramos, los escenarios deportivo‑sociales y las masas
+donde se puede devolver el black bass o la carpa; los textos comunes están en `p/fichas_duero.py`.
+Foto de 1956‑57: repasarla SIEMPRE entera con `p/foto_banda.py` (teselas de la franja del vaso, con la orilla del lleno, la de una cota y
+el borde de lo medido) antes de dar algo por «solo en el mapa». Ese vuelo junta pasadas de días distintos y puede traer el embalse a dos
+niveles: aquí, hacia la cota 870 de Salvatierra a la cola y por debajo de la 862 (más bajo que ninguna imagen de satélite) de la presa a
+Anguas, donde enseña en seco ruinas que caen en lo que el mapa da por estimado. Esas ruinas llevan `za` y `zam` con la cota deducida de la
+foto, para que la app no dé por buena la hondura estimada. El mapa antiguo se desvía de 10 a 60 m y no siempre hacia el mismo lado (se
+mide con `p/ver_extras.py <id> caja m_px salida.jpg mtn,AMS_1956-1957`): no aplicar un corrimiento fijo. PENDIENTE: dar forma a lo
+estimado con la orilla de esa foto, porque el valle en caja pinta demasiado honda la franja pegada a lo medido (hasta 10 m hacia Anguas
+y más de 15 junto a la presa).
+
 Normas del Júcar: la resolución de navegación y su anexo I están en chj.es (se leen con WebFetch); `arreglos/jucar_navegacion_2026.py` pone
 al día los embalses ya publicados cuando cambia. El impreso de declaración responsable dice en qué zona de mejillón cebra está cada embalse.
 

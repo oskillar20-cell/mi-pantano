@@ -271,6 +271,10 @@ if "datos" in pasos:
     sup_c = np.gradient(np.interp(zz, zc, Vc), zz) * 100.0
     ds = np.abs(sup_m - sup_c) / np.maximum(sup_c, 1) * 100
     hipso = dict(dmed=r1(ds.mean()), dmax=r1(ds.max()), vmapa=round(float(A["vol_mapa"]), 2), vof=cap, de=r1(zz[0]), a=r1(zFull), dz=round(float(dz.mean()), 2), dzmax=round(float(dz.max()), 2))
+    if cfg.get("orilla_oficial") is False and cfg.get("orilla_oficial_por"):
+        # la orilla NO se ha repartido como la tabla oficial, a sabiendas (Santa Teresa: el radar dice que las imágenes casan de altura): el mapa
+        # guarda otro volumen que la tabla y p/val_nuevo.py lo da por avisado, no por fallo; la ficha (nota_fondo) tiene que explicarlo
+        hipso["dicho"] = cfg["orilla_oficial_por"]
     log("hipsometría del mapa frente a la curva:", hipso)
     # ---- textos de dónde sale cada cosa
     ha = A["ha_lleno"]; pl, ps, pe_ = (100 * A[k] / ha for k in ("ha_laser", "ha_sat", "ha_est")); q = FI.get("sat_vs_laser por encima del agua del vuelo") or {}
@@ -388,6 +392,11 @@ if "datos" in pasos:
             f"{es(A['valle']['vol_final'], 0)} hm³ de esos {es(A['v_min'], 0)}: la profundidad máxima es la oficial, pero el volumen de esa zona queda corto. "
             "El sitio exacto de cada hoyo o escalón ahí abajo es una estimación, y va rayada. ")
            if A.get("cotas_mapa") and abs(A["valle"].get("vol_final", A["v_min"]) - A["v_min"]) > 0.08 * A["v_min"] else
+           # el valle no llega a guardar el agua oficial ni con el suelo más ancho que admite el ajuste (Santa Teresa: 76 de 83 hm³): se dice
+           (f"Ni con el suelo más ancho que admite el método cabe toda: el valle estimado guarda {es(A['valle']['vol_final'], 0)} hm³ de esos {es(A['v_min'], 0)}. "
+            f"La profundidad máxima es la oficial, pero el volumen de esa zona queda un {round(100 * (1 - A['valle']['vol_final'] / A['v_min']))} % corto. "
+            "El sitio exacto de cada hoyo o escalón ahí abajo es una estimación, y va rayada. ")
+           if A["valle"].get("vol_final", A["v_min"]) < 0.95 * A["v_min"] else
            "Así el volumen y la profundidad máxima de esa zona son los oficiales, pero el sitio exacto de cada hoyo o escalón ahí abajo es una estimación, y va rayada. ")
         + f"Los brazos y recodos que el día del vuelo tenían menos de 120 m de agua de orilla a orilla ({es(A['brazos']['ha'], 0)} ha corregidas) van estimados con la pendiente de su orilla: "
           "ahí el satélite no distingue bien la orilla y suele dar el fondo más alto de lo que está.")

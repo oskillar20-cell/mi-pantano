@@ -233,10 +233,11 @@ if len(aba) >= 20 and ha_bajo >= 200:
         d = z_w - aba[:, 1]; I = np.interp(V0, vg_, cum_) - np.interp(aba[:, 0], vg_, cum_); b = (d >= 1.5) & (I > 0)
         c = float(np.clip(np.median(I[b] / d[b]), 0.8, 1.25)) if b.sum() >= 10 else 1.0
         return c, float(np.median(np.abs(d - I / c)))
+ATADO = False                                                             # True si la curva solo se puede atar al nivel de lleno (relieve relleno casi hasta arriba)
 PEND = 1.0                                                                # cuánto crece el volumen del boletín por cada hm3 del láser (1 salvo que se mida, más abajo)
 if z_of is not None:
     resid = arr[:, 0] - np.interp(arr[:, 1], zg, Vrel) if len(arr) else np.zeros(1); V0 = v_of(z_w); como = "de la curva oficial"
-elif len(arr) >= 8:
+elif len(arr) >= 8 and not cfg.get("ata_lleno"):
     xr_ = np.interp(arr[:, 1], zg, Vrel); resid = arr[:, 0] - xr_; V0 = float(np.median(resid)); como = f"con {len(arr)} escenas"
     # El boletín sale de la tabla oficial del embalse, que puede no crecer como el relieve (tablas hechas con la cartografía de cuando se
     # hizo la presa: en Alarcón el volumen oficial crece un 6 % más despacio que el del láser, lo mismo con Sentinel que con Landsat, y su
@@ -252,15 +253,23 @@ elif len(arr) >= 8:
         if 0.85 <= p_ <= 1.15 and abs(p_ - 1) >= 0.03 and all((x_ - 1) * (p_ - 1) > 0 and abs(x_ - p_) < 0.04 for x_ in ps_):
             PEND = float(p_); V0 = float(a_); resid = arr[:, 0] - PEND * xr_; como = f"con {len(arr)} escenas, que además dan la pendiente"
             log(f"el volumen del boletín crece {PEND:.3f} veces lo que el del láser (por satélite: {', '.join(f'{x_:.3f}' for x_ in ps_)}): la curva lleva esa pendiente")
-elif aj is not None:                                                      # sin escenas por encima de z_w: se ata con las de debajo
+elif aj is not None and not cfg.get("ata_lleno"):                         # sin escenas por encima de z_w: se ata con las de debajo
     cand = np.arange(float(np.percentile(aba[:, 0], 90)), cap * 1.08, 2.0); err = [aj(v)[1] for v in cand]
     resid = np.zeros(1); V0 = float(cand[int(np.argmin(err))]); como = f"con las {len(aba)} escenas de debajo"
+elif "zfull_ign" in cfg:
+    # ("ata_lleno": true en marco.json lo fuerza aunque haya unas pocas escenas en la franja: en Yesa hay 8 en un metro de altura.)
+    # El relieve del IGN trae el embalse relleno casi hasta el lleno y no hay tabla oficial (Mediano, Yesa): ninguna escena deja la orilla en
+    # la franja de láser que queda por encima. La curva se ata al nivel de lleno (justo debajo) y, bajo el relleno, la superficie de las
+    # imágenes se ajusta con las cotas del agua medidas sobre el relieve de radar Copernicus, si pilló el embalse bajo (tabla_propia.factor).
+    resid = np.zeros(1); V0 = cap - float(np.interp(cfg["zfull_ign"], zg, Vrel)); como = "atado al nivel de lleno"; ATADO = True
 else:
-    raise SystemExit(f"solo {len(arr)} escenas con la orilla sobre el láser por encima de {z_w} m: no hay con qué atar la curva")
+    raise SystemExit(f"solo {len(arr)} escenas con la orilla sobre el láser por encima de {z_w} m: no hay con qué atar la curva (si se sabe la cota del lleno en el relieve, poner zfull_ign en marco.json)")
 if "zfull_ign" in cfg and z_of is None:                                  # si se sabe a qué altura del IGN queda el nivel de lleno oficial, la curva se ata ahí
     V0a = cap - PEND * float(np.interp(cfg["zfull_ign"], zg, Vrel))
-    log(f"curva atada a lleno ({cap:.0f} hm3 a {cfg['zfull_ign']:.2f} m del IGN): el agua a {z_w:.2f} m queda en {V0a:.0f} hm3; con las escenas salía {V0:.0f} ({(V0a - V0) / Ag[0]:+.2f} m)")
-    INFO["V0_escenas"] = V0; V0 = V0a
+    log(f"curva atada a lleno ({cap:.0f} hm3 a {cfg['zfull_ign']:.2f} m del IGN): el agua a {z_w:.2f} m queda en {V0a:.0f} hm3" + ("" if ATADO else f"; con las escenas salía {V0:.0f} ({(V0a - V0) / Ag[0]:+.2f} m)"))
+    if not ATADO:
+        INFO["V0_escenas"] = V0
+    V0 = V0a
 pend = float(np.polyfit(np.interp(arr[:, 1], zg, Vrel), arr[:, 0], 1)[0]) if len(arr) >= 8 else None
 log(f"láser desde {z_w:.2f} m = {V0:.0f} hm3 ({como}); las escenas se apartan de la curva del láser {np.std(resid - np.median(resid)):.0f} hm3 de desvío típico "
     f"({np.std(resid - np.median(resid)) / (Ag.mean()):.2f} m)" + (f"; pendiente oficial/láser {pend:.3f}" if pend else ""))
@@ -272,6 +281,16 @@ if aj is not None:
     cA, des = aj(V0); INFO["zV"]["debajo"] = dict(n=int(len(aba)), ha=ha_bajo, c=cA, desv=des, z0=float(aba[:, 1].min()))
     log(f"hay {ha_bajo:.0f} ha de láser por debajo de {z_w:.2f} m (zonas voladas con el agua más baja) y {len(aba)} escenas con la orilla ahí, hasta {aba[:, 1].min():.1f} m: "
         f"la superficie de las imágenes casa con ellas multiplicada por {cA:.3f}; fallo mediano {des:.2f} m")
+TCOP = None
+if ATADO:
+    import tabla_propia
+    TCOP, fc_ = tabla_propia.factor(d0, cfg, roi, agua_v & np.load(d0 + "vaso_max.npy"), zl_m, float(cfg["zfull_ign"]),
+                                    {t: (R[t]["A"], R[t]["V"], np.asarray(R[t]["vol0"])) for t in R}, area_esc, V0, z_w, {t: SESGO_TIPICO.get(t, -0.4) for t in R}, log)
+    INFO["zV"]["atado_lleno"] = dict(zfull_ign=float(cfg["zfull_ign"]), **fc_)
+    if "c" in fc_:
+        cA = float(fc_["c"])
+    else:
+        log(f"   relieve de radar: no sirve para ajustar la superficie de las imágenes ({fc_.get('motivo')}); se usa tal cual")
 # niveles del agua del vuelo por zonas, para contarlo en la ficha
 nr = np.round(nivel[agua_v[roi]], 1); u_, c_ = np.unique(nr, return_counts=True)
 INFO["niveles_vuelo"] = [[float(a), float(b * cell * cell / 1e4)] for a, b in zip(u_, c_) if b * cell * cell / 1e4 >= 5]
@@ -359,10 +378,11 @@ BOR = np.array([0, 2, 4, 6, 9, 12, 16, 22, 30, 1e9]); INFO["corrimiento"] = {}
 z_esc_alta = float(np.interp(np.sort(S_[:, 0])[-min(5, len(S_))], vt, zt)); INFO["z_escena_alta"] = z_esc_alta
 # En un vaso que el IGN trae aplanado no hay láser donde medirlo: se mide sobre el relieve de radar Copernicus, allí donde pilló el embalse
 # bajo y es terreno de verdad, una vez quitado su propio sesgo (lib/tabla_propia.terreno). Mismo papel que el láser, con más ruido.
-zref, nivel_r, TCOP = zl, nivel, None
+zref, nivel_r = zl, nivel
 if cfg.get("aplanado"):
     import tabla_propia
     TCOP = tabla_propia.terreno(d0, cfg, agua_v & np.load(d0 + "vaso_max.npy"), zl_m, float(np.interp(cap, vt, zt)), log)
+if cfg.get("aplanado") or ATADO:                                          # ATADO: la franja de láser es tan estrecha que tampoco hay dónde medir el corrimiento
     if TCOP is not None:
         zref = np.where(TCOP["medida"][roi], TCOP["copc"][roi], np.nan).astype(np.float32); nivel_r = -1e9; INFO["copernicus"] = TCOP["info"]
 for i, sn in ((1, "Sentinel"), (2, "Landsat")):
@@ -382,7 +402,7 @@ for i, sn in ((1, "Sentinel"), (2, "Landsat")):
     zc[q] -= np.interp(p2[q], cen, med).astype(np.float32)
     INFO["corrimiento"][sn] = dict(pend=cen, m=med, celdas=int(m.sum()), sobre="copernicus" if TCOP is not None else "laser")
     log(f"corrimiento de la orilla en {sn}, medido en {int(m.sum())} celdas con {'relieve de radar' if TCOP is not None else 'láser'}: " + ", ".join(f"{c:.0f} %: {d:+.2f} m" for c, d in zip(cen, med)))
-if TCOP is not None:
+if TCOP is not None and cfg.get("aplanado"):
     # Lo que ninguna imagen ha visto mojado dentro del contorno aplanado (calas de menos de un píxel, agua bajo los árboles, la franja
     # de la orilla): donde Copernicus es terreno, su altura (sin pasar del lleno); donde no, se queda en el lleno.
     sec_ = agua_v[roi] & (fuente > 0) & (fuente < 3) & (vc >= cap - 1e-3)
@@ -391,6 +411,7 @@ if TCOP is not None:
     INFO["secas_con_radar_ha"] = float(con_.sum() * cell * cell / 1e4)
     log(f"   nunca vistas mojadas: {sec_.sum() * cell * cell / 1e4:.0f} ha; con altura del relieve de radar {con_.sum() * cell * cell / 1e4:.0f} ha "
         f"(mediana {float(np.median(zc[con_])) if con_.any() else float('nan'):.1f} m); el resto, en el lleno")
+if TCOP is not None:
     m = np.isfinite(zref) & np.isfinite(zc) & (fuente > 0) & (fuente < 3) & (vc < cap - 1e-3) & (an < 0.6)
     if m.sum() > 500:
         dz_ = zc[m] - zref[m]

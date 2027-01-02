@@ -253,7 +253,10 @@ if OFh and cfg.get("orilla_oficial", not OFh.get("propia", False)):
     po_ = np.array(sorted(OFh["puntos"]), float); po_[:, 0] += float(OFh.get("dato", 0.0))
     P = vaso & av & (fuente == 1) & ~muro
     hc_ = cell * cell / 1e4
-    if P.sum() * hc_ > 50 and int(((po_[:, 0] > z_min) & (po_[:, 0] < float(nivel[P].max()))).sum()) >= 8:
+    # "orilla_puntos_min" (marco.json): cuántos puntos de la tabla tienen que caer entre el suelo de lo medido y el agua del vuelo (8 por
+    # defecto). Santa Teresa: la tabla del plan del Duero va de 5 en 5 m y solo caen 4, pero trae la superficie de cada uno y sus volúmenes
+    # casan con ella (al 3 %): sin el reparto al mapa le faltaba el 6 % del volumen, lo que se dejan las imágenes en la orilla.
+    if P.sum() * hc_ > 50 and int(((po_[:, 0] > z_min) & (po_[:, 0] < float(nivel[P].max()))).sum()) >= int(cfg.get("orilla_puntos_min", 8)):
         zg_ = np.arange(z_min - 0.5, float(nivel[P].max()) - 0.1 + 1e-6, 0.01)
         if OFh.get("superficie_ha") and len(OFh["superficie_ha"]) == len(po_):
             Ao_ = np.interp(zg_, po_[:, 0], np.asarray(OFh["superficie_ha"], float))

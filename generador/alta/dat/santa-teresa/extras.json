@@ -1,0 +1,1537 @@
+{
+ "pois_extra": [
+  {
+   "t": "puente",
+   "n": "Puente viejo de la carretera SA‑104 (sigue en pie)",
+   "x": 187.0,
+   "y": 1362.0,
+   "d": "Puente de la carretera vieja de Guijuelo a Cespedosa, unos 300 m al oeste‑suroeste del puente de ahora. El mapa 1:50.000 de antes del embalse ya lo dibuja, junto al kilómetro 4 y al paraje del Vado de las Palomas, y sigue en pie: en la foto aérea de 2005, con el embalse en la cota 865,8 (el 25 %), está entero y en seco, con unos 125 m de largo y el Tormes pasando por debajo. Su tablero anda por la cota 872. Lo he medido con 61 imágenes del satélite Sentinel‑2: el puente se ve como una raya clara con el embalse en la cota 871,2 o más bajo (cinco imágenes, de 2019 y 2022) y ya no se ve con la 872,8 o más alto. O sea, asoma cuando el embalse baja del 43 % más o menos, y con el embalse lleno le quedan encima casi 14 m de agua. Cuidado al cruzar por encima con el agua entre las cotas 872 y 874: queda a ras. Según el boletín, la última semana con el agua por debajo de esa cota fue la del 18 de octubre de 2022; desde 1997 ha estado por debajo 120 semanas de 1564.",
+   "p": 10,
+   "za": 872.0,
+   "zam": 0.8,
+   "siempre": true
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas del molino de la Aceña Nueva",
+   "x": 758.0,
+   "y": 734.0,
+   "d": "Recinto de paredes de un molino grande, de unos 40 por 50 m, en la orilla derecha del Tormes antiguo. El mapa 1:50.000 de antes del embalse lo rotula «Molino», junto a la «Aceña Nueva» y una «Noria». En la foto del vuelo americano (1956‑57) está entero, a la orilla del agua, y en la foto aérea de 2005, con el embalse en la cota 865,8 (el 25 %), las paredes asomaban justo en el borde del agua. Con el embalse lleno quedan encima unos 20 m de agua. Sale en seco cuando el embalse baja de la cota 865, hacia el 25 %. Según el boletín, la última semana con el agua por debajo de esa cota fue la del 25 de octubre de 2005; desde 1997 ha estado por debajo 8 semanas de 1564. Fondo medido con las orillas de las imágenes de satélite (margen de 1 a 2 m). En la punta de la península, unos 170 m al norte del molino, esa misma foto enseña cercas de piedra y un muro largo que entraba en el agua; no sé qué queda de ellos. Posición tomada de las fotos.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Azud de la Aceña Nueva (según el mapa antiguo)",
+   "x": 735.0,
+   "y": 748.0,
+   "d": "El mapa 1:50.000 de antes del embalse dibuja aquí la presa (el azud) de la «Aceña Nueva», que cruzaba el Tormes en diagonal, unos 200 m, y acababa en una construcción de la orilla derecha, al pie del molino grande (sus ruinas tienen marca propia, unos 250 m al este‑nordeste). El fondo de aquí es estimado, hacia la cota 848: unos 38 m de agua con el embalse lleno. No lo he podido ver en ninguna foto: en la de 1956‑57 el embalse ya lo tapaba, y eso que aquí estaba por debajo de la cota 862, así que lo que quede no levanta de esa cota y con el embalse lleno tiene encima 24 m de agua o más; en la de 2005 (cota 865,8) tampoco asoma. El sitio es el del mapa antiguo, quitándole lo que ese mapa se desvía en el molino de al lado (35 m al este y 20 al norte); puede irse unos 50 m, y no sé qué queda en pie.",
+   "p": 50,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas de la Casa del Rojo",
+   "x": 648.5,
+   "y": 390.0,
+   "d": "Casa de campo con corral cercado, de unos 40 por 40 m, en la ladera de la orilla derecha. El mapa 1:50.000 de antes del embalse la rotula «Casa del Rojo», encima de la «Aceña del Rojo» y del paraje de Pesquerillas. En la foto del vuelo americano (1956‑57) está en pie, fuera del agua, y en la foto aérea de 2005 se ven las paredes caídas. Con el embalse lleno quedan encima unos 7 m de agua. Sale en seco cuando el embalse baja de la cota 879, hacia el 68 %. Según el boletín, la última semana con el agua por debajo de esa cota fue la del 17 de noviembre de 2026; desde 1997 ha estado por debajo 741 semanas de 1564. Fondo medido con las orillas de las imágenes de satélite (margen de 1 a 2 m). Posición tomada de las fotos.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Aceña del Rojo (según el mapa antiguo)",
+   "x": 638.0,
+   "y": 377.5,
+   "d": "El mapa 1:50.000 de antes del embalse rotula aquí la «Aceña del Rojo», en la orilla derecha del Tormes, al pie de la Casa del Rojo (que tiene marca propia, unos 170 m al sureste) y del paraje de Pesquerillas. Es zona muy honda: el fondo de aquí es estimado, hacia la cota 839, unos 47 m de agua con el embalse lleno. No lo he podido ver en ninguna foto: en la de 1956‑57 el embalse ya lo tapaba, y eso que aquí estaba por debajo de la cota 862, así que lo que quede no levanta de esa cota y con el embalse lleno tiene encima 24 m de agua o más; en la de 2005 (cota 865,8) tampoco asoma. El sitio es el del mapa antiguo, quitándole lo que ese mapa se desvía en la Casa del Rojo (unos 20 m al este y 25 al sur); puede irse unos 50 m, y no sé qué queda en pie.",
+   "p": 50,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Casas de Medrano (cimientos)",
+   "x": 543.5,
+   "y": 1096.0,
+   "d": "Fila de casas, de unos 70 m, junto a la carretera vieja de Salvatierra a Cespedosa (kilómetro 1). El mapa 1:50.000 de antes del embalse las rotula «Casas de Medrano». En la foto del vuelo americano (1956‑57) están en pie, a la orilla del agua, y en la foto aérea de 2005, con el embalse en la cota 865,8, se ven en seco los cimientos y las cercas de las huertas. Unos 150 m al noroeste se ve también el terraplén de la carretera vieja, que sigue hacia el puente de Salvatierra (va dibujado en el mapa). Con el embalse lleno quedan encima unos 11 m de agua. Sale en seco cuando el embalse baja de la cota 875, hacia el 53 %. Según el boletín, la última semana con el agua por debajo de esa cota fue la del 10 de noviembre de 2026; desde 1997 ha estado por debajo 304 semanas de 1564. Fondo medido con las orillas de las imágenes de satélite (margen de 1 a 2 m). Posición tomada de las fotos.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de Malorado (ruina)",
+   "x": 178.0,
+   "y": 1400.0,
+   "d": "Ruina pequeña en la orilla izquierda del Tormes antiguo. El mapa 1:50.000 de antes del embalse dibuja aquí una presa (azud) que cruzaba el río y el rótulo «Aceña de Malorado» (así lo leo; la letra no está clara). En la foto del vuelo americano (1956‑57) hay dos o tres construcciones sin tejado a la orilla del agua, y en la foto aérea de 2005, con el embalse en la cota 865,8, queda una ruina en seco junto al cauce. La casa con tejado que se ve unos 100 m al sur está por encima del embalse lleno. Con el embalse lleno quedan encima unos 15 m de agua. Sale en seco cuando el embalse baja de la cota 871, hacia el 40 %. Según el boletín, la última semana con el agua por debajo de esa cota fue la del 18 de octubre de 2022; desde 1997 ha estado por debajo 86 semanas de 1564. Fondo medido con las orillas de las imágenes de satélite (margen de 1 a 2 m). Posición tomada de las fotos.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de los Merineros (azud y ruina)",
+   "x": 233.0,
+   "y": 1586.0,
+   "d": "El mapa 1:50.000 de antes del embalse rotula aquí la «Aceña de los Merineros», al pie de Guijo de Ávila, con su presa (azud) y un paso de barca. En la foto del vuelo americano (1956‑57) se ve el azud cruzando el río en diagonal, unos 160 m, con el edificio de la aceña en la orilla norte; en la foto aérea de 2005, con el embalse en la cota 865,8, quedan en seco el arranque del azud y la ruina, medio tapados por la arena. Con el embalse lleno quedan encima unos 12 m de agua. Sale en seco cuando el embalse baja de la cota 874, hacia el 49 %. Según el boletín, la última semana con el agua por debajo de esa cota fue la del 10 de noviembre de 2026; desde 1997 ha estado por debajo 195 semanas de 1564. Fondo medido con las orillas de las imágenes de satélite (margen de 1 a 2 m). Posición tomada de las fotos.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Casas del Cañal (ruinas)",
+   "x": 750.5,
+   "y": 610.5,
+   "d": "Cuatro casitas en una punta de la orilla derecha del Tormes antiguo. El mapa 1:50.000 de antes del embalse las dibuja con el rótulo «Cañal» y el «Camino del Cañal» que bajaba hasta ellas (un cañal es un cerco de cañas o de piedra para pescar en el río). En la foto del vuelo americano (1956‑57) están en pie y en seco, con el agua del embalse al pie de la punta, y en la foto aérea de 2005, con el embalse en la cota 865,8 (el 25 %), asomaban del agua las paredes de una: un cuadro de unos 15 por 15 m, a 40 m de la orilla. Por eso pongo lo alto de esa ruina hacia la cota 866. Según el boletín, la última semana con el agua por debajo de esa cota fue la del 25 de octubre de 2005; desde 1997 ha estado por debajo 9 semanas de 1564. El suelo está hacia la cota 864 (medido con las orillas de las imágenes de satélite, con 1 o 2 m de margen), unos 22 m por debajo del embalse lleno. Unos 100 m al noroeste, en lo alto de la punta, queda otro recinto arruinado (suelo hacia la cota 868) que en 2005 era un montón de piedras en seco. Posición tomada de las fotos.",
+   "p": 15,
+   "za": 866.2,
+   "zam": 1.0
+  },
+  {
+   "t": "edif",
+   "n": "Alquería de Anguas (ruinas)",
+   "x": 754.0,
+   "y": 893.5,
+   "d": "Caserío cerrado, de unos 60 por 50 m, con sus corrales, en la orilla derecha del Tormes antiguo. El mapa 1:50.000 de antes del embalse lo rotula «Alquería de Anguas», junto al kilómetro 10 de la carretera vieja que venía de Guijuelo por el puente de Salvatierra. En la foto del vuelo americano (1956‑57) está en pie y en seco, a unos 70 m del agua. La carretera pasaba unos 200 m al sur, y de ella subía un camino que cruzaba el arroyo y pasaba pegado al lado este del caserío (los dos van dibujados en el mapa, tomados de esa foto). En la foto aérea de 2005, con el embalse en la cota 865,8 (el 25 %), ya no asomaba nada: quedaba bajo 1 o 2 m de agua, así que lo que siga en pie levanta poco. Con el embalse lleno quedan encima unos 21 m de agua. Sale en seco cuando el embalse baja de la cota 864, hacia el 22 %. Según el boletín, la última semana con el agua por debajo de esa cota fue la del 25 de octubre de 2005; desde 1997 ha estado por debajo 7 semanas de 1564. Fondo medido con las orillas de las imágenes de satélite (margen de 1 a 2 m). Unos 120 m al sur‑suroeste, en la orilla del agua de entonces, la foto de 1956‑57 enseña otro corral pequeño. Posición tomada de las fotos.",
+   "p": 15
+  },
+  {
+   "t": "edif",
+   "n": "Casa de la Romana (ruinas)",
+   "x": 523.5,
+   "y": 143.0,
+   "d": "Recinto de paredes de unos 40 por 50 m, con varias estancias, en la orilla derecha del Tormes antiguo, a unos 450 m de la presa. El mapa 1:50.000 de antes del embalse dibuja aquí dos construcciones y las rotula «C.ª de la Romana» (casa de la Romana). En la foto del vuelo americano (1956‑57) se ve ya sin tejado, en la misma orilla del agua, con un islote pelado de unos 60 por 130 m delante. En esa foto el embalse estaba aquí más bajo de lo que lo ha visto ningún satélite: por debajo de la cota 862 (calculo que entre la 852 y la 858). Como estaba en seco, su suelo queda por encima de aquel agua y por debajo de la cota 862, que es la orilla más baja que han medido los satélites: la pongo hacia la 857, con un margen de 5 m. Con el embalse lleno le quedan encima de 24 a 34 m de agua. OJO: el mapa pinta aquí un fondo estimado más hondo (cota 835), que no vale para este sitio. Según el boletín (que empieza en 1988), el embalse solo ha bajado de la cota 862 en 1989, 1992, 1995 y 2005, y de la 858, solo en 1995: son las únicas veces en que ha podido asomar. En la foto de 2005 (cota 865,8) no asoma, y no sé qué queda en pie. Posición tomada de la foto de 1956‑57.",
+   "p": 15,
+   "za": 857.0,
+   "zam": 5.0
+  },
+  {
+   "t": "edif",
+   "n": "Casa de huerta cercada, al norte de Anguas (ruinas)",
+   "x": 752.0,
+   "y": 838.3,
+   "d": "Casa pequeña de dos cuerpos, de unos 20 por 12 m, dentro de una huerta cercada con muros de piedra, en la orilla derecha del Tormes antiguo, unos 550 m al norte de la Alquería de Anguas. El mapa 1:50.000 de antes del embalse no la dibuja. En la foto del vuelo americano (1956‑57) está en pie y en seco, a unos 80 m del agua, y uno de los muros de la cerca entraba en el embalse. En esa foto el embalse estaba aquí más bajo de lo que lo ha visto ningún satélite: por debajo de la cota 862 (calculo que entre la 852 y la 858). Como estaba en seco, su suelo queda por encima de aquel agua y por debajo de la cota 862, que es la orilla más baja que han medido los satélites: la pongo hacia la 857, con un margen de 5 m. Con el embalse lleno le quedan encima de 24 a 34 m de agua. OJO: el mapa pinta aquí un fondo estimado más hondo (cota 850), que no vale para este sitio. Según el boletín (que empieza en 1988), el embalse solo ha bajado de la cota 862 en 1989, 1992, 1995 y 2005, y de la 858, solo en 1995: son las únicas veces en que ha podido asomar. En la foto de 2005 (cota 865,8) no asoma, y no sé qué queda en pie. Posición tomada de la foto de 1956‑57.",
+   "p": 15,
+   "za": 857.0,
+   "zam": 5.0
+  },
+  {
+   "t": "puente",
+   "n": "Puente viejo de Salvatierra de Tormes (según el mapa antiguo)",
+   "x": 497.0,
+   "y": 993.0,
+   "d": "El mapa 1:50.000 de antes del embalse dibuja aquí, al pie del pueblo, el puente por el que la carretera que venía de Guijuelo (kilómetro 7) cruzaba el Tormes al salir de Salvatierra, camino de Anguas y de Cespedosa. No lo he podido ver en ninguna foto: en la foto del vuelo americano (1956‑57) el embalse ya lo tapaba (aquí andaba hacia la cota 870) y en la foto aérea de 2005, la más baja (cota 865,8), tampoco asoma, así que, si sigue en pie, su tablero queda por debajo de esa cota. El fondo del río aquí es estimado, hacia la cota 857: unos 29 m de agua con el embalse lleno. Según el boletín (que empieza en 1988) el embalse solo ha bajado de esa cota en 1995; el mínimo fue en noviembre de 1995 (33 hm³, el 7 %, hacia la cota 854 según la tabla oficial). Entonces el puente, si está, tuvo que quedar en seco. No he encontrado fotos ni noticias de aquello. El sitio es el del mapa antiguo, que en los sitios que he podido comprobar con las fotos se va de 10 a 60 m, y no siempre hacia el mismo lado; puede irse unos 50 m.",
+   "p": 50,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Presa antigua del Tormes junto a Las Romanas (según el mapa)",
+   "x": 523.5,
+   "y": 188.0,
+   "d": "El mapa 1:50.000 de antes del embalse dibuja aquí una «Presa» (un azud) que cruzaba el Tormes, unos 900 m aguas arriba de donde luego se levantó la presa del embalse, junto al paraje de Las Romanas. El fondo de aquí es estimado, hacia la cota 835: unos 51 m de agua con el embalse lleno. Según el boletín (que empieza en 1988) el embalse no ha bajado nunca de esa cota: en el mínimo, en noviembre de 1995 (33 hm³, el 7 %), el agua quedó hacia la cota 854 según la tabla oficial. No lo he podido ver en ninguna foto: en la de 1956‑57 el embalse ya lo tapaba, y eso que aquí estaba por debajo de la cota 862, así que lo que quede no levanta de esa cota y con el embalse lleno tiene encima 24 m de agua o más; en la de 2005 (cota 865,8) tampoco asoma. El sitio es el del mapa antiguo, que en la Casa de la Romana, 450 m al norte, casa con la foto a menos de 15 m; puede irse unos 60 m, y no sé qué queda en pie.",
+   "p": 60,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Aceña Zambaite (según el mapa antiguo)",
+   "x": 616.0,
+   "y": 431.0,
+   "d": "El mapa 1:50.000 de antes del embalse rotula aquí la «Aceña Zambaite», con dos o tres construcciones pequeñas en la orilla izquierda del Tormes, donde le entraba un arroyo. El fondo de aquí es estimado, hacia la cota 841: unos 45 m de agua con el embalse lleno. Según el boletín (que empieza en 1988) el embalse no ha bajado nunca de esa cota: en el mínimo, en noviembre de 1995 (33 hm³, el 7 %), el agua quedó hacia la cota 854 según la tabla oficial. No lo he podido ver en ninguna foto: en la de 1956‑57 el embalse ya lo tapaba, y eso que aquí estaba por debajo de la cota 862, así que lo que quede no levanta de esa cota y con el embalse lleno tiene encima 24 m de agua o más; en la de 2005 (cota 865,8) tampoco asoma. El sitio es el del mapa antiguo, que en los sitios que he podido comprobar con las fotos se va de 10 a 60 m, y no siempre hacia el mismo lado; puede irse unos 60 m, y no sé qué queda en pie.",
+   "p": 60,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Presa antigua del Tormes junto al kilómetro 9 (según el mapa)",
+   "x": 677.0,
+   "y": 963.0,
+   "d": "El mapa 1:50.000 de antes del embalse dibuja aquí otra presa (azud) que cruzaba el Tormes, sin nombre, con una construcción en su extremo de la orilla derecha, pegada al kilómetro 9 de la carretera vieja que venía de Guijuelo por el puente de Salvatierra. El fondo de aquí es estimado, hacia la cota 853: unos 33 m de agua con el embalse lleno. Según el boletín (que empieza en 1988) el embalse no ha bajado nunca de esa cota: en el mínimo, en noviembre de 1995 (33 hm³, el 7 %), el agua quedó hacia la cota 854 según la tabla oficial. No lo he podido ver en ninguna foto: en la de 1956‑57 el embalse ya lo tapaba y en la de 2005, la más baja (cota 865,8), tampoco asoma. El sitio es el del mapa antiguo, que en los sitios que he podido comprobar con las fotos se va de 10 a 60 m, y no siempre hacia el mismo lado; puede irse unos 60 m, y no sé qué queda en pie.",
+   "p": 60,
+   "al_cauce": true
+  },
+  {
+   "t": "edif",
+   "n": "Molino Viejo (según el mapa antiguo)",
+   "x": 410.0,
+   "y": 1174.5,
+   "d": "El mapa 1:50.000 de antes del embalse rotula aquí el «Molino Viejo», con dos construcciones en la orilla izquierda del Tormes, al final del «Camino de la Aceña», unos 2 km aguas arriba de Salvatierra. Con el embalse lleno quedan encima unos 23 m de agua. Sale en seco cuando el embalse baja de la cota 863, hacia el 18 %. Según el boletín, la última semana con el agua por debajo de esa cota fue la del 25 de octubre de 2005; desde 1997 ha estado por debajo 4 semanas de 1564. Es una hondura estimada, con un margen de varios metros, porque este fondo no se ha podido medir (va rayado en el mapa). No lo he podido ver en ninguna foto: en la de 1956‑57 el embalse ya lo tapaba y en la de 2005, la más baja (cota 865,8), tampoco asoma. El sitio es el del mapa antiguo, que en los sitios que he podido comprobar con las fotos se va de 10 a 60 m, y no siempre hacia el mismo lado; puede irse unos 60 m, y no sé qué queda en pie.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Aceña de la Bardilla (según el mapa antiguo)",
+   "x": 282.0,
+   "y": 1272.0,
+   "d": "El mapa 1:50.000 de antes del embalse rotula aquí la «Aceña de la Bardilla», con su presa (azud) cruzando el Tormes en diagonal, una construcción en la orilla izquierda y la «Casa de la Bardilla» unos 200 m al sur. Con el embalse lleno quedan encima unos 23 m de agua. Sale en seco cuando el embalse baja de la cota 862, hacia el 18 %. Según el boletín, la última semana con el agua por debajo de esa cota fue la del 25 de octubre de 2005; desde 1997 ha estado por debajo 4 semanas de 1564. Fondo medido con las orillas de las imágenes de satélite (margen de 1 a 2 m). No lo he podido ver en ninguna foto: en la de 1956‑57 el embalse ya lo tapaba y en la de 2005, la más baja (cota 865,8), tampoco asoma. El sitio es el del mapa antiguo, que en los sitios que he podido comprobar con las fotos se va de 10 a 60 m, y no siempre hacia el mismo lado; puede irse unos 60 m, y no sé qué queda en pie.",
+   "p": 60,
+   "al_cauce": true
+  }
+ ],
+ "pois_cambia": [
+  {
+   "t": "puente",
+   "x": 214.5,
+   "y": 1350.7,
+   "n": "Puente de la SA‑104 (en servicio)",
+   "d": "Puente de ahora de la carretera SA‑104, de Guijuelo a Cespedosa de Tormes, de unos 290 m. Está en servicio, siempre por encima del agua. El puente viejo queda unos 300 m al oeste‑suroeste y se tapa cuando el embalse pasa del 43 % (tiene marca propia). A los dos lados de este puente, por la orilla de Cespedosa, va el escenario deportivo‑social «Embalse de Santa Teresa II», donde se pesca sin muerte (en morado en el mapa)."
+  }
+ ],
+ "lineas_extra": [
+  {
+   "n": "Puente viejo de la SA‑104",
+   "pts": [
+    [
+     181,
+     1360
+    ],
+    [
+     185,
+     1361.3
+    ],
+    [
+     189,
+     1362.7
+    ],
+    [
+     193,
+     1364
+    ]
+   ]
+  },
+  {
+   "n": "Carretera vieja de Salvatierra a Cespedosa (terraplén)",
+   "pts": [
+    [
+     529.5,
+     1076
+    ],
+    [
+     531.5,
+     1080
+    ],
+    [
+     533.2,
+     1083.5
+    ],
+    [
+     535,
+     1088
+    ],
+    [
+     536.5,
+     1093
+    ],
+    [
+     537.5,
+     1098
+    ],
+    [
+     537,
+     1103
+    ],
+    [
+     536,
+     1110
+    ]
+   ]
+  },
+  {
+   "n": "Azud de la Aceña de los Merineros",
+   "pts": [
+    [
+     230,
+     1583
+    ],
+    [
+     232.7,
+     1587.5
+    ],
+    [
+     235.3,
+     1592
+    ],
+    [
+     238,
+     1597
+    ]
+   ]
+  },
+  {
+   "n": "Carretera vieja que venía de Guijuelo por el puente de Salvatierra (tramo de Anguas)",
+   "pts": [
+    [
+     750,
+     920
+    ],
+    [
+     753,
+     918.8
+    ],
+    [
+     758,
+     917
+    ],
+    [
+     763,
+     915.5
+    ],
+    [
+     768,
+     914.5
+    ],
+    [
+     775,
+     916
+    ],
+    [
+     783,
+     918
+    ],
+    [
+     790,
+     919.5
+    ],
+    [
+     800,
+     921.5
+    ],
+    [
+     805,
+     922.3
+    ]
+   ]
+  },
+  {
+   "n": "Camino viejo de la Alquería de Anguas",
+   "pts": [
+    [
+     768,
+     914.5
+    ],
+    [
+     768.5,
+     910
+    ],
+    [
+     770,
+     905.5
+    ],
+    [
+     766,
+     901.5
+    ],
+    [
+     762,
+     897
+    ],
+    [
+     763,
+     890
+    ],
+    [
+     764,
+     883
+    ],
+    [
+     765,
+     875
+    ]
+   ]
+  }
+ ],
+ "tramos_pesca": [
+  {
+   "n": "Escenario deportivo‑social «Embalse de Santa Teresa I»",
+   "codigo": "SA-EDS-4",
+   "fuente": "capa pesca_cyl_tramos_v de la IDE de Castilla y León (WFS), leída el 02-01-2027",
+   "ancho": 100,
+   "linea": [
+    [
+     279452.0,
+     4504718.0
+    ],
+    [
+     279457.0,
+     4504713.0
+    ],
+    [
+     279469.0,
+     4504708.0
+    ],
+    [
+     279481.0,
+     4504707.0
+    ],
+    [
+     279531.0,
+     4504719.0
+    ],
+    [
+     279544.0,
+     4504722.0
+    ],
+    [
+     279557.0,
+     4504723.0
+    ],
+    [
+     279583.0,
+     4504724.0
+    ],
+    [
+     279610.0,
+     4504723.0
+    ],
+    [
+     279622.0,
+     4504722.0
+    ],
+    [
+     279646.0,
+     4504712.0
+    ],
+    [
+     279666.0,
+     4504696.0
+    ],
+    [
+     279673.0,
+     4504685.0
+    ],
+    [
+     279677.0,
+     4504678.0
+    ],
+    [
+     279675.0,
+     4504666.0
+    ],
+    [
+     279668.0,
+     4504655.0
+    ],
+    [
+     279648.0,
+     4504648.0
+    ],
+    [
+     279638.0,
+     4504643.0
+    ],
+    [
+     279630.0,
+     4504633.0
+    ],
+    [
+     279625.0,
+     4504625.0
+    ],
+    [
+     279625.0,
+     4504615.0
+    ],
+    [
+     279631.0,
+     4504604.0
+    ],
+    [
+     279638.0,
+     4504594.0
+    ],
+    [
+     279651.0,
+     4504570.0
+    ],
+    [
+     279656.0,
+     4504558.0
+    ],
+    [
+     279660.0,
+     4504533.0
+    ],
+    [
+     279660.0,
+     4504519.0
+    ],
+    [
+     279657.0,
+     4504507.0
+    ],
+    [
+     279652.0,
+     4504495.0
+    ],
+    [
+     279645.0,
+     4504484.0
+    ],
+    [
+     279621.0,
+     4504454.0
+    ],
+    [
+     279613.0,
+     4504443.0
+    ],
+    [
+     279609.0,
+     4504434.0
+    ],
+    [
+     279608.0,
+     4504424.0
+    ],
+    [
+     279614.0,
+     4504413.0
+    ],
+    [
+     279629.0,
+     4504391.0
+    ],
+    [
+     279645.0,
+     4504369.0
+    ],
+    [
+     279654.0,
+     4504359.0
+    ],
+    [
+     279664.0,
+     4504351.0
+    ],
+    [
+     279676.0,
+     4504347.0
+    ],
+    [
+     279689.0,
+     4504343.0
+    ],
+    [
+     279701.0,
+     4504342.0
+    ],
+    [
+     279712.0,
+     4504346.0
+    ],
+    [
+     279724.0,
+     4504352.0
+    ],
+    [
+     279734.0,
+     4504361.0
+    ],
+    [
+     279751.0,
+     4504380.0
+    ],
+    [
+     279761.0,
+     4504388.0
+    ],
+    [
+     279774.0,
+     4504392.0
+    ],
+    [
+     279800.0,
+     4504398.0
+    ],
+    [
+     279813.0,
+     4504399.0
+    ],
+    [
+     279827.0,
+     4504399.0
+    ],
+    [
+     279840.0,
+     4504397.0
+    ],
+    [
+     279866.0,
+     4504389.0
+    ],
+    [
+     279890.0,
+     4504378.0
+    ],
+    [
+     279913.0,
+     4504363.0
+    ],
+    [
+     279923.0,
+     4504355.0
+    ],
+    [
+     279932.0,
+     4504345.0
+    ],
+    [
+     279943.0,
+     4504336.0
+    ],
+    [
+     279947.0,
+     4504330.0
+    ],
+    [
+     279949.0,
+     4504317.0
+    ],
+    [
+     279946.0,
+     4504305.0
+    ],
+    [
+     279936.0,
+     4504284.0
+    ],
+    [
+     279928.0,
+     4504260.0
+    ],
+    [
+     279922.0,
+     4504248.0
+    ],
+    [
+     279907.0,
+     4504227.0
+    ],
+    [
+     279900.0,
+     4504215.0
+    ],
+    [
+     279882.0,
+     4504180.0
+    ],
+    [
+     279873.0,
+     4504156.0
+    ],
+    [
+     279873.0,
+     4504144.0
+    ],
+    [
+     279878.0,
+     4504118.0
+    ],
+    [
+     279878.0,
+     4504105.0
+    ],
+    [
+     279875.0,
+     4504092.0
+    ],
+    [
+     279868.0,
+     4504067.0
+    ],
+    [
+     279865.0,
+     4504055.0
+    ],
+    [
+     279864.0,
+     4504041.0
+    ],
+    [
+     279865.0,
+     4504035.0
+    ],
+    [
+     279876.0,
+     4504029.0
+    ],
+    [
+     279888.0,
+     4504028.0
+    ],
+    [
+     279927.0,
+     4504035.0
+    ],
+    [
+     279966.0,
+     4504038.0
+    ],
+    [
+     279980.0,
+     4504040.0
+    ],
+    [
+     279994.0,
+     4504040.0
+    ],
+    [
+     280007.0,
+     4504038.0
+    ],
+    [
+     280020.0,
+     4504035.0
+    ],
+    [
+     280032.0,
+     4504030.0
+    ],
+    [
+     280043.0,
+     4504024.0
+    ],
+    [
+     280053.0,
+     4504016.0
+    ],
+    [
+     280063.0,
+     4504008.0
+    ],
+    [
+     280079.0,
+     4503987.0
+    ],
+    [
+     280086.0,
+     4503975.0
+    ],
+    [
+     280089.0,
+     4503961.0
+    ],
+    [
+     280089.0,
+     4503949.0
+    ],
+    [
+     280088.0,
+     4503936.0
+    ],
+    [
+     280080.0,
+     4503884.0
+    ],
+    [
+     280078.0,
+     4503858.0
+    ],
+    [
+     280079.0,
+     4503848.0
+    ],
+    [
+     280085.0,
+     4503836.0
+    ],
+    [
+     280094.0,
+     4503827.0
+    ],
+    [
+     280109.0,
+     4503804.0
+    ],
+    [
+     280117.0,
+     4503794.0
+    ],
+    [
+     280123.0,
+     4503783.0
+    ],
+    [
+     280128.0,
+     4503770.0
+    ],
+    [
+     280128.0,
+     4503757.0
+    ],
+    [
+     280127.0,
+     4503751.0
+    ],
+    [
+     280124.0,
+     4503749.0
+    ]
+   ]
+  },
+  {
+   "n": "Escenario deportivo‑social «Embalse de Santa Teresa II»",
+   "codigo": "SA-EDS-5",
+   "fuente": "capa pesca_cyl_tramos_v de la IDE de Castilla y León (WFS), leída el 02-01-2027",
+   "ancho": 100,
+   "linea": [
+    [
+     277346.0,
+     4491214.0
+    ],
+    [
+     277346.0,
+     4491214.0
+    ],
+    [
+     277338.0,
+     4491222.0
+    ],
+    [
+     277326.0,
+     4491227.0
+    ],
+    [
+     277301.0,
+     4491228.0
+    ],
+    [
+     277289.0,
+     4491233.0
+    ],
+    [
+     277283.0,
+     4491238.0
+    ],
+    [
+     277267.0,
+     4491274.0
+    ],
+    [
+     277264.0,
+     4491287.0
+    ],
+    [
+     277263.0,
+     4491299.0
+    ],
+    [
+     277264.0,
+     4491325.0
+    ],
+    [
+     277266.0,
+     4491337.0
+    ],
+    [
+     277282.0,
+     4491387.0
+    ],
+    [
+     277291.0,
+     4491412.0
+    ],
+    [
+     277296.0,
+     4491437.0
+    ],
+    [
+     277301.0,
+     4491464.0
+    ],
+    [
+     277301.0,
+     4491475.0
+    ],
+    [
+     277286.0,
+     4491510.0
+    ],
+    [
+     277272.0,
+     4491532.0
+    ],
+    [
+     277267.0,
+     4491544.0
+    ],
+    [
+     277266.0,
+     4491557.0
+    ],
+    [
+     277266.0,
+     4491570.0
+    ],
+    [
+     277268.0,
+     4491583.0
+    ],
+    [
+     277272.0,
+     4491608.0
+    ],
+    [
+     277288.0,
+     4491658.0
+    ],
+    [
+     277295.0,
+     4491670.0
+    ],
+    [
+     277308.0,
+     4491682.0
+    ],
+    [
+     277322.0,
+     4491691.0
+    ],
+    [
+     277334.0,
+     4491697.0
+    ],
+    [
+     277359.0,
+     4491705.0
+    ],
+    [
+     277365.0,
+     4491710.0
+    ],
+    [
+     277368.0,
+     4491720.0
+    ],
+    [
+     277367.0,
+     4491731.0
+    ],
+    [
+     277361.0,
+     4491742.0
+    ],
+    [
+     277326.0,
+     4491797.0
+    ],
+    [
+     277320.0,
+     4491809.0
+    ],
+    [
+     277314.0,
+     4491820.0
+    ],
+    [
+     277307.0,
+     4491845.0
+    ],
+    [
+     277305.0,
+     4491858.0
+    ],
+    [
+     277303.0,
+     4491911.0
+    ],
+    [
+     277308.0,
+     4491964.0
+    ],
+    [
+     277312.0,
+     4491990.0
+    ],
+    [
+     277320.0,
+     4492015.0
+    ],
+    [
+     277331.0,
+     4492039.0
+    ],
+    [
+     277343.0,
+     4492062.0
+    ],
+    [
+     277351.0,
+     4492073.0
+    ],
+    [
+     277360.0,
+     4492082.0
+    ],
+    [
+     277372.0,
+     4492088.0
+    ],
+    [
+     277385.0,
+     4492093.0
+    ],
+    [
+     277397.0,
+     4492096.0
+    ],
+    [
+     277410.0,
+     4492096.0
+    ],
+    [
+     277448.0,
+     4492091.0
+    ],
+    [
+     277488.0,
+     4492084.0
+    ],
+    [
+     277513.0,
+     4492077.0
+    ],
+    [
+     277549.0,
+     4492063.0
+    ],
+    [
+     277585.0,
+     4492047.0
+    ],
+    [
+     277608.0,
+     4492035.0
+    ],
+    [
+     277616.0,
+     4492033.0
+    ],
+    [
+     277628.0,
+     4492028.0
+    ],
+    [
+     277660.0,
+     4492008.0
+    ],
+    [
+     277668.0,
+     4492005.0
+    ],
+    [
+     277673.0,
+     4492007.0
+    ],
+    [
+     277677.0,
+     4492013.0
+    ],
+    [
+     277672.0,
+     4492039.0
+    ],
+    [
+     277672.0,
+     4492045.0
+    ],
+    [
+     277680.0,
+     4492051.0
+    ],
+    [
+     277683.0,
+     4492056.0
+    ],
+    [
+     277679.0,
+     4492064.0
+    ],
+    [
+     277657.0,
+     4492077.0
+    ],
+    [
+     277647.0,
+     4492085.0
+    ],
+    [
+     277639.0,
+     4492096.0
+    ],
+    [
+     277636.0,
+     4492108.0
+    ],
+    [
+     277635.0,
+     4492134.0
+    ],
+    [
+     277634.0,
+     4492146.0
+    ],
+    [
+     277628.0,
+     4492159.0
+    ],
+    [
+     277612.0,
+     4492178.0
+    ],
+    [
+     277594.0,
+     4492196.0
+    ],
+    [
+     277571.0,
+     4492227.0
+    ],
+    [
+     277562.0,
+     4492237.0
+    ],
+    [
+     277552.0,
+     4492246.0
+    ],
+    [
+     277542.0,
+     4492255.0
+    ],
+    [
+     277532.0,
+     4492262.0
+    ],
+    [
+     277511.0,
+     4492276.0
+    ],
+    [
+     277490.0,
+     4492292.0
+    ],
+    [
+     277482.0,
+     4492302.0
+    ],
+    [
+     277467.0,
+     4492323.0
+    ],
+    [
+     277463.0,
+     4492335.0
+    ],
+    [
+     277463.0,
+     4492342.0
+    ],
+    [
+     277468.0,
+     4492349.0
+    ],
+    [
+     277473.0,
+     4492352.0
+    ],
+    [
+     277484.0,
+     4492347.0
+    ],
+    [
+     277493.0,
+     4492338.0
+    ],
+    [
+     277501.0,
+     4492328.0
+    ],
+    [
+     277528.0,
+     4492302.0
+    ],
+    [
+     277548.0,
+     4492286.0
+    ],
+    [
+     277569.0,
+     4492276.0
+    ],
+    [
+     277578.0,
+     4492276.0
+    ],
+    [
+     277586.0,
+     4492280.0
+    ],
+    [
+     277594.0,
+     4492291.0
+    ],
+    [
+     277612.0,
+     4492309.0
+    ],
+    [
+     277646.0,
+     4492348.0
+    ],
+    [
+     277686.0,
+     4492385.0
+    ],
+    [
+     277718.0,
+     4492409.0
+    ],
+    [
+     277730.0,
+     4492416.0
+    ],
+    [
+     277742.0,
+     4492421.0
+    ],
+    [
+     277754.0,
+     4492422.0
+    ],
+    [
+     277781.0,
+     4492419.0
+    ],
+    [
+     277794.0,
+     4492421.0
+    ],
+    [
+     277806.0,
+     4492423.0
+    ],
+    [
+     277812.0,
+     4492427.0
+    ],
+    [
+     277817.0,
+     4492439.0
+    ],
+    [
+     277821.0,
+     4492464.0
+    ],
+    [
+     277824.0,
+     4492475.0
+    ],
+    [
+     277832.0,
+     4492484.0
+    ],
+    [
+     277843.0,
+     4492492.0
+    ],
+    [
+     277854.0,
+     4492498.0
+    ],
+    [
+     277867.0,
+     4492504.0
+    ],
+    [
+     277880.0,
+     4492508.0
+    ],
+    [
+     277916.0,
+     4492524.0
+    ],
+    [
+     277940.0,
+     4492532.0
+    ],
+    [
+     277953.0,
+     4492534.0
+    ],
+    [
+     277979.0,
+     4492535.0
+    ],
+    [
+     277990.0,
+     4492539.0
+    ],
+    [
+     278000.0,
+     4492548.0
+    ],
+    [
+     278011.0,
+     4492555.0
+    ],
+    [
+     278024.0,
+     4492561.0
+    ],
+    [
+     278037.0,
+     4492563.0
+    ],
+    [
+     278050.0,
+     4492561.0
+    ],
+    [
+     278062.0,
+     4492556.0
+    ],
+    [
+     278073.0,
+     4492549.0
+    ],
+    [
+     278082.0,
+     4492539.0
+    ],
+    [
+     278086.0,
+     4492535.0
+    ],
+    [
+     278094.0,
+     4492537.0
+    ],
+    [
+     278104.0,
+     4492546.0
+    ],
+    [
+     278112.0,
+     4492556.0
+    ],
+    [
+     278117.0,
+     4492563.0
+    ],
+    [
+     278128.0,
+     4492568.0
+    ],
+    [
+     278141.0,
+     4492570.0
+    ],
+    [
+     278192.0,
+     4492572.0
+    ],
+    [
+     278198.0,
+     4492574.0
+    ],
+    [
+     278200.0,
+     4492581.0
+    ],
+    [
+     278197.0,
+     4492592.0
+    ],
+    [
+     278188.0,
+     4492602.0
+    ],
+    [
+     278177.0,
+     4492609.0
+    ],
+    [
+     278165.0,
+     4492613.0
+    ],
+    [
+     278139.0,
+     4492616.0
+    ],
+    [
+     278126.0,
+     4492620.0
+    ],
+    [
+     278114.0,
+     4492626.0
+    ],
+    [
+     278080.0,
+     4492645.0
+    ],
+    [
+     278072.0,
+     4492651.0
+    ],
+    [
+     278065.0,
+     4492662.0
+    ],
+    [
+     278063.0,
+     4492674.0
+    ],
+    [
+     278065.0,
+     4492687.0
+    ],
+    [
+     278074.0,
+     4492712.0
+    ],
+    [
+     278074.0,
+     4492725.0
+    ],
+    [
+     278071.0,
+     4492737.0
+    ],
+    [
+     278066.0,
+     4492749.0
+    ],
+    [
+     278058.0,
+     4492762.0
+    ],
+    [
+     278058.0,
+     4492769.0
+    ],
+    [
+     278063.0,
+     4492779.0
+    ],
+    [
+     278073.0,
+     4492788.0
+    ],
+    [
+     278128.0,
+     4492825.0
+    ],
+    [
+     278198.0,
+     4492864.0
+    ],
+    [
+     278231.0,
+     4492885.0
+    ],
+    [
+     278242.0,
+     4492891.0
+    ],
+    [
+     278263.0,
+     4492906.0
+    ],
+    [
+     278272.0,
+     4492915.0
+    ],
+    [
+     278280.0,
+     4492925.0
+    ],
+    [
+     278287.0,
+     4492936.0
+    ],
+    [
+     278300.0,
+     4492960.0
+    ],
+    [
+     278314.0,
+     4492998.0
+    ],
+    [
+     278320.0,
+     4493010.0
+    ],
+    [
+     278335.0,
+     4493031.0
+    ],
+    [
+     278344.0,
+     4493040.0
+    ],
+    [
+     278353.0,
+     4493049.0
+    ],
+    [
+     278364.0,
+     4493058.0
+    ],
+    [
+     278376.0,
+     4493065.0
+    ],
+    [
+     278412.0,
+     4493080.0
+    ],
+    [
+     278424.0,
+     4493085.0
+    ],
+    [
+     278436.0,
+     4493092.0
+    ],
+    [
+     278468.0,
+     4493115.0
+    ],
+    [
+     278477.0,
+     4493124.0
+    ],
+    [
+     278485.0,
+     4493134.0
+    ],
+    [
+     278494.0,
+     4493143.0
+    ],
+    [
+     278505.0,
+     4493150.0
+    ],
+    [
+     278517.0,
+     4493156.0
+    ],
+    [
+     278531.0,
+     4493158.0
+    ],
+    [
+     278540.0,
+     4493158.0
+    ],
+    [
+     278549.0,
+     4493153.0
+    ]
+   ]
+  }
+ ],
+ "zonas_mascara": [
+  {
+   "n": "Tramo «San Fernando» (SA‑ARE‑2): sin pesca desde barco ni pato",
+   "npy": "are_sf.npy",
+   "tipo": 2
+  }
+ ]
+}
