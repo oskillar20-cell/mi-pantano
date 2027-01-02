@@ -13,8 +13,8 @@ const plural=(n,u,us)=>n+" "+(n===1?u:(us||u+"s")), uid=()=>Date.now().toString(
 const emit=n=>{ try{ window.dispatchEvent(new CustomEvent(n)); }catch(e){} };
 
 // ---------- licencias y permisos (se guardan en este móvil)
-const ZP={clm:"Castilla‑La Mancha",ext:"Extremadura",and:"Andalucía",val:"Comunitat Valenciana",mad:"Madrid",cyl:"Castilla y León",ara:"Aragón",mur:"Murcia",cat:"Cataluña",can:"Cantabria"};
-const ZN={tajo:"Tajo",guadiana:"Guadiana",guadalquivir:"Guadalquivir",jucar:"Júcar",ebro:"Ebro",duero:"Duero"};
+const ZP={clm:"Castilla‑La Mancha",ext:"Extremadura",and:"Andalucía",val:"Comunitat Valenciana",mad:"Madrid",cyl:"Castilla y León",ara:"Aragón",mur:"Murcia",cat:"Cataluña",can:"Cantabria",gal:"Galicia"};
+const ZN={tajo:"Tajo",guadiana:"Guadiana",guadalquivir:"Guadalquivir",jucar:"Júcar",ebro:"Ebro",duero:"Duero",segura:"Segura",minosil:"Miño‑Sil"};
 const TL={pesca:"Licencia de pesca",nav:"Permiso de navegación",otro:"Otro papel"};
 const lics=()=>lee("mp_lic",[]).filter(l=>l&&l.id&&/^\d{4}-\d\d-\d\d$/.test(l.f||""));
 const diasA=f=>Math.round((new Date(f+"T12:00:00")-hoy0())/DIA);

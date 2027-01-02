@@ -53,8 +53,11 @@ else:
 ctx = np.where(av, S, z)
 if TP:
     ctx[tp] = TP["z"][tp]
-ctx[R] = np.nan
-g = C.gauss_nan(ctx, 0.7); g_orilla = g                 # sin el tope del agua del vuelo: el orden de las celdas para el paso 4b
+# "alisado_sat" de marco.json: 1.5 en cañones (Las Portas), donde el punto de Landsat (30 m) deja escalones de varios metros. Con ese alisado mayor,
+# lo nunca visto en seco hace de apoyo por abajo a la cota del nivel más bajo medido (si no, el alisado solo ve celdas más altas y sube la orilla de la poza)
+ALIS = float(cfg.get("alisado_sat", 0.7))
+ctx[R] = z_min if ALIS > 0.7 else np.nan
+g = C.gauss_nan(ctx, ALIS); g_orilla = g                 # sin el tope del agua del vuelo: el orden de las celdas para el paso 4b
 S = np.where(np.isfinite(S), np.minimum(g, nivel - 0.1), np.nan)
 # 3. parte nunca vista en seco: componente de la presa -> valle; charcos sueltos -> cuenco
 px = (np.mean([p[0] for p in cfg["presa"]]) - e0) / cell; py = (n1 - np.mean([p[1] for p in cfg["presa"]])) / cell

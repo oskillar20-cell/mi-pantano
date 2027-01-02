@@ -351,14 +351,16 @@ if "datos" in pasos:
         f"{nS + nL} imágenes de satélite ({nS} de Sentinel‑2 desde {FI['fechas']['s2'][0][:4]} y {nL} de Landsat desde {FI['fechas']['landsat'][0][:4]}): cada imagen da la orilla de un nivel, "
         f"y el {F.get('boletin', 'boletín del Ministerio')} dice cuánta agua había esa semana. " + txt_cota
         + txt_comp
-        + (f"Lleno son {es(zFull + off, 1)} m oficiales y cae a {es(zFull, 1)} m en las alturas del IGN (sale de medir sobre el láser la orilla de {FI['zV']['n']} imágenes y ponerles el volumen oficial de su día): "
+        + (f"Lleno son {es(zFull + off, 1)} m oficiales y cae a {es(zFull, 1)} m en las alturas del IGN ({cfg.get('lleno_por') or f"sale de medir sobre el láser la orilla de {FI['zV']['n']} imágenes y ponerles el volumen oficial de su día"}): "
            f"las cotas que enseña la app son las oficiales, {es(abs(off), 1)} m por {'encima' if off > 0 else 'debajo'} de las del relieve. " if abs(off) > 0.05 else "")
         + txt_limpia + txt_falso + txt_cola
         + f"Comprobación con el mapa terminado: el volumen a lleno sale en {es(A['vol_mapa'], 0)} hm³ frente a los {es(cap, 0)} oficiales"
         + (f". A niveles intermedios el mapa y {'la tabla' if TP else 'la tabla oficial' if CO else 'la curva de volumen'} no casan igual de bien: a igual volumen, sus cotas se separan {es(hipso['dz'], 1)} m de media y hasta {es(hipso['dzmax'], 1)} m en el peor nivel. "
            if hipso["dzmax"] >= 0.5 else ". ")
         + (f"El mapa va en celdas de {cell} m (los embalses pequeños, de 10 m): lo que mida menos que eso no sale. " if cell > 10 else "")
-        + ("Punto a punto, lo medido por satélite tiene aquí un margen de 2 m, más que en los embalses con láser." if cfg.get("aplanado") else
+        + (f"Punto a punto, lo medido por satélite tiene aquí un margen de {cfg['margen_sat']}, más que en otros embalses: {cfg.get('margen_sat_por', 'las orillas son muy pendientes y un punto de imagen abarca varios metros de desnivel')}. Lo del láser, medio metro."
+           if cfg.get("margen_sat") else       # "margen_sat" de marco.json: embalses encajados (Las Portas), donde el fallo medido contra el láser pasa de 2 m
+           "Punto a punto, lo medido por satélite tiene aquí un margen de 2 m, más que en los embalses con láser." if cfg.get("aplanado") else
            "Punto a punto, lo medido por satélite tiene un margen de 1 a 2 m; lo del láser, medio metro."))
     # imágenes con el embalse claramente por debajo del nivel más bajo que se usa (el quinto más bajo; con curva oficial, el segundo):
     # si las hay, se dice, porque son muy pocas para medir con ellas
@@ -403,7 +405,7 @@ if "datos" in pasos:
              parque=[], normas=F["normas"], lidar=dict(vuelo=None, res=5, t="del IGN, con el modelo de 5 m"), entradas=[], rutas=[], resaltes=[], curvas=B["curvas"], hist=hist,
              veg=dict(pts=[], fuente="Mapa LiDAR del IGN, primera cobertura", n=None, ha=0, pend=True), nombres=Cj["nombres"], centro=[round(float(ca_), 4), round(float(cl), 4)], lugar=F["lugar"], alt=F["alt"],
              zonas=F["zonas"], pk=0.1364, marco=B["marco"], pf=cfg.get("pf", 5), banda=B.get("banda", cfg.get("banda", 5)), um=[22, 44], xk=1.15, cauces=Cj["cauces"], bases=bases, basesTit=basesTit,
-             fuentes=fu, niv=niv, caucesE=1, presaR=F.get("presaR", 200), margen="1 a 2 m",
+             fuentes=fu, niv=niv, caucesE=1, presaR=F.get("presaR", 200), margen=cfg.get("margen_sat", "1 a 2 m"),
              est=dict(cauce=round(float(A["z_presa"]), 2), pct=round(pe_), hondo=r1(A["z_min"] - A["z_fondo"]), vol=r1(A["v_min"])),
              foto=foto, margenLas="medio metro", vuelos=vuelos, hipso=hipso, brazos=dict(ha=r1(A["brazos"]["ha_miradas"]), est=r1(A["brazos"]["ha"])))
     if F.get("presaQ"):                                                   # qué se prohíbe dentro del círculo de la presa, si no es navegar
