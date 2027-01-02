@@ -1,0 +1,272 @@
+{
+ "pois_extra": [
+  {
+   "t": "edif",
+   "n": "Presa vieja de Guadalcacín, con sus dos torres",
+   "x": 155.2,
+   "y": 463.8,
+   "d": "La presa del pantano viejo de Guadalcacín (la Wikipedia la fecha en 1922) sigue entera bajo el agua, unos 200 m aguas arriba de la presa nueva: un muro de unos 110 m que cruza la garganta de norte a sur, con dos torres redondas de unos 8 m de diámetro pegadas a él. En la foto aérea de 2008, con el embalse en la cota 70,8 (el 17 %), las dos torres asoman más o menos un metro y la coronación del muro se transparenta justo debajo del agua, de orilla a orilla. De ahí saco que la coronación anda por la cota 70 y lo alto de las torres por la 72, con un metro de margen: no son cotas medidas. OJO AL NAVEGAR junto a la presa con el embalse por debajo del 22 %: entre el 14 y el 22 % el muro y las torres quedan a ras de agua o con menos de 2 m encima, y por debajo del 16 % el muro asoma y corta el paso. Desde que se llenó el embalse nuevo lo más bajo ha sido el 16 % (127 hm³ en marzo de 2024 y 128 en 2008): justo a esa altura. Entre la presa vieja y la nueva el fondo del mapa no vale: ahí está la garganta de aguas abajo de la presa vieja y el pie de la escollera de la nueva, y las imágenes de satélite no lo han visto nunca en seco.",
+   "p": 15,
+   "za": 71.8,
+   "zam": 1.5,
+   "siempre": true
+  },
+  {
+   "t": "puente",
+   "n": "Puente viejo de la carretera de San José del Valle a Algar",
+   "x": 1257.5,
+   "y": 881.2,
+   "d": "Puente de la carretera vieja sobre el Majaceite, en Picao, unos 350 m al norte del viaducto de ahora (OpenStreetMap lo rotula «antiguo carretera y puente»). Mide unos 130 m, tiene pilas con tajamares y sigue entero: en la foto aérea de 2008, con el embalse en la cota 70,8 (el 17 %), y en la foto aérea de 2022, con el embalse en la cota 79,0 (el 31 %), está fuera del agua de punta a punta, y en la de 2006, con el embalse en la cota 84,0, se adivina recién cubierto. El relieve del IGN da el tablero hacia la cota 83,5 y el fondo del río está unos 5 m más abajo. OJO AL NAVEGAR por la cola del Majaceite con el embalse entre el 37 y el 46 %: el puente queda a ras de agua o con menos de 2 m encima, atravesado de orilla a orilla. Por debajo del 41 % asoma.",
+   "p": 10,
+   "za": 83.5,
+   "zam": 0.7
+  },
+  {
+   "t": "edif",
+   "n": "Ruinas de El Mimbral: ermita y cortijo",
+   "x": 869.8,
+   "y": 700.6,
+   "d": "Tres ruinas juntas en la orilla sur, al final del camino de El Mimbral: una casa de varias habitaciones (unos 25 por 20 m), una nave estrecha de unos 10 por 30 m y un recinto grande con patio (unos 45 por 40 m). Aquí estaba la ermita del Mimbral, de los siglos XVI y XVII, que quedó bajo el agua en 1995 junto con el cementerio viejo de San José del Valle (los restos se trasladaron antes); según El Salto (marzo de 2024), de la ermita solo queda en pie una pared. No sé decir cuál de las tres ruinas es la ermita: en la foto no se distingue. Se ven en seco en la foto aérea de 2008, con el embalse en la cota 70,8 (el 17 %), y en la foto aérea de 2022, con el embalse en la cota 79,0 (el 31 %), con el agua al pie. El suelo está entre las cotas 80 y 80: asoman con el embalse por debajo del 33 %.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "El Mimbral: alberca redonda y cimientos",
+   "x": 863.8,
+   "y": 705.0,
+   "d": "Al pie de las ruinas de El Mimbral, más cerca del agua: un recinto redondo de unos 12 m (alberca o era) y los cimientos de dos construcciones pequeñas. Se ven en la foto aérea de 2008, con el embalse en la cota 70,8 (el 17 %). El suelo está hacia la cota 77: quedan en seco con el embalse por debajo del 27 %.",
+   "p": 20
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo en ruinas de la punta (fotos de 1956 y 2008)",
+   "x": 257.3,
+   "y": 467.8,
+   "d": "En la foto aérea de 1956, con el pantano viejo, hay aquí un cortijo con varios edificios en la orilla. En la foto aérea de 2008, con el embalse en la cota 70,8 (el 17 %), quedan los cimientos de un edificio de unos 35 por 45 m en la punta, justo al borde del agua, y los de otro más pequeño unos 80 m al noreste. El suelo está entre las cotas 72 y 73: asoman con el embalse por debajo del 20 %.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Edificio en un islote del pantano viejo (foto de 1956)",
+   "x": 246.0,
+   "y": 450.5,
+   "d": "En la foto aérea de 1956, con el pantano viejo, se ve un edificio con su tejado en un islote, a unos 150 m del cortijo de la punta; el mapa antiguo del IGN (de antes del embalse nuevo) también lo dibuja. El suelo está hacia la cota 67: en la foto aérea de 2008, con el embalse en la cota 70,8 (el 17 %), seguía bajo el agua, y no sé qué queda. Solo quedaría en seco con el embalse por debajo del 12 %, y nunca ha bajado tanto.",
+   "p": 30
+  },
+  {
+   "t": "edif",
+   "n": "Edificio de la orilla del pantano viejo (foto de 1956)",
+   "x": 277.0,
+   "y": 597.5,
+   "d": "En la foto aérea de 1956, con el pantano viejo, se ve aquí un edificio en la orilla del pantano viejo, y el mapa antiguo del IGN (de antes del embalse nuevo) dibuja dos. El suelo está hacia la cota 67: en la foto aérea de 2008, con el embalse en la cota 70,8 (el 17 %), seguía bajo el agua, y no sé qué queda.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Edificio de la orilla del pantano viejo (foto de 1956)",
+   "x": 287.0,
+   "y": 612.0,
+   "d": "En la foto aérea de 1956, con el pantano viejo, se ve aquí un edificio pequeño al borde del agua del pantano viejo; el mapa antiguo del IGN (de antes del embalse nuevo) también lo dibuja. El suelo está hacia la cota 64: no ha vuelto a quedar en seco desde que se llenó el embalse nuevo.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo en ruinas (fotos de 1956 y 2008)",
+   "x": 272.5,
+   "y": 681.5,
+   "d": "En la foto aérea de 1956, con el pantano viejo, hay aquí un cortijo de naves largas en una punta de la orilla sur del pantano viejo. En la foto aérea de 2008, con el embalse en la cota 70,8 (el 17 %), se distinguen sus restos en seco. El suelo está entre las cotas 74 y 76: asoman con el embalse por debajo del 24 %.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo en ruinas con corral (foto de 2008)",
+   "x": 891.5,
+   "y": 713.5,
+   "d": "Ruinas de un cortijo de unos 30 por 65 m, con varias habitaciones y un corral, unos 250 m al este de El Mimbral. Se ve entero en la foto aérea de 2008, con el embalse en la cota 70,8 (el 17 %), y ya sale en la de 1956. El suelo está hacia la cota 82: queda en seco con el embalse por debajo del 39 %.",
+   "p": 25
+  },
+  {
+   "t": "edif",
+   "n": "Edificios del cruce de caminos (foto de 1956)",
+   "x": 899.0,
+   "y": 726.5,
+   "d": "En la foto aérea de 1956, con el pantano viejo, se ven dos o tres edificios en el cruce de la carretera vieja con el camino de El Mimbral, y el mapa antiguo del IGN (de antes del embalse nuevo) dibuja uno. En la foto de 2008 el sitio está en seco y no distingo muros. Está entre las cotas 85 y 89: lo cubre el agua con el embalse por encima del 45 %.",
+   "p": 60
+  },
+  {
+   "t": "edif",
+   "n": "Cortijo junto a la carretera vieja (foto de 1956)",
+   "x": 1010.0,
+   "y": 609.0,
+   "d": "En la foto aérea de 1956, con el pantano viejo, se ve aquí un cortijo con su cercado, pegado a un camino y a un arroyo; el mapa antiguo del IGN (de antes del embalse nuevo) también lo dibuja. El suelo está hacia la cota 67: en la foto aérea de 2008, con el embalse en la cota 70,8 (el 17 %), estaba bajo casi 4 m de agua, y no sé qué queda.",
+   "p": 40
+  },
+  {
+   "t": "arbol",
+   "n": "Hilera de árboles hundidos (foto de 2008)",
+   "x": 1016.0,
+   "y": 613.0,
+   "d": "En la foto aérea de 2008, con el embalse en la cota 70,8 (el 17 %), asoman del agua las copas de una hilera de árboles de más de 400 m, la que seguía el camino y el arroyo del cortijo de al lado, con unos 4 m de agua encima del suelo. Eso fue trece años después de llenarse el embalse: no sé cuántos troncos siguen en pie. El suelo está hacia la cota 67; con el embalse por encima del 20 % no se ve nada desde arriba.",
+   "p": 150
+  },
+  {
+   "t": "edif",
+   "n": "Nave y corrales dentro de la cota de embalse (foto de 2022)",
+   "x": 1501.5,
+   "y": 781.0,
+   "d": "Nave agrícola de unos 35 por 25 m con sus cercas, en uso en la foto aérea de 2022, con el embalse en la cota 79,0 (el 31 %); en la de 2008 había además una casa con árboles al lado, que en 2022 ya no está, y el mapa antiguo del IGN (de antes del embalse nuevo) dibuja un edificio. El relieve del IGN da el suelo entre las cotas 99 y 100, por debajo del lleno (101,2): el agua llega aquí con el embalse por encima del 89 %, y con él lleno la nave queda con 1 o 2 m de agua. Por los volúmenes del boletín, el agua debió de llegarle en 2010, en 2013 y en marzo de 2026.",
+   "p": 30,
+   "siempre": true
+  },
+  {
+   "t": "edif",
+   "n": "Edificio largo (foto de 1956)",
+   "x": 445.5,
+   "y": 728.0,
+   "d": "En la foto aérea de 1956, con el pantano viejo, se ve aquí un edificio largo, de unos 30 m, junto a un camino; el mapa antiguo del IGN (de antes del embalse nuevo) también lo dibuja. En la foto aérea de 2022, con el embalse en la cota 79,0 (el 31 %), el sitio está en seco y no queda nada a la vista. El suelo está hacia la cota 94: lo cubre el agua con el embalse por encima del 71 %.",
+   "p": 40
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 795.0,
+   "y": 386.7,
+   "d": "El mapa antiguo del IGN (de antes del embalse nuevo) dibuja aquí un edificio. No lo reconozco en las fotos de 1956 ni de 2008. El suelo está hacia la cota 99. Posición del mapa, que puede irse unas decenas de metros.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 930.3,
+   "y": 702.4,
+   "d": "El mapa antiguo del IGN (de antes del embalse nuevo) dibuja aquí un edificio. No lo reconozco en las fotos de 1956 ni de 2008. El suelo está hacia la cota 81. Posición del mapa, que puede irse unas decenas de metros.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1184.0,
+   "y": 819.1,
+   "d": "El mapa antiguo del IGN (de antes del embalse nuevo) dibuja aquí un edificio. No lo reconozco en las fotos de 1956 ni de 2008. El suelo está hacia la cota 81. Posición del mapa, que puede irse unas decenas de metros.",
+   "p": 100
+  },
+  {
+   "t": "edif",
+   "n": "Edificio (mapa antiguo)",
+   "x": 1405.8,
+   "y": 958.3,
+   "d": "El mapa antiguo del IGN (de antes del embalse nuevo) dibuja aquí un edificio. No lo reconozco en las fotos de 1956 ni de 2008. El suelo está hacia la cota 84. Posición del mapa, que puede irse unas decenas de metros.",
+   "p": 100
+  },
+  {
+   "t": "zpesca",
+   "n": "Pesca desde orilla: tramo a, Camping San José del Valle",
+   "x": 143.5,
+   "y": 551.5,
+   "d": "Tramo a) «Camping San José del Valle», uno de los seis donde la Junta de Andalucía deja la pesca libre desde la orilla en Guadalcacín II. Entre los dos puntos que da la resolución hay unos 0,5 km de orilla (la resolución dice 1.216 m). Solo desde la orilla, de la salida a la puesta del sol: sin pato, sin meterse en el agua y sin sillas que la toquen. Fuera de los tramos (en morado en el mapa) no se puede pescar desde la orilla.",
+   "p": 30,
+   "siempre": true,
+   "u": "pesca libre desde la orilla",
+   "src": "Resolución de 16‑09‑2019 de la Junta de Andalucía (BOJA nº 182). El tramo lo he pasado yo al mapa con sus coordenadas: puede no coincidir al metro."
+  },
+  {
+   "t": "zpesca",
+   "n": "Pesca desde orilla: tramo b, Parralejo",
+   "x": 783.5,
+   "y": 792.5,
+   "d": "Tramo b) «Parralejo», uno de los seis donde la Junta de Andalucía deja la pesca libre desde la orilla en Guadalcacín II. Entre los dos puntos que da la resolución hay unos 1,3 km de orilla (la resolución dice 600 m). Solo desde la orilla, de la salida a la puesta del sol: sin pato, sin meterse en el agua y sin sillas que la toquen. Fuera de los tramos (en morado en el mapa) no se puede pescar desde la orilla.",
+   "p": 30,
+   "siempre": true,
+   "u": "pesca libre desde la orilla",
+   "src": "Resolución de 16‑09‑2019 de la Junta de Andalucía (BOJA nº 182). El tramo lo he pasado yo al mapa con sus coordenadas: puede no coincidir al metro."
+  },
+  {
+   "t": "zpesca",
+   "n": "Pesca desde orilla: tramo c, Garganta Boga",
+   "x": 857.5,
+   "y": 842.5,
+   "d": "Tramo c) «Garganta Boga», uno de los seis donde la Junta de Andalucía deja la pesca libre desde la orilla en Guadalcacín II. Entre los dos puntos que da la resolución hay unos 0,5 km de orilla (la resolución dice 1.210 m). Solo desde la orilla, de la salida a la puesta del sol: sin pato, sin meterse en el agua y sin sillas que la toquen. Fuera de los tramos (en morado en el mapa) no se puede pescar desde la orilla.",
+   "p": 30,
+   "siempre": true,
+   "u": "pesca libre desde la orilla",
+   "src": "Resolución de 16‑09‑2019 de la Junta de Andalucía (BOJA nº 182). El tramo lo he pasado yo al mapa con sus coordenadas: puede no coincidir al metro."
+  },
+  {
+   "t": "zpesca",
+   "n": "Pesca desde orilla: tramo d, El Mimbral",
+   "x": 909.5,
+   "y": 738.5,
+   "d": "Tramo d) «El Mimbral», uno de los seis donde la Junta de Andalucía deja la pesca libre desde la orilla en Guadalcacín II. Entre los dos puntos que da la resolución hay unos 1,3 km de orilla. Solo desde la orilla, de la salida a la puesta del sol: sin pato, sin meterse en el agua y sin sillas que la toquen. Fuera de los tramos (en morado en el mapa) no se puede pescar desde la orilla.",
+   "p": 30,
+   "siempre": true,
+   "u": "pesca libre desde la orilla",
+   "src": "Resolución de 16‑09‑2019 de la Junta de Andalucía (BOJA nº 182). El tramo lo he pasado yo al mapa con sus coordenadas: puede no coincidir al metro."
+  },
+  {
+   "t": "zpesca",
+   "n": "Pesca desde orilla: tramo e, Picao Izquierda",
+   "x": 1254.5,
+   "y": 908.5,
+   "d": "Tramo e) «Picao Izquierda», uno de los seis donde la Junta de Andalucía deja la pesca libre desde la orilla en Guadalcacín II. Entre los dos puntos que da la resolución hay unos 0,5 km de orilla. Solo desde la orilla, de la salida a la puesta del sol: sin pato, sin meterse en el agua y sin sillas que la toquen. Fuera de los tramos (en morado en el mapa) no se puede pescar desde la orilla.",
+   "p": 30,
+   "siempre": true,
+   "u": "pesca libre desde la orilla",
+   "src": "Resolución de 16‑09‑2019 de la Junta de Andalucía (BOJA nº 182). El tramo lo he pasado yo al mapa con sus coordenadas: puede no coincidir al metro."
+  },
+  {
+   "t": "zpesca",
+   "n": "Pesca desde orilla: tramo f, Picao Derecha",
+   "x": 1277.5,
+   "y": 890.5,
+   "d": "Tramo f) «Picao Derecha», uno de los seis donde la Junta de Andalucía deja la pesca libre desde la orilla en Guadalcacín II. Entre los dos puntos que da la resolución hay unos 0,7 km de orilla. Solo desde la orilla, de la salida a la puesta del sol: sin pato, sin meterse en el agua y sin sillas que la toquen. Fuera de los tramos (en morado en el mapa) no se puede pescar desde la orilla.",
+   "p": 30,
+   "siempre": true,
+   "u": "pesca libre desde la orilla",
+   "src": "Resolución de 16‑09‑2019 de la Junta de Andalucía (BOJA nº 182). El tramo lo he pasado yo al mapa con sus coordenadas: puede no coincidir al metro."
+  }
+ ],
+ "lineas_extra": [
+  {
+   "n": "Presa vieja de Guadalcacín",
+   "pts": [
+    [
+     155.2,
+     457.3
+    ],
+    [
+     155.3,
+     461.7
+    ],
+    [
+     155.0,
+     465.9
+    ],
+    [
+     155.8,
+     468.6
+    ]
+   ]
+  },
+  {
+   "n": "Puente viejo de la carretera de Algar",
+   "pts": [
+    [
+     1252.5,
+     886.5
+    ],
+    [
+     1262.5,
+     876.0
+    ]
+   ]
+  }
+ ],
+ "zonas_mascara": [
+  {
+   "n": "Sin pesca desde la orilla: fuera de los seis tramos autorizados",
+   "npy": "sin_pesca.npy",
+   "tipo": 2,
+   "suave": 45
+  }
+ ]
+}

@@ -489,67 +489,81 @@
    "p": 100
   },
   {
-   "t": "conf",
+   "t": "zpesca",
    "n": "Pesca: tramo 1",
    "x": 154.5,
    "y": 335.5,
-   "d": "Tramo 1 de los siete donde la Orden de pesca de Andalucía (13‑01‑2023, anexo V.2) deja pescar en Iznájar: desde la rampa del embarcadero de la Confederación hasta la desembocadura del arroyo de Los Marchantes (su margen derecha). Son unos 3,3 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Fuera de los tramos (en morado en el mapa) no se puede pescar. El tramo lo he pasado yo al mapa con las coordenadas de la Orden: puede no coincidir al metro.",
+   "d": "Tramo 1 de los siete donde la Orden de pesca de Andalucía deja pescar en Iznájar: desde la rampa del embarcadero de la Confederación hasta la desembocadura del arroyo de Los Marchantes (su margen derecha). Son unos 3,3 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Fuera de los tramos (en morado en el mapa) no se puede pescar.",
    "p": 30,
-   "siempre": true
+   "siempre": true,
+   "u": "tramo autorizado",
+   "src": "Orden de 13‑01‑2023 de la Junta de Andalucía (BOJA nº 15), anexo V.2. El tramo lo he pasado yo al mapa con sus coordenadas: puede no coincidir al metro."
   },
   {
-   "t": "conf",
+   "t": "zpesca",
    "n": "Pesca: tramo 2",
    "x": 517.5,
    "y": 245.5,
-   "d": "Tramo 2 de los siete donde la Orden de pesca de Andalucía (13‑01‑2023, anexo V.2) deja pescar en Iznájar: desde la entrada del camino CP‑3 hasta la desembocadura del arroyo de la Celada (su margen derecha). Son unos 11,2 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Fuera de los tramos (en morado en el mapa) no se puede pescar. El tramo lo he pasado yo al mapa con las coordenadas de la Orden: puede no coincidir al metro.",
+   "d": "Tramo 2 de los siete donde la Orden de pesca de Andalucía deja pescar en Iznájar: desde la entrada del camino CP‑3 hasta la desembocadura del arroyo de la Celada (su margen derecha). Son unos 11,2 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Fuera de los tramos (en morado en el mapa) no se puede pescar.",
    "p": 30,
-   "siempre": true
+   "siempre": true,
+   "u": "tramo autorizado",
+   "src": "Orden de 13‑01‑2023 de la Junta de Andalucía (BOJA nº 15), anexo V.2. El tramo lo he pasado yo al mapa con sus coordenadas: puede no coincidir al metro."
   },
   {
-   "t": "conf",
+   "t": "zpesca",
    "n": "Pesca: tramo 3",
    "x": 820.5,
    "y": 655.5,
-   "d": "Tramo 3 de los siete donde la Orden de pesca de Andalucía (13‑01‑2023, anexo V.2) deja pescar en Iznájar: desde el principio de la playa de Valdearenas hasta el cerro de Las Sauzadillas. Son unos 14,3 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Fuera de los tramos (en morado en el mapa) no se puede pescar. El tramo lo he pasado yo al mapa con las coordenadas de la Orden: puede no coincidir al metro.",
+   "d": "Tramo 3 de los siete donde la Orden de pesca de Andalucía deja pescar en Iznájar: desde el principio de la playa de Valdearenas hasta el cerro de Las Sauzadillas. Son unos 14,3 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Fuera de los tramos (en morado en el mapa) no se puede pescar.",
    "p": 30,
-   "siempre": true
+   "siempre": true,
+   "u": "tramo autorizado",
+   "src": "Orden de 13‑01‑2023 de la Junta de Andalucía (BOJA nº 15), anexo V.2. El tramo lo he pasado yo al mapa con sus coordenadas: puede no coincidir al metro."
   },
   {
-   "t": "conf",
+   "t": "zpesca",
    "n": "Pesca: tramo 4",
    "x": 1330.5,
    "y": 759.5,
-   "d": "Tramo 4 de los siete donde la Orden de pesca de Andalucía (13‑01‑2023, anexo V.2) deja pescar en Iznájar: en Fuentes de Cesna (Granada), desde un punto que la Orden da solo por coordenadas hasta la desembocadura del arroyo del Molino (su margen derecha). Son unos 2,2 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Este tramo queda cerrado con el embalse por debajo del 65 %. Fuera de los tramos (en morado en el mapa) no se puede pescar. El tramo lo he pasado yo al mapa con las coordenadas de la Orden: puede no coincidir al metro.",
+   "d": "Tramo 4 de los siete donde la Orden de pesca de Andalucía deja pescar en Iznájar: en Fuentes de Cesna (Granada), desde un punto que la Orden da solo por coordenadas hasta la desembocadura del arroyo del Molino (su margen derecha). Son unos 2,2 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Este tramo queda cerrado con el embalse por debajo del 65 %. Fuera de los tramos (en morado en el mapa) no se puede pescar.",
    "p": 30,
-   "siempre": true
+   "siempre": true,
+   "u": "tramo autorizado",
+   "src": "Orden de 13‑01‑2023 de la Junta de Andalucía (BOJA nº 15), anexo V.2. El tramo lo he pasado yo al mapa con sus coordenadas: puede no coincidir al metro."
   },
   {
-   "t": "conf",
+   "t": "zpesca",
    "n": "Pesca: tramo 5",
    "x": 1591.5,
    "y": 834.5,
-   "d": "Tramo 5 de los siete donde la Orden de pesca de Andalucía (13‑01‑2023, anexo V.2) deja pescar en Iznájar: en Zagra (Granada), desde la desembocadura del río Pesquera (su margen izquierda) hasta la del río Genil (su margen derecha). Son unos 1,1 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Este tramo queda cerrado con el embalse por debajo del 65 %. Fuera de los tramos (en morado en el mapa) no se puede pescar. El tramo lo he pasado yo al mapa con las coordenadas de la Orden: puede no coincidir al metro.",
+   "d": "Tramo 5 de los siete donde la Orden de pesca de Andalucía deja pescar en Iznájar: en Zagra (Granada), desde la desembocadura del río Pesquera (su margen izquierda) hasta la del río Genil (su margen derecha). Son unos 1,1 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Este tramo queda cerrado con el embalse por debajo del 65 %. Fuera de los tramos (en morado en el mapa) no se puede pescar.",
    "p": 30,
-   "siempre": true
+   "siempre": true,
+   "u": "tramo autorizado",
+   "src": "Orden de 13‑01‑2023 de la Junta de Andalucía (BOJA nº 15), anexo V.2. El tramo lo he pasado yo al mapa con sus coordenadas: puede no coincidir al metro."
   },
   {
-   "t": "conf",
+   "t": "zpesca",
    "n": "Pesca: tramo 6",
    "x": 1025.5,
    "y": 826.5,
-   "d": "Tramo 6 de los siete donde la Orden de pesca de Andalucía (13‑01‑2023, anexo V.2) deja pescar en Iznájar: desde un punto que la Orden da solo por coordenadas hasta la entrada del arroyo de El Cerezo (su margen derecha). Son unos 5,5 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Fuera de los tramos (en morado en el mapa) no se puede pescar. El tramo lo he pasado yo al mapa con las coordenadas de la Orden: puede no coincidir al metro.",
+   "d": "Tramo 6 de los siete donde la Orden de pesca de Andalucía deja pescar en Iznájar: desde un punto que la Orden da solo por coordenadas hasta la entrada del arroyo de El Cerezo (su margen derecha). Son unos 5,5 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Fuera de los tramos (en morado en el mapa) no se puede pescar.",
    "p": 30,
-   "siempre": true
+   "siempre": true,
+   "u": "tramo autorizado",
+   "src": "Orden de 13‑01‑2023 de la Junta de Andalucía (BOJA nº 15), anexo V.2. El tramo lo he pasado yo al mapa con sus coordenadas: puede no coincidir al metro."
   },
   {
-   "t": "conf",
+   "t": "zpesca",
    "n": "Pesca: tramo 7",
    "x": 263.5,
    "y": 480.5,
-   "d": "Tramo 7 de los siete donde la Orden de pesca de Andalucía (13‑01‑2023, anexo V.2) deja pescar en Iznájar: desde el pico de la Cruz hasta el helipuerto del muro de la presa. Son unos 5,6 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Fuera de los tramos (en morado en el mapa) no se puede pescar. El tramo lo he pasado yo al mapa con las coordenadas de la Orden: puede no coincidir al metro.",
+   "d": "Tramo 7 de los siete donde la Orden de pesca de Andalucía deja pescar en Iznájar: desde el pico de la Cruz hasta el helipuerto del muro de la presa. Son unos 5,6 km de orilla. Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día. Fuera de los tramos (en morado en el mapa) no se puede pescar.",
    "p": 30,
-   "siempre": true
+   "siempre": true,
+   "u": "tramo autorizado",
+   "src": "Orden de 13‑01‑2023 de la Junta de Andalucía (BOJA nº 15), anexo V.2. El tramo lo he pasado yo al mapa con sus coordenadas: puede no coincidir al metro."
   }
  ],
  "lineas_extra": [

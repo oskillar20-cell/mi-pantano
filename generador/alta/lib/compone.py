@@ -190,6 +190,9 @@ def z_lleno(d0, cfg):
     """Cota (del IGN) del 100 % del boletín. Con curva oficial de cota y volumen, la que da esa curva para la capacidad (la dejó fondo.py en
     fondo_info.json); si no, la que se haya puesto a mano (zfull_ign) o el nivel máximo normal oficial menos `off`."""
     import os, json
-    if cfg.get("curva_oficial") and os.path.exists(d0 + "fondo_info.json"):
+    if (cfg.get("curva_oficial") or cfg.get("lleno_de_fondo")) and os.path.exists(d0 + "fondo_info.json"):
+        # "lleno_de_fondo": sin curva oficial completa, pero el desfase de cotas (`off`) se sabe por otro lado (coronación, tabla del plan) y no
+        # es el nivel máximo normal menos el lleno de las imágenes: en Guadalcacín la capacidad del boletín (800 hm3) se alcanza 0,8 m por
+        # debajo del labio del aliviadero (cota 102, donde la tabla del plan hidrológico da 826,6 hm3)
         return float(json.load(open(d0 + "fondo_info.json"))["z_full"])
     return float(cfg.get("zfull_ign", cfg["nmn_oficial"] - float(cfg.get("off", 0.0))))

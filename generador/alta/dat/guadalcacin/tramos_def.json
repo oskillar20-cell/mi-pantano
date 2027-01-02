@@ -1,0 +1,91 @@
+{
+ "norma": "Resolución de 16-09-2019 de la Dirección General de Medio Natural, Biodiversidad y Espacios Protegidos (BOJA n.º 182 de 20-09-2019)",
+ "tramos": [
+  [
+   "a",
+   "Camping San José del Valle",
+   [
+    251098,
+    4060964
+   ],
+   [
+    251095,
+    4060540
+   ],
+   "",
+   1216
+  ],
+  [
+   "b",
+   "Parralejo",
+   [
+    257026,
+    4058476
+   ],
+   [
+    257539,
+    4058057
+   ],
+   "",
+   600
+  ],
+  [
+   "c",
+   "Garganta Boga",
+   [
+    257996,
+    4057901
+   ],
+   [
+    258108,
+    4057991
+   ],
+   "",
+   1210
+  ],
+  [
+   "d",
+   "El Mimbral",
+   [
+    258139,
+    4059032
+   ],
+   [
+    259116,
+    4059147
+   ],
+   "",
+   1333
+  ],
+  [
+   "e",
+   "Picao Izquierda",
+   [
+    262065,
+    4057338
+   ],
+   [
+    262272,
+    4056934
+   ],
+   "",
+   540
+  ],
+  [
+   "f",
+   "Picao Derecha",
+   [
+    262332,
+    4057646
+   ],
+   [
+    262667,
+    4057171
+   ],
+   "",
+   592
+  ]
+ ],
+ "z_orilla": 92.0,
+ "nota": "Los doce puntos de la resolución caen a menos de 15 m de la orilla de la cota 92 del IGN y a 20-200 m de la del embalse lleno. Los largos que da la resolución no casan con sus propios puntos en tres tramos (en el b, los extremos distan 662 m en línea recta y el largo oficial es 600 m)."
+}

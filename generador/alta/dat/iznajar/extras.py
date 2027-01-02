@@ -171,10 +171,11 @@ for g in range(ng):
 TJ = json.load(open(d0 + "tramos.json"))
 for q in TJ["tramos"]:
     if "marca" not in q: continue
-    pon("conf", f"Pesca: tramo {q['k']}", q["marca"][0], q["marca"][1],
-        f"Tramo {q['k']} de los siete donde la Orden de pesca de Andalucía (13‑01‑2023, anexo V.2) deja pescar en Iznájar: {q['txt']}. Son unos " + f"{q['largo_m'] / 1000:.1f}".replace(".", ",") + " km de orilla"
+    pon("zpesca", f"Pesca: tramo {q['k']}", q["marca"][0], q["marca"][1],
+        f"Tramo {q['k']} de los siete donde la Orden de pesca de Andalucía deja pescar en Iznájar: {q['txt']}. Son unos " + f"{q['largo_m'] / 1000:.1f}".replace(".", ",") + " km de orilla"
         + ". Se puede pescar desde la orilla y, desde embarcación, a menos de 150 m de la orilla de ese día." + (" Este tramo queda " + q["cond"] + "." if q["cond"] else "")
-        + " Fuera de los tramos (en morado en el mapa) no se puede pescar. El tramo lo he pasado yo al mapa con las coordenadas de la Orden: puede no coincidir al metro.", 30, siempre=True)
+        + " Fuera de los tramos (en morado en el mapa) no se puede pescar.", 30, siempre=True, u="tramo autorizado",
+        src="Orden de 13‑01‑2023 de la Junta de Andalucía (BOJA nº 15), anexo V.2. El tramo lo he pasado yo al mapa con sus coordenadas: puede no coincidir al metro.")
 
 sal = d0 + "extras.json"
 E = json.load(open(sal)) if os.path.exists(sal) else {}

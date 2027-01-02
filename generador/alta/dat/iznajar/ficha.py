@@ -47,7 +47,7 @@ F = dict(
              url="https://www.juntadeandalucia.es/boja/2023/15/BOJA23-015-00027-1274-01_00276351.pdf",
              p=[
                 "SOLO SE PESCA EN SIETE TRAMOS. Por el siluro, el anexo V.2 solo deja la pesca libre desde las orillas habilitadas y, desde embarcación confinada, hasta 150 m aguas adentro frente a ellas. "
-                "En el mapa va en morado el agua donde NO se puede pescar, y una marca azul en cada tramo. "
+                "En el mapa va en morado el agua donde NO se puede pescar; en Capas, «Zonas de pesca y rampas» pone una marca en cada tramo. "
                 "Ojo: lo que queda sin morado tampoco es todo pescable. Frente a cada tramo solo vale la franja de 150 m desde la orilla; más adentro no se puede pescar aunque el mapa no lo pinte.",
                 "LOS TRAMOS: 1, junto a la presa por la orilla norte, desde la rampa del embarcadero de la Confederación hasta el arroyo de Los Marchantes. 2, desde la entrada del camino CP‑3 hasta el arroyo de la Celada: "
                 "el brazo del río de la Hoz y la orilla que le sigue. 3, desde la playa de Valdearenas hasta el cerro de Las Sauzadillas: orilla norte, con el brazo del arroyo de Priego. "

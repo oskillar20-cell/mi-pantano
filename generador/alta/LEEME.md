@@ -108,6 +108,19 @@ que no es de ningún tramo va a `sin_pesca.npy`. `zonas_mascara` de extras.json 
 `suave` va en tono claro y con línea fuerte solo donde toca al agua libre, para que una mancha de medio embalse no tape el fondo. Se pinta lo
 prohibido y no lo permitido porque la app baja de puesto en «Dónde empezar hoy» los sitios que caen en zona y avisa por GPS al entrar. La franja de
 150 m frente a cada tramo no se pinta (depende de la orilla del día): va dicha en la ficha.
+Desde Guadalcacín II el programa es común: `python3 p/tramos_pesca.py <id>` lee `dat/<id>/tramos_def.json` (`tramos`: clave, descripción, punto de
+inicio, punto de fin, condición y largo oficial; `z_orilla`: altura del IGN de la orilla sobre la que la norma tomó sus puntos, cuando no es la del
+embalse lleno: en Guadalcacín los doce puntos caen a menos de 15 m de la orilla de la cota 92 y a 20-200 m de la del lleno). Escribe `sin_pesca.npy`,
+`tramos.json` y `tramos.png`. El de Iznájar sigue con su programa propio. Las marcas de los tramos van como tipo `zpesca` (capa «Zonas de pesca y
+rampas»), con `u` (clase) y `src` (fuente), que `monta_c.py` deja pasar; como `conf` caían en «Límites y confluencias» y nadie las veía. En
+`zonas_mascara`, `suave` admite un número: es la opacidad (de 0 a 255) en vez de 85, para cuando la zona es casi todo el embalse (Guadalcacín: 45).
+
+Embalse sobre un pantano anterior (Guadalcacín II, 800 hm³, sobre el de 77 hm³): `"serie_desde": "AAAA-MM-DD"` en marco.json hace que `monta_d.py`
+saque la estadística de niveles solo desde esa fecha (el boletín sigue al pantano viejo hasta 1995). `"presa_marca": [x, y]` pone la marca «Presa» de
+la app donde se diga (el desagüe del relieve caía en la presa vieja). `"lleno_de_fondo": true` hace que `lib/compone.py` tome el lleno de
+`fondo_info.json` (`z_full`) aunque no haya curva oficial: sirve cuando la capacidad del boletín no coincide con la de la cota nominal (la tabla del
+plan hidrológico da 826,6 hm³ a la cota 102 y el boletín 800). La presa vieja sigue entera bajo el agua: su coronación y sus torres se fecharon con
+la foto de 2008 (embalse al 17 %) y la cota del tablero del puente viejo salió del láser de 5 m, como en Alarcón.
 Símbolos del mapa antiguo: en `mtn_rojo.json` los de 100 px o más son cuadros de edificio y los de menos de 62, trozos de carretera o puntos sueltos;
 sirve para separarlos por programa. `p/foto_recortes.py` admite un último argumento de metros por píxel para recortes con más detalle.
 
@@ -118,4 +131,4 @@ Escala de cotas: fondo.png guarda la cota en 4094 escalones desde `zBase`, de 1/
 y lo baja en presas de más de unos 75 m para que quepa hasta 5 m por encima del lleno; `monta_b.py` se para si no cabe.
 
 Faltan por pasar a programa: escalones (resaltes; con el modelo de 5 m no salen) y vegetación (necesita el servicio wms-mapa-lidar.idee.es).
-Los datos de trabajo (`dat/<id>/` salvo marco.json, ficha.json, extras.py, extras.json, extra_notas.md y cota_fotos.json, y `out/`) no se suben: se regeneran.
+Los datos de trabajo (`dat/<id>/` salvo marco.json, ficha.json, ficha.py, extras.py, extras.json, extra_notas.md, cota_fotos.json, tramos_def.json y tramos.json, y `out/`) no se suben: se regeneran.

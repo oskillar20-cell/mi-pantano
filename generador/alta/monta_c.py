@@ -324,6 +324,7 @@ for q in cfg.get("pois_extra", []):                       # marcas puestas a man
         sin_agua.append((q["n"], q["x"], q["y"], z)); continue     # fuera del embalse o en la misma orilla de lleno: no es algo que quede bajo el agua
     pois.append(dict(t=q["t"], n=q["n"], x=round(x, 1), y=round(y, 1), d=q["d"], p=q.get("p", 30), z=z, st=st, f=f))
     pois[-1].update(_alta(q))
+    pois[-1].update({k: q[k] for k in ("u", "src") if k in q})       # una marca de tipo "zpesca" (zona de pesca) lleva su clase («u») y su fuente («src»)
 if sin_agua: log("marcas a mano que no se ponen (fuera del embalse o a menos de 2 m del lleno):", sin_agua)
 for q in cfg.get("pois_cambia", []):                      # descripción propia para una marca de las automáticas
     c = min((p for p in pois if p["t"] == q["t"]), key=lambda p: np.hypot(p["x"] - q["x"], p["y"] - q["y"]), default=None)
@@ -368,12 +369,13 @@ for q in cfg.get("zonas_poligono", []):
 # guardada en dat/<id>/; "tipo" 1, 3 o 2 (morado: norma de pesca propia)
 # "suave": la mancha es tan grande (medio embalse) que a todo color taparía el fondo y el valle de antes de la presa: va en tono claro y con
 # una línea fuerte solo donde toca al agua que queda libre
-zona2 = np.zeros((H, W), bool); suave2 = np.zeros((H, W), bool); raya2 = np.zeros((H, W), bool)
+zona2 = np.zeros((H, W), bool); suave2 = np.zeros((H, W), bool); raya2 = np.zeros((H, W), bool); alfa_suave = 85
 for q in cfg.get("zonas_mascara", []):
     m = np.load(d0 + q["npy"]).astype(bool) & lleno
     tz = int(q.get("tipo", 2)); Z.append(dict(n=q["n"], tipo=tz, ha=round(float(m.sum()) * cell * cell / 1e4, 1), mascara=q["npy"]))
     if tz == 2 and q.get("suave"):
         suave2 |= m; raya2 |= m & nd.binary_dilation(lleno & ~m, iterations=2)
+        if q["suave"] is not True: alfa_suave = int(q["suave"])          # un número es la opacidad (de 0 a 255) en vez de 85: Guadalcacín, con casi todo el embalse en zona
     elif tz == 3: zona3 |= m
     elif tz == 2: zona2 |= m
     else: zona |= m
@@ -385,7 +387,7 @@ a = np.zeros((H // 2, W // 2, 4), np.uint8); a[_mitad(zona)] = (198, 40, 40, 150
 a[_mitad(zona3) & (a[..., 3] == 0)] = (240, 150, 30, 150)
 a[_mitad(zona2) & (a[..., 3] == 0)] = (110, 70, 190, 150)
 a[_mitad(raya2) & (a[..., 3] == 0)] = (110, 70, 190, 225)
-a[_mitad(suave2) & (a[..., 3] == 0)] = (110, 70, 190, 85)
+a[_mitad(suave2) & (a[..., 3] == 0)] = (110, 70, 190, alfa_suave)
 # tramos de pesca con norma propia (escenarios deportivos, vedados): la línea oficial va por la orilla; se pinta en morado la franja de agua
 # pegada a ella (ancho en metros, 100 si no se dice). En la app el morado es la zona de tipo 2
 TP = []

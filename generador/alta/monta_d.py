@@ -57,6 +57,8 @@ def pct_cota(z):
 
 # ---------------------------------------------------------------- la serie del boletín
 dd, vv, _ = esc.serie(tuple(cfg["clave"]))
+if cfg.get("serie_desde"):                                     # la presa de ahora es otra que la del principio de la serie (Guadalcacín: hasta 1995 el
+    q_ = dd >= datetime.date.fromisoformat(cfg["serie_desde"]).toordinal(); dd, vv = dd[q_], vv[q_]   # boletín sigue al pantano viejo, de 77 hm3): la estadística empieza ahí
 while len(vv) and vv[0] <= 0:                                  # los ceros de antes de empezar a llenarse no son dato
     dd, vv = dd[1:], vv[1:]
 fe = [datetime.date.fromordinal(int(x)) for x in dd]; pc = np.minimum(100.0, vv / cap * 100)
@@ -392,7 +394,7 @@ if "datos" in pasos:
     pois = [{k: v for k, v in p.items() if not k.startswith("_")} for p in Cj["pois"]]
     lo, la = M.lonlat([0, W, 0, W], [0, 0, H, H]); cl, ca_ = M.lonlat(W / 2, H / 2)
     D = dict(id=ide, nombre=F["nombre"], W=W, H=H, cell=cell, e0=e0, n1=n1, corners=[[round(float(a), 6), round(float(b), 6)] for a, b in zip(lo, la)], cap=cap if cap % 1 else int(cap),
-             curve=dict(V=[round(float(v), 2) for v in Vc], z=[round(float(z), 3) for z in zc]), humps=Cj["humps"], presa=A["presa_celda"], hoy=hoy, pois=pois, lines=Cj["lines"], tiles=tiles,
+             curve=dict(V=[round(float(v), 2) for v in Vc], z=[round(float(z), 3) for z in zc]), humps=Cj["humps"], presa=cfg.get("presa_marca") or A["presa_celda"], hoy=hoy, pois=pois, lines=Cj["lines"], tiles=tiles,
              off=off, zFull=zFull, zPozo=round(float(A["z_min"]), 2), zBase=cfg["zBase"], zEsc=cfg["zEsc"], z3=cfg["z3"], pesc=5, tesc=20, vias=Cj["vias"], accesos=Cj["accesos"], parking=Cj["parking"],
              parque=[], normas=F["normas"], lidar=dict(vuelo=None, res=5, t="del IGN, con el modelo de 5 m"), entradas=[], rutas=[], resaltes=[], curvas=B["curvas"], hist=hist,
              veg=dict(pts=[], fuente="Mapa LiDAR del IGN, primera cobertura", n=None, ha=0, pend=True), nombres=Cj["nombres"], centro=[round(float(ca_), 4), round(float(cl), 4)], lugar=F["lugar"], alt=F["alt"],
